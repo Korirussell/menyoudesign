@@ -1,0 +1,59 @@
+import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+const BASE = process.env.MENYOU_URL || "http://localhost:3000";
+const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
+
+const SHOTS = [
+  ["feed", []],
+  ["feed-playing", ["menyou.playReview('p1', 0, true)"], 900],
+  ["feed-empty", ["menyou.setState({ emptyDemo: true })"]],
+  ["dish", ["menyou.go({ s: 'dish', id: 'p1' })"]],
+  ["dish-no-reviews", ["menyou.go({ s: 'dish', id: 'p3' })"]],
+  ["review-recording", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: 0, line: 'the banana caramel ratio is crazy', who: 'adil' }, v: { on: true, open: true } })"]],
+  ["review-cancel", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: -110, line: 'the banana caramel ratio is crazy', who: 'adil' } })"]],
+  ["camera-1-snap", ["menyou.openCam()"]],
+  ["camera-2-cut", ["menyou.openCam()", "menyou.setCam({ step: 'cut' })"], 700],
+  ["camera-3-plate", ["menyou.openCam()", "menyou.setCam({ step: 'dress', table: 'check' })"]],
+  ["camera-4-label", ["menyou.openCam()", "menyou.setCam({ step: 'label' })", "document.querySelectorAll('button.chip')[0].click()", "document.querySelectorAll('button.chip')[1].click()"]],
+  ["camera-5-name", ["menyou.openCam()", "menyou.setCam({ step: 'name' })"]],
+  ["camera-6-done", ["menyou.openCam()", "menyou.setCam({ step: 'done' })"]],
+  ["restaurant-you", ["menyou.root('you')"]],
+  ["restaurant-friend", ["menyou.go({ s: 'rest', who: 'jennah' })"]],
+  ["restaurant-greeting", ["menyou.go({ s: 'rest', who: 'adil' })", "menyou.greet('adil')"], 800],
+  ["level-closet", ["menyou.go({ s: 'level' })"]],
+  ["level-tables", ["menyou.go({ s: 'level' })", "menyou.setState({ cat: 'tables' })"]],
+  ["level-earn", ["menyou.go({ s: 'level' })", "menyou.setState({ levelTab: 'earn' })"]],
+  ["level-perks", ["menyou.go({ s: 'level' })", "menyou.setState({ levelTab: 'perks' })"]],
+  ["level-up", ["menyou.setState({ levelUp: 8 })"]],
+  ["friends-sheet", ["menyou.setState({ sheet: 'friends' })"], 500],
+  ["add-friends-sheet", ["menyou.setState({ sheet: 'add' })"], 500],
+  ["notifications", ["menyou.go({ s: 'notifs' })"]],
+  ["more-sheet", ["menyou.setState({ sheet: 'more', sheetPost: 'p1', sheetWho: 'adil' })"], 500],
+  ["report-sheet", ["menyou.setState({ sheet: 'report', sheetPost: 'p1', sheetWho: 'adil' })"], 500],
+  ["blocked", ["menyou.setState({ blocked: { mahdy: true } })", "menyou.go({ s: 'blocked' })"]],
+  ["settings", ["menyou.go({ s: 'settings' })"]],
+  ["delete-sheet", ["menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'delete' })"], 500],
+  ["deleted", ["menyou.setState({ deleted: true })"]],
+  ["voice", ["menyou.go({ s: 'voice' })"]],
+  ["widgets", ["menyou.go({ s: 'widgets' })"]],
+  ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]]
+];
+
+await mkdir(OUT, { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 600, height: 920 }, deviceScaleFactor: 2 });
+let n = 0;
+for (const [name, steps, wait = 350] of SHOTS) {
+  await page.goto(BASE);
+  await page.waitForFunction(() => window.menyou);
+  await page.evaluate(() => { speechSynthesis.speak = () => {}; });
+  await page.addStyleTag({ content: "#phone { border-radius: 0 !important; box-shadow: none !important; }" });
+  for (const js of steps) await page.evaluate(js);
+  await page.waitForTimeout(wait);
+  n++;
+  await page.locator("#phone").screenshot({ path: `${OUT}${String(n).padStart(2, "0")}-${name}.png` });
+}
+await browser.close();
+console.log(`${n} screenshots in screenshots/`);

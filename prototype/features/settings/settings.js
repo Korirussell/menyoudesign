@@ -1,0 +1,26 @@
+import { startState } from "../../shared/state.js";
+
+const ROWS = [["voice", "Your chef's voice", () => "line cook"], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
+const TOGGLES = [["reviews", "New reviews on your dishes"], ["streaks", "Streak reminders at 8 pm"], ["dishes", "Friends' new dishes"]];
+
+export default {
+  vals({ s, self }) {
+    return {
+      openSettings: () => self.go({ s: "settings" }),
+      sRows: ROWS.map(([screen, label, val]) => ({ label, val: val(s), open: () => self.go({ s: screen }) })),
+      toggles: TOGGLES.map(([id, label]) => {
+        const on = s.notifOn[id];
+        return { label, bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setState({ notifOn: { ...s.notifOn, [id]: !on } }) };
+      }),
+      emptyBg: s.emptyDemo ? "#1A1A1A" : "#DADADA", emptyKx: s.emptyDemo ? 20 : 2,
+      flipEmpty: () => self.setState({ emptyDemo: !s.emptyDemo }),
+      resetDemo: () => { self.reset(); self.toast("Demo reset"); },
+      sheetDelete: s.sheet === "delete",
+      askDelete: () => self.setState({ sheet: "delete" }),
+      doDelete: () => { self.stopAll(); self.setState({ deleted: true, sheet: null }); },
+      startOver: () => self.setState(startState()),
+      rules: () => self.toast("Be kind. No hate, harassment or sexual content. Zero tolerance."),
+      privacy: () => self.toast("Your face and voice are never sold or used for training.")
+    };
+  }
+};

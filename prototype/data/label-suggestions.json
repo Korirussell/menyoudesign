@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Caramel",
+    "sub": "house-made",
+    "pointX": 236,
+    "pointY": 104
+  },
+  {
+    "text": "Banana",
+    "sub": "caramelized",
+    "pointX": 244,
+    "pointY": 175
+  },
+  {
+    "text": "Croffle",
+    "sub": "butter dough",
+    "pointX": 122,
+    "pointY": 130
+  },
+  {
+    "text": "Powdered sugar",
+    "sub": "dusted",
+    "pointX": 150,
+    "pointY": 96
+  },
+  {
+    "text": "Sesame",
+    "sub": "crumble",
+    "pointX": 142,
+    "pointY": 205
+  },
+  {
+    "text": "Cream",
+    "sub": "whipped",
+    "pointX": 205,
+    "pointY": 140
+  }
+]

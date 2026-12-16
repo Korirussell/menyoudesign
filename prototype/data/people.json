@@ -1,0 +1,98 @@
+{
+  "me": "me",
+  "friends": [
+    "adil",
+    "jennah",
+    "mahdy"
+  ],
+  "people": [
+    {
+      "id": "me",
+      "name": "kori",
+      "face": "kori",
+      "handle": "@kori",
+      "restaurant": "Kori's Croffle Corner",
+      "awning": "coral",
+      "kitchen": "tomato kitchen",
+      "level": null,
+      "hat": null,
+      "voice": {
+        "pitch": 1,
+        "rate": 1.05
+      },
+      "menuBook": null
+    },
+    {
+      "id": "adil",
+      "name": "adil",
+      "face": "adil",
+      "handle": "@adilcooks",
+      "restaurant": "Adil's Midnight Grill",
+      "awning": "char",
+      "kitchen": "charcoal kitchen",
+      "level": 7,
+      "hat": "#5A5A5A",
+      "voice": {
+        "pitch": 0.8,
+        "rate": 1
+      },
+      "menuBook": [
+        "burger",
+        "tacos",
+        "pasta",
+        "dumplings",
+        "ramen"
+      ]
+    },
+    {
+      "id": "jennah",
+      "name": "jennah",
+      "face": "jennah",
+      "handle": "@jennahbakes",
+      "restaurant": "Jennah's Little Oven",
+      "awning": "pink",
+      "kitchen": "mochi kitchen",
+      "level": 9,
+      "hat": "#EFA3BD",
+      "voice": {
+        "pitch": 1.35,
+        "rate": 1.08
+      },
+      "menuBook": [
+        "pancakes",
+        "shortcake",
+        "salad",
+        "pancakes",
+        "shortcake"
+      ]
+    },
+    {
+      "id": "mahdy",
+      "name": "mahdy",
+      "face": "mahdy",
+      "handle": "@mahdyeats",
+      "restaurant": "Mahdy's Noodle Spot",
+      "awning": "sky",
+      "kitchen": "blueberry kitchen",
+      "level": 5,
+      "hat": "#86B3DE",
+      "voice": {
+        "pitch": 0.9,
+        "rate": 1.12
+      },
+      "menuBook": [
+        "ramen",
+        "dumplings",
+        "ramen",
+        "tacos",
+        "salad"
+      ]
+    }
+  ],
+  "invited": [
+    {
+      "name": "tre",
+      "status": "invited \u00b7 hasn't joined yet"
+    }
+  ]
+}

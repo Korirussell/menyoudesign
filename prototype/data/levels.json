@@ -1,0 +1,204 @@
+{
+  "curve": "total xp to reach level L = 25 * L * (L - 1)",
+  "titles": [
+    {
+      "from": 1,
+      "title": "dishwasher"
+    },
+    {
+      "from": 3,
+      "title": "prep cook"
+    },
+    {
+      "from": 5,
+      "title": "line cook"
+    },
+    {
+      "from": 7,
+      "title": "sous chef"
+    },
+    {
+      "from": 10,
+      "title": "head chef"
+    },
+    {
+      "from": 15,
+      "title": "executive chef"
+    },
+    {
+      "from": 20,
+      "title": "legend"
+    }
+  ],
+  "xp": {
+    "reviewReceived": {
+      "1": 10,
+      "2": 15,
+      "3": 20
+    },
+    "reviewGiven": 5,
+    "streakDay": 2,
+    "streakMilestone": {
+      "days": [
+        7,
+        30
+      ],
+      "xp": 25
+    },
+    "dailyPostLimit": 3
+  },
+  "items": {
+    "hats": [
+      {
+        "id": "classic",
+        "name": "Classic",
+        "level": 1,
+        "color": "#FFFFFF"
+      },
+      {
+        "id": "tomato",
+        "name": "Tomato",
+        "level": 2,
+        "color": "#F4B9B3"
+      },
+      {
+        "id": "matcha",
+        "name": "Matcha",
+        "level": 4,
+        "color": "#C6E0BE"
+      },
+      {
+        "id": "midnight",
+        "name": "Midnight",
+        "level": 6,
+        "color": "#8E8E8E"
+      },
+      {
+        "id": "pizza",
+        "name": "Pizza",
+        "level": 8,
+        "color": "#F7DA92"
+      },
+      {
+        "id": "tall",
+        "name": "Tall toque",
+        "level": 10,
+        "color": "#FFFFFF"
+      },
+      {
+        "id": "bandana",
+        "name": "Bandana",
+        "level": 12,
+        "color": "#F0A89F"
+      },
+      {
+        "id": "golden",
+        "name": "Golden",
+        "level": 15,
+        "color": "#EBCB78"
+      },
+      {
+        "id": "crown",
+        "name": "Crown toque",
+        "level": 19,
+        "color": "#F2C14E"
+      }
+    ],
+    "tables": [
+      {
+        "id": "plain",
+        "name": "Plain",
+        "level": 1
+      },
+      {
+        "id": "check",
+        "name": "Red check",
+        "level": 1
+      },
+      {
+        "id": "marble",
+        "name": "Marble",
+        "level": 5
+      },
+      {
+        "id": "picnic",
+        "name": "Picnic",
+        "level": 8
+      },
+      {
+        "id": "neon",
+        "name": "Neon diner",
+        "level": 10
+      },
+      {
+        "id": "butcher",
+        "name": "Butcher block",
+        "level": 13
+      },
+      {
+        "id": "tatami",
+        "name": "Tatami",
+        "level": 16
+      },
+      {
+        "id": "cloth",
+        "name": "White cloth",
+        "level": 20
+      }
+    ],
+    "stickers": [
+      {
+        "id": "breakfast",
+        "name": "Breakfast pack",
+        "level": 3
+      },
+      {
+        "id": "night",
+        "name": "Night owl pack",
+        "level": 7
+      },
+      {
+        "id": "street",
+        "name": "Street food pack",
+        "level": 11
+      },
+      {
+        "id": "holiday",
+        "name": "Holiday pack",
+        "level": 17
+      }
+    ],
+    "banners": [
+      {
+        "id": "striped",
+        "name": "Striped awning",
+        "level": 1
+      },
+      {
+        "id": "scallop",
+        "name": "Scalloped awning",
+        "level": 4
+      },
+      {
+        "id": "neonsign",
+        "name": "Neon sign",
+        "level": 9
+      },
+      {
+        "id": "lights",
+        "name": "String lights",
+        "level": 14
+      },
+      {
+        "id": "brick",
+        "name": "Brick front",
+        "level": 18
+      },
+      {
+        "id": "gold",
+        "name": "Gold sign",
+        "level": 20
+      }
+    ]
+  }
+}

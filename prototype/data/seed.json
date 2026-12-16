@@ -1,0 +1,54 @@
+{
+  "xp": 1393,
+  "hat": "midnight",
+  "table": "plain",
+  "banner": "striped",
+  "streaks": {
+    "adil": {
+      "days": 12,
+      "turn": "yours"
+    },
+    "jennah": {
+      "days": 5,
+      "turn": "theirs"
+    },
+    "mahdy": {
+      "days": 0,
+      "turn": "none"
+    }
+  },
+  "notifications": [
+    {
+      "id": "n1",
+      "icon": "mic",
+      "from": "adil",
+      "text": "adil reviewed your Iced Latte Toast",
+      "sub": "+15 xp · yesterday",
+      "opens": "rest:adil"
+    },
+    {
+      "id": "n2",
+      "icon": "flame",
+      "from": "adil",
+      "text": "Your turn with adil · 12 days",
+      "sub": "keep the streak alive today",
+      "opens": "dish:p1"
+    },
+    {
+      "id": "n3",
+      "icon": "cam",
+      "from": "mahdy",
+      "text": "mahdy posted Spicy Garlic Ramen",
+      "sub": "3 hr",
+      "opens": "dish:p3"
+    }
+  ],
+  "voice": {
+    "preset": "m1",
+    "pitch": 3,
+    "speed": 5,
+    "quality": 7,
+    "tone": 5,
+    "inton": 4
+  }
+}

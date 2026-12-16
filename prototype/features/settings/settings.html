@@ -1,0 +1,18 @@
+<sc-if value="{{ scrSettings }}">
+<div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Settings</span></div>
+<div class="scroll" style="top:98px;bottom:0;padding:0 18px 30px">
+  <div class="sgroup">Your chef</div>
+  <sc-for list="{{ sRows }}" as="r"><button onClick="{{ r.open }}" class="srow"><span>{{ r.label }}</span><span style="color:#9A9A9A">{{ r.val }} ›</span></button></sc-for>
+  <div class="sgroup">Notifications</div>
+  <sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for>
+  <div class="sgroup">About</div>
+  <button onClick="{{ privacy }}" class="srow"><span>Privacy</span><span style="color:#9A9A9A">›</span></button>
+  <button onClick="{{ rules }}" class="srow"><span>Community rules</span><span style="color:#9A9A9A">›</span></button>
+  <div class="sgroup">Demo</div>
+  <div class="srow"><span>Show the empty feed</span><button onClick="{{ flipEmpty }}" class="tgl" style="background:{{ emptyBg }}"><span style="left:{{ emptyKx }}px"></span></button></div>
+  <button onClick="{{ resetDemo }}" class="srow"><span>Reset the demo</span><span style="color:#9A9A9A">↺</span></button>
+  <div class="sgroup">Account</div>
+  <button onClick="{{ askDelete }}" class="srow" style="color:#D0453A"><span>Delete account</span><span></span></button>
+</div>
+</div>
+</sc-if>

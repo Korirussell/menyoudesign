@@ -1,0 +1,7 @@
+<sc-if value="{{ showTabs }}">
+<div class="tabs">
+  <button onClick="{{ goFeed }}" class="tab" style="color:{{ tabFeedC }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Feed</button>
+  <button onClick="{{ openCam }}" aria-label="Post a dish" style="width:58px;height:58px;margin-top:-16px;border-radius:29px;background:#1A1A1A;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"></path><circle cx="12" cy="13.2" r="3.4"></circle></svg></button>
+  <button onClick="{{ goYou }}" class="tab" style="color:{{ tabYouC }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>You</button>
+</div>
+</sc-if>

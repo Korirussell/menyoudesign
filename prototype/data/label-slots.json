@@ -1,0 +1,30 @@
+[
+  {
+    "textX": 292,
+    "textY": 50,
+    "lineX": 288,
+    "lineY": 68,
+    "side": "left"
+  },
+  {
+    "textX": 292,
+    "textY": 150,
+    "lineX": 288,
+    "lineY": 168,
+    "side": "left"
+  },
+  {
+    "textX": 4,
+    "textY": 88,
+    "lineX": 74,
+    "lineY": 106,
+    "side": "right"
+  },
+  {
+    "textX": 4,
+    "textY": 196,
+    "lineX": 74,
+    "lineY": 214,
+    "side": "right"
+  }
+]

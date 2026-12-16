@@ -1,0 +1,42 @@
+<sc-if value="{{ scrRest }}">
+<div class="scroll" style="top:47px;bottom:{{ restBottom }}px">
+  <div style="position:relative;height:236px;overflow:hidden">
+    <img src="{{ restAw }}" alt="" style="position:absolute;left:31px;top:71px;width:328px;height:34px">
+    <img src="{{ winArt }}" alt="" style="position:absolute;left:66px;top:124px;width:146px;height:100px">
+    <svg width="390" height="236" viewBox="0 0 390 236" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" style="position:absolute;inset:0">
+      <path d="M40 236 V96 H350 V236"></path><path d="M30 70 H360 L350 96 H40 Z"></path><path d="M40 96 q13 16 26 0"></path><path d="M66 96 q13 16 26 0"></path><path d="M92 96 q13 16 26 0"></path><path d="M118 96 q13 16 26 0"></path><path d="M144 96 q13 16 26 0"></path><path d="M170 96 q13 16 26 0"></path><path d="M196 96 q13 16 26 0"></path><path d="M222 96 q13 16 26 0"></path><path d="M248 96 q13 16 26 0"></path><path d="M274 96 q13 16 26 0"></path><path d="M300 96 q13 16 26 0"></path><path d="M326 96 q13 16 26 0"></path>
+      <rect x="64" y="122" width="150" height="104" rx="2"></rect><path d="M64 174 H214 M139 122 V226" stroke-width="1"></path>
+      <rect x="250" y="118" width="74" height="118" fill="#FFF"></rect><circle cx="313" cy="182" r="2.6" fill="#1A1A1A"></circle><path d="M0 236 H390" stroke-width="1.2"></path></svg>
+    <span style="position:absolute;left:96px;top:142px;transform:scale({{ greetScale }});transform-origin:50% 90%;transition:transform .3s cubic-bezier(.3,1.6,.5,1)"><span class="hd" style="width:74px;height:73px"><img src="{{ restFace }}" alt="" style="width:74px;height:73px"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="hat"><path d="M8.5 25C2.5 24.5 1 15.5 6 12.2C4.6 5.6 12.4 2 17 5.6C19.2 0.8 27.6 0.6 28.6 5.8C33.6 3 40.4 8 36.4 14C40 18.6 36.6 25 31.5 25Z" fill="{{ restHat }}"></path><path d="M14.5 24C13.4 19 14.2 14 16.6 10.6M25.5 24C26.6 19 25.8 14 23.4 10.6" stroke-width="1"></path><path d="M8.5 23.5H31.5L30.6 32.6Q20 35 9.4 32.6Z" fill="#FFFFFF"></path></svg><span class="badge" style="min-width:25px;height:25px;border-radius:25px;font-size:14px">{{ restLvl }}</span></span></span>
+    <sc-if value="{{ greeting }}"><span class="bub" style="position:absolute;left:150px;top:118px">{{ greetText }}</span></sc-if>
+    <span class="hand" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:32px;line-height:1">{{ restName }}</span>
+    <sc-if value="{{ restOther }}"><button onClick="{{ back }}" class="iconbtn" aria-label="Back" style="position:absolute;left:4px;top:2px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button onClick="{{ restMore }}" class="iconbtn" aria-label="More" style="position:absolute;right:4px;top:2px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9A9A9A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></sc-if>
+  </div>
+  <div style="padding:14px 18px 24px">
+    <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;display:flex;flex-direction:column;line-height:1.3"><span style="font-size:19px;font-weight:500">{{ restUser }} <sc-if value="{{ restOther }}"><span class="lv">{{ restTitle }}</span></sc-if></span><span style="font-size:11.5px;color:#8A8A8A">{{ restHandle }}</span></span>
+      <button onClick="{{ playGreet }}" class="obtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M8 5.5v13l10.5-6.5z"></path></svg>{{ greetLabel }}</button>
+      <sc-if value="{{ restMe }}"><button onClick="{{ openSettings }}" class="iconbtn" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></button></sc-if></div>
+    <sc-if value="{{ restMe }}">
+      <button onClick="{{ openLevel }}" style="display:block;width:100%;text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px"><span style="font-size:13px"><b style="font-weight:500">Lv {{ lvl }}</b> <span style="color:#8A8A8A">{{ title }}</span></span><span style="font-size:11.5px;color:#8A8A8A">{{ xpText }} ›</span></div>
+        <span class="bar" style="width:354px"><span style="width:{{ barW }}px"><img src="{{ barArt }}" alt="" style="width:360px;height:10px"></span></span>
+      </button>
+      <div class="stats"><span><b>{{ statDishes }}</b><i>Dishes</i></span><span><b>{{ statReviews }}</b><i>Reviews</i></span><span><b>21</b><i>Best streak</i></span><button onClick="{{ openLevel }}"><b>{{ statCloset }}</b><i>Closet ›</i></button></div>
+    </sc-if>
+    <sc-if value="{{ streakShow }}">
+      <div class="streakcard"><span style="position:relative;width:34px;height:40px"><img src="{{ flameImg }}" alt="" style="position:absolute;left:7px;top:6px;width:20px;height:30px"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;inset:0;display:block;flex-shrink:0"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.6 3.8-8.8 1.4 1.6 1.7 3.2 1.6 4.6 1.6-1.4 2.6-3.6 2.6-6.6 3 2.4 5 6 5 10.6 0 3.8-2.6 6.4-6.5 6.4z"></path></svg></span>
+        <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500">{{ streakTitle }}</span><span style="font-size:12px;color:#8A8A8A">{{ streakSub }}</span></span></div>
+    </sc-if>
+    <div class="sec">Today's menu <span>{{ todayCount }}</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <sc-for list="{{ restPosts }}" as="p"><button onClick="{{ p.open }}" class="tile" style="{{ p.table }}"><img src="{{ p.img }}" alt="" style="width:{{ p.tileW }}px;transform:rotate({{ p.rot }}deg)"><span class="cnt">{{ p.revLabel }}</span></button></sc-for>
+      <sc-for list="{{ slots }}" as="sl"><button onClick="{{ sl.snap }}" class="tile empty">{{ sl.label }}</button></sc-for>
+    </div>
+    <div class="sec">Menu book <span>This week</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ book }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
+    <div class="sec" style="margin-top:12px">Last week</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ book2 }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
+  </div>
+</div>
+</sc-if>

@@ -1,0 +1,40 @@
+import { Component } from "./runtime/component.js";
+import { startState } from "./shared/state.js";
+import { context } from "./shared/context.js";
+
+import shell from "./features/shell/shell.js";
+import feed from "./features/feed/feed.js";
+import dish from "./features/dish/dish.js";
+import review from "./features/review/review.js";
+import camera from "./features/camera/camera.js";
+import restaurant from "./features/restaurant/restaurant.js";
+import levels from "./features/levels/levels.js";
+import notifications from "./features/notifications/notifications.js";
+import friends from "./features/friends/friends.js";
+import moderation from "./features/moderation/moderation.js";
+import settings from "./features/settings/settings.js";
+import voice from "./features/voice/voice.js";
+import widgets from "./features/widgets/widgets.js";
+
+const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets];
+
+const LAYERS = [
+  "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "levels/level", "notifications/notifications",
+  "settings/settings", "moderation/blocked", "voice/voice", "widgets/widgets", "camera/camera", "shell/tabs",
+  "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "moderation/more-sheet", "moderation/report-sheet",
+  "settings/delete-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
+];
+
+class App extends Component {
+  renderVals() {
+    const c = context(this);
+    return Object.assign({}, ...FEATURES.map((f) => f.vals(c)));
+  }
+}
+for (const f of FEATURES) Object.assign(App.prototype, f.methods);
+
+const html = await Promise.all(LAYERS.map((l) => fetch(`features/${l}.html`).then((r) => r.text())));
+const app = new App(document.getElementById("phone"), `<div class="app">${html.join("\n")}</div>`);
+app.state = startState();
+app.paint();
+window.menyou = app;

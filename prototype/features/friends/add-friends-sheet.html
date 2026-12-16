@@ -1,0 +1,11 @@
+<sc-if value="{{ sheetAdd }}">
+<div class="sheet" style="top:220px">
+  <div class="grab"></div>
+  <div style="display:flex;align-items:center"><span style="flex:1;font-size:20px;font-weight:500">Add friends</span><button onClick="{{ closeSheet }}" class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  <div style="margin-top:14px;padding:12px 14px;border:1.2px solid #E4E4E4;border-radius:14px;display:flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg><span style="flex:1;font-size:12.5px"><span style="font-weight:500">menyou.app/kori</span><br><span style="color:#8A8A8A">Share your link · they land in your feed</span></span><button onClick="{{ copyLink }}" class="obtn">Copy</button></div>
+  <div class="sec">From your contacts</div>
+  <sc-for list="{{ contacts }}" as="c"><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0F0"><span style="width:36px;height:36px;border-radius:18px;border:1.2px solid #1A1A1A;display:flex;align-items:center;justify-content:center;font-size:13px">{{ c.ini }}</span>
+    <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:14px">{{ c.name }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ c.sub }}</span></span><button onClick="{{ c.add }}" class="obtn" style="background:{{ c.bg }};color:{{ c.fg }};border-color:#1A1A1A">{{ c.label }}</button></div></sc-for>
+  <div style="display:flex;gap:10px;margin-top:16px"><button onClick="{{ copyLink }}" class="btn ghost" style="flex:1">Scan my chef</button><button onClick="{{ copyLink }}" class="btn ghost" style="flex:1">Search username</button></div>
+</div>
+</sc-if>
