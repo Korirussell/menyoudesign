@@ -38,7 +38,11 @@ const SHOTS = [
   ["deleted", ["menyou.setState({ deleted: true })"]],
   ["voice", ["menyou.go({ s: 'voice' })"]],
   ["widgets", ["menyou.go({ s: 'widgets' })"]],
-  ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]]
+  ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]],
+  ["restaurant-name", ["menyou.root('you')", "menyou.openName(false)"]],
+  ["restaurant-name-sheet", ["menyou.root('you')", "menyou.openName(false)", "menyou.setState({ sheet: 'nameWord', nameSheet: 'first' })"], 500],
+  ["restaurant-name-setup", ["menyou.openName(true)"]],
+  ["restaurant-name-setup-error", ["menyou.openName(true)", "menyou.saveName()"]]
 ];
 
 await mkdir(OUT, { recursive: true });

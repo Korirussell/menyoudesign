@@ -11,7 +11,10 @@
       "name": "kori",
       "face": "kori",
       "handle": "@kori",
-      "restaurant": "Kori's Croffle Corner",
+      "restaurant": {
+        "first": "Croffle",
+        "second": "Corner"
+      },
       "awning": "coral",
       "kitchen": "tomato kitchen",
       "level": null,
@@ -27,7 +30,10 @@
       "name": "adil",
       "face": "adil",
       "handle": "@adilcooks",
-      "restaurant": "Adil's Midnight Grill",
+      "restaurant": {
+        "first": "Midnight",
+        "second": "Grill"
+      },
       "awning": "char",
       "kitchen": "charcoal kitchen",
       "level": 7,
@@ -49,7 +55,10 @@
       "name": "jennah",
       "face": "jennah",
       "handle": "@jennahbakes",
-      "restaurant": "Jennah's Little Oven",
+      "restaurant": {
+        "first": "Little",
+        "second": "Oven"
+      },
       "awning": "pink",
       "kitchen": "mochi kitchen",
       "level": 9,
@@ -71,7 +80,10 @@
       "name": "mahdy",
       "face": "mahdy",
       "handle": "@mahdyeats",
-      "restaurant": "Mahdy's Noodle Spot",
+      "restaurant": {
+        "first": "Noodle",
+        "second": "Spot"
+      },
       "awning": "sky",
       "kitchen": "blueberry kitchen",
       "level": 5,

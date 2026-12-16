@@ -1,4 +1,4 @@
-import { PEOPLE, FRIENDS, ITEMS, lvlOf, xpFor } from "./data.js";
+import { PEOPLE, FRIENDS, ITEMS, lvlOf, xpFor, restaurantName } from "./data.js";
 import { ART } from "./assets.js";
 import { TABLE_BG } from "./tables.js";
 
@@ -9,6 +9,7 @@ export function context(self) {
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);
   const hatOf = (who) => (who === "me" ? hatFill : PEOPLE[who].hat);
   const lvlFor = (who) => (who === "me" ? lvl : PEOPLE[who].lvl);
+  const restOf = (who) => (who === "me" ? restaurantName(PEOPLE.me.name, s.restaurant) : PEOPLE[who].rest);
   const visible = s.posts.filter((p) => !s.blocked[p.who] && !s.hidden[p.id]);
   const friendsShown = FRIENDS.filter((f) => !s.blocked[f]);
   const newOf = (who) => visible.some((p) => p.who === who && !s.seen[p.id]);
@@ -19,7 +20,7 @@ export function context(self) {
     const reviewed = p.reviews.some((r) => r.who === "me");
     const pr = playing ? p.reviews[play.idx] : null;
     return {
-      id: p.id, name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img,
+      id: p.id, name: mine ? "you" : P.name, rest: restOf(p.who), ago: p.ago, dish: p.dish, cap: p.cap, img: p.img,
       imgW: p.photo ? 196 : 236, tileW: p.photo ? 78 : 92, imgL: p.photo ? 81 : 61, imgT: p.photo ? 52 : 30, rot: p.photo ? (p.rot || -6) : 0,
       blob: ART["blob_" + p.blob], table: TABLE_BG[p.table || "plain"],
       face: faceOf(p.who, false), hat: hatOf(p.who), lvl: lvlFor(p.who),
@@ -53,7 +54,7 @@ export function context(self) {
   const feed = visible.slice().sort((a, b) => a.mins - b.mins).map(decorate);
   const yourTurnWith = friendsShown.filter((f) => s.streaks[f] && s.streaks[f].st === "yours");
 
-  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, visible, friendsShown, newOf, decorate, feed, yourTurnWith };
+  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, restOf, visible, friendsShown, newOf, decorate, feed, yourTurnWith };
 }
 
 export function labelView(l) {

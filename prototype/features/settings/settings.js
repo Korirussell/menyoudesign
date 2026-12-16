@@ -1,13 +1,14 @@
 import { startState } from "../../shared/state.js";
 
-const ROWS = [["voice", "Your chef's voice", () => "line cook"], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
+const ROWS = [["name", "Restaurant name", (s) => s.restaurant.first + " " + s.restaurant.second], ["voice", "Your chef's voice", () => "line cook"], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
 const TOGGLES = [["reviews", "New reviews on your dishes"], ["streaks", "Streak reminders at 8 pm"], ["dishes", "Friends' new dishes"]];
 
 export default {
   vals({ s, self }) {
     return {
       openSettings: () => self.go({ s: "settings" }),
-      sRows: ROWS.map(([screen, label, val]) => ({ label, val: val(s), open: () => self.go({ s: screen }) })),
+      sRows: ROWS.map(([screen, label, val]) => ({ label, val: val(s), open: () => (screen === "name" ? self.openName(false) : self.go({ s: screen })) })),
+      showSetup: () => self.openName(true),
       toggles: TOGGLES.map(([id, label]) => {
         const on = s.notifOn[id];
         return { label, bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setState({ notifOn: { ...s.notifOn, [id]: !on } }) };

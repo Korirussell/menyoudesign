@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-16 | Restaurant names are picked, not typed: the owner's name + one word from a "vibe" list + one from a "place" list (normal and funny words, shown A to Z). Picked at setup and changeable any time from your restaurant or Settings. |
 | 2026-12-15 | Design first: the HTML prototype and specs are finished before any Swift is written. The Swift port is done by prompting Claude Code from this repo. Supabase comes last. |
 | 2026-12-15 | Shared repo `menyou-design`, one folder per feature, branch per change, PRs reviewed by the folder owner. |
 | 2026-12-11 | Visual style is HEYTEA-like: lots of white, thin ink lines, crayon scribbles, black pill buttons, dishes labelled with leader lines, stick-figure chefs. The warm gingham look is retired. |

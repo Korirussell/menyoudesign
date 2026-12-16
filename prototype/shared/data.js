@@ -1,13 +1,17 @@
 import { faceImg, imageOf } from "./assets.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, seed, voices, slots, suggestions, lines, contacts] = await Promise.all(
-  ["people", "levels", "posts", "seed", "voices", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
+const [people, levels, posts, seed, voices, slots, suggestions, lines, contacts, nameWords] = await Promise.all(
+  ["people", "levels", "posts", "seed", "voices", "label-slots", "label-suggestions", "demo-lines", "contacts", "restaurant-name-words"].map(load)
 );
+
+const byWord = (a, b) => a.localeCompare(b, "en", { sensitivity: "base" });
+export const NAME_WORDS = { first: nameWords.first.slice().sort(byWord), second: nameWords.second.slice().sort(byWord) };
+export const restaurantName = (name, words) => name[0].toUpperCase() + name.slice(1) + "'s " + words.first + " " + words.second;
 
 export const PEOPLE = Object.fromEntries(
   people.people.map((p) => [p.id, {
-    id: p.id, name: p.name, handle: p.handle, rest: p.restaurant, aw: p.awning, kit: p.kitchen,
+    id: p.id, name: p.name, handle: p.handle, rest: restaurantName(p.name, p.restaurant), restWords: p.restaurant, aw: p.awning, kit: p.kitchen,
     c: faceImg(p.face, false), o: faceImg(p.face, true),
     lvl: p.level, hat: p.hat, pitch: p.voice.pitch, rate: p.voice.rate, book: p.menuBook
   }])

@@ -19,10 +19,10 @@ import widgets from "./features/widgets/widgets.js";
 const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets];
 
 const LAYERS = [
-  "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "levels/level", "notifications/notifications",
+  "shell/status", "feed/feed", "restaurant/restaurant", "restaurant/restaurant-name", "dish/dish", "levels/level", "notifications/notifications",
   "settings/settings", "moderation/blocked", "voice/voice", "widgets/widgets", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
+  "settings/delete-sheet", "restaurant/name-word-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
 ];
 
 class App extends Component {
