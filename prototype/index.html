@@ -8,14 +8,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  html, body { height: 100%; }
+  html, body { height: 100%; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; background: #F2F2F0; }
-  #phone { border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #1A1A1A, 0 30px 60px rgba(0, 0, 0, .18); }
-  @media (max-width: 500px) { body { display: block; background: #FFF; } #phone { border-radius: 0; box-shadow: none; } }
+  #phone { border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 10px #1A1A1A, 0 30px 60px rgba(0, 0, 0, .18); zoom: var(--fit, 1); }
+  @media (max-width: 500px) { body { background: #FFF; } #phone { border-radius: 0; box-shadow: none; } }
 </style>
 </head>
 <body>
 <div id="phone"></div>
+<script>
+  const fit = () => {
+    const pad = innerWidth > 500 ? 48 : 0;
+    document.documentElement.style.setProperty("--fit", Math.min(1, (innerWidth - pad) / 390, (innerHeight - pad) / 844));
+  };
+  fit();
+  addEventListener("resize", fit);
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
