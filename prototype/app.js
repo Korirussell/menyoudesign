@@ -15,14 +15,15 @@ import moderation from "./features/moderation/moderation.js";
 import settings from "./features/settings/settings.js";
 import voice from "./features/voice/voice.js";
 import widgets from "./features/widgets/widgets.js";
+import onboarding from "./features/onboarding/onboarding.js";
 
-const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets];
+const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, onboarding];
 
 const LAYERS = [
   "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "levels/level", "notifications/notifications",
-  "settings/settings", "moderation/blocked", "voice/voice", "widgets/widgets", "camera/camera", "shell/tabs",
+  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/teach-voice", "widgets/widgets", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
+  "settings/delete-sheet", "review/type-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
 ];
 
 class App extends Component {

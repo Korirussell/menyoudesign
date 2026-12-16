@@ -1,15 +1,15 @@
 import { faceImg, imageOf } from "./assets.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, seed, voices, slots, suggestions, lines, contacts] = await Promise.all(
-  ["people", "levels", "posts", "seed", "voices", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
+const [people, levels, posts, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
+  ["people", "levels", "posts", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
   people.people.map((p) => [p.id, {
     id: p.id, name: p.name, handle: p.handle, rest: p.restaurant, aw: p.awning, kit: p.kitchen,
     c: faceImg(p.face, false), o: faceImg(p.face, true),
-    lvl: p.level, hat: p.hat, pitch: p.voice.pitch, rate: p.voice.rate, book: p.menuBook
+    lvl: p.level, hat: p.hat, voice: { pitch: p.voice.pitch, speed: p.voice.speed }, book: p.menuBook
   }])
 );
 export const FRIENDS = people.friends;
@@ -32,15 +32,16 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, auto: lines.autoReview };
-export const VOICES = voices.map((v) => [v.id, v.name, v.tag, v.pitch, v.speed, v.quality, v.tone, v.intonation]);
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview };
+export const STICKER_PACKS = stickers;
 
 export function startPosts() {
   return posts.map((p) => ({
-    id: p.id, who: p.author, dish: p.dish, cap: p.caption, photo: p.isPhoto, img: imageOf(p.image), blob: p.blob,
-    plating: p.plating, ago: p.ago, mins: p.minutesAgo,
+    id: p.id, who: p.author, dish: p.dish, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
+    photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
+    plating: p.plating, view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
-    reviews: p.reviews.map((r) => ({ who: r.author, text: r.transcript, dur: r.duration }))
+    reviews: p.reviews.map((r) => ({ who: r.author, kind: r.kind, text: r.transcript, dur: r.duration || "" }))
   }));
 }
 

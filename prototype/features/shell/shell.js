@@ -1,6 +1,8 @@
 import { PEOPLE, lvlOf } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { startState } from "../../shared/state.js";
+import { speakGibberish, stopGibberish, gibberishVoice } from "../../shared/gibberish.js";
+import { talk, flapTo, stopFlap } from "../../runtime/talk.js";
 
 export default {
   methods: {
@@ -14,22 +16,29 @@ export default {
       this.setState({ toast: { text, k: Date.now() } });
       this._toastT = setTimeout(() => this.setState({ toast: null }), 2600);
     },
-    say(text, who) {
-      try {
-        const p = PEOPLE[who] || PEOPLE.me, u = new SpeechSynthesisUtterance(text);
-        if (who === "me") {
-          const v = this.state.voice;
+    say(text, who, kind) {
+      const v = who === "me" ? this.state.voice : (PEOPLE[who] || PEOPLE.me).voice;
+      stopGibberish();
+      try { speechSynthesis.cancel(); } catch (e) {}
+      if (kind === "voice") {
+        try {
+          const u = new SpeechSynthesisUtterance(text);
           u.pitch = Math.max(0.1, Math.min(2, 0.35 + (v.pitch - 1) * 0.22));
           u.rate = Math.max(0.6, Math.min(1.6, 0.7 + (v.speed - 1) * 0.12));
-        } else { u.pitch = p.pitch; u.rate = p.rate; }
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-      } catch (e) {}
+          speechSynthesis.speak(u);
+        } catch (e) {}
+        talk(this, "v");
+        return 3300;
+      }
+      const { ms, beats } = speakGibberish(text, gibberishVoice(who, v));
+      flapTo(this, "v", beats, ms);
+      return ms;
     },
     stopAll() {
       for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT"]) clearTimeout(this[k]);
       clearInterval(this._recT);
       try { speechSynthesis.cancel(); } catch (e) {}
+      stopGibberish(); stopFlap(this, "v");
       this.releaseRecPointer();
     },
     gainXp(n, why) {

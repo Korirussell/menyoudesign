@@ -3,11 +3,32 @@
     "id": "p1",
     "author": "adil",
     "dish": "Caramel Banana Croffle",
-    "caption": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
+    "caption": {
+      "kind": "voice",
+      "text": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
+      "duration": "0:07"
+    },
     "image": "photo:croffle_cutout",
     "isPhoto": true,
     "blob": "mango",
     "plating": 3,
+    "view": "plate",
+    "table": "plain",
+    "originalPhoto": "photo:croffle_photo",
+    "stickers": [
+      {
+        "id": "sparkle",
+        "x": 28,
+        "y": 24,
+        "rotation": -12
+      },
+      {
+        "id": "star",
+        "x": 300,
+        "y": 214,
+        "rotation": 10
+      }
+    ],
     "ago": "12 min",
     "minutesAgo": 12,
     "labels": [
@@ -44,12 +65,14 @@
       {
         "author": "jennah",
         "transcript": "ok the char on these?? chef's kiss",
-        "duration": "0:04"
+        "duration": "0:04",
+        "kind": "voice"
       },
       {
         "author": "mahdy",
         "transcript": "bro made a croffle at 1am, respect",
-        "duration": "0:04"
+        "duration": "0:04",
+        "kind": "voice"
       }
     ]
   },
@@ -57,11 +80,24 @@
     "id": "p2",
     "author": "jennah",
     "dish": "Strawberry Shortcake",
-    "caption": "Sponge from scratch, way too much cream, zero regrets.",
+    "caption": {
+      "kind": "typed",
+      "text": "Sponge from scratch, way too much cream, zero regrets."
+    },
     "image": "dish:shortcake",
     "isPhoto": false,
     "blob": "pink",
     "plating": 2,
+    "view": "sticker",
+    "table": "check",
+    "stickers": [
+      {
+        "id": "heart",
+        "x": 286,
+        "y": 30,
+        "rotation": 12
+      }
+    ],
     "ago": "1 hr",
     "minutesAgo": 60,
     "labels": [
@@ -91,7 +127,8 @@
       {
         "author": "adil",
         "transcript": "this looks like a cloud fr",
-        "duration": "0:03"
+        "duration": "0:03",
+        "kind": "voice"
       }
     ]
   },
@@ -99,11 +136,17 @@
     "id": "p3",
     "author": "mahdy",
     "dish": "Spicy Garlic Ramen",
-    "caption": "Chili oil I made last week finally earned its place.",
+    "caption": {
+      "kind": "typed",
+      "text": "Chili oil I made last week finally earned its place."
+    },
     "image": "dish:ramen",
     "isPhoto": false,
     "blob": "peach",
     "plating": 3,
+    "view": "square",
+    "table": "marble",
+    "stickers": [],
     "ago": "3 hr",
     "minutesAgo": 180,
     "labels": [
@@ -142,11 +185,24 @@
     "id": "p4",
     "author": "adil",
     "dish": "Midnight Smash Burger",
-    "caption": "Double smash, crispy edges.",
+    "caption": {
+      "kind": "typed",
+      "text": "Double smash, crispy edges."
+    },
     "image": "dish:burger",
     "isPhoto": false,
     "blob": "mango",
     "plating": 2,
+    "view": "sticker",
+    "table": "plain",
+    "stickers": [
+      {
+        "id": "moon",
+        "x": 24,
+        "y": 200,
+        "rotation": -8
+      }
+    ],
     "ago": "5 hr",
     "minutesAgo": 300,
     "labels": [
@@ -169,12 +225,13 @@
       {
         "author": "mahdy",
         "transcript": "edges look crazy crispy",
-        "duration": "0:03"
+        "duration": "0:03",
+        "kind": "voice"
       },
       {
         "author": "jennah",
         "transcript": "ok i need one of these",
-        "duration": "0:03"
+        "kind": "typed"
       }
     ]
   }

@@ -9,6 +9,6 @@ export function startState() {
     play: null, v: { on: false, open: false }, rec: null,
     cam: null, toast: null, levelUp: null, levelTab: "closet", cat: "hats",
     emptyDemo: false, deleted: false, notifOn: { reviews: true, streaks: true, dishes: true },
-    drop: null, sayIdx: 0
+    drop: null, sayIdx: 0, typed: "", teach: null
   };
 }

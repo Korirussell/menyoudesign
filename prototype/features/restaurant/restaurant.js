@@ -1,6 +1,5 @@
 import { PEOPLE, titleOf } from "../../shared/data.js";
 import { ART, DISH } from "../../shared/assets.js";
-import { talk } from "../../runtime/talk.js";
 
 const MY_BOOK = ["pancakes", "pasta", "salad", "tacos", "dumplings"];
 const MY_BOOK_2 = ["ramen", "burger", "shortcake", "pancakes", "salad"];
@@ -12,9 +11,8 @@ export default {
       this.stopPlay();
       const line = "welcome to " + p.rest + "! " + (who === "me" ? "today's special is whatever i burned least." : "pull up a chair.");
       this.setState({ play: { greet: who, who, text: who === "me" ? "welcome in! today's special is a croffle" : "welcome to " + p.rest.toLowerCase() } });
-      talk(this, "v");
-      this.say(line, who);
-      this._next = setTimeout(() => this.setState({ play: null, v: { on: false, open: false } }), 3500);
+      const ms = this.say(line, who);
+      this._next = setTimeout(() => this.setState({ play: null, v: { on: false, open: false } }), ms + 500);
     }
   },
 

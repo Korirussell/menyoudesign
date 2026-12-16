@@ -1,6 +1,5 @@
 import { PEOPLE, FRIENDS, ITEMS, lvlOf, xpFor } from "./data.js";
-import { ART } from "./assets.js";
-import { TABLE_BG } from "./tables.js";
+import { dishView } from "./dish-view.js";
 
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
@@ -17,30 +16,32 @@ export function context(self) {
   const decorate = (p) => {
     const P = PEOPLE[p.who], playing = !!(play && play.post === p.id), mine = p.who === "me";
     const reviewed = p.reviews.some((r) => r.who === "me");
-    const pr = playing ? p.reviews[play.idx] : null;
+    const capPlaying = playing && !!play.cap, pr = capPlaying ? { who: p.who, text: p.cap } : playing ? p.reviews[play.idx] : null;
     return {
       id: p.id, name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img,
-      imgW: p.photo ? 196 : 236, tileW: p.photo ? 78 : 92, imgL: p.photo ? 81 : 61, imgT: p.photo ? 52 : 30, rot: p.photo ? (p.rot || -6) : 0,
-      blob: ART["blob_" + p.blob], table: TABLE_BG[p.table || "plain"],
+      tileW: p.photo ? 78 : 92, imgW: p.photo ? 196 : 236, imgL: p.photo ? 81 : 61, rot: p.photo ? (p.rot ?? -6) : 0, ...dishView(p),
+      hasCap: !!p.cap, capVoice: p.capKind === "voice", capTyped: p.capKind !== "voice", capDur: p.capKind === "voice" ? p.capDur : "",
+      capOn: capPlaying, playCap: () => (capPlaying ? self.stopPlay() : self.playCaption(p.id)),
       face: faceOf(p.who, false), hat: hatOf(p.who), lvl: lvlFor(p.who),
       dots: dotsOf(p.plating), nrev: p.reviews.length, revLabel: p.reviews.length === 1 ? "1 voice review" : p.reviews.length + " voice reviews",
       hasRev: p.reviews.length > 0, noRev: p.reviews.length === 0,
       stack: p.reviews.slice(0, 4).map((r) => ({ face: PEOPLE[r.who].c, hat: hatOf(r.who) })),
       labels: (p.labels || []).map(labelView),
       streak: !mine && s.streaks[p.who] && s.streaks[p.who].st === "yours", streakN: s.streaks[p.who] ? s.streaks[p.who].days : 0,
-      playing, popFace: pr ? faceOf(pr.who, true) : "", popHat: pr ? hatOf(pr.who) : "#FFF", popText: pr ? pr.text : "", popLvl: pr ? lvlFor(pr.who) : 1,
+      playing, popFace: pr ? faceOf(pr.who, true) : "", popHat: pr ? hatOf(pr.who) : "#FFF", popText: pr ? (pr.text.length > 32 ? pr.text.slice(0, 30).trim() + "…" : pr.text) : "", popLvl: pr ? lvlFor(pr.who) : 1,
       canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to re-record" : "Hold to review",
       waiting: mine && p.reviews.length === 0,
       open: () => { self.go({ s: "dish", id: p.id }); self.setState({ seen: { ...self.state.seen, [p.id]: true } }); },
       openRest: () => (mine ? self.root("you") : self.go({ s: "rest", who: p.who })),
       playAll: () => (playing ? self.stopPlay() : self.playReview(p.id, 0, true)),
-      playLabel: playing ? "Stop" : "Play all",
+      playLabel: playing && !capPlaying ? "Stop" : "Play all",
       hold: (e) => self.startRec(p.id, e),
+      type: () => self.openType(p.id),
       more: () => self.setState({ sheet: "more", sheetPost: p.id, sheetWho: p.who }),
       reviews: p.reviews.map((r, i) => {
         const on = !!(play && play.post === p.id && play.idx === i);
         return {
-          name: r.who === "me" ? "you" : r.who, lvl: lvlFor(r.who), text: r.text, dur: (on ? "■ " : "▶ ") + r.dur,
+          name: r.who === "me" ? "you" : r.who, lvl: lvlFor(r.who), text: r.text, dur: (on ? "■ " : "▶ ") + (r.kind === "typed" ? "typed" : r.dur),
           face: faceOf(r.who, false), hat: hatOf(r.who),
           bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A", last: i === p.reviews.length - 1 ? "none" : "1px solid #E6E6E6",
           tap: () => (on ? self.stopPlay() : self.playReview(p.id, i, false))

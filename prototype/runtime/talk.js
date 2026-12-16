@@ -20,3 +20,19 @@ export function talk(comp, key) {
   };
   comp["_ft" + key] = setTimeout(function () { step(false); }, 200);
 }
+export function flapTo(comp, key, beats, ms) {
+  stopFlap(comp, key);
+  var set = function (o) { var p = {}; p[key] = o; comp.setState(p); }, timers = [];
+  set({ on: true, open: false });
+  beats.forEach(function (b) {
+    timers.push(setTimeout(function () { set({ on: true, open: true }); }, b.at + 50));
+    timers.push(setTimeout(function () { set({ on: true, open: false }); }, b.at + 50 + Math.min(b.len, 95)));
+  });
+  timers.push(setTimeout(function () { set({ on: false, open: false }); }, ms + 80));
+  comp["_beats" + key] = timers;
+}
+export function stopFlap(comp, key) {
+  (comp["_beats" + key] || []).forEach(clearTimeout);
+  comp["_beats" + key] = [];
+  clearTimeout(comp["_ft" + key]); clearTimeout(comp["_ct" + key]);
+}

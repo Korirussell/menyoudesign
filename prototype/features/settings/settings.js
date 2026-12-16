@@ -1,6 +1,6 @@
 import { startState } from "../../shared/state.js";
 
-const ROWS = [["voice", "Your chef's voice", () => "line cook"], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
+const ROWS = [["voice", "Your chef's voice", (s) => (s.voice.sounds ? "your gibberish" : "house gibberish")], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
 const TOGGLES = [["reviews", "New reviews on your dishes"], ["streaks", "Streak reminders at 8 pm"], ["dishes", "Friends' new dishes"]];
 
 export default {

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "basics",
+    "name": "Basics",
+    "level": 1,
+    "stickers": [
+      "star",
+      "heart",
+      "sparkle",
+      "steam"
+    ]
+  },
+  {
+    "id": "breakfast",
+    "name": "Breakfast",
+    "level": 3,
+    "stickers": [
+      "egg",
+      "toast"
+    ]
+  },
+  {
+    "id": "night",
+    "name": "Night",
+    "level": 7,
+    "stickers": [
+      "moon",
+      "zzz"
+    ]
+  },
+  {
+    "id": "street",
+    "name": "Street",
+    "level": 11,
+    "stickers": [
+      "chili",
+      "yum"
+    ]
+  },
+  {
+    "id": "holiday",
+    "name": "Holiday",
+    "level": 17,
+    "stickers": [
+      "snow",
+      "gift"
+    ]
+  }
+]

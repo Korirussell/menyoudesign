@@ -7,7 +7,7 @@ Your restaurant is your profile (the You tab). A friend's restaurant opens from 
 ## Layout
 
 - Restaurant name in handwriting. Drawn storefront: awning in the owner's colour, a window with their chef head (level badge), a door.
-- **Greeting** button: the chef speaks their greeting in their chef voice with a bubble ("welcome to jennah's little oven"). Becomes **Stop**.
+- **Greeting** button: the chef says their greeting in their own gibberish with a bubble ("welcome to jennah's little oven"). Becomes **Stop**.
 - Name, "Lv N · title" tag, handle · kitchen name.
 - **Yours only:** settings gear, the level bar (tap → level screen), stats: Dishes, Reviews, Best streak, Closet (tap → level screen).
 - **Friend's only:** back, **⋯** (More sheet: report / block), and the streak card: "12-day review streak" with the state ("adil reviewed you today · your turn to keep it", "waiting on …", "kept ✓", or "Start a review streak").

@@ -11,13 +11,20 @@ const SHOTS = [
   ["feed-empty", ["menyou.setState({ emptyDemo: true })"]],
   ["dish", ["menyou.go({ s: 'dish', id: 'p1' })"]],
   ["dish-no-reviews", ["menyou.go({ s: 'dish', id: 'p3' })"]],
+  ["dish-caption-playing", ["menyou.go({ s: 'dish', id: 'p1' })", "menyou.playCaption('p1')"], 700],
+  ["dish-typed-review", ["menyou.go({ s: 'dish', id: 'p4' })"]],
   ["review-recording", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: 0, line: 'the banana caramel ratio is crazy', who: 'adil' }, v: { on: true, open: true } })"]],
+  ["review-type-sheet", ["menyou.openType('p1')"], 500],
   ["review-cancel", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: -110, line: 'the banana caramel ratio is crazy', who: 'adil' } })"]],
   ["camera-1-snap", ["menyou.openCam()"]],
   ["camera-2-cut", ["menyou.openCam()", "menyou.setCam({ step: 'cut' })"], 700],
   ["camera-3-plate", ["menyou.openCam()", "menyou.setCam({ step: 'dress', table: 'check' })"]],
+  ["camera-3-plate-square", ["menyou.openCam()", "menyou.setCam({ step: 'dress', view: 'square', panel: 'table', table: 'marble' })"]],
+  ["camera-3-plate-stickers", ["menyou.openCam()", "menyou.setCam({ step: 'dress', view: 'sticker', panel: 'stickers' })", "menyou.addSticker('star')", "menyou.addSticker('heart')", "menyou.addSticker('sparkle')"]],
+  ["camera-3-plate-photo", ["menyou.openCam()", "menyou.setCam({ step: 'dress', view: 'photo' })"]],
   ["camera-4-label", ["menyou.openCam()", "menyou.setCam({ step: 'label' })", "document.querySelectorAll('button.chip')[0].click()", "document.querySelectorAll('button.chip')[1].click()"]],
   ["camera-5-name", ["menyou.openCam()", "menyou.setCam({ step: 'name' })"]],
+  ["camera-5-name-voice-caption", ["menyou.openCam()", "menyou.setCam({ step: 'name', capKind: 'voice', capVoice: { ms: 6200 } })"]],
   ["camera-6-done", ["menyou.openCam()", "menyou.setCam({ step: 'done' })"]],
   ["restaurant-you", ["menyou.root('you')"]],
   ["restaurant-friend", ["menyou.go({ s: 'rest', who: 'jennah' })"]],
@@ -37,12 +44,13 @@ const SHOTS = [
   ["delete-sheet", ["menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'delete' })"], 500],
   ["deleted", ["menyou.setState({ deleted: true })"]],
   ["voice", ["menyou.go({ s: 'voice' })"]],
+  ["teach-voice", ["menyou.openTeach()", "menyou.setState({ teach: { got: [true, true, true, false, false, false, false, false], hold: 3 } })"]],
   ["widgets", ["menyou.go({ s: 'widgets' })"]],
   ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]]
 ];
 
 await mkdir(OUT, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 600, height: 920 }, deviceScaleFactor: 2 });
 let n = 0;
 for (const [name, steps, wait = 350] of SHOTS) {

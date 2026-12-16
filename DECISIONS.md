@@ -4,6 +4,10 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-16 | Chefs talk in personal gibberish (Animal Crossing style): in onboarding you record 8 short sounds, and your chef strings them into your own gibberish. It replaces Apple's speech voices, the 6 presets and the quality, tone and intonation sliders; only pitch and speed stay. This reverses the 2026-12-09 voice call. |
+| 2026-12-16 | Reviews can be a voice note or typed. A typed review plays back in the reviewer's gibberish. Same rules and XP as voice: one per person per dish, the newer one replaces the older. This changes the 2026-12-10 voice-only call. |
+| 2026-12-16 | A post's caption can be typed (played in the owner's gibberish) or a voice note (up to 15 seconds). |
+| 2026-12-16 | Posts are styled before posting: a view (plate, square plate, sticker cut-out, or the whole photo), a background (the tables), and up to 5 stickers. Sticker packs unlock by level. Plating still comes only from the photo. |
 | 2026-12-15 | Design first: the HTML prototype and specs are finished before any Swift is written. The Swift port is done by prompting Claude Code from this repo. Supabase comes last. |
 | 2026-12-15 | Shared repo `menyou-design`, one folder per feature, branch per change, PRs reviewed by the folder owner. |
 | 2026-12-11 | Visual style is HEYTEA-like: lots of white, thin ink lines, crayon scribbles, black pill buttons, dishes labelled with leader lines, stick-figure chefs. The warm gingham look is retired. |

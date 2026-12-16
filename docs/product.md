@@ -10,9 +10,9 @@ Friends who cook and want to show each other. It's friends only: no public feed,
 
 ## The core loop
 
-1. **Post a dish.** Snap it, the app cuts it out, you plate it on a table, label up to 4 ingredients, and name it. Up to 3 dishes a day.
+1. **Post a dish.** Snap it, the app cuts it out, you style it (plate, square plate, sticker or whole photo, a background, up to 5 stickers), label up to 4 ingredients, and name it with a typed or voice caption. Up to 3 dishes a day.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
-3. **Friends voice-review it.** Hold to record for 2 to 20 seconds. Their chef head pops out of your plate and says it, with a moving mouth.
+3. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
 4. **Both of you earn XP**, levels go up, and levels unlock hats, tables, sticker packs and storefront banners.
 5. **Streaks** keep it going. Review each other every day and the flame count grows.
 
@@ -30,8 +30,8 @@ XP comes only from real friends:
 
 | Event | XP |
 |---|---|
-| A friend voice-reviews your dish | +10 / +15 / +20 by plating (1, 2 or 3 dots) |
-| You voice-review a friend | +5 |
+| A friend reviews your dish (voice or typed) | +10 / +15 / +20 by plating (1, 2 or 3 dots) |
+| You review a friend | +5 |
 | A streak day with a friend | +2 |
 | A streak reaches 7 or 30 days | +25 to both |
 
@@ -45,7 +45,7 @@ A streak with a friend counts the days you have both reviewed each other. Each f
 
 ## Voices
 
-Every chef has a voice built from Apple's on-device speech with our own settings: 6 presets (line cook, grill master, old chef, pastry chef, sous chef, grandma) and 5 sliders (pitch, speed, quality, tone, intonation). The voice reads your greeting. Reviews are your real voice.
+Every chef talks in their owner's own gibberish, like Animal Crossing. During onboarding you record 8 short sounds (ba, ki, mo, pe, nu, ta, ri, so), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
 
 ## Widgets
 

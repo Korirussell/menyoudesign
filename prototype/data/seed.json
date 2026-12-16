@@ -23,14 +23,14 @@
       "icon": "mic",
       "from": "adil",
       "text": "adil reviewed your Iced Latte Toast",
-      "sub": "+15 xp · yesterday",
+      "sub": "+15 xp \u00b7 yesterday",
       "opens": "rest:adil"
     },
     {
       "id": "n2",
       "icon": "flame",
       "from": "adil",
-      "text": "Your turn with adil · 12 days",
+      "text": "Your turn with adil \u00b7 12 days",
       "sub": "keep the streak alive today",
       "opens": "dish:p1"
     },
@@ -44,11 +44,8 @@
     }
   ],
   "voice": {
-    "preset": "m1",
-    "pitch": 3,
+    "pitch": 4,
     "speed": 5,
-    "quality": 7,
-    "tone": 5,
-    "inton": 4
+    "sounds": 8
   }
 }
