@@ -13,7 +13,7 @@ The look is HEYTEA-like: a clean white page with thin ink drawing and a few cray
 7. **Handwriting is rare.** `Nanum Pen Script` only for the logo and one-line moments ("on the menu", "level up"). Everything else is Inter at 300–500 weight.
 8. **Motion is small and bouncy.** Heads pop (`.pop`), sheets slide up from the bottom, the mouth flaps while talking. Nothing slides in from the side.
 9. **Sheets come from the bottom** with a grab bar and a dimmed scrim. Never side panels.
-10. **Copy is lowercase-friendly and short.** "Hold to review", "Your table's empty", "3 dishes a day max · come back tomorrow". Separators are " · ".
+10. **Copy is lowercase-friendly and short.** "Hold to review", "Your table's empty", "3 dishes a day max · the day ends at 4 am". Separators are " · ".
 
 ## Sizes
 
