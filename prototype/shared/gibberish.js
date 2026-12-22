@@ -7,14 +7,24 @@ const MAX_CLIP_S = 1.4;
 
 export const gibberishVoice = (who, settings) => ({ who, f0: 120 + (settings.pitch - 1) * 22, stepMs: 125 - (settings.speed - 1) * 9 });
 
-let ctx = null;
+let ctx = null, out = null;
 const live = [];
 const recorded = {};
 
-function audio() {
-  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+export function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createGain();
+    out.connect(ctx.destination);
+  }
   if (ctx.state === "suspended") ctx.resume();
   return ctx;
+}
+
+export function tapAudio() {
+  const tap = audio().createMediaStreamDestination();
+  out.connect(tap);
+  return { stream: tap.stream, stop: () => out.disconnect(tap) };
 }
 
 function hash(s) {
@@ -61,47 +71,97 @@ export function stopGibberish() {
   while (live.length) try { live.pop().stop(); } catch (e) {}
 }
 
-function playClip(buf, at, rate, maxS, gainV) {
+function playClip(buf, at, rate, maxS, gainV, bend = 1) {
   const a = audio(), src = a.createBufferSource(), g = a.createGain();
   src.buffer = buf;
-  src.playbackRate.value = rate;
+  src.playbackRate.setValueAtTime(rate, at);
+  if (bend !== 1) src.playbackRate.linearRampToValueAtTime(rate * bend, at + maxS);
   const dur = Math.min(buf.duration / rate, maxS);
   g.gain.setValueAtTime(gainV, at);
   g.gain.setValueAtTime(gainV, at + dur * 0.7);
   g.gain.linearRampToValueAtTime(0, at + dur);
-  src.connect(g).connect(a.destination);
+  src.connect(g).connect(out);
   src.start(at);
   src.stop(at + dur + 0.02);
   live.push(src);
+}
+
+const RISE = [1.42, 1.24, 1.1];
+const WORD = /[a-z0-9']/i;
+const syllablesOf = (w) => Math.ceil(w.length / 2);
+const isShouted = (w) => /[A-Z]{2}/.test(w) && w === w.toUpperCase();
+
+function phrasesOf(text) {
+  const tokens = text.match(/[a-z0-9']+|\.{2,}|…|[.,!?]+/gi) || [], phrases = [];
+  let words = [];
+  for (const w of tokens) {
+    if (WORD.test(w)) { words.push(w); continue; }
+    phrases.push({ words, mark: w });
+    words = [];
+  }
+  if (words.length) phrases.push({ words, mark: "" });
+  return phrases;
+}
+
+function scoreOf(text, stepMs) {
+  const notes = [];
+  let t = 0;
+  for (const { words, mark } of phrasesOf(text)) {
+    const asks = mark.includes("?"), bounces = mark.includes("!"), drags = /\.{2,}|…/.test(mark);
+    let left = words.reduce((n, w) => n + syllablesOf(w), 0), n = 0;
+    words.forEach((w, wi) => {
+      const shout = isShouted(w), drag = drags && wi >= words.length - 2;
+      const len = stepMs * (shout ? 0.72 : 1) * (drag ? 2.3 : 1);
+      for (let i = 0; i < w.length; i += 2) {
+        left--;
+        notes.push({
+          at: t, len, chunk: w.slice(i, i + 2).toLowerCase(), shout, hop: bounces && n % 2 === 0,
+          pitch: (shout ? 1.12 : 1) * (asks && left < 3 ? RISE[left] : 1) * (bounces ? (n % 2 ? 0.92 : 1.26) : 1) * (drag ? 0.88 : 1),
+          bend: drag ? 0.72 : asks && left === 0 ? 1.25 : 1, gain: shout ? 1.7 : drag ? 0.8 : 1, loud: shout ? 1 : drag ? 0.3 : bounces ? 0.65 : 0.45
+        });
+        t += len;
+        n++;
+      }
+      t += stepMs * 0.45;
+    });
+    t += stepMs * (drags ? 4 : mark === "," ? 1.5 : mark ? 2.5 : 0);
+  }
+  return { notes, ms: Math.round(t + 50) };
 }
 
 export function speakGibberish(text, voice) {
   const a = audio();
   stopGibberish();
   const { f0, stepMs, who } = voice, kit = kitFor(who), synthed = synthKit(f0, hash(who) % 97);
-  const beats = [];
-  const words = text.toLowerCase().match(/[a-z0-9']+|[.,!?]/g) || [];
-  const t0 = a.currentTime + 0.05;
-  let t = 0;
-  const asking = /\?\s*$/.test(text);
-  const total = words.filter((w) => /[a-z0-9]/.test(w)).reduce((n, w) => n + Math.ceil(w.length / 2), 0);
-  let said = 0;
-  for (const w of words) {
-    if (/[.,!?]/.test(w)) { t += stepMs * (w === "," ? 1.5 : 2.5); continue; }
-    for (let i = 0; i < w.length; i += 2) {
-      const chunk = w.slice(i, i + 2), h = hash(chunk), idx = h % SOUNDS.length;
-      const lift = asking && total - said <= 3 ? 1.18 : 1;
-      const jitter = 1 + (((h >> 4) % 9) - 4) * 0.022;
-      const clip = kit.clips[idx];
-      if (clip) playClip(clip, t0 + t / 1000, RECORDED_RATE * (f0 / 180) * jitter * lift, (stepMs * 1.3) / 1000, 0.9);
-      else playClip(synthed[idx], t0 + t / 1000, jitter * lift, (stepMs * 1.15) / 1000, 0.35);
-      beats.push({ at: t, len: stepMs * 0.75 });
-      t += stepMs;
-      said++;
-    }
-    t += stepMs * 0.45;
+  const t0 = a.currentTime + 0.05, { notes, ms } = scoreOf(text, stepMs);
+  for (const n of notes) {
+    const h = hash(n.chunk), idx = h % SOUNDS.length, rate = (1 + (((h >> 4) % 9) - 4) * 0.022) * n.pitch, clip = kit.clips[idx];
+    if (clip) playClip(clip, t0 + n.at / 1000, RECORDED_RATE * (f0 / 180) * rate, (n.len * 1.3) / 1000, 0.6 * n.gain, n.bend);
+    else playClip(synthed[idx], t0 + n.at / 1000, n.len > stepMs ? rate * 0.6 : rate, (n.len * 1.15) / 1000, 0.3 * n.gain, n.bend);
   }
-  return { ms: Math.round(t + 50), beats };
+  return { ms, beats: notes.map(({ at, len, loud, shout, hop }) => ({ at, len, loud, shout, hop })) };
+}
+
+export function pokeSound(voice) {
+  const idx = Math.floor(Math.random() * SOUNDS.length), clip = kitFor(voice.who).clips[idx], at = audio().currentTime + 0.01;
+  if (clip) playClip(clip, at, RECORDED_RATE * (voice.f0 / 180) * 1.15, 0.3, 0.8, 1.3);
+  else playClip(synthKit(voice.f0, hash(voice.who) % 97)[idx], at, 1.15, 0.2, 0.35, 1.3);
+}
+
+export function crunch() {
+  const a = audio(), sr = a.sampleRate, buf = a.createBuffer(1, Math.floor(sr * 0.3), sr), d = buf.getChannelData(0);
+  const cracks = Array.from({ length: 9 }, (_, i) => ({ at: i * 0.024 + Math.random() * 0.012, amp: 0.4 + Math.random() * 0.6 }));
+  for (let i = 0; i < d.length; i++) {
+    const t = i / sr;
+    d[i] = cracks.reduce((v, c) => (t < c.at ? v : v + (Math.random() * 2 - 1) * c.amp * Math.exp(-(t - c.at) * 160)), 0) * 0.5;
+  }
+  playClip(buf, a.currentTime + 0.01, 1, 0.3, 0.7);
+}
+
+export function playRecording(buffer) {
+  stopGibberish();
+  playClip(buffer, audio().currentTime + 0.02, 1, buffer.duration, 1);
+  return Math.round(buffer.duration * 1000);
 }
 
 let mic = null;
@@ -110,8 +170,17 @@ export async function startMic() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const rec = new MediaRecorder(stream), chunks = [];
   rec.ondataavailable = (e) => chunks.push(e.data);
+  const ear = audio().createAnalyser();
+  ear.fftSize = 1024;
+  audio().createMediaStreamSource(stream).connect(ear);
   rec.start();
-  mic = { stream, rec, chunks };
+  mic = { stream, rec, chunks, ear, wave: new Float32Array(ear.fftSize) };
+}
+
+export function micLevel() {
+  if (!mic) return 0;
+  mic.ear.getFloatTimeDomainData(mic.wave);
+  return Math.min(1, Math.sqrt(mic.wave.reduce((sum, v) => sum + v * v, 0) / mic.wave.length) * 5);
 }
 
 function trim(buf) {
@@ -129,21 +198,24 @@ function trim(buf) {
   return out;
 }
 
-export function stopMic(who, idx) {
-  if (!mic) return Promise.resolve(false);
+export function takeRecording() {
+  if (!mic) return Promise.resolve(null);
   const { stream, rec, chunks } = mic;
   mic = null;
   return new Promise((done) => {
     rec.onstop = async () => {
       stream.getTracks().forEach((tr) => tr.stop());
-      try {
-        const buf = await audio().decodeAudioData(await new Blob(chunks).arrayBuffer());
-        (recorded[who] ||= [])[idx] = trim(buf);
-        done(true);
-      } catch (e) { done(false); }
+      try { done(await audio().decodeAudioData(await new Blob(chunks).arrayBuffer())); } catch (e) { done(null); }
     };
     rec.stop();
   });
+}
+
+export async function stopMic(who, idx) {
+  const buf = await takeRecording();
+  if (!buf) return false;
+  (recorded[who] ||= [])[idx] = trim(buf);
+  return true;
 }
 
 export function forgetSounds(who) { delete recorded[who]; }

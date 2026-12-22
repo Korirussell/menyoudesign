@@ -6,7 +6,7 @@ export function startState() {
     ...seedState(),
     posts: startPosts(), seen: {}, blocked: {}, hidden: {},
     sheet: null, sheetPost: null, sheetWho: null, search: "", requested: {},
-    play: null, v: { on: false, open: false }, rec: null,
+    play: null, v: { on: false, open: false }, fx: null, rec: null, chomp: null, reply: null, share: null, inVideos: true,
     cam: null, toast: null, levelUp: null, levelTab: "closet", cat: "hats",
     emptyDemo: false, deleted: false, notifOn: { reviews: true, streaks: true, dishes: true },
     drop: null, sayIdx: 0, typed: "", teach: null, selfie: null, onb: null, newHere: false

@@ -1,0 +1,9 @@
+<sc-if value="{{ scrShare }}">
+<div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">Share as a video</span></div>
+<div style="position:absolute;left:0;right:0;top:112px;display:flex;flex-direction:column;align-items:center">
+  <canvas ref="{{ clipRef }}" width="{{ clipW }}" height="{{ clipH }}" style="width:270px;height:480px;border:1.2px solid #E4E4E4;border-radius:14px"></canvas>
+  <div style="display:flex;gap:18px;margin-top:22px"><sc-for list="{{ sharePicks }}" as="sp"><button onClick="{{ sp.pick }}" style="opacity:{{ sp.op }};display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;padding-bottom:3px;border-bottom:{{ sp.line }}"><chef-head of="{{ sp.head }}" size="36" still></chef-head>{{ sp.name }}</button></sc-for></div>
+</div>
+<div class="bottombar"><div style="font-size:11.5px;color:#8A8A8A;text-align:center;line-height:1.45;padding-bottom:10px">{{ shareNote }}</div><div style="display:flex;gap:8px"><button onClick="{{ shareReplay }}" class="btn ghost" style="flex:1;height:50px">{{ shareReplayLabel }}</button><button onClick="{{ shareSave }}" class="btn" style="flex:2">{{ shareSaveLabel }}</button></div></div>
+</div>
+</sc-if>

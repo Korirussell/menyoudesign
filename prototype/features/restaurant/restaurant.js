@@ -16,9 +16,10 @@ export default {
     }
   },
 
-  vals({ s, self, t, V, play, visible, decorate, faceOf, hatOf, lvlFor }) {
+  vals({ s, self, t, V, play, visible, decorate, headOf, lvlFor, LEVELS }) {
     const restWho = t.s === "rest" ? t.who : "me", RP = PEOPLE[restWho], me = restWho === "me";
-    const restPosts = visible.filter((p) => p.who === restWho).map(decorate);
+    const restPosts = visible.filter((p) => p.who === restWho && p.days === 0).map(decorate);
+    const pastPosts = visible.filter((p) => p.who === restWho && p.days > 0).sort((a, b) => a.mins - b.mins).map(decorate);
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
     const k = s.streaks[restWho];
@@ -29,8 +30,8 @@ export default {
 
     return {
       restMe: me, restBottom: me ? 84 : 0, restOther: !me, restName: RP.rest, restUser: me ? "kori" : RP.name, restHandle: RP.handle + " · " + RP.kit,
-      restAw: ART["aw_" + RP.aw], winArt: ART.win, restFace: faceOf(restWho, greetingTalking), restHat: hatOf(restWho), restLvl: lvlFor(restWho),
-      restTitle: "Lv " + lvlFor(restWho) + " · " + titleOf(lvlFor(restWho)), greetScale: greetingTalking ? 1.15 : 1,
+      restAw: ART["aw_" + RP.aw], winArt: ART.win, restHead: headOf(restWho, greetingTalking),
+      restTitled: LEVELS && !me, restTitle: "Lv " + lvlFor(restWho) + " · " + titleOf(lvlFor(restWho)), greetScale: greetingTalking ? 1.15 : 1,
       greetText: play && play.greet === restWho ? play.text : "", greeting: !!(play && play.greet === restWho),
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
@@ -38,8 +39,9 @@ export default {
       bookOn: !fresh, bookNew: fresh, statStreak: fresh ? 0 : 21,
       streakShow: !me && restWho !== "founders",
       streakTitle: !k || k.st === "none" ? "Start a review streak" : k.days + "-day review streak",
-      streakSub: !k ? "" : k.st === "yours" ? RP.name + " reviewed you today · your turn to keep it" : k.st === "theirs" ? "you reviewed today · waiting on " + RP.name : k.st === "both" ? "you both reviewed today · kept ✓" : "you both need to review each other today",
-      book: book.map((b) => ({ img: DISH[b] })),
+      streakLeft: k && k.st !== "none" ? k.left + "h left" : "", freezeLine: s.freezes + " streak freeze ready · saves you once if time runs out",
+      streakSub: !k ? "" : k.st === "yours" ? RP.name + " reviewed you · your turn, no rush" : k.st === "theirs" ? "you reviewed · waiting on " + RP.name : k.st === "both" ? "you both reviewed · kept ✓" : "review each other within 48 hours to start one",
+      pastPosts, book: book.slice(0, 5 - Math.min(5, pastPosts.length)).map((b) => ({ img: DISH[b] })),
       book2: book2.map((b) => ({ img: DISH[b] })),
       statDishes: (fresh ? 0 : 41) + mineAll.length,
       statReviews: (fresh ? 0 : 118) + mineAll.reduce((a, p) => a + p.reviews.length, 0),

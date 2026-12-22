@@ -24,6 +24,7 @@ The prototype is the source of truth. If the prototype and a doc disagree, the p
 
 - `prototype/app.js` lists every feature and every screen layer in draw order. A new screen must be added to `LAYERS`, and a new feature to `FEATURES`.
 - Screens are HTML templates: `{{ name }}` fills a value, `<sc-if value="{{ flag }}">` shows a block, `<sc-for list="{{ items }}" as="item">` repeats a block, and `onClick="{{ fn }}"` binds a handler.
+- `<chef-head of="{{ head }}" size="34">` draws every chef head and `<dish-card of="{{ dish }}">` every dish. Reuse them (`PARTS` in `app.js`); get a head from `ctx.headOf(who, talking)`.
 - Each feature JS exports `{ methods, vals(ctx) }`. `methods` are added to the app, and `vals` returns the names its templates use. `ctx` comes from `shared/context.js`.
 - State lives in one object (`shared/state.js`). Change it only with `setState`.
 - The screen is a 390×844 phone (iPhone 15/16). Positions are absolute pixels inside that frame.

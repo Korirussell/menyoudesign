@@ -1,5 +1,6 @@
 import { ART, stickerImg } from "./assets.js";
 import { TABLE_BG } from "./tables.js";
+import { foodBite, photoBite, biteMask, biteInk } from "./bites.js";
 
 export const VIEWS = [["plate", "Plate"], ["square", "Square"], ["sticker", "Sticker"], ["photo", "Photo"]];
 export const MAX_STICKERS = 5;
@@ -13,17 +14,36 @@ const PLATES = {
   square: "left:63px;top:30px;width:232px;height:232px;border-radius:22px;transform:rotate(-4deg);"
 };
 
+const CARD = { w: 358, h: 292 };
+
+function turned(point, size, deg) {
+  const a = (deg * Math.PI) / 180, dx = point.x - size / 2, dy = point.y - size / 2;
+  return { x: size / 2 + dx * Math.cos(a) - dy * Math.sin(a), y: size / 2 + dx * Math.sin(a) + dy * Math.cos(a) };
+}
+
 export function dishView(p) {
   const view = p.view === "photo" && !p.full ? "sticker" : p.view || "sticker";
-  const plated = !!PLATES[view];
+  const plated = !!PLATES[view], whole = view === "photo", bites = p.bites || [];
   const w = p.photo ? (plated ? 244 : 196) : plated ? 200 : 236, left = 179 - w / 2, top = p.photo ? (plated ? 24 : 52) : plated ? 46 : 30;
   const rot = p.photo ? (p.rot ?? -6) : 0;
   const shadow = "drop-shadow(0 6px 8px rgba(0,0,0,.14))";
+  const biteAt = (slot) => {
+    if (whole) return photoBite(slot, CARD.w, CARD.h);
+    const b = foodBite(p, slot, w, plated), at = turned(b, w, rot);
+    return { ...b, x: left + at.x, y: top + at.y };
+  };
+  const marks = bites.map((_, i) => (whole ? photoBite(i, CARD.w, CARD.h) : foodBite(p, i, w, plated))), mask = biteMask(marks);
+  const holes = marks.filter((m) => !m.white).flatMap((m) => m.circles);
   return {
-    view, table: TABLE_BG[p.table || "plain"] || TABLE_BG.plain, blob: ART["blob_" + p.blob], full: p.full,
-    blobOn: view !== "photo", cutOn: view !== "photo", photoOn: view === "photo", plateOn: plated,
+    view, table: TABLE_BG[p.table || "plain"] || TABLE_BG.plain, blob: ART["blob_" + p.blob], full: p.full, biteAt,
+    bitten: bites.length > 0, ink: biteInk(p, marks, whole ? CARD.w : w, whole ? CARD.h : w, whole ? null : plated),
+    drawing: whole ? { src: p.full, x: 0, y: 0, w: CARD.w, h: CARD.h, rot: 0, holes }
+      : { src: p.img, x: left, y: top, w, h: w, rot, lifted: plated && p.photo, holes },
+    blobOn: !whole, cutOn: !whole, photoOn: whole, plateOn: plated,
     plateCss: plated ? RIM + PLATES[view] : "",
-    imgCss: (plated && p.photo ? FOOD_ONLY : "") + `position:absolute;left:${left}px;top:${top}px;width:${w}px;transform:rotate(${rot}deg);filter:${view === "sticker" ? DIE_CUT + " " : ""}${shadow};transition:transform .3s`,
+    foodCss: `position:absolute;left:${left}px;top:${top}px;width:${w}px;transform:rotate(${rot}deg);filter:${view === "sticker" ? DIE_CUT + " " : ""}${shadow};transition:transform .3s`,
+    imgCss: (plated && p.photo ? FOOD_ONLY : "") + `display:block;width:${w}px;` + mask,
+    photoCss: "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" + mask,
     stickers: (p.stickers || []).map((k) => ({
       src: stickerImg(k.id),
       css: `position:absolute;left:${k.x}px;top:${k.y}px;width:${STICKER_SIZE}px;height:${STICKER_SIZE}px;transform:rotate(${k.rot}deg);z-index:2;filter:${DIE_CUT} drop-shadow(0 2px 3px rgba(0,0,0,.18))`

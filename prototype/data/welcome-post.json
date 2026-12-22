@@ -9,7 +9,6 @@
   "image": "dish:pancakes",
   "isPhoto": false,
   "blob": "mango",
-  "plating": 3,
   "view": "plate",
   "table": "plain",
   "stickers": [
@@ -41,9 +40,13 @@
   "reviews": [
     {
       "author": "adil",
-      "transcript": "hold below and you pop out here",
+      "transcript": "chomp it, or hold below and you pop out here",
       "duration": "0:04",
       "kind": "voice"
     }
+  ],
+  "daysAgo": 0,
+  "bites": [
+    "adil"
   ]
 }

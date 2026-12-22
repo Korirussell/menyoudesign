@@ -1,4 +1,4 @@
-import { PEOPLE, ITEMS, SUGGEST, SAY, XP, STICKER_PACKS, lab } from "../../shared/data.js";
+import { ITEMS, SUGGEST, SAY, STREAK, XP, STICKER_PACKS, lab } from "../../shared/data.js";
 import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { labelView } from "../../shared/context.js";
@@ -64,14 +64,14 @@ export default {
     },
     postDish() {
       const c = this.state.cam;
-      if (this.state.posts.filter((p) => p.who === "me").length >= XP.dailyPostLimit) {
+      if (this.state.posts.filter((p) => p.who === "me" && p.days === 0).length >= XP.dailyPostLimit) {
         this.toast("3 dishes a day max · come back tomorrow");
         return;
       }
       const id = "m" + Date.now();
       const post = {
         id, who: "me", dish: (c.name || "").trim() || "My Croffle", ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
-        plating: 3, ago: "now", mins: 0, labels: c.labels, reviews: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
+        ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
       this.setCam({ step: "done", id });
@@ -80,24 +80,28 @@ export default {
     },
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
-      const posts = s.posts.map((p) => (p.id === post.id ? { ...p, reviews: p.reviews.concat([{ who, text: SAY.auto.transcript, dur: "0:05" }]) } : p));
+      const posts = s.posts.map((p) => (p.id === post.id ? { ...p, reviews: p.reviews.concat([{ who, kind: "voice", text: SAY.auto.transcript, dur: "0:05" }]), bites: p.bites.includes(who) ? p.bites : p.bites.concat([who]) } : p));
       const streaks = { ...s.streaks };
-      if (streaks[who] && streaks[who].st === "theirs") streaks[who] = { days: streaks[who].days, st: "both" };
-      const notifs = [{ k: "n" + Date.now(), icon: "mic", who, text: who + " reviewed your " + post.dish, sub: "+20 xp · just now", go: "dish:" + post.id }, ...s.notifs];
+      if (streaks[who] && streaks[who].st === "theirs") streaks[who] = { ...streaks[who], st: "both", left: STREAK.windowHours };
+      const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " reviewed your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
       this.setState({ posts, streaks, notifs, drop: { post: post.id, who } });
-      this.gainXp(XP.reviewReceived[post.plating], who + " reviewed your " + post.dish);
+      this.gainXp(XP.reviewReceived, who + " reviewed your " + post.dish);
     }
   },
 
-  vals({ s, self, lvl, friendsShown }) {
+  vals({ s, self, lvl, friendsShown, headOf, LEVELS }) {
     const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], capKind: "typed" };
+    const dressing = cam.step === "dress", look = dishView(camPost(cam));
+    const cc = {
+      ...look, img: CROFFLE,
+      stickers: look.stickers.map((k, i) => (dressing ? { ...k, cls: "stk", grab: (e) => self.grabSticker(i, e) } : { ...k, css: k.css + ";pointer-events:none" })),
+      labels: cam.step === "label" ? cam.labels.map((l, i) => ({ ...labelView(l), remove: () => self.setCam({ labels: relabel(cam.labels.filter((_, j) => j !== i)) }) })) : []
+    };
     return {
-      openCam: () => self.openCam(),
+      cc, openCam: () => self.openCam(),
       camSnap: cam.step === "snap", camCut: cam.step === "cut", camDress: cam.step === "dress",
       camLabel: cam.step === "label", camName: cam.step === "name", camDone: cam.step === "done",
-      photo: PHOTO, croffle: CROFFLE, camTable: TABLE_BG[cam.table] || TABLE_BG.plain, camRot: cam.rot,
-      cc: { ...dishView(camPost(cam)), img: CROFFLE },
-      camStickers: (cam.stickers || []).map((k, i) => ({ ...dishView({ stickers: [k] }).stickers[0], grab: (e) => self.grabSticker(i, e) })),
+      photo: PHOTO, croffle: CROFFLE, 
       camPanels: PANELS.map(([id, label]) => ({ label, bg: cam.panel === id ? "#1A1A1A" : "#FFF", fg: cam.panel === id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ panel: id }) })),
       panelView: cam.panel === "view", panelTable: cam.panel === "table", panelStickers: cam.panel === "stickers",
       camViews: VIEWS.map(([id, label]) => ({
@@ -108,7 +112,7 @@ export default {
       })),
       stickerCount: (cam.stickers || []).length + " of " + MAX_STICKERS,
       stickerTiles: STICKER_PACKS.flatMap((pk) => pk.stickers.map((id) => {
-        const own = lvl >= pk.level;
+        const own = !LEVELS || lvl >= pk.level;
         return { src: stickerImg(id), op: own ? 1 : 0.35, lock: own ? "" : "🔒 " + pk.level, add: () => (own ? self.addSticker(id) : self.toast(pk.name + " stickers unlock at Lv " + pk.level)) };
       })),
       shutter: () => {
@@ -116,8 +120,8 @@ export default {
         clearTimeout(self._camT);
         self._camT = setTimeout(() => self.setCam({ step: "dress" }), 1700);
       },
-      camTables: ITEMS.tables.slice(0, 6).map((it) => {
-        const own = lvl >= it[2], on = cam.table === it[0];
+      camTables: ITEMS.tables.slice(0, LEVELS ? 6 : 8).map((it) => {
+        const own = !LEVELS || lvl >= it[2], on = cam.table === it[0];
         return {
           name: it[1], tb: TABLE_BG[it[0]], bd: on ? "#1A1A1A" : "#E4E4E4", op: own ? 1 : 0.45, lock: own ? "" : "🔒 Lv " + it[2],
           pick: () => (own ? self.setCam({ table: it[0] }) : self.toast("Unlocks at Lv " + it[2]))
@@ -126,7 +130,6 @@ export default {
       rotL: () => self.setCam({ rot: cam.rot - 15 }),
       rotR: () => self.setCam({ rot: cam.rot + 15 }),
       toLabel: () => self.setCam({ step: "label" }),
-      camLabels: cam.labels.map((l, i) => ({ ...labelView(l), remove: () => self.setCam({ labels: relabel(cam.labels.filter((_, j) => j !== i)) }) })),
       suggest: SUGGEST.map((g) => {
         const used = cam.labels.some((l) => l.t === g[0]);
         return {
@@ -160,8 +163,8 @@ export default {
       },
       post: () => self.postDish(),
       camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Your first dish is up",
-      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Their voice reviews earn you xp." : "Invite a friend and it lands on their home screen.",
-      doneFaces: friendsShown.map((f) => ({ face: PEOPLE[f].c, hat: PEOPLE[f].hat })),
+      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "Invite a friend and it lands on their home screen.",
+      doneFaces: friendsShown.map((f) => headOf(f)),
       camFinish: () => self.root("feed")
     };
   }

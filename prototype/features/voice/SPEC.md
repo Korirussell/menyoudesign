@@ -12,7 +12,7 @@
 
 ## How gibberish is made
 
-Text is split into 2-letter chunks. Each chunk always maps to the same one of your 8 sounds, so a word sounds the same every time. Sounds play sped up and slightly pitch-jittered, one per step, with short gaps between words and longer ones at punctuation. A question lifts the last few syllables. The mouth opens on every syllable. Without recorded sounds, a synthesized "house" voice is used. Shared code: `shared/gibberish.js`.
+Text is split into 2-letter chunks. Each chunk always maps to the same one of your 8 sounds, so a word sounds the same every time. Sounds play sped up and slightly pitch-jittered, one per step, with short gaps between words and longer ones at punctuation. Capitals, "?", "..." and "!" change how it sounds (see Talking heads in `review/SPEC.md`). The mouth opens on every syllable. Without recorded sounds, a synthesized "house" voice is used. Shared code: `shared/gibberish.js`.
 
 ## Decide on device
 

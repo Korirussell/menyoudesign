@@ -6,13 +6,13 @@ Your restaurant is your profile (the You tab). A friend's restaurant opens from 
 
 ## Layout
 
-- Restaurant name in handwriting. Drawn storefront: awning in the owner's colour, a window with their chef head (level badge), a door.
+- Restaurant name in handwriting. Drawn storefront: awning in the owner's colour, a window with their chef head, tap to poke, a door.
 - **Greeting** button: the chef says their greeting in their own gibberish with a bubble ("welcome to jennah's little oven"). Becomes **Stop**.
-- Name, "Lv N · title" tag, handle · kitchen name.
-- **Yours only:** settings gear, the level bar (tap → level screen), stats: Dishes, Reviews, Best streak, Closet (tap → level screen).
-- **Friend's only:** back, **⋯** (More sheet: report / block), and the streak card: "12-day review streak" with the state ("adil reviewed you today · your turn to keep it", "waiting on …", "kept ✓", or "Start a review streak").
+- Name, handle · kitchen name.
+- **Yours only:** settings gear, simple counts: Dishes, Reviews, Best streak, Closet (tap → closet).
+- **Friend's only:** back, **⋯** (More sheet: report / block), and the streak card: "12-day review streak", the state ("adil reviewed you · your turn, no rush", "you reviewed · waiting on …", "you both reviewed · kept ✓", or "Start a review streak"), hours left, and "1 streak freeze ready · saves you once if time runs out".
 - **Today's menu** (N of 3): today's dishes as tiles (tap → dish), empty slots say "+ Snap" on yours (opens the camera) and "Empty" on friends'.
-- **Menu book:** This week and Last week rows of past dishes.
+- **Menu book:** every dish older than today. Real past dishes come first (tap → dish), the rest are stand-ins in This week and Last week rows.
 
 ## States
 

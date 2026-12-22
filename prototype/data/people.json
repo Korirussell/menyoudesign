@@ -20,7 +20,8 @@
         "pitch": 4,
         "speed": 5
       },
-      "menuBook": null
+      "menuBook": null,
+      "inVideos": true
     },
     {
       "id": "adil",
@@ -42,7 +43,8 @@
         "pasta",
         "dumplings",
         "ramen"
-      ]
+      ],
+      "inVideos": true
     },
     {
       "id": "jennah",
@@ -64,7 +66,8 @@
         "salad",
         "pancakes",
         "shortcake"
-      ]
+      ],
+      "inVideos": true
     },
     {
       "id": "mahdy",
@@ -86,7 +89,8 @@
         "ramen",
         "tacos",
         "salad"
-      ]
+      ],
+      "inVideos": false
     },
     {
       "id": "founders",
@@ -108,13 +112,14 @@
         "burger",
         "tacos",
         "shortcake"
-      ]
+      ],
+      "inVideos": true
     }
   ],
   "invited": [
     {
       "name": "tre",
-      "status": "invited \u00b7 hasn't joined yet"
+      "status": "invited · hasn't joined yet"
     }
   ]
 }

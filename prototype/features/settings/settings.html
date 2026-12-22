@@ -7,6 +7,8 @@
   <sc-for list="{{ sRows }}" as="r"><button onClick="{{ r.open }}" class="srow"><span>{{ r.label }}</span><span style="color:#9A9A9A">{{ r.val }} ›</span></button></sc-for>
   <div class="sgroup">Notifications</div>
   <sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for>
+  <div class="sgroup">Sharing</div>
+  <div class="srow"><span style="display:flex;flex-direction:column;padding:8px 0;line-height:1.35"><span>Friends can share me in videos</span><span style="font-size:11.5px;color:#9A9A9A">Your head, voice and dishes, outside MenYou</span></span><button onClick="{{ flipVideos }}" class="tgl" style="background:{{ videoBg }}" aria-label="Friends can share me in videos"><span style="left:{{ videoKx }}px"></span></button></div>
   <div class="sgroup">About</div>
   <button onClick="{{ privacy }}" class="srow"><span>Privacy</span><span style="color:#9A9A9A">›</span></button>
   <button onClick="{{ rules }}" class="srow"><span>Community rules</span><span style="color:#9A9A9A">›</span></button>

@@ -5,8 +5,19 @@
 Opened from the bell on the feed.
 
 - Top bar with back and "Notifications".
-- One row per notification: head, text, sub line (XP and time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`) or a restaurant (`rest:<who>`).
-- Kinds in the demo: someone reviewed your dish (+XP), your turn in a streak, a friend posted.
+- One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`) or a restaurant (`rest:<who>`).
+- Footer: "Only three things ever buzz you…"
+
+## The only 3 notifications
+
+| Kind | When | Example |
+|---|---|---|
+| Review | A friend reviews your dish | "mahdy reviewed your Hot Honey Pancakes" |
+| New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
+| Streak nudge | Once per window, with time to spare, never at night | "adil's still waiting on you · 12 days", "no rush, 31 hours left" |
+
+Bites, replies, thank-yous and used freezes never send one. You see them in the app.
+
 - New ones go on top (the automatic review after posting adds one).
 
 ## Open questions

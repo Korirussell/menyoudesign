@@ -19,8 +19,6 @@ input{font:inherit}
 .lab span{display:flex;flex-direction:column;font-size:12px;line-height:1.15;white-space:nowrap}
 .lab i{font-style:normal;font-size:8.5px;color:#A0A0A0}
 .lab b{font-weight:400}
-.dots{display:flex;gap:4px;align-items:center}
-.dots i{width:7px;height:7px;border-radius:4px;border:1.2px solid #1A1A1A;display:block;box-sizing:border-box}
 .link{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;border:1.2px solid #1A1A1A;border-radius:14px;padding:4px 11px}
 .btn{height:50px;border-radius:25px;background:#1A1A1A;color:#FFF;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn.ghost{background:#FFF;color:#1A1A1A;border:1.2px solid #D8D8D8;font-size:14px;height:46px}
@@ -29,7 +27,6 @@ input{font:inherit}
 .flame{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;margin-right:6px}
 .bub{background:#FFF;border:1.2px solid #1A1A1A;border-radius:14px;padding:5px 12px;font-size:13px;white-space:nowrap;line-height:1.3}
 .tag{font-size:11px;border:1px solid #DADADA;border-radius:4px;padding:3px 8px;display:inline-flex;align-items:center;gap:6px;color:#555}
-.tag .dots i{width:6px;height:6px}
 .lv{font-size:10px;color:#8A8A8A;border:1px solid #DADADA;border-radius:8px;padding:0 6px;margin-left:3px;font-weight:400}
 .dur{font-size:11.5px;border:1.2px solid #1A1A1A;border-radius:12px;padding:3px 9px;white-space:nowrap}
 .bottombar{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 30px;background:#FFF;border-top:1px solid #EFEFEF}
@@ -78,3 +75,38 @@ input{font:inherit}
 .stk{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .headin{display:inline-block;animation:headin .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes headin{0%{transform:scale(.3) translateY(60px);opacity:0}100%{transform:none;opacity:1}}
+.lean{position:absolute;inset:0;transform-origin:50% 90%;transition:transform .08s linear}
+.caught{display:flex;align-items:center;gap:12px;font-size:12px;color:#8A8A8A;padding:30px 0 20px}
+.caught:before,.caught:after{content:"";flex:1;height:1px;background:#EBEBEB}
+.mlink{font-size:12px;font-weight:500;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.reacted{position:absolute;right:-9px;bottom:-5px;width:20px;height:20px}
+.chompbtn{width:118px;font-size:15px;box-sizing:border-box;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;flex-shrink:0}
+.chomper{position:absolute;z-index:5;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+.crumb{position:absolute;z-index:5;border-radius:50%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:crumb .7s ease-out both}
+@keyframes crumb{0%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(calc(var(--dx)*1.5),calc(var(--dy)*1.2 + 44px));opacity:0}}
+.peek{position:absolute;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.jostle{display:block;animation:jostle 2.8s ease-in-out infinite}
+.jostle.rowdy{animation-duration:.7s}
+@keyframes jostle{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,-5px) rotate(-5deg)}55%{transform:translate(2px,1px) rotate(3deg)}80%{transform:translate(3px,-3px) rotate(6deg)}}
+.hop{animation:hop .16s ease-out}
+@keyframes hop{50%{transform:translateY(-12%)}}
+.shout{animation:shout .12s linear infinite}
+@keyframes shout{25%{transform:translateX(-3%)}75%{transform:translateX(3%)}}
+.sooty img{filter:brightness(.55) saturate(.5)}
+.fx{position:absolute;overflow:visible;fill:#FFF;stroke:#1A1A1A;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.fx.steam{left:-55%;top:0;width:210%;stroke-width:1.8}
+.fx.smoke{left:0;top:-62%;width:100%;fill:none;stroke:#5A5A5A;stroke-width:3}
+.fx.kiss{left:-10%;top:-30%;width:120%;fill:#E8837A}
+.puff.l{animation:puffl .55s ease-out infinite}
+.puff.r{animation:puffr .55s ease-out infinite}
+.puff.late{animation-delay:.27s}
+@keyframes puffl{from{transform:translate(8px,2px);opacity:1}65%{opacity:1}to{transform:translate(-18px,-16px);opacity:0}}
+@keyframes puffr{from{transform:translate(-8px,2px);opacity:1}65%{opacity:1}to{transform:translate(18px,-16px);opacity:0}}
+.wisp{animation:wisp .8s ease-out infinite}
+.wisp.late{animation-delay:.35s}
+@keyframes wisp{from{transform:translateY(10px);opacity:0}40%{opacity:1}to{transform:translateY(-14px);opacity:0}}
+.heart{animation:wisp .9s ease-out infinite}
+.heart.b{animation-delay:.25s}
+.heart.c{animation-delay:.5s}
+.hatpop{animation:hatpop 1.5s cubic-bezier(.3,.7,.5,1) both}
+@keyframes hatpop{0%{transform:rotate(-8deg)}35%{transform:translateY(-95%) rotate(170deg)}70%{transform:translateY(0) rotate(352deg)}82%{transform:translateY(-14%) rotate(352deg)}100%{transform:rotate(352deg)}}

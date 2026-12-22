@@ -31,11 +31,7 @@
     }
   ],
   "xp": {
-    "reviewReceived": {
-      "1": 10,
-      "2": 15,
-      "3": 20
-    },
+    "reviewReceived": 15,
     "reviewGiven": 5,
     "streakDay": 2,
     "streakMilestone": {
@@ -53,31 +49,43 @@
         "id": "classic",
         "name": "Classic",
         "level": 1,
-        "color": "#FFFFFF"
+        "color": "#FFFFFF",
+        "free": true
       },
       {
         "id": "tomato",
         "name": "Tomato",
         "level": 2,
-        "color": "#F4B9B3"
+        "color": "#F4B9B3",
+        "free": true
       },
       {
         "id": "matcha",
         "name": "Matcha",
         "level": 4,
-        "color": "#C6E0BE"
+        "color": "#C6E0BE",
+        "free": true
       },
       {
         "id": "midnight",
         "name": "Midnight",
         "level": 6,
-        "color": "#8E8E8E"
+        "color": "#8E8E8E",
+        "free": true
       },
       {
         "id": "pizza",
         "name": "Pizza",
         "level": 8,
-        "color": "#F7DA92"
+        "color": "#F7DA92",
+        "free": true
+      },
+      {
+        "id": "blueberry",
+        "name": "Blueberry",
+        "level": 9,
+        "color": "#86B3DE",
+        "free": true
       },
       {
         "id": "tall",
@@ -200,5 +208,9 @@
         "level": 20
       }
     ]
+  },
+  "streak": {
+    "windowHours": 48,
+    "freeFreezes": 1
   }
 }

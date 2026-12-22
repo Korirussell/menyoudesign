@@ -5,7 +5,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Area | Question |
 |---|---|
 | Review | How hold-to-record feels: haptic on start, at 2 seconds, and on cancel. Is slide-left the right cancel gesture with a thumb? |
-| Review | Mouth flap driven by the real audio level instead of the fixed timing curve. |
+| Review | How loud a real voice must be for the widest mouth and biggest tilt, in a quiet room and a noisy kitchen. |
 | Review | Playback volume and whether reviews auto-play when a widget is tapped. |
 | Camera | Cut-out quality on real food photos, and what happens when it fails. |
 | Camera | Shutter feel, flash, front/back camera. |
@@ -15,5 +15,8 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Onboarding | Whether real people finish in under 60 seconds. Time it with friends. |
 | Camera | Lifting the food off its own plate for the Plate and Square views; sticker drag and pinch feel. |
 | Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at small size. |
-| Notifications | Wording and timing of the 8 pm streak reminder. |
+| Notifications | Wording of the gentle streak nudge, and how many hours before the end it should come. |
 | Performance | Feed scrolling with many photo cut-outs and heads. |
+| Chomp | The haptic and crunch on the bite, and finding the edge of real food for the bite mark. |
+| Poke | Telling a poke from a tap on the row when heads are small. |
+| Share | Making the video on the phone: length, speed, and the share sheet. |

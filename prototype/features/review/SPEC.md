@@ -1,6 +1,6 @@
 # Review
 
-**Status:** draft · **Owner:** Kori · **Files:** `recording.html`, `type-sheet.html`, `review.js`
+**Status:** draft · **Owner:** Kori · **Files:** `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
 
 Leaving a review (voice note or typed), and playing reviews back.
 
@@ -12,8 +12,8 @@ Leaving a review (voice note or typed), and playing reviews back.
 - Release:
   - slid left → toast "Review cancelled", nothing saved.
   - under 2 seconds → toast "Hold a little longer · at least 2 seconds".
-  - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced", no XP).
-- First review on a dish: **+5 xp**. If it was your turn in the streak with that friend, the streak is kept and you get **+2 xp** more ("review posted · streak kept with adil"). If you had no streak, it starts one and it becomes their turn.
+  - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
+- If it was your turn in the streak with that friend, the streak is kept ("Review posted · streak kept with adil") and both clocks restart at 48 hours. If you had no streak, it starts one and it becomes their turn.
 
 ## Typed review (Aa)
 
@@ -22,15 +22,23 @@ Leaving a review (voice note or typed), and playing reviews back.
 - A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one review per dish".
 - **Hear it** plays it in your gibberish with the mouth flapping (becomes **Stop**). **Post review** posts it.
 - Under 3 characters: toast "Type a little more · at least 3 letters".
-- Same rules and XP as a voice review: one review per person per dish, so a typed review replaces a voice one and the other way round.
+- Same rules as a voice review: one review per person per dish, so a typed review replaces a voice one and the other way round.
 
 ## Playback
 
 - Play all on a card or a single review in the dish screen.
 - The reviewer's head pops out of the plate (bigger, tilted), with their words in a bubble and the mouth flapping.
-- A voice review plays the recording (the prototype uses speech as a stand-in, about 3.3 seconds).
+- If the cook sent a thank-you, the cook's head answers right after that review.
+- A voice review plays your real recording if the mic was allowed. The demo friends' voice reviews, and yours without a mic, use speech as a stand-in, about 3.3 seconds. The words shown are always demo lines, not what you said.
 - A typed review plays in the reviewer's gibberish. The mouth opens on every syllable, so it lines up exactly. It lasts as long as the text takes.
 - Anything that navigates stops playback.
+
+## Talking heads
+
+- **Volume:** the louder the moment, the wider the mouth and the bigger the head tilt, side to side. It follows the mic while you record and the same loudness on playback.
+- **Gibberish with emotion** (typed reviews, captions, greeting): CAPS words are louder, faster and higher, and the head shakes. A question climbs over its last 3 syllables. "..." drags the last 2 words slow and low. "!" bounces up and down, and the head hops.
+- **Word reactions**, voice or typed, when the head reaches the word, for 1.7 seconds: "spicy", "spice" or "chili" → steam out of the ears; "10/10" or "ten out of ten" → the hat pops off, spins and lands; "burnt" or "burned" → the face goes sooty with smoke; "chef's kiss" → hearts. The list is in `shared/reactions.js`.
+- **Poke:** tapping a chef head squishes it, opens its mouth and plays one random sound in that person's voice. A poke never opens anything. The name, row or Open button next to it does. Tiny heads in the friends pill and heads on widgets don't poke.
 
 ## Data
 
@@ -38,4 +46,4 @@ Review: author, dish, kind (`voice` or `typed`), transcript, and for voice the a
 
 ## Decide on device
 
-Haptics, the cancel gesture, real audio-driven mouth flap. See `docs/decide-on-device.md`.
+Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See `docs/decide-on-device.md`.

@@ -4,6 +4,18 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Chomp: one tap and your head bites the dish, and the bite mark stays. One bite each. It never counts as a review, earns XP, keeps a streak or sends a notification. |
+| 2026-12-22 | Talking heads react: gibberish follows CAPS, ?, ... and !; "spicy", "10/10", "burnt" and "chef's kiss" set off a reaction; louder means a wider mouth and more tilt; tapping a head pokes it. Names and rows open things, heads don't. |
+| 2026-12-22 | With 3 or more reviews, the reviewers' heads crowd around the plate. |
+| 2026-12-22 | The feed is today, a "caught up" line, then leftovers from the last 3 days. Older dishes live only on each restaurant. |
+| 2026-12-22 | Streaks have a 48-hour window instead of one day, and everyone holds a free streak freeze from day one. |
+| 2026-12-22 | Only 3 notifications: someone reviewed you, a friend posted (2 a day at most), and a gentle streak nudge. |
+| 2026-12-22 | The cook can answer a review with a reaction or a thank-you of up to 5 seconds. |
+| 2026-12-22 | A review can be shared outside the app as a vertical video, by the cook or the reviewer. Anyone can opt out in settings, and then their head, voice and dishes can't be shared. |
+| 2026-12-22 | The plating score is cut everywhere. This changes the 2026-12-16 styling call. |
+| 2026-12-22 | Levels, XP and unlocks are held until after launch, not deleted (`?levels` shows them). Launch has 6 free hats, every table and sticker free, and simple counts. This pauses the 2026-12-10 levels call and the level-locked sticker packs. |
+| 2026-12-22 | Launch has one widget, "Fresh from the kitchen". "Your turn" is cut, which changes the 2026-12-09 widget call. |
+| 2026-12-22 | Considered and skipped: banging on the table, friends' heads as stickers, 3 sounds instead of 8, takeout posts, and cutting dish views. |
 | 2026-12-22 | Onboarding takes under 60 seconds and ends with your own head talking: restaurant name, face, 8 sounds. Friend invites and the widget prompt come after and can be skipped. No first dish needed. |
 | 2026-12-22 | A new person's feed starts with one welcome dish from the founders, ready to review. |
 | 2026-12-22 | Faces come only from the live camera, in onboarding and in settings. There is no photo upload, so nobody can add someone else's face. |

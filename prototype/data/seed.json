@@ -6,46 +6,62 @@
   "streaks": {
     "adil": {
       "days": 12,
-      "turn": "yours"
+      "turn": "yours",
+      "hoursLeft": 31
     },
     "jennah": {
       "days": 5,
-      "turn": "theirs"
+      "turn": "theirs",
+      "hoursLeft": 40
     },
     "mahdy": {
       "days": 0,
-      "turn": "none"
+      "turn": "none",
+      "hoursLeft": null
     }
   },
   "notifications": [
     {
       "id": "n1",
-      "icon": "mic",
-      "from": "adil",
-      "text": "adil reviewed your Iced Latte Toast",
-      "sub": "+15 xp \u00b7 yesterday",
-      "opens": "rest:adil"
-    },
-    {
-      "id": "n2",
+      "kind": "streak",
       "icon": "flame",
       "from": "adil",
-      "text": "Your turn with adil \u00b7 12 days",
-      "sub": "keep the streak alive today",
+      "text": "adil's still waiting on you · 12 days",
+      "sub": "no rush, 31 hours left",
       "opens": "dish:p1"
     },
     {
-      "id": "n3",
+      "id": "n2",
+      "kind": "post",
       "icon": "cam",
       "from": "mahdy",
       "text": "mahdy posted Spicy Garlic Ramen",
       "sub": "3 hr",
       "opens": "dish:p3"
+    },
+    {
+      "id": "n3",
+      "kind": "post",
+      "icon": "cam",
+      "from": "adil",
+      "text": "adil posted Midnight Smash Burger",
+      "sub": "5 hr",
+      "opens": "dish:p4"
+    },
+    {
+      "id": "n4",
+      "kind": "review",
+      "icon": "mic",
+      "from": "mahdy",
+      "text": "mahdy reviewed your Hot Honey Pancakes",
+      "sub": "yesterday",
+      "opens": "dish:p5"
     }
   ],
   "voice": {
     "pitch": 4,
     "speed": 5,
     "sounds": 8
-  }
+  },
+  "streakFreezes": 1
 }

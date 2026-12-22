@@ -1,4 +1,3 @@
-import { PEOPLE } from "../../shared/data.js";
 import { SOUNDS, playSound, gibberishVoice } from "../../shared/gibberish.js";
 
 const SLIDERS = [["pitch", "Pitch", "low", "high"], ["speed", "Speed", "slow", "fast"]];
@@ -6,7 +5,7 @@ const TEST_LINE = "welcome in! table for one?";
 const roll = () => 1 + Math.floor(Math.random() * 8);
 
 export default {
-  vals({ s, self, V, play }) {
+  vals({ s, self, V, play, headOf }) {
     const v = s.voice, testing = !!(play && play.greet === "voice");
     return {
       voiceSounds: SOUNDS.map((snd, i) => {
@@ -28,7 +27,7 @@ export default {
       },
       voiceTestLabel: testing ? "Stop" : "Test it",
       voiceTalking: testing && V.on,
-      voiceFace: testing && V.open ? PEOPLE.me.o : PEOPLE.me.c,
+      voiceHead: headOf("me", testing),
       voiceBubble: testing ? play.text : "",
       voiceScale: testing && V.on ? 1.15 : 1,
       voiceRandom: () => self.setState({ voice: { ...s.voice, pitch: roll(), speed: roll() } })

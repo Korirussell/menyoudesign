@@ -1,9 +1,10 @@
 <sc-if value="{{ scrNotifs }}">
 <div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Notifications</span></div>
 <div class="scroll" style="top:98px;bottom:0;padding:0 18px">
-  <sc-if value="{{ noNotifs }}"><div style="text-align:center;font-size:13px;color:#8A8A8A;padding:60px 30px;line-height:1.5">Nothing yet. When a friend reviews your dish, it shows up here.</div></sc-if>
-  <sc-for list="{{ notifs }}" as="n"><button onClick="{{ n.open }}" style="display:flex;align-items:center;gap:12px;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid #F0F0F0"><span class="hd" style="width:36px;height:35px"><img src="{{ n.face }}" alt="" style="width:36px;height:35px"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="hat"><path d="M8.5 25C2.5 24.5 1 15.5 6 12.2C4.6 5.6 12.4 2 17 5.6C19.2 0.8 27.6 0.6 28.6 5.8C33.6 3 40.4 8 36.4 14C40 18.6 36.6 25 31.5 25Z" fill="{{ n.hat }}"></path><path d="M14.5 24C13.4 19 14.2 14 16.6 10.6M25.5 24C26.6 19 25.8 14 23.4 10.6" stroke-width="1"></path><path d="M8.5 23.5H31.5L30.6 32.6Q20 35 9.4 32.6Z" fill="#FFFFFF"></path></svg></span>
+  <sc-for list="{{ notifs }}" as="n"><button onClick="{{ n.open }}" style="display:flex;align-items:center;gap:12px;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid #F0F0F0"><chef-head of="{{ n.head }}" size="36"></chef-head>
     <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px">{{ n.text }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ n.sub }}</span></span><span style="color:#C0C0C0">›</span></button></sc-for>
+  <sc-if value="{{ noNotifs }}"><div style="text-align:center;font-size:13px;color:#8A8A8A;padding:60px 30px;line-height:1.5">Nothing yet. When a friend reviews your dish, it shows up here.</div></sc-if>
+  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:18px 20px;line-height:1.5">Only three things ever buzz you: a review on your dish, a friend's new dish (2 a day at most) and a gentle streak nudge.</div>
 </div>
 </div>
 </sc-if>
