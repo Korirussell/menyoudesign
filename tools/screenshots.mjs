@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const BASE = process.env.MENYOU_URL || "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 
+const NEWCOMER = ["menyou.startNewcomer()", "menyou.signIn()"];
+
 const SHOTS = [
   ["feed", []],
   ["feed-playing", ["menyou.playReview('p1', 0, true)"], 900],
@@ -46,7 +48,19 @@ const SHOTS = [
   ["voice", ["menyou.go({ s: 'voice' })"]],
   ["teach-voice", ["menyou.openTeach()", "menyou.setState({ teach: { got: [true, true, true, false, false, false, false, false], hold: 3 } })"]],
   ["widgets", ["menyou.go({ s: 'widgets' })"]],
-  ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]]
+  ["widgets-review-drop", ["menyou.friendReviews(menyou.state.posts[0])", "menyou.setState({ levelUp: null, toast: null })", "menyou.go({ s: 'widgets' })"]],
+  ["onboarding-welcome", ["menyou.startNewcomer()"]],
+  ["onboarding-1-name", NEWCOMER],
+  ["onboarding-2-face", [...NEWCOMER, "menyou.openFace()"]],
+  ["onboarding-2-face-say-ahh", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
+  ["onboarding-2-face-camera-off", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'off' } })"]],
+  ["onboarding-2-face-hat", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'got' } })"], 700],
+  ["onboarding-3-sounds", [...NEWCOMER, "menyou.openTeach()"]],
+  ["onboarding-head-talks", [...NEWCOMER, "menyou.setState({ onb: { startedAt: Date.now() - 41000 } })", "menyou.openShop()"], 1500],
+  ["onboarding-invite", [...NEWCOMER, "menyou.go({ s: 'onb-invite' })", "menyou.setState({ onb: { contacts: true } })"]],
+  ["onboarding-widget", [...NEWCOMER, "menyou.go({ s: 'onb-widget' })"]],
+  ["feed-new-person", [...NEWCOMER, "menyou.finishOnboarding()"]],
+  ["restaurant-new-person", [...NEWCOMER, "menyou.finishOnboarding()", "menyou.root('you')"]]
 ];
 
 await mkdir(OUT, { recursive: true });

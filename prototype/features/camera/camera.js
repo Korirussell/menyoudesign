@@ -76,7 +76,7 @@ export default {
       this.setState({ posts: [post, ...this.state.posts] });
       this.setCam({ step: "done", id });
       clearTimeout(this._dropT);
-      this._dropT = setTimeout(() => this.friendReviews(post), SAY.auto.afterSeconds * 1000);
+      if (this.state.friends.includes(SAY.auto.author)) this._dropT = setTimeout(() => this.friendReviews(post), SAY.auto.afterSeconds * 1000);
     },
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
@@ -159,7 +159,8 @@ export default {
         else self.setCam({ step: STEPS[i === 2 ? 0 : i - 1] });
       },
       post: () => self.postDish(),
-      homeScreens: friendsShown.length,
+      camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Your first dish is up",
+      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Their voice reviews earn you xp." : "Invite a friend and it lands on their home screen.",
       doneFaces: friendsShown.map((f) => ({ face: PEOPLE[f].c, hat: PEOPLE[f].hat })),
       camFinish: () => self.root("feed")
     };

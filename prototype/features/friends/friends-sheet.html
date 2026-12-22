@@ -10,8 +10,9 @@
         <span style="font-size:11.5px;color:#8A8A8A">{{ f.rest }} · {{ f.when }}</span><span style="font-size:11.5px;color:{{ f.strong }};font-weight:{{ f.sw }}">{{ f.streak }}</span></span>
       <button onClick="{{ f.open }}" class="obtn">Open</button></div>
   </sc-for>
-  <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0F0F0;opacity:.6"><span style="width:38px;height:37px;border-radius:19px;border:1.2px dashed #B0B0B0;display:flex;align-items:center;justify-content:center;font-size:13px">T</span>
-    <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500">tre</span><span style="font-size:11.5px;color:#8A8A8A">invited · hasn't joined yet</span></span><button onClick="{{ copyLink }}" class="obtn">Nudge</button></div>
+  <sc-if value="{{ friendsNone }}"><div style="text-align:center;font-size:13px;color:#8A8A8A;padding:40px 20px;line-height:1.5">No friends here yet. Tap + Add to send your link.</div></sc-if>
+  <sc-if value="{{ friendsInvited }}"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0F0F0;opacity:.6"><span style="width:38px;height:37px;border-radius:19px;border:1.2px dashed #B0B0B0;display:flex;align-items:center;justify-content:center;font-size:13px">T</span>
+    <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500">tre</span><span style="font-size:11.5px;color:#8A8A8A">invited · hasn't joined yet</span></span><button onClick="{{ copyLink }}" class="obtn">Nudge</button></div></sc-if>
   <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:12px">Review streak = days in a row you've both reviewed each other</div>
 </div>
 </sc-if>

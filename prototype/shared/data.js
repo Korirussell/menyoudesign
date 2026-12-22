@@ -1,8 +1,8 @@
 import { faceImg, imageOf } from "./assets.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
-  ["people", "levels", "posts", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
+const [people, levels, posts, welcome, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
+  ["people", "levels", "posts", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
@@ -35,18 +35,28 @@ export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY
 export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview };
 export const STICKER_PACKS = stickers;
 
-export function startPosts() {
-  return posts.map((p) => ({
+const toPost = (p) => ({
     id: p.id, who: p.author, dish: p.dish, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
     photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
     plating: p.plating, view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
     reviews: p.reviews.map((r) => ({ who: r.author, kind: r.kind, text: r.transcript, dur: r.duration || "" }))
-  }));
+});
+export const startPosts = () => posts.map(toPost);
+export const welcomePost = () => ({ ...toPost(welcome), demo: true });
+
+const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
+
+export function newcomerSeed() {
+  return {
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], streaks: {}, notifs: [], xp: 0, hat: "classic",
+    table: "plain", voice: { ...seed.voice, sounds: 0 }
+  };
 }
 
 export function seedState() {
   return {
+    me: { ...ME }, friends: [...FRIENDS],
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
     streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { days: v.days, st: v.turn }])),
     notifs: seed.notifications.map((n) => ({ k: n.id, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),

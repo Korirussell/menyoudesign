@@ -1,15 +1,16 @@
-import { PEOPLE, FRIENDS, ITEMS, lvlOf, xpFor } from "./data.js";
+import { PEOPLE, ITEMS, lvlOf, xpFor } from "./data.js";
 import { dishView } from "./dish-view.js";
 
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
+  Object.assign(PEOPLE.me, s.me);
   const lvl = lvlOf(s.xp), need = xpFor(lvl + 1), have = xpFor(lvl);
   const hatFill = ITEMS.hats.find((h) => h[0] === s.hat)[3];
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);
   const hatOf = (who) => (who === "me" ? hatFill : PEOPLE[who].hat);
   const lvlFor = (who) => (who === "me" ? lvl : PEOPLE[who].lvl);
   const visible = s.posts.filter((p) => !s.blocked[p.who] && !s.hidden[p.id]);
-  const friendsShown = FRIENDS.filter((f) => !s.blocked[f]);
+  const friendsShown = s.friends.filter((f) => !s.blocked[f]);
   const newOf = (who) => visible.some((p) => p.who === who && !s.seen[p.id]);
   const dotsOf = (n) => [0, 1, 2].map((i) => ({ on: i < n ? "#1A1A1A" : "transparent" }));
 
@@ -29,8 +30,8 @@ export function context(self) {
       labels: (p.labels || []).map(labelView),
       streak: !mine && s.streaks[p.who] && s.streaks[p.who].st === "yours", streakN: s.streaks[p.who] ? s.streaks[p.who].days : 0,
       playing, popFace: pr ? faceOf(pr.who, true) : "", popHat: pr ? hatOf(pr.who) : "#FFF", popText: pr ? (pr.text.length > 32 ? pr.text.slice(0, 30).trim() + "…" : pr.text) : "", popLvl: pr ? lvlFor(pr.who) : 1,
-      canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to re-record" : "Hold to review",
-      waiting: mine && p.reviews.length === 0,
+      demo: !!p.demo, face2: p.demo ? PEOPLE.adil.c : "", hat2: PEOPLE.adil.hat, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to re-record" : "Hold to review",
+      waiting: mine && p.reviews.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for reviews" : "On your menu · invite friends so they can review it",
       open: () => { self.go({ s: "dish", id: p.id }); self.setState({ seen: { ...self.state.seen, [p.id]: true } }); },
       openRest: () => (mine ? self.root("you") : self.go({ s: "rest", who: p.who })),
       playAll: () => (playing ? self.stopPlay() : self.playReview(p.id, 0, true)),

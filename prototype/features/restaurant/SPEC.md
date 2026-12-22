@@ -21,3 +21,7 @@ Yours, a friend's, greeting playing, no dishes today, streak states.
 ## Stand-ins
 
 Menu book dishes, "21 Best streak", and the dish and review counts are fixed demo numbers.
+
+## New person
+
+Stats are 0 and the menu book says "Every dish you post is kept here".

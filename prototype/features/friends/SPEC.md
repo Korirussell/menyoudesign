@@ -13,6 +13,8 @@ Opens from the friends pill on the feed or Invite friends.
 - Invited people who haven't joined (tre) with **Nudge**.
 - Footer: "Review streak = days in a row you've both reviewed each other".
 
+- No friends yet: "No friends here yet. Tap + Add to send your link."
+
 ## Add friends sheet
 
 - Your invite link with **Copy**.

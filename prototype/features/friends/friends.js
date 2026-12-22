@@ -29,6 +29,7 @@ export default {
       .sort((a, b) => a.sort - b.sort);
 
     return {
+      friendsNone: s.friends.length === 0, friendsInvited: s.friends.length > 0,
       sheetFriends: s.sheet === "friends", sheetAdd: s.sheet === "add",
       openFriends: () => self.setState({ sheet: "friends", search: "" }),
       openAdd: () => self.setState({ sheet: "add" }),

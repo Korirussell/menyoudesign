@@ -14,6 +14,7 @@ export default {
       }),
       emptyBg: s.emptyDemo ? "#1A1A1A" : "#DADADA", emptyKx: s.emptyDemo ? 20 : 2,
       flipEmpty: () => self.setState({ emptyDemo: !s.emptyDemo }),
+      rename: () => self.go({ s: "onb-name" }), myRest: s.me.rest, retakeFace: () => self.openFace(), startNew: () => self.startNewcomer(),
       resetDemo: () => { self.reset(); self.toast("Demo reset"); },
       sheetDelete: s.sheet === "delete",
       askDelete: () => self.setState({ sheet: "delete" }),

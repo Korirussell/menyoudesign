@@ -22,7 +22,7 @@
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px"><span style="font-size:13px"><b style="font-weight:500">Lv {{ lvl }}</b> <span style="color:#8A8A8A">{{ title }}</span></span><span style="font-size:11.5px;color:#8A8A8A">{{ xpText }} ›</span></div>
         <span class="bar" style="width:354px"><span style="width:{{ barW }}px"><img src="{{ barArt }}" alt="" style="width:360px;height:10px"></span></span>
       </button>
-      <div class="stats"><span><b>{{ statDishes }}</b><i>Dishes</i></span><span><b>{{ statReviews }}</b><i>Reviews</i></span><span><b>21</b><i>Best streak</i></span><button onClick="{{ openLevel }}"><b>{{ statCloset }}</b><i>Closet ›</i></button></div>
+      <div class="stats"><span><b>{{ statDishes }}</b><i>Dishes</i></span><span><b>{{ statReviews }}</b><i>Reviews</i></span><span><b>{{ statStreak }}</b><i>Best streak</i></span><button onClick="{{ openLevel }}"><b>{{ statCloset }}</b><i>Closet ›</i></button></div>
     </sc-if>
     <sc-if value="{{ streakShow }}">
       <div class="streakcard"><span style="position:relative;width:34px;height:40px"><img src="{{ flameImg }}" alt="" style="position:absolute;left:7px;top:6px;width:20px;height:30px"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;inset:0;display:block;flex-shrink:0"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.6 3.8-8.8 1.4 1.6 1.7 3.2 1.6 4.6 1.6-1.4 2.6-3.6 2.6-6.6 3 2.4 5 6 5 10.6 0 3.8-2.6 6.4-6.5 6.4z"></path></svg></span>
@@ -33,10 +33,13 @@
       <sc-for list="{{ restPosts }}" as="p"><button onClick="{{ p.open }}" class="tile" style="{{ p.table }}"><img src="{{ p.img }}" alt="" style="width:{{ p.tileW }}px;transform:rotate({{ p.rot }}deg)"><span class="cnt">{{ p.revLabel }}</span></button></sc-for>
       <sc-for list="{{ slots }}" as="sl"><button onClick="{{ sl.snap }}" class="tile empty">{{ sl.label }}</button></sc-for>
     </div>
+    <sc-if value="{{ bookOn }}">
     <div class="sec">Menu book <span>This week</span></div>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ book }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
     <div class="sec" style="margin-top:12px">Last week</div>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ book2 }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
+    </sc-if>
+    <sc-if value="{{ bookNew }}"><div class="sec">Menu book</div><div class="obox">Every dish you post is kept here</div></sc-if>
   </div>
 </div>
 </sc-if>

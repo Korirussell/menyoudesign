@@ -13,3 +13,7 @@ Opened from the bell on the feed.
 
 - Read/unread state and when the bell dot clears.
 - Empty state.
+
+## Empty
+
+"Nothing yet. When a friend reviews your dish, it shows up here." The bell on the feed has no dot.

@@ -16,6 +16,10 @@ Friends who cook and want to show each other. It's friends only: no public feed,
 4. **Both of you earn XP**, levels go up, and levels unlock hats, tables, sticker packs and storefront banners.
 5. **Streaks** keep it going. Review each other every day and the flame count grows.
 
+## First minute
+
+Name your restaurant, snap your face with the live camera, record 8 sounds, and your own head talks. That takes under 60 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review.
+
 ## The three tabs
 
 - **Feed:** friends' dishes, newest first. Each card shows the plated dish with ingredient labels, plating dots, the reviewers' heads, Play all, and Hold to review.

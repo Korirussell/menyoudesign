@@ -35,7 +35,7 @@ export default {
       return ms;
     },
     stopAll() {
-      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT"]) clearTimeout(this[k]);
+      for (const k of ["_faceT", "_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT"]) clearTimeout(this[k]);
       clearInterval(this._recT);
       try { speechSynthesis.cancel(); } catch (e) {}
       stopGibberish(); stopFlap(this, "v");

@@ -59,4 +59,4 @@ Design is done when every `SPEC.md` says **ready**. Use `/check-spec <feature>` 
 
 ## Demo controls
 
-Settings has a Demo group: show the empty feed, and reset everything. In the browser console, `menyou` is the running app (for example `menyou.go({ s: "level" })`).
+Settings has a Demo group: show the empty feed, start as a new person (onboarding), and reset everything. In the browser console, `menyou` is the running app (for example `menyou.go({ s: "level" })`).

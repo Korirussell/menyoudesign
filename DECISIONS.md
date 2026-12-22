@@ -4,6 +4,9 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Onboarding takes under 60 seconds and ends with your own head talking: restaurant name, face, 8 sounds. Friend invites and the widget prompt come after and can be skipped. No first dish needed. |
+| 2026-12-22 | A new person's feed starts with one welcome dish from the founders, ready to review. |
+| 2026-12-22 | Faces come only from the live camera, in onboarding and in settings. There is no photo upload, so nobody can add someone else's face. |
 | 2026-12-16 | Chefs talk in personal gibberish (Animal Crossing style): in onboarding you record 8 short sounds, and your chef strings them into your own gibberish. It replaces Apple's speech voices, the 6 presets and the quality, tone and intonation sliders; only pitch and speed stay. This reverses the 2026-12-09 voice call. |
 | 2026-12-16 | Reviews can be a voice note or typed. A typed review plays back in the reviewer's gibberish. Same rules and XP as voice: one per person per dish, the newer one replaces the older. This changes the 2026-12-10 voice-only call. |
 | 2026-12-16 | A post's caption can be typed (played in the owner's gibberish) or a voice note (up to 15 seconds). |

@@ -21,7 +21,7 @@ const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notific
 
 const LAYERS = [
   "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "levels/level", "notifications/notifications",
-  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/teach-voice", "widgets/widgets", "camera/camera", "shell/tabs",
+  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "moderation/more-sheet", "moderation/report-sheet",
   "settings/delete-sheet", "review/type-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
 ];

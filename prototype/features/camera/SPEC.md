@@ -15,7 +15,7 @@ Opened from the middle tab button, an empty "+ Snap" slot on your restaurant, or
    - Footnote: "Plating comes from your original photo. The view, background and stickers are just for looks."
 4. **Label what's in it** (3 of 4): suggestion chips. Tap to add a label (max 4, toast "Up to 4 labels"), tap again or tap the label on the dish to remove. "N of 4". **Next** or **Skip labels**.
 5. **Name it** (4 of 4): a smaller copy of the styled card, dish name (prefilled) and an optional caption with a **Type · Voice** toggle. Type: a text field, "Friends hear it in your gibberish." Voice: **Hold to record a caption · up to 15 sec**; while holding, "Recording 0:03 · release to keep"; after, a "Voice caption" row with ▶ duration and ✕ to remove. Under 1 second: toast "Hold a little longer · at least 1 second". "Up to 3 dishes a day." **Put it on the menu**.
-6. **Done:** "on the menu" in handwriting, your chef cheering with the plate, "Now on N home screens", friends' heads, **Back to feed**.
+6. **Done:** "on the menu" in handwriting, your chef cheering with the plate, "Now on N home screens", friends' heads, **Back to feed**. With no friends yet: "Your first dish is up", "Invite a friend and it lands on their home screen."
 
 Back on each step goes to the previous step (from Plate it, back to Snap).
 

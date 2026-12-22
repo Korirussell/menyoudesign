@@ -76,3 +76,5 @@ input{font:inherit}
 .captext{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .typebtn{width:50px;height:50px;border-radius:25px;border:1.2px solid #1A1A1A;background:#FFF;font-size:15px;font-weight:500;flex-shrink:0}
 .stk{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.headin{display:inline-block;animation:headin .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes headin{0%{transform:scale(.3) translateY(60px);opacity:0}100%{transform:none;opacity:1}}

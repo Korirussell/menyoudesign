@@ -27,6 +27,8 @@ The home tab. Friends' dishes, newest first, ready to review.
 
 - **Normal:** posts from friends and you, sorted by minutes ago.
 - **Empty** (no posts, or the "Show the empty feed" demo switch in settings): a drawn table with your chef carrying a plate, "Your table's empty", **Invite friends** (opens the friends sheet), "or post your first dish", and your invite link with **Copy**.
+- **New person:** the founders' welcome dish (kori & adil, "just for you"), with a review from Adil that says "hold below and you pop out here". You can play it, hold to review or type, like any dish. Below it, "Next up: your friends' dishes" with **Invite friends** and "or post your first dish". The friends pill says "+ Add" and the bell has no dot. The welcome dish leaves the feed once a friend's first dish arrives (not in the prototype).
+- Your own dish while you have no friends says "On your menu · invite friends so they can review it".
 - Blocked people's posts and posts you reported are never shown.
 
 ## Data

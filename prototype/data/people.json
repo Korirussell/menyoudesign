@@ -87,6 +87,28 @@
         "tacos",
         "salad"
       ]
+    },
+    {
+      "id": "founders",
+      "name": "kori & adil",
+      "face": "kori",
+      "handle": "@menyou",
+      "restaurant": "The MenYou kitchen",
+      "awning": "mango",
+      "kitchen": "made MenYou",
+      "level": 20,
+      "hat": "#F7DA92",
+      "voice": {
+        "pitch": 4,
+        "speed": 5
+      },
+      "menuBook": [
+        "pancakes",
+        "ramen",
+        "burger",
+        "tacos",
+        "shortcake"
+      ]
     }
   ],
   "invited": [

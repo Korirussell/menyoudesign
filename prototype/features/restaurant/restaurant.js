@@ -24,7 +24,8 @@ export default {
     const k = s.streaks[restWho];
     const slots = [];
     for (let i = restPosts.length; i < 3; i++) slots.push({ k: i, label: me ? "+ Snap" : "Empty", snap: () => me && self.openCam() });
-    const book = me ? MY_BOOK : RP.book, book2 = me ? MY_BOOK_2 : RP.book.slice().reverse();
+    const fresh = me && s.newHere;
+    const book = fresh ? [] : me ? MY_BOOK : RP.book, book2 = fresh ? [] : me ? MY_BOOK_2 : RP.book.slice().reverse();
 
     return {
       restMe: me, restBottom: me ? 84 : 0, restOther: !me, restName: RP.rest, restUser: me ? "kori" : RP.name, restHandle: RP.handle + " · " + RP.kit,
@@ -34,13 +35,14 @@ export default {
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
       restPosts, slots, todayCount: restPosts.length + " of 3",
-      streakShow: !me,
+      bookOn: !fresh, bookNew: fresh, statStreak: fresh ? 0 : 21,
+      streakShow: !me && restWho !== "founders",
       streakTitle: !k || k.st === "none" ? "Start a review streak" : k.days + "-day review streak",
       streakSub: !k ? "" : k.st === "yours" ? RP.name + " reviewed you today · your turn to keep it" : k.st === "theirs" ? "you reviewed today · waiting on " + RP.name : k.st === "both" ? "you both reviewed today · kept ✓" : "you both need to review each other today",
       book: book.map((b) => ({ img: DISH[b] })),
       book2: book2.map((b) => ({ img: DISH[b] })),
-      statDishes: 41 + mineAll.length,
-      statReviews: 118 + mineAll.reduce((a, p) => a + p.reviews.length, 0),
+      statDishes: (fresh ? 0 : 41) + mineAll.length,
+      statReviews: (fresh ? 0 : 118) + mineAll.reduce((a, p) => a + p.reviews.length, 0),
       restMore: () => self.setState({ sheet: "more", sheetPost: null, sheetWho: restWho })
     };
   }
