@@ -2,15 +2,15 @@
 
 ## The hook
 
-Your friend cooked something. You hold a button and leave a voice review, and it pops out of their plate as your talking chef head. That's the app.
+Your friend is eating something. You hold a button and leave a voice review, and it pops out of their plate as your talking chef head. That's the app.
 
 ## Who it's for
 
-Friends who cook and want to show each other. It's friends only: no public feed, no strangers, no follower counts. It ships on the public App Store and should handle big friend lists, but it is tuned for a small circle.
+Friends who eat together, or wish they did: college friends and roommates first. Home cooking, takeout, snacks and dining hall plates all count. It's friends only: no public feed, no strangers, no follower counts. It ships on the public App Store and should handle big friend lists, but it is tuned for a small circle.
 
 ## The core loop
 
-1. **Post a dish.** Snap it, the app cuts it out, you style it (plate, square plate, sticker or whole photo, a background, up to 5 stickers), label up to 4 ingredients, and name it with a typed or voice caption. Up to 3 dishes a day.
+1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Up to 3 dishes a day, and the day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
@@ -25,13 +25,13 @@ Name your restaurant, snap your face with the live camera, record 8 sounds, and 
 
 - **Feed:** today's dishes, a caught up line, then leftovers from the last 3 days. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
 - **Camera** (the middle button): the posting flow.
-- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu (3 slots), your menu book of past dishes, simple counts, your closet, and settings.
+- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu (3 slots), your menu book of searchable recipe cards, simple counts, your closet, and settings.
 
 A friend's restaurant looks the same, plus a review streak card and a greeting their chef speaks.
 
 ## Levels (held until after launch)
 
-Launch has 6 free hats, every table and sticker, and simple counts instead. The design below is kept behind the `?levels` switch.
+Launch has 6 hats, every table and sticker, and simple counts instead. The design below is kept behind the `?levels` switch.
 
 XP comes only from real friends:
 

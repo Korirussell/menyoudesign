@@ -49,7 +49,7 @@ export default {
         const eq = (cat === "hats" && s.hat === it[0]) || (cat === "tables" && s.table === it[0]) || (cat === "banners" && s.banner === it[0]);
         const sticker = cat === "stickers";
         return {
-          name: it[1], sub: eq ? (sticker ? "In your tray" : cat === "tables" ? "Your default" : "Wearing") : own ? (sticker ? "In your tray" : LEVELS ? "Lv " + it[2] : "free") : "🔒 Lv " + it[2],
+          name: it[1], sub: eq ? (sticker ? "In your tray" : cat === "tables" ? "Your default" : "Wearing") : own ? (sticker ? "In your tray" : LEVELS ? "Lv " + it[2] : "") : "🔒 Lv " + it[2],
           op: own ? 1 : 0.45, border: eq ? "#1A1A1A" : "#EBEBEB",
           hat: cat === "hats", fill: it[3] || "#FFF", tbl: cat === "tables", tb: TABLE_BG[it[0]] || "",
           other: sticker || cat === "banners", emoji: sticker ? "✦" : "▭",

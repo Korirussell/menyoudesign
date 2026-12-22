@@ -11,8 +11,8 @@ Your restaurant is your profile (the You tab). A friend's restaurant opens from 
 - Name, handle · kitchen name.
 - **Yours only:** settings gear, simple counts: Dishes, Reviews, Best streak, Closet (tap → closet).
 - **Friend's only:** back, **⋯** (More sheet: report / block), and the streak card: "12-day review streak", the state ("adil reviewed you · your turn, no rush", "you reviewed · waiting on …", "you both reviewed · kept ✓", or "Start a review streak"), hours left, and "1 streak freeze ready · saves you once if time runs out".
-- **Today's menu** (N of 3): today's dishes as tiles (tap → dish), empty slots say "+ Snap" on yours (opens the camera) and "Empty" on friends'.
-- **Menu book:** every dish older than today. Real past dishes come first (tap → dish), the rest are stand-ins in This week and Last week rows.
+- **Today's menu** (N of 3 · resets at 4 am): today's dishes as tiles (tap → dish), empty slots say "+ Snap" on yours (opens the camera) and "Empty" on friends'.
+- **Menu book:** the dish count, a search bar ("How did I make that?", or "What does jennah make?"), up to 3 chips for the foods made most ("pasta × 12"), and the 10 newest past dishes. Search, chips and count open the book; a dish opens its recipe card. See `menu-book/SPEC.md`.
 
 ## States
 
@@ -20,7 +20,7 @@ Yours, a friend's, greeting playing, no dishes today, streak states.
 
 ## Stand-ins
 
-Menu book dishes, "21 Best streak", and the dish and review counts are fixed demo numbers.
+"21 Best streak" is a fixed demo number. Dish and review counts are counted from the mock data.
 
 ## New person
 

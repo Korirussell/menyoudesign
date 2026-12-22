@@ -9,9 +9,9 @@
   </div>
   <sc-if value="{{ hasFeed }}">
   <div style="padding:0 16px 24px">
-    <sc-if value="{{ noneToday }}"><div class="obox" style="margin-top:14px">Nobody's cooked yet today · yours could be the first</div></sc-if>
+    <sc-if value="{{ noneToday }}"><div class="obox" style="margin-top:14px">Nothing on the table yet today · yours could be the first</div></sc-if>
     <sc-for list="{{ today }}" as="p"><post-card of="{{ p }}"></post-card></sc-for>
-    <sc-if value="{{ feedAlone }}"><div style="margin-top:26px;padding:18px;border:1.2px dashed #D0D0D0;border-radius:14px;text-align:center"><div style="font-size:16px;font-weight:500">Next up: your friends' dishes</div><div style="font-size:12.5px;color:#8A8A8A;line-height:1.5;margin-top:4px">Invite one friend and their cooking lands here.</div><button onClick="{{ openAdd }}" class="btn" style="width:100%;margin-top:14px">Invite friends</button><sc-if value="{{ noDishYet }}"><button onClick="{{ openCam }}" style="font-size:13px;padding:12px 0 0">or post your first dish</button></sc-if></div></sc-if>
+    <sc-if value="{{ feedAlone }}"><div style="margin-top:26px;padding:18px;border:1.2px dashed #D0D0D0;border-radius:14px;text-align:center"><div style="font-size:16px;font-weight:500">Next up: your friends' dishes</div><div style="font-size:12.5px;color:#8A8A8A;line-height:1.5;margin-top:4px">Invite one friend and their food lands here.</div><button onClick="{{ openAdd }}" class="btn" style="width:100%;margin-top:14px">Invite friends</button><sc-if value="{{ noDishYet }}"><button onClick="{{ openCam }}" style="font-size:13px;padding:12px 0 0">or post your first dish</button></sc-if></div></sc-if>
     <sc-if value="{{ feedDone }}"><div class="caught"><span>You're all caught up</span></div></sc-if>
     <sc-if value="{{ hasLeftovers }}">
     <div style="display:flex;align-items:baseline;gap:8px;padding:6px 2px 0"><span class="hand" style="font-size:30px;line-height:1">leftovers</span><span style="font-size:12px;color:#8A8A8A">from the last 3 days · still good</span></div>
@@ -24,7 +24,7 @@
   <div style="position:relative;height:300px;margin-top:20px">
     <svg width="390" height="300" viewBox="0 0 390 300" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" style="position:absolute;inset:0"><path d="M60 214 H330"></path><path d="M84 214 V276 M306 214 V276"></path><ellipse cx="200" cy="206" rx="52" ry="10" fill="#FFF"></ellipse></svg>
     <span style="position:absolute;left:250px;top:80px"><span style="display:inline-flex;flex-direction:column;align-items:center"><chef-head of="{{ meHead }}" size="80" badge></chef-head><svg viewBox="0 0 40 40" width="84" height="84" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;overflow:visible;margin-top:-6px"><line x1="20" y1="2" x2="20" y2="22"></line><line x1="20" y1="22" x2="12" y2="38"></line><line x1="20" y1="22" x2="27" y2="38"></line><path d="M20 8 L30 10 L36 6"></path><path d="M20 8 L31 13 L37 9"></path></svg></span></span>
-    <span class="hand" style="position:absolute;left:28px;top:8px;font-size:26px;color:#8A8A8A">waiting for friends ing</span>
+    <span class="hand" style="position:absolute;left:28px;top:8px;font-size:26px;color:#8A8A8A">waiting for friends…</span>
   </div>
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 30px;gap:10px">
     <span style="font-size:22px;font-weight:500">Your table's empty</span>

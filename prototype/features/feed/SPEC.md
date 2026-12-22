@@ -16,16 +16,17 @@ The home tab. Today's dishes, newest first, then leftovers from the last 3 days.
 - Flame and streak days if it's your turn with this friend.
 - **⋯** opens the More sheet (report / block).
 - The dish as the owner styled it (view, background, stickers; see `camera/SPEC.md`), with up to 4 ingredient labels. Tap → dish screen.
-- Dish name (tap → dish screen).
-- Caption line, one line with an ellipsis. A mic icon and duration pill for a voice caption, a speech-bubble icon for a typed one. Tap it: the owner's head pops out of the plate and says it (voice note, or typed text in their gibberish).
-- Reviewer heads (up to 4), "N reviews · N bites", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
+- Dish name (tap → dish screen), with its tag on the right: **Cooked** is a yellow badge with a chef's hat, **Takeout** and **Dorm hack** are plain outlines.
+- Caption, always whole. A mic icon and duration pill for a voice caption, a speech-bubble icon for a typed one. Tap it: the owner's head pops out of the plate and says it (voice note, or typed text in their gibberish).
+- Reviewer heads (up to 4), "N reviews · N bites", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
 - **Chomp** (outline pill), **Hold to review** (black pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Bitten" once you've chomped. See `chomp/SPEC.md` and `review/SPEC.md`.
 - Your own dish with no reviews shows a dashed box: "Your dish is on friends' home screens · waiting for the first bite".
 - With 3 or more reviews, up to 4 reviewers' heads peek out from around the plate and jostle, faster while a review plays. The one talking leaves the rim and pops out of the plate. In photo view they peek up from the bottom edge.
 
 ## Today, then leftovers
 
-- Today's dishes come first and end with a line: "You're all caught up". If nobody has posted: "Nobody's cooked yet today · yours could be the first".
+- A day ends at 4 am local time (`shared/cook-day.js`), so late-night food still counts as today.
+- Today's dishes come first and end with a line: "You're all caught up". If nobody has posted: "Nothing on the table yet today · yours could be the first".
 - Then **leftovers**, "from the last 3 days · still good": dishes from the 3 days before today, newest first. They work exactly like today's: chomp, review, play.
 - After that a dish leaves the feed and lives only in the menu book on its owner's restaurant.
 
@@ -41,7 +42,3 @@ The home tab. Today's dishes, newest first, then leftovers from the last 3 days.
 ## Data
 
 Posts (author, dish, caption and its kind, image, view, background, stickers, labels, reviews, bites, time, days ago), friends, streaks, what you've seen.
-
-## Open questions
-
-- Does "today" start at midnight, or at 4 am so late-night cooking counts as the same day?

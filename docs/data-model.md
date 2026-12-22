@@ -4,12 +4,13 @@ The mock data in `prototype/data/` is the first draft of the real data model. Wh
 
 | File | Becomes | Notes |
 |---|---|---|
-| `people.json` | `profiles`, `friendships`, `invites` | `face` names the head cut-out: two images, mouth closed and mouth open, taken only with the live camera. `founders` is the account that posts the welcome dish. `level` and `hat` are stored for friends; your own come from XP and the closet. `menuBook` is a stand-in for past dishes. |
-| `posts.json` | `dishes`, `dish_labels`, `dish_stickers`, `dish_bites`, `reviews`, `review_replies` | `image` is `photo:<key>` (a real photo cut-out) or `dish:<key>` (a drawn stand-in); `originalPhoto` is the uncut photo. `view` is `plate`, `square`, `sticker` or `photo`; `table` is the background. `stickers` have an id, x, y (on the 358×292 card) and rotation. `caption` has a `kind` (`typed` or `voice`), the text or transcript, and a duration for voice. A label stores its `slot` (0–3) and the point on the dish it points at. A review has the author, a `kind` (`voice` or `typed`), the transcript, and for voice the duration (the real one also has an audio file). |
+| `people.json` | `profiles`, `friendships`, `invites` | `face` names the head cut-out: two images, mouth closed and mouth open, taken only with the live camera. `founders` is the account that posts the welcome dish. `level` and `hat` are stored for friends; your own come from XP and the closet. |
+| `posts.json`, `menu-book.json` | `dishes`, `dish_labels`, `dish_stickers`, `dish_bites`, `reviews`, `review_replies` | Same shape; `menu-book.json` holds the older dishes. `food` is what it is in one word ("pasta"), guessed from the photo and the name, and is what the menu book counts. `source` is `cooked`, `takeout` or `dorm`. `image` is `photo:<key>` (a real photo cut-out) or `dish:<key>` (a drawn stand-in); `originalPhoto` is the uncut photo. `view` is `plate`, `square`, `sticker` or `photo`; `table` is the background. `stickers` have an id, x, y (on the 358×292 card) and rotation. `caption` has a `kind` (`typed` or `voice`), the text or transcript, and a duration for voice. A label stores its `slot` (0–3) and the point on the dish it points at. A review has the author, a `kind` (`voice` or `typed`), the transcript, and for voice the duration (the real one also has an audio file). |
 | `welcome-post.json` | server config | The founders' welcome dish in a new person's feed. Same shape as a post. |
 | `seed.json` | `xp_ledger`, `streaks`, `notifications`, the user's settings | The starting state for the demo: XP, equipped hat, table and banner, streak states, notifications, voice settings (pitch, speed, how many of the 8 sounds are recorded). Each person's 8 gibberish clips are stored as audio files. |
 | `levels.json` | config | The streak window and free freezes, the free hats (`free`), and, held until after launch, the XP curve, rules, titles and every item's level. |
 | `stickers.json` | config | Sticker packs, the level each would unlock at (held), and their stickers (art in `assets/stickers/`). |
+| `food-sources.json` | config | The three food tags, their names and hints. |
 | `label-slots.json` | config | Where the 4 ingredient labels sit on the 358×292 dish card. |
 | `label-suggestions.json` | server or on-device suggestions | What "tap to label" offers. Real version: suggested from the photo. |
 | `contacts.json` | the phone's contacts | People who could be invited. |
@@ -19,8 +20,9 @@ The mock data in `prototype/data/` is the first draft of the real data model. Wh
 
 - A review belongs to one person and one dish. A second review by the same person replaces the first.
 - Bites belong to one person and one dish, one each, and never count as a review, earn XP or keep a streak. Their order decides where the bite mark goes.
+- "12th time making pasta" is counted from that person's dishes with the same `food`, never stored.
 - A reply belongs to one review and holds a `reaction`, a `thanks` recording (up to 5 seconds), or both.
-- `daysAgo` decides where a dish shows: 0 is today, 1 to 3 is leftovers, older is only the owner's menu book.
+- Days are counted from `minutesAgo` (a real timestamp later) in `shared/cook-day.js`, and a day ends at 4 am local time. That decides where a dish shows: 0 is today, 1 to 3 is leftovers, older is only the owner's menu book.
 - `inVideos` on a person says whether friends can share their head, voice and dishes as a video.
 - XP (held) is a ledger of events (`review_received`, `review_given`, `streak_day`, `streak_milestone`), never a stored number that gets edited. Level is computed from the total.
 - A streak is between two people and has `days`, `hoursLeft` (from 48) and `turn`: `yours`, `theirs`, `both` or `none`.

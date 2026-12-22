@@ -1,8 +1,11 @@
 import { PEOPLE, titleOf } from "../../shared/data.js";
-import { ART, DISH } from "../../shared/assets.js";
+import { ART } from "../../shared/assets.js";
+import { foodCounts } from "../../shared/food.js";
+import { bookTile } from "../menu-book/menu-book.js";
 
-const MY_BOOK = ["pancakes", "pasta", "salad", "tacos", "dumplings"];
-const MY_BOOK_2 = ["ramen", "burger", "shortcake", "pancakes", "salad"];
+const BOOK_TILES = 10, BOOK_FOODS = 3;
+
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 
 export default {
   methods: {
@@ -19,14 +22,13 @@ export default {
   vals({ s, self, t, V, play, visible, decorate, headOf, lvlFor, LEVELS }) {
     const restWho = t.s === "rest" ? t.who : "me", RP = PEOPLE[restWho], me = restWho === "me";
     const restPosts = visible.filter((p) => p.who === restWho && p.days === 0).map(decorate);
-    const pastPosts = visible.filter((p) => p.who === restWho && p.days > 0).sort((a, b) => a.mins - b.mins).map(decorate);
+    const all = visible.filter((p) => p.who === restWho).sort((a, b) => a.mins - b.mins), past = all.filter((p) => p.days > 0);
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
     const k = s.streaks[restWho];
     const slots = [];
     for (let i = restPosts.length; i < 3; i++) slots.push({ k: i, label: me ? "+ Snap" : "Empty", snap: () => me && self.openCam() });
     const fresh = me && s.newHere;
-    const book = fresh ? [] : me ? MY_BOOK : RP.book, book2 = fresh ? [] : me ? MY_BOOK_2 : RP.book.slice().reverse();
 
     return {
       restMe: me, restBottom: me ? 84 : 0, restOther: !me, restName: RP.rest, restUser: me ? "kori" : RP.name, restHandle: RP.handle + " · " + RP.kit,
@@ -36,15 +38,17 @@ export default {
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
       restPosts, slots, todayCount: restPosts.length + " of 3",
-      bookOn: !fresh, bookNew: fresh, statStreak: fresh ? 0 : 21,
+      bookOn: all.length > 0, bookNew: all.length === 0, bookCount: plural(all.length, "dish", "dishes"),
+      bookPrompt: me ? "How did I make that?" : "What does " + RP.name + " make?", openBook: () => self.openBook(restWho),
+      bookFoods: foodCounts(all).filter(([, n]) => n > 1).slice(0, BOOK_FOODS).map(([food, n]) => ({ label: food + " × " + n, pick: () => self.openBook(restWho, food) })),
+      bookTiles: (past.length ? past : all).slice(0, BOOK_TILES).map((p) => bookTile(self, p)),
+      statStreak: fresh ? 0 : 21,
       streakShow: !me && restWho !== "founders",
       streakTitle: !k || k.st === "none" ? "Start a review streak" : k.days + "-day review streak",
       streakLeft: k && k.st !== "none" ? k.left + "h left" : "", freezeLine: s.freezes + " streak freeze ready · saves you once if time runs out",
       streakSub: !k ? "" : k.st === "yours" ? RP.name + " reviewed you · your turn, no rush" : k.st === "theirs" ? "you reviewed · waiting on " + RP.name : k.st === "both" ? "you both reviewed · kept ✓" : "review each other within 48 hours to start one",
-      pastPosts, book: book.slice(0, 5 - Math.min(5, pastPosts.length)).map((b) => ({ img: DISH[b] })),
-      book2: book2.map((b) => ({ img: DISH[b] })),
-      statDishes: (fresh ? 0 : 41) + mineAll.length,
-      statReviews: (fresh ? 0 : 118) + mineAll.reduce((a, p) => a + p.reviews.length, 0),
+      statDishes: mineAll.length,
+      statReviews: mineAll.reduce((a, p) => a + p.reviews.length, 0),
       restMore: () => self.setState({ sheet: "more", sheetPost: null, sheetWho: restWho })
     };
   }

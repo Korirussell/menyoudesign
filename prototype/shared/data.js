@@ -1,15 +1,16 @@
 import { faceImg, imageOf } from "./assets.js";
+import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, welcome, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
-  ["people", "levels", "posts", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
+const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
+  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
   people.people.map((p) => [p.id, {
     id: p.id, name: p.name, handle: p.handle, rest: p.restaurant, aw: p.awning, kit: p.kitchen,
     c: faceImg(p.face, false), o: faceImg(p.face, true),
-    lvl: p.level, hat: p.hat, inVideos: p.inVideos, voice: { pitch: p.voice.pitch, speed: p.voice.speed }, book: p.menuBook
+    lvl: p.level, hat: p.hat, inVideos: p.inVideos, voice: { pitch: p.voice.pitch, speed: p.voice.speed }
   }])
 );
 export const FRIENDS = people.friends;
@@ -35,17 +36,18 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, thanks: lines.myThanks };
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, thanks: lines.myThanks, recipe: lines.myVoiceRecipe, guess: lines.photoGuess };
 export const STICKER_PACKS = stickers;
+export const SOURCES = sources;
 
 const toPost = (p) => ({
-    id: p.id, who: p.author, dish: p.dish, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
+    id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
     photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
-    view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: p.daysAgo, bites: p.bites,
+    view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: daysAgo(p.minutesAgo), bites: p.bites,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
     reviews: p.reviews.map((r) => ({ who: r.author, kind: r.kind, text: r.transcript, dur: r.duration || "", reply: r.reply ? { reaction: r.reply.reaction, thanks: r.reply.thanks && { text: r.reply.thanks.transcript, dur: r.reply.thanks.duration } } : null }))
 });
-export const startPosts = () => posts.map(toPost);
+export const startPosts = () => [...posts, ...menuBook].map(toPost);
 export const welcomePost = () => ({ ...toPost(welcome), demo: true });
 
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };

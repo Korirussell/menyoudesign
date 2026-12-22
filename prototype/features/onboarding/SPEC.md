@@ -14,7 +14,7 @@ From first open to your own head talking in **under 60 seconds**. Three steps: r
 
 ## Welcome
 
-- MenYou in handwriting, friends' heads popping out of a plate, "Post what you cook. Friends pop out of the plate."
+- MenYou in handwriting, friends' heads popping out of a plate, "Post what you eat. Friends pop out of the plate."
 - **Continue with Apple** starts the clock. Apple gives us the first name, so nothing has to be typed.
 - "By continuing you agree to the community rules and privacy." Both open as toasts for now.
 

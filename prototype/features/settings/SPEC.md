@@ -15,7 +15,7 @@ Opened from the gear on your restaurant.
 
 ## Delete account
 
-Sheet: "Delete your account?", what gets deleted, "It can't be undone." **Delete everything** (red) → a full screen "see you ing / Your account is deleted" with **Start the demo over**. **Keep my account** closes.
+Sheet: "Delete your account?", what gets deleted, "It can't be undone." **Delete everything** (red) → a full screen "see you soon / Your account is deleted" with **Start the demo over**. **Keep my account** closes.
 
 ## Demo only
 

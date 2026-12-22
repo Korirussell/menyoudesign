@@ -8,7 +8,7 @@
       <rect x="64" y="122" width="150" height="104" rx="2"></rect><path d="M64 174 H214 M139 122 V226" stroke-width="1"></path>
       <rect x="250" y="118" width="74" height="118" fill="#FFF"></rect><circle cx="313" cy="182" r="2.6" fill="#1A1A1A"></circle><path d="M0 236 H390" stroke-width="1.2"></path></svg>
     <span style="position:absolute;left:96px;top:142px;transform:scale({{ greetScale }});transform-origin:50% 90%;transition:transform .3s cubic-bezier(.3,1.6,.5,1)"><chef-head of="{{ restHead }}" size="74" badge></chef-head></span>
-    <sc-if value="{{ greeting }}"><span class="bub" style="position:absolute;left:150px;top:118px">{{ greetText }}</span></sc-if>
+    <sc-if value="{{ greeting }}"><span class="bub" style="position:absolute;left:170px;right:14px;top:104px;white-space:normal">{{ greetText }}</span></sc-if>
     <span class="hand" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:32px;line-height:1">{{ restName }}</span>
     <sc-if value="{{ restOther }}"><button onClick="{{ back }}" class="iconbtn" aria-label="Back" style="position:absolute;left:4px;top:2px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button>
       <button onClick="{{ restMore }}" class="iconbtn" aria-label="More" style="position:absolute;right:4px;top:2px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9A9A9A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></sc-if>
@@ -29,16 +29,16 @@
         <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500">{{ streakTitle }}</span><span style="font-size:12px;color:#8A8A8A">{{ streakSub }}</span></span><span style="font-size:12px;font-weight:500">{{ streakLeft }}</span></div>
       <div style="font-size:11px;color:#9A9A9A;padding:7px 2px 0">{{ freezeLine }}</div>
     </sc-if>
-    <div class="sec">Today's menu <span>{{ todayCount }}</span></div>
+    <div class="sec">Today's menu <span>{{ todayCount }} · resets at 4 am</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
       <sc-for list="{{ restPosts }}" as="p"><button onClick="{{ p.open }}" class="tile" style="{{ p.table }}"><img src="{{ p.img }}" alt="" style="width:{{ p.tileW }}px;transform:rotate({{ p.rot }}deg)"><span class="cnt">{{ p.revLabel }}</span></button></sc-for>
       <sc-for list="{{ slots }}" as="sl"><button onClick="{{ sl.snap }}" class="tile empty">{{ sl.label }}</button></sc-for>
     </div>
     <sc-if value="{{ bookOn }}">
-    <div class="sec">Menu book <span>This week</span></div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ pastPosts }}" as="p"><button onClick="{{ p.open }}" class="mini" style="{{ p.table }}" aria-label="{{ p.dish }}"><img src="{{ p.img }}" alt="" style="width:56px"></button></sc-for><sc-for list="{{ book }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
-    <div class="sec" style="margin-top:12px">Last week</div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ book2 }}" as="b"><span class="mini"><img src="{{ b.img }}" alt="" style="width:56px"></span></sc-for></div>
+    <div class="sec">Menu book <button onClick="{{ openBook }}" style="font-size:11.5px;color:#8A8A8A">{{ bookCount }} ›</button></div>
+    <button onClick="{{ openBook }}" class="booksearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>{{ bookPrompt }}</button>
+    <div style="display:flex;gap:6px;margin:10px 0"><sc-for list="{{ bookFoods }}" as="bf"><button onClick="{{ bf.pick }}" class="chip">{{ bf.label }}</button></sc-for></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><sc-for list="{{ bookTiles }}" as="b"><button onClick="{{ b.open }}" class="mini" style="{{ b.table }}" aria-label="{{ b.dish }}"><img src="{{ b.img }}" alt="" style="width:{{ b.miniW }}px"></button></sc-for></div>
     </sc-if>
     <sc-if value="{{ bookNew }}"><div class="sec">Menu book</div><div class="obox">Every dish you post is kept here</div></sc-if>
   </div>

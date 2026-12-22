@@ -7,10 +7,10 @@
 Levels, XP and unlocks are held until after launch. This screen opens from **Closet** on your restaurant and shows only:
 
 - Your chef head in what it's wearing.
-- **Hats:** 6 free hats (Classic, Tomato, Matcha, Midnight, Pizza, Blueberry), marked `free` in `data/levels.json`.
+- **Hats:** 6 hats (Classic, Tomato, Matcha, Midnight, Pizza, Blueberry), marked `free` in `data/levels.json`.
 - **Tables:** all 8. The one you pick is your default background.
 
-No level badges, titles, XP or locks show anywhere in the app. Every sticker is free too.
+No level badges, titles, XP or locks show anywhere in the app. Every sticker is open too. Nothing in the app says "free".
 
 ## Held for later
 

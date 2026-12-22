@@ -4,9 +4,12 @@ import { crowdView } from "./crowd.js";
 import { chompView } from "./chomp-view.js";
 import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
+import { sourceView, cardName } from "./food.js";
 
-const clip = (text, max) => (text.length > max ? text.slice(0, max - 2).trim() + "…" : text);
 const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+
+const BUBBLE_LINE = 42, LINES_OVER_HEAD = 3, HEAD_TOP = 112;
+const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length / BUBBLE_LINE) - LINES_OVER_HEAD);
 
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
@@ -32,7 +35,7 @@ export function context(self) {
     const capPlaying = playing && !!play.cap, talker = playing ? play.who : null, said = playing ? play.text : "";
     const view = dishView({ ...p, bites });
     return {
-      id: p.id, name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,
+      id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id), name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,
       tileW: p.photo ? 78 : 92, imgW: p.photo ? 196 : 236, imgL: p.photo ? 81 : 61, rot: p.photo ? (p.rot ?? -6) : 0, ...view,
       ...crowdView(reviews.map((r) => r.who), talker, playing, view.view, (who) => headOf(who)),
       ...chompView(s.chomp && s.chomp.post === p.id ? s.chomp : null, view.biteAt, (who, open) => ({ ...headOf(who), open, face: open ? PEOPLE[who].o : PEOPLE[who].c, loud: open ? 1 : 0 })),
@@ -44,7 +47,7 @@ export function context(self) {
       stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
       labels: (p.labels || []).map(labelView),
       streak: !mine && !!k && k.st === "yours", streakN: k ? k.days : 0, streakLine: k ? P.name + " reviewed you · " + k.left + " hours to review back" : "",
-      playing, popHead: talker ? headOf(talker, true) : null, popText: clip(said, 32), popLeft: said.length > 27 ? 62 : 96,
+      playing, popHead: talker ? headOf(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
       waiting: mine && reviews.length === 0 && bites.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for the first bite" : "On your menu · invite friends so they can take a bite",

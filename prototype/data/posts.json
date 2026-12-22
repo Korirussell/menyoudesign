@@ -3,6 +3,8 @@
     "id": "p1",
     "author": "adil",
     "dish": "Caramel Banana Croffle",
+    "food": "croffles",
+    "source": "cooked",
     "caption": {
       "kind": "voice",
       "text": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
@@ -81,7 +83,6 @@
         "kind": "voice"
       }
     ],
-    "daysAgo": 0,
     "bites": [
       "mahdy"
     ]
@@ -90,6 +91,8 @@
     "id": "p2",
     "author": "jennah",
     "dish": "Strawberry Shortcake",
+    "food": "cake",
+    "source": "cooked",
     "caption": {
       "kind": "typed",
       "text": "Sponge from scratch, way too much cream, zero regrets."
@@ -143,9 +146,55 @@
         }
       }
     ],
-    "daysAgo": 0,
     "bites": [
       "adil",
+      "mahdy"
+    ]
+  },
+  {
+    "id": "p8",
+    "author": "jennah",
+    "dish": "Microwave Mug Pasta",
+    "food": "pasta",
+    "source": "dorm",
+    "caption": {
+      "kind": "voice",
+      "text": "Pasta, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
+      "duration": "0:08"
+    },
+    "image": "dish:pasta",
+    "isPhoto": false,
+    "blob": "peach",
+    "view": "plate",
+    "table": "butcher",
+    "stickers": [],
+    "ago": "2 hr",
+    "minutesAgo": 120,
+    "labels": [
+      {
+        "text": "Cheese",
+        "sub": "goes last",
+        "slot": 0,
+        "pointX": 210,
+        "pointY": 110
+      },
+      {
+        "text": "Penne",
+        "sub": "one handful",
+        "slot": 2,
+        "pointX": 128,
+        "pointY": 140
+      }
+    ],
+    "reviews": [
+      {
+        "author": "mahdy",
+        "transcript": "the mug?? you are unwell and I respect it",
+        "kind": "voice",
+        "duration": "0:04"
+      }
+    ],
+    "bites": [
       "mahdy"
     ]
   },
@@ -153,6 +202,8 @@
     "id": "p3",
     "author": "mahdy",
     "dish": "Spicy Garlic Ramen",
+    "food": "ramen",
+    "source": "cooked",
     "caption": {
       "kind": "typed",
       "text": "Chili oil I made last week finally earned its place."
@@ -196,13 +247,14 @@
       }
     ],
     "reviews": [],
-    "daysAgo": 0,
     "bites": []
   },
   {
     "id": "p4",
     "author": "adil",
     "dish": "Midnight Smash Burger",
+    "food": "burgers",
+    "source": "cooked",
     "caption": {
       "kind": "typed",
       "text": "Double smash, crispy edges."
@@ -251,7 +303,6 @@
         "kind": "typed"
       }
     ],
-    "daysAgo": 0,
     "bites": [
       "jennah"
     ]
@@ -260,6 +311,8 @@
     "id": "p5",
     "author": "me",
     "dish": "Hot Honey Pancakes",
+    "food": "pancakes",
+    "source": "cooked",
     "caption": {
       "kind": "typed",
       "text": "they said it couldn't be brunch at 9pm..."
@@ -305,9 +358,54 @@
         "kind": "typed"
       }
     ],
-    "daysAgo": 1,
     "bites": [
       "mahdy",
+      "jennah"
+    ]
+  },
+  {
+    "id": "p9",
+    "author": "mahdy",
+    "dish": "Taco Truck Al Pastor",
+    "food": "tacos",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": "Three for nine bucks from the truck by the library. Get the green sauce."
+    },
+    "image": "dish:tacos",
+    "isPhoto": false,
+    "blob": "mango",
+    "view": "plate",
+    "table": "check",
+    "stickers": [],
+    "ago": "yesterday",
+    "minutesAgo": 1380,
+    "labels": [
+      {
+        "text": "Pineapple",
+        "sub": "grilled",
+        "slot": 0,
+        "pointX": 222,
+        "pointY": 130
+      },
+      {
+        "text": "Green sauce",
+        "sub": "get extra",
+        "slot": 2,
+        "pointX": 122,
+        "pointY": 140
+      }
+    ],
+    "reviews": [
+      {
+        "author": "adil",
+        "transcript": "you went without me??",
+        "kind": "typed"
+      }
+    ],
+    "bites": [
+      "adil",
       "jennah"
     ]
   },
@@ -315,6 +413,8 @@
     "id": "p6",
     "author": "mahdy",
     "dish": "Midnight Dumplings",
+    "food": "dumplings",
+    "source": "cooked",
     "caption": {
       "kind": "typed",
       "text": "folded every single one myself. never again."
@@ -336,7 +436,6 @@
         "kind": "voice"
       }
     ],
-    "daysAgo": 2,
     "bites": [
       "adil"
     ]
@@ -344,7 +443,9 @@
   {
     "id": "p7",
     "author": "jennah",
-    "dish": "Big Green Salad",
+    "dish": "Dining Hall Salad Bar",
+    "food": "salad",
+    "source": "takeout",
     "caption": {
       "kind": "typed",
       "text": "I am a rabbit now"
@@ -365,7 +466,6 @@
         "kind": "typed"
       }
     ],
-    "daysAgo": 5,
     "bites": []
   }
 ]

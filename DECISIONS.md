@@ -4,6 +4,13 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | All food counts: home cooking, takeout, snacks and dining hall. Every dish carries a tag, Cooked, Takeout or Dorm hack, and Cooked gets the chef's hat badge. This reverses the same day's takeout skip. |
+| 2026-12-22 | Posting is snap, see it plated, post. The name is guessed from the photo and the tag starts on whatever you posted last. Views, backgrounds, stickers and labels sit behind a Style button. This replaces the 4 numbered steps. |
+| 2026-12-22 | The menu book is a searchable set of recipe cards. A dish's caption is its recipe, ingredients come from its labels, and each card counts how often you've made that food ("12th time making pasta"). You can say the recipe later. Friends can open and search each other's book. |
+| 2026-12-22 | Reviews and captions show whole in speech bubbles, never cut off. |
+| 2026-12-22 | The day ends at 4 am local time, for today's feed, today's menu and the 3-a-day limit. |
+| 2026-12-22 | Hats, tables and stickers still cost nothing, but the app never says "free". |
+| 2026-12-22 | On your own dish the bottom bar is Recipe card and Play all reviews. "See your restaurant" is gone because the You tab already does that. |
 | 2026-12-22 | Chomp: one tap and your head bites the dish, and the bite mark stays. One bite each. It never counts as a review, earns XP, keeps a streak or sends a notification. |
 | 2026-12-22 | Talking heads react: gibberish follows CAPS, ?, ... and !; "spicy", "10/10", "burnt" and "chef's kiss" set off a reaction; louder means a wider mouth and more tilt; tapping a head pokes it. Names and rows open things, heads don't. |
 | 2026-12-22 | With 3 or more reviews, the reviewers' heads crowd around the plate. |

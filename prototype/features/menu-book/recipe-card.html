@@ -1,0 +1,18 @@
+<sc-if value="{{ scrRecipe }}">
+<div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">{{ rcTitle }}</span></div>
+<div class="scroll" style="top:98px;bottom:0;padding:14px 18px 34px;box-sizing:border-box">
+  <div class="recipe">
+    <div style="position:relative;height:176px;display:flex;align-items:center;justify-content:center;{{ rcTable }}"><img src="{{ rc.img }}" alt="" style="height:150px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.12))"><span style="position:absolute;right:12px;top:12px"><source-tag of="{{ rc.source }}"></source-tag></span></div>
+    <section><div style="font-size:19px;font-weight:500">{{ rc.dish }}</div><div style="font-size:12px;color:#8A8A8A;margin-top:3px">{{ rcBy }}</div><div class="hand" style="font-size:27px;line-height:1;margin-top:10px">{{ rcTimes }}</div></section>
+    <section><h3>{{ rcHow }}</h3>
+      <sc-if value="{{ rc.hasCap }}"><div style="display:flex;gap:14px;align-items:flex-start"><span style="padding-top:10px"><chef-head of="{{ rcHead }}" size="44"></chef-head></span><span style="flex:1"><span style="display:block;font-size:15px;line-height:1.5">{{ rc.cap }}</span><button onClick="{{ rc.playCap }}" class="dur" style="margin-top:9px">{{ rcPlayLabel }}</button></span></div></sc-if>
+      <sc-if value="{{ rcAsk }}"><div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin-bottom:10px">Say it once and you can search for it later.</div><sc-if value="{{ rcHold }}"><button onPointerDown="{{ rcTell }}" class="btn ghost holdbtn">{{ rcTellLabel }}</button></sc-if><sc-if value="{{ rcRecording }}"><button class="btn holdbtn">Recording {{ capRecSec }} · release to keep</button></sc-if></sc-if>
+      <sc-if value="{{ rcQuiet }}"><div style="font-size:13px;color:#8A8A8A">No voice caption on this one.</div></sc-if>
+    </section>
+    <sc-if value="{{ rcHasParts }}"><section><h3>What's in it</h3><sc-for list="{{ rcParts }}" as="part"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0"><span>{{ part.t }}</span><span style="color:#8A8A8A">{{ part.sub }}</span></div></sc-for></section></sc-if>
+  </div>
+  <button onClick="{{ rcSeeDish }}" class="btn ghost" style="width:100%;margin-top:14px">{{ rcSeeLabel }}</button>
+  <sc-if value="{{ rcHasOthers }}"><div class="sec">{{ rcOthersLabel }}</div><div class="others"><sc-for list="{{ rcOthers }}" as="b"><button onClick="{{ b.open }}" class="mini" style="{{ b.table }}" aria-label="{{ b.dish }}"><img src="{{ b.img }}" alt="" style="width:{{ b.miniW }}px"></button></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>

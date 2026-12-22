@@ -23,7 +23,7 @@ Saved for updates after launch. Not in v1. ⭐ marks the ones to do first.
 
 ## Useful extras
 
-- **Voice recipe:** the owner records how they made it, and it unlocks after you review.
+- **Locked voice recipes:** the voice caption already is the recipe card (see `features/menu-book/SPEC.md`). Later, a cook could keep one locked until you review.
 - **Close-friends-only dishes.**
 
 ## Shelved

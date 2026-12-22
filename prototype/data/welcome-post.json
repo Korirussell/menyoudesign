@@ -2,6 +2,8 @@
   "id": "welcome",
   "author": "founders",
   "dish": "Welcome Pancakes",
+  "food": "pancakes",
+  "source": "cooked",
   "caption": {
     "kind": "typed",
     "text": "We made you breakfast. Tell us how it is."
@@ -45,7 +47,6 @@
       "kind": "voice"
     }
   ],
-  "daysAgo": 0,
   "bites": [
     "adil"
   ]

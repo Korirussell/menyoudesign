@@ -6,22 +6,26 @@ Opened from the middle tab button, an empty "+ Snap" slot on your restaurant, or
 
 ## Steps
 
-1. **Snap your dish** (1 of 4): the camera view with corner guides, "Center the dish · we cut it out for you", the shutter.
-2. **Cutting it out:** a scan line runs over the photo, the background fades, ~1.7 seconds, then moves on by itself.
-3. **Plate it** (2 of 4): style the post. The card on top is live. **Rotate** left/right in 15° steps. Three tabs underneath:
-   - **View:** Plate (the food on a round ink-line plate), Square (a square plate, tilted), Sticker (the cut-out with a white die-cut edge, today's look), Photo (the whole original photo, no cut-out). Default Plate.
-   - **Background:** all 8 tables, free.
-   - **Stickers:** every sticker in a 6-column grid. All 12 are free. Tap to add (max 5, toast "Up to 5 stickers"), drag to move, tap one on the dish to remove. "N of 5".
-   - Footnote: "Every view, background and sticker is free."
-4. **Label what's in it** (3 of 4): suggestion chips. Tap to add a label (max 4, toast "Up to 4 labels"), tap again or tap the label on the dish to remove. "N of 4". **Next** or **Skip labels**.
-5. **Name it** (4 of 4): a smaller copy of the styled card, dish name (prefilled) and an optional caption with a **Type · Voice** toggle. Type: a text field, "Friends hear it in your gibberish." Voice: **Hold to record a caption · up to 15 sec**; while holding, "Recording 0:03 · release to keep"; after, a "Voice caption" row with ▶ duration and ✕ to remove. Under 1 second: toast "Hold a little longer · at least 1 second". "Up to 3 dishes a day. It leads the feed today, then stays 3 days as leftovers." **Put it on the menu**.
-6. **Done:** "on the menu" in handwriting, your chef cheering with the plate, "Now on N home screens", friends' heads, **Back to feed**. With no friends yet: "Your first dish is up", "Invite a friend and it lands on their home screen."
+Snap, see it plated, post: two taps once the camera is open.
 
-Back on each step goes to the previous step (from Plate it, back to Snap).
+1. **Snap your dish:** the camera view with corner guides, "Center the dish · we cut it out for you", the shutter.
+2. **Cutting it out:** a scan line runs over the photo, the background fades, ~1.7 seconds, then moves on by itself.
+3. **Looks good?** The dish plated on your default table, with **Style** and **Post it** at the bottom. Everything on it is already filled in or optional:
+   - **Dish name**, guessed from the photo. Under it, "3rd time making croffles", which follows the name as you type.
+   - **Cooked · Takeout · Dorm hack.** Starts on the tag of your last dish. Hints: "You made it · gets the chef's hat badge", "Ordered, a snack or the dining hall", "Microwave, kettle or mini fridge".
+   - **Caption** with a **Type · Voice** toggle, on Voice. It asks "How did you make it?", "Where's it from?" or "What's the hack?" to match the tag, and becomes the recipe card (see `menu-book/SPEC.md`). Voice: **Hold to say it · up to 15 sec**; while holding, "Recording 0:03 · release to keep"; after, a "Voice caption" row with ▶ duration and ✕ to remove. Under 1 second: toast "Hold a little longer · at least 1 second". Typed captions play in your gibberish.
+4. **Style it** (only from the Style button): the live card, **Rotate** in 15° steps, and four tabs. **Done** goes back to "Looks good?".
+   - **View:** Plate (round ink-line plate, the default), Square (a square plate, tilted), Sticker (the cut-out with a white die-cut edge), Photo (the whole original photo).
+   - **Background:** all 8 tables.
+   - **Stickers:** all 12 in a 6-column grid. Tap to add (max 5, toast "Up to 5 stickers"), drag to move, tap one on the dish to remove. "N of 5".
+   - **Labels:** suggestion chips. Tap to add (max 4, toast "Up to 4 labels"), tap again or tap the label on the dish to remove. "N of 4".
+5. **Done:** "on the menu!" in handwriting, your chef cheering with the plate, "Now on N home screens", the count line, friends' heads, **Back to feed**. With no friends yet: "Your first dish is up", "Invite a friend and it lands on their home screen."
+
+Back on each step goes to the previous step (from "Looks good?", back to Snap).
 
 ## Rules
 
-- 3 dishes a day. A fourth shows "3 dishes a day max · come back tomorrow".
+- 3 dishes a day, and the day ends at 4 am. With 3 posted, the camera button shows "3 dishes a day max · the day ends at 4 am" instead of opening.
 - The new dish goes to the top of the feed and your Today's menu.
 
 ## Demo only
@@ -30,7 +34,7 @@ Back on each step goes to the previous step (from Plate it, back to Snap).
 
 ## Data
 
-Photo, cut-out, view (`plate`, `square`, `sticker`, `photo`), table, rotation, stickers (id, x, y, rotation), labels (slot + point), name, caption (kind `typed` or `voice`, text or transcript, duration).
+Source tag, food word, cut-out, view (`plate`, `square`, `sticker`, `photo`), table, rotation, stickers (id, x, y, rotation), labels (slot + point), name, caption (kind `typed` or `voice`, text or transcript, duration).
 
 ## Decide on device
 

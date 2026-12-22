@@ -1,0 +1,17 @@
+[
+  {
+    "id": "cooked",
+    "name": "Cooked",
+    "hint": "You made it"
+  },
+  {
+    "id": "takeout",
+    "name": "Takeout",
+    "hint": "Ordered, a snack or the dining hall"
+  },
+  {
+    "id": "dorm",
+    "name": "Dorm hack",
+    "hint": "Microwave, kettle or mini fridge"
+  }
+]

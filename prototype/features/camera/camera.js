@@ -1,23 +1,30 @@
-import { ITEMS, SUGGEST, SAY, STREAK, XP, STICKER_PACKS, lab } from "../../shared/data.js";
+import { ITEMS, SOURCES, SUGGEST, SAY, STREAK, XP, STICKER_PACKS, lab } from "../../shared/data.js";
 import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { labelView } from "../../shared/context.js";
+import { DAY_ENDS_AT } from "../../shared/cook-day.js";
+import { foodNamed, timesMade, timesLine } from "../../shared/food.js";
 import { dishView, VIEWS, MAX_STICKERS, STICKER_SIZE } from "../../shared/dish-view.js";
 
-const STEPS = ["snap", "cut", "dress", "label", "name"];
+const STEPS = ["snap", "cut", "ready", "style"];
 const MAX_LABELS = 4, CAP_MIN_MS = 1000, CAP_MAX_MS = 15000, CARD_W = 358, CARD_H = 292;
-const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"]];
+const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ["labels", "Labels"]];
 const camPost = (c) => ({ photo: true, img: CROFFLE, full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
 const camCaption = (c) => (c.capKind === "voice" && c.capVoice
   ? { cap: SAY.caption, capKind: "voice", capDur: "0:" + ("0" + Math.round(c.capVoice.ms / 1000)).slice(-2) }
   : { cap: (c.cap || "").trim(), capKind: "typed", capDur: "" });
+const CAP_ASK = { cooked: "How did you make it?", dorm: "What's the hack?", takeout: "Where's it from?" };
+const FULL = "3 dishes a day max · the day ends at " + DAY_ENDS_AT + " am";
 const relabel = (labels) => labels.map((x, j) => lab(j, x.t, x.sub, x.px, x.py));
 
 export default {
   methods: {
+    fullToday() { return this.state.posts.filter((p) => p.who === "me" && p.days === 0).length >= XP.dailyPostLimit; },
     openCam() {
+      if (this.fullToday()) return this.toast(FULL);
+      const last = this.state.posts.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins)[0];
       this.go({ s: "cam" });
-      this.setState({ cam: { step: "snap", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: "Banana Croffle", cap: "", capKind: "typed", capVoice: null, capRec: null } });
+      this.setState({ capRec: null, cam: { step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
     },
     setCam(patch) { this.setState({ cam: { ...this.state.cam, ...patch } }); },
     addSticker(id) {
@@ -42,35 +49,35 @@ export default {
       addEventListener("pointermove", move);
       addEventListener("pointerup", up, { once: true });
     },
-    startCapRec() {
-      if (this.state.cam.capRec) return;
+    startCapRec(keep) {
+      if (this.state.capRec) return;
       this.stopPlay();
-      this.setCam({ capRec: { ms: 0 } });
+      this.setState({ capRec: { ms: 0 } });
+      this._keepCap = keep;
       clearInterval(this._capT);
       this._capT = setInterval(() => {
-        const r = this.state.cam && this.state.cam.capRec;
+        const r = this.state.capRec;
         if (!r) return clearInterval(this._capT);
         if (r.ms + 100 >= CAP_MAX_MS) return this.endCapRec();
-        this.setCam({ capRec: { ms: r.ms + 100 } });
+        this.setState({ capRec: { ms: r.ms + 100 } });
       }, 100);
       addEventListener("pointerup", () => this.endCapRec(), { once: true });
     },
     endCapRec() {
-      const r = this.state.cam && this.state.cam.capRec;
+      const r = this.state.capRec;
       clearInterval(this._capT);
       if (!r) return;
-      if (r.ms < CAP_MIN_MS) { this.setCam({ capRec: null }); return this.toast("Hold a little longer · at least 1 second"); }
-      this.setCam({ capRec: null, capVoice: { ms: r.ms + 100 } });
+      this.setState({ capRec: null });
+      if (r.ms < CAP_MIN_MS) return this.toast("Hold a little longer · at least 1 second");
+      this._keepCap(r.ms + 100);
     },
     postDish() {
       const c = this.state.cam;
-      if (this.state.posts.filter((p) => p.who === "me" && p.days === 0).length >= XP.dailyPostLimit) {
-        this.toast("3 dishes a day max · come back tomorrow");
-        return;
-      }
+      if (this.fullToday()) return this.toast(FULL);
+      const dish = (c.name || "").trim() || SAY.guess.dish;
       const id = "m" + Date.now();
       const post = {
-        id, who: "me", dish: (c.name || "").trim() || "My Croffle", ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
@@ -90,20 +97,24 @@ export default {
   },
 
   vals({ s, self, lvl, friendsShown, headOf, LEVELS }) {
-    const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], capKind: "typed" };
-    const dressing = cam.step === "dress", look = dishView(camPost(cam));
+    const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], capKind: "voice", source: "cooked" };
+    const food = foodNamed(cam.name || "", s.posts, SAY.guess.food), posted = s.posts.find((p) => p.id === cam.id), draft = { who: "me", mins: 0, food, source: cam.source };
+    const dressing = cam.step === "style", look = dishView(camPost(cam));
     const cc = {
       ...look, img: CROFFLE,
       stickers: look.stickers.map((k, i) => (dressing ? { ...k, cls: "stk", grab: (e) => self.grabSticker(i, e) } : { ...k, css: k.css + ";pointer-events:none" })),
-      labels: cam.step === "label" ? cam.labels.map((l, i) => ({ ...labelView(l), remove: () => self.setCam({ labels: relabel(cam.labels.filter((_, j) => j !== i)) }) })) : []
+      labels: cam.labels.map((l, i) => ({ ...labelView(l), remove: () => dressing && self.setCam({ labels: relabel(cam.labels.filter((_, j) => j !== i)) }) }))
     };
     return {
       cc, openCam: () => self.openCam(),
-      camSnap: cam.step === "snap", camCut: cam.step === "cut", camDress: cam.step === "dress",
-      camLabel: cam.step === "label", camName: cam.step === "name", camDone: cam.step === "done",
-      photo: PHOTO, croffle: CROFFLE, 
+      camSnap: cam.step === "snap", camCut: cam.step === "cut", camReady: cam.step === "ready", camStyle: cam.step === "style", camDone: cam.step === "done",
+      photo: PHOTO, croffle: CROFFLE,
+      camSources: SOURCES.map((x) => ({ name: x.name, bg: cam.source === x.id ? "#1A1A1A" : "#FFF", fg: cam.source === x.id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ source: x.id }) })),
+      camSourceHint: SOURCES.find((x) => x.id === cam.source).hint + (cam.source === "cooked" ? " · gets the chef's hat badge" : ""),
+      camTimes: timesLine(posted ? timesMade(s.posts, posted) : timesMade([draft, ...s.posts], draft), draft),
+      capAsk: CAP_ASK[cam.source],
       camPanels: PANELS.map(([id, label]) => ({ label, bg: cam.panel === id ? "#1A1A1A" : "#FFF", fg: cam.panel === id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ panel: id }) })),
-      panelView: cam.panel === "view", panelTable: cam.panel === "table", panelStickers: cam.panel === "stickers",
+      panelView: cam.panel === "view", panelTable: cam.panel === "table", panelStickers: cam.panel === "stickers", panelLabels: cam.panel === "labels",
       camViews: VIEWS.map(([id, label]) => ({
         label, bd: cam.view === id ? "#1A1A1A" : "#E4E4E4", pick: () => self.setCam({ view: id }),
         src: id === "photo" ? PHOTO : CROFFLE,
@@ -118,7 +129,7 @@ export default {
       shutter: () => {
         self.setCam({ step: "cut" });
         clearTimeout(self._camT);
-        self._camT = setTimeout(() => self.setCam({ step: "dress" }), 1700);
+        self._camT = setTimeout(() => self.setCam({ step: "ready" }), 1700);
       },
       camTables: ITEMS.tables.slice(0, LEVELS ? 6 : 8).map((it) => {
         const own = !LEVELS || lvl >= it[2], on = cam.table === it[0];
@@ -129,7 +140,7 @@ export default {
       }),
       rotL: () => self.setCam({ rot: cam.rot - 15 }),
       rotR: () => self.setCam({ rot: cam.rot + 15 }),
-      toLabel: () => self.setCam({ step: "label" }),
+      toStyle: () => self.setCam({ step: "style" }), toReady: () => self.setCam({ step: "ready" }),
       suggest: SUGGEST.map((g) => {
         const used = cam.labels.some((l) => l.t === g[0]);
         return {
@@ -142,7 +153,6 @@ export default {
         };
       }),
       labelCount: cam.labels.length + " of 4",
-      toName: () => self.setCam({ step: "name" }),
       camNameVal: cam.name || "", camCapVal: cam.cap || "",
       onName: (e) => self.setCam({ name: e.target.value }),
       onCap: (e) => self.setCam({ cap: e.target.value }),
@@ -150,10 +160,10 @@ export default {
       capTypedBg: cam.capKind !== "voice" ? "#1A1A1A" : "#FFF", capTypedFg: cam.capKind !== "voice" ? "#FFF" : "#1A1A1A",
       capVoiceBg: cam.capKind === "voice" ? "#1A1A1A" : "#FFF", capVoiceFg: cam.capKind === "voice" ? "#FFF" : "#1A1A1A",
       pickCapTyped: () => self.setCam({ capKind: "typed" }), pickCapVoice: () => self.setCam({ capKind: "voice" }),
-      capRecording: !!cam.capRec, capHas: !cam.capRec && !!cam.capVoice, capEmpty: !cam.capRec && !cam.capVoice,
-      capRecSec: cam.capRec ? "0:" + ("0" + Math.floor(cam.capRec.ms / 1000)).slice(-2) : "",
+      capRecording: !!s.capRec, capHas: !s.capRec && !!cam.capVoice, capEmpty: !s.capRec && !cam.capVoice,
+      capRecSec: s.capRec ? "0:" + ("0" + Math.floor(s.capRec.ms / 1000)).slice(-2) : "",
       capVoiceSec: cam.capVoice ? "0:" + ("0" + Math.round(cam.capVoice.ms / 1000)).slice(-2) : "",
-      capHold: () => self.startCapRec(),
+      capHold: () => self.startCapRec((ms) => self.setCam({ capVoice: { ms } })),
       capClear: () => self.setCam({ capVoice: null }),
       capHear: () => { const ms = self.say(SAY.caption, "me", "voice"); clearTimeout(self._next); self._next = setTimeout(() => self.stopPlay(), ms); },
       camBackStep: () => {

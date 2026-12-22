@@ -8,6 +8,8 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Review | How loud a real voice must be for the widest mouth and biggest tilt, in a quiet room and a noisy kitchen. |
 | Review | Playback volume and whether reviews auto-play when a widget is tapped. |
 | Camera | Cut-out quality on real food photos, and what happens when it fails. |
+| Camera | How good the dish name guess is, and what to show when it has no idea. |
+| Menu book | How well real voice captions transcribe in a noisy kitchen, since search depends on it. |
 | Camera | Shutter feel, flash, front/back camera. |
 | Voice | Whether 8 recorded sounds give enough variety, how much to speed them up, and how gibberish sounds through the phone speaker. |
 | Onboarding | Recording 8 sounds: mic permission timing, noisy kitchens, or record one sentence and slice it instead. |
