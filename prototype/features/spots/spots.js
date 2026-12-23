@@ -48,7 +48,7 @@ export default {
     },
     knownSpots(typed) {
       const places = new Map(this.groupsNow().flatMap((g) => this.spotsOf(g)).map((spot) => [spot.key, spot.place])), q = spotKey(typed);
-      return [...places].filter(([key]) => key !== q && key.includes(q)).slice(0, SUGGESTED).map(([, place]) => place);
+      return [...places].filter(([key, place]) => place !== typed.trim() && key.includes(q)).slice(0, SUGGESTED).map(([, place]) => place);
     }
   },
 
