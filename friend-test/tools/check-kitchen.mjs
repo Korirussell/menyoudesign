@@ -52,6 +52,7 @@ const checks = {
     query(`update dishes set created_at = now() - interval '20 days' where id = '${id}'`);
     assert.deepEqual((await ask("feed", { key: ivy })).dishes.map((d) => d.name), ["Not Hal's"]);
     const { dishes, links } = await ask("past", { key: hal });
+    for (const kind of ["looked_back", "searched", "invited"]) assert.ok((await ask("note", { key: hal, kind })).ok);
     assert.deepEqual(dishes.map((d) => [d.name, d.daysAgo]), [["Old stew", 20]]);
     assert.equal((await fetch(HOST + links[dishes[0].photo])).status, 200);
     await refused("unknown_chef", "past", { key: "NOPE" });

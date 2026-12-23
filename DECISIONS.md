@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Kori goes straight to a Swift app on TestFlight and shares it with friends there, not through the web link. Swift no longer waits for the friend test. This reverses "before any Swift" below. The test now runs on the Swift app and decides what comes next. |
+| 2026-12-22 | In the friend test, cooking groups stay home cooking only for all 4 weeks. Everyone gets a searchable list of their own past dishes, to see if anyone looks back. |
 | 2026-12-22 | The two face pictures take one press each, mouth closed and then open. Taking both from one press felt broken on a real iPhone. |
 | 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
 | 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |

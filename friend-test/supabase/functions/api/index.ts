@@ -7,7 +7,7 @@ const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mp4": "m4a", "audio/webm": "webm" };
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only"];
-const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched"];
+const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 
 class Refused extends Error {}
 

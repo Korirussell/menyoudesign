@@ -1,5 +1,5 @@
 alter table events drop constraint events_kind_check;
-alter table events add constraint events_kind_check check (kind in ('joined', 'opened', 'posted', 'bit', 'reviewed', 'played', 'told_post', 'told_review', 'tapped_push', 'push_on', 'push_off', 'reported', 'looked_back', 'searched'));
+alter table events add constraint events_kind_check check (kind in ('joined', 'opened', 'posted', 'bit', 'reviewed', 'played', 'told_post', 'told_review', 'tapped_push', 'push_on', 'push_off', 'reported', 'looked_back', 'searched', 'invited'));
 
 create function plate_of(d dishes, today date, zone text) returns jsonb
 language sql stable as $$
@@ -84,7 +84,8 @@ create view looked_back with (security_invoker = true) as
 
 create view brought_friends with (security_invoker = true) as
   select g.name as group_name, g.practice, min(m.agreed_at) as first_joined,
-    greatest(count(*) - 1, 0) as friends, count(*) filter (where m.agreed_at <= f.at + interval '3 days') - 1 as friends_within_3_days
+    greatest(count(*) - 1, 0) as friends, count(*) filter (where m.agreed_at <= f.at + interval '3 days') - 1 as friends_within_3_days,
+    exists (select from activity a where a.code = g.code and a.kind = 'invited') as sent_an_invite
   from groups g join members m on m.group_code = g.code cross join lateral (select min(x.agreed_at) as at from members x where x.group_code = g.code) f
   group by g.code;
 

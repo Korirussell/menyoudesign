@@ -1,6 +1,6 @@
 # Friend test
 
-A small shared web app for the 30-day friend-group test, before any Swift. Friends open it from an icon on their iPhone. It's temporary: the app and its backend are deleted after the test, so the real Supabase work still comes last.
+A small shared web app, built to try the core loop with friends before the Swift app was ready. Friends now get the Swift app through TestFlight, and its first build uses this backend. Keep every ask in `functions/api` working the way it does.
 
 It has sign-up with a live face, one-tap posting, today plus 3 days of leftovers, a searchable list of your own past dishes, chomp, voice and typed reviews with talking heads, and two notifications. It leaves out cut-outs, stickers, streaks, the menu book, restaurants, video sharing and the widget.
 
@@ -61,7 +61,7 @@ Someone lost the app: `select name, chef_key from members`. They enter the key u
 
 Someone wants out: they use Leave and delete everything in settings. It removes their photos and recordings too. Deleting the row in SQL leaves the files behind.
 
-By April 1, 2027, delete the whole Supabase project.
+The web app promises everyone that everything is deleted by April 1, 2027. If the Swift app keeps going after that, settle what happens to this data first.
 
 ## Run it on a computer
 
