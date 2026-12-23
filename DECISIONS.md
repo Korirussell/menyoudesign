@@ -4,6 +4,12 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Recipes are open to every friend, reviewed or not. This reverses the 2026-12-22 call to hear it after a review, and its locked cards and search. |
+| 2026-12-23 | A friend's dish with no recipe has "Ask how they made it". The cook sees it under their dish and it never buzzes. |
+| 2026-12-23 | AI writes a voice note up as ingredients, steps and a shopping list, all editable. It never makes up an amount, and the card says it's unchecked until the cook has looked. The prototype fakes this step. |
+| 2026-12-23 | Takeout cards say "Order again" or "Skip", and friends see which. |
+| 2026-12-23 | No limit on dishes a day. This reverses the 2026-12-10 call of 3 a day. |
+| 2026-12-23 | Leftovers are everything before today, not the last 3 days. This changes the 2026-12-22 feed call. |
 | 2026-12-23 | Friends go back and forth: anyone can add short comebacks under a review, 5 seconds or 60 characters, and they play in order after it. You can't go twice in a row. This replaces the cook's single thank-you; the cook's reactions stay. |
 | 2026-12-23 | Chomps reach the cook as one silent count a day ("3 friends bit your croffle"), with its own switch. Single bites still never notify. This changes the 2026-12-22 call that bites never notify. |
 | 2026-12-23 | The widget starts small, with medium and large as options. This replaces the one large size. |

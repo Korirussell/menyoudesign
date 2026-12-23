@@ -27,8 +27,6 @@ export default {
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
     const k = s.streaks[restWho];
-    const slots = [];
-    for (let i = restPosts.length; i < 3; i++) slots.push({ k: i, label: me ? "+ Snap" : "Empty", snap: () => me && self.openCam() });
     const fresh = me && s.newHere;
 
     return {
@@ -38,7 +36,7 @@ export default {
       greetText: play && play.greet === restWho ? play.text : "", greeting: !!(play && play.greet === restWho),
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
-      restPosts, slots, todayCount: restPosts.length + " of 3",
+      restPosts, todayCount: restPosts.length ? plural(restPosts.length, "dish", "dishes") : "", todayGrid: me || restPosts.length > 0, todayNone: !me && !restPosts.length, todayNoneLine: "Nothing from " + RP.name + " yet today",
       statStreak: fresh ? 0 : 9,
       streakShow: !me && restWho !== "founders",
       streakTitle: !k || k.st === "none" ? "Start a streak" : k.weeks + "-week streak",

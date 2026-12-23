@@ -85,6 +85,7 @@ export default {
     openGo(go) {
       const [kind, id] = go.split(":");
       if (kind === "rest") this.go({ s: "rest", who: id });
+      else if (kind === "recipe") this.openRecipe(id);
       else this.go({ s: "dish", id });
     }
   },

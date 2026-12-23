@@ -32,7 +32,7 @@ const LAYERS = [
   "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "menu-book/menu-book", "menu-book/recipe-card", "recap/recap", "levels/level", "notifications/notifications",
   "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "friends/code", "weblink/web-page", "share/share", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "friends/find-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "share/always-yes-sheet", "onboarding/sounds-sheet", "notifications/ask-sheet", "weblink/link-sheet", "menu-book/tell-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
+  "settings/delete-sheet", "share/always-yes-sheet", "onboarding/sounds-sheet", "notifications/ask-sheet", "weblink/link-sheet", "menu-book/tell-sheet", "menu-book/shopping-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
 ];
 
 const PARTS = [

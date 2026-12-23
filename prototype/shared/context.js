@@ -1,11 +1,11 @@
-import { PEOPLE, ITEMS, LEFTOVER_DAYS, XP, lvlOf, xpFor } from "./data.js";
+import { PEOPLE, ITEMS, XP, lvlOf, xpFor } from "./data.js";
 import { dishView } from "./dish-view.js";
 import { crowdView } from "./crowd.js";
 import { chompView } from "./chomp-view.js";
 import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
-import { lockedRecipe, wantsRecipe } from "./recipe.js";
-import { sourceView, cardName, recipeQuestion } from "./food.js";
+import { wantsRecipe } from "./recipe.js";
+import { sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
 
 export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
@@ -35,13 +35,14 @@ export function context(self) {
     const reviews = p.reviews.filter((r) => !s.blocked[r.who]), bites = p.bites.filter((b) => !s.blocked[b]);
     const reviewed = reviews.some((r) => r.who === "me"), bitten = bites.includes("me"), k = s.streaks[p.who];
     const capPlaying = playing && !!play.cap, talker = playing ? play.who : null, said = playing ? play.text : "";
-    const view = dishView({ ...p, bites }), locked = lockedRecipe(p), first = reviews.find((r) => r.who !== "me");
+    const view = dishView({ ...p, bites }), first = reviews.find((r) => r.who !== "me"), askers = p.askedBy.filter((who) => !s.blocked[who]);
     return {
-      id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id), locked,
-      recipeLine: locked ? "Review it and " + P.name + " tells you how" : !p.recipe ? cardName(p.source) : p.source === "takeout" ? "Where " + P.name + " got it" : "How " + P.name + " made it",
-      asking: wantsRecipe({ ...p, reviews }) && !s.notAsked[p.id], askHead: first && headOf(first.who), askWhat: recipeQuestion(p.source),
-      askWhy: reviews.length === 1 && first ? PEOPLE[first.who].name + "'s review is in" : plural(reviews.length, "review") + " in",
-      tell: () => self.openTell(p.id), dontTell: () => self.setState({ notAsked: { ...self.state.notAsked, [p.id]: true } }),
+      id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id),
+      recipeLine: !p.recipe ? cardName(p.source) : p.source === "takeout" ? "Where " + P.name + " got it" + (p.verdict ? " · " + verdictName(p.verdict).toLowerCase() : "") : "How " + P.name + " made it",
+      canAsk: !mine && !p.recipe && !askers.includes("me"), asked: !mine && !p.recipe && askers.includes("me"), askText: askFriend(p.source), ask: () => self.askRecipe(p.id),
+      asking: wantsRecipe({ ...p, reviews, askedBy: askers }) && (s.notAsked[p.id] === undefined || askers.length > s.notAsked[p.id]), askHead: askers.length ? headOf(askers[0]) : first && headOf(first.who), askWhat: recipeQuestion(p.source),
+      askWhy: askers.length ? PEOPLE[askers[0]].name + (askers.length > 1 ? " and " + (askers.length - 1) + " more want" : " wants") + " to know" : reviews.length === 1 && first ? PEOPLE[first.who].name + "'s review is in" : plural(reviews.length, "review") + " in",
+      tell: () => self.openTell(p.id), dontTell: () => self.setState({ notAsked: { ...self.state.notAsked, [p.id]: askers.length } }),
       name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,
       tileW: p.photo ? 78 : 92, imgW: p.photo ? 196 : 236, imgL: p.photo ? 81 : 61, rot: p.photo ? (p.rot ?? -6) : 0, ...view,
       ...crowdView(reviews.map((r) => r.who), talker, playing, view.view, (who) => headOf(who)),
@@ -90,7 +91,7 @@ export function context(self) {
     };
   };
 
-  const feed = visible.filter((p) => p.days <= LEFTOVER_DAYS).sort((a, b) => a.mins - b.mins).map(decorate);
+  const feed = [...visible].sort((a, b) => a.mins - b.mins).slice(0, s.feedShown).map(decorate);
   const yourTurnWith = friendsShown.filter((f) => s.streaks[f] && s.streaks[f].st === "yours");
 
   return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, headOf, visible, friendsShown, newOf, decorate, feed, yourTurnWith, LEVELS };

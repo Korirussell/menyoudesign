@@ -11,7 +11,7 @@ Your restaurant is your profile (the You tab). A friend's restaurant opens from 
 - Name, handle · kitchen name.
 - **Yours only:** settings gear, simple counts: Dishes, Reviews, Best streak, Closet (tap → closet).
 - **Friend's only:** back, **⋯** (More sheet: report / block), and the streak card: "6-week streak", the state ("adil cooked this week · post, review or reply to keep it", "you're in this week · waiting on …", "you're both in this week · kept ✓", or "Start a streak"), days left this week, and "1 streak freeze ready · saves you once if you miss a week".
-- **Today's menu** (N of 3 · resets at 4 am): today's dishes as tiles (tap → dish), empty slots say "+ Snap" on yours (opens the camera) and "Empty" on friends'.
+- **Today's menu** (how many dishes, no maximum): today's dishes as tiles, 3 to a row (tap → dish). Yours ends with "+ Snap" (opens the camera). A friend with none says "Nothing from jennah yet today". It starts over at 4 am.
 - **Your November, by your chef** (yours only): plays last month's recap. See `recap/SPEC.md`.
 - **Menu book:** the dish count, a search bar ("How did I make that?", or "What does jennah make?"), up to 3 chips for the foods made most ("pasta × 12"), and the 10 newest past dishes. Search, chips and count open the book; a dish opens its recipe card. See `menu-book/SPEC.md`.
 

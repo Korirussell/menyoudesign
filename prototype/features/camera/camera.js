@@ -3,7 +3,6 @@ import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { ingredientChips } from "../../shared/ingredients.js";
 import { labelView } from "../../shared/context.js";
-import { DAY_ENDS_AT } from "../../shared/cook-day.js";
 import { foodNamed, timesMade, timesLine } from "../../shared/food.js";
 import { dishView, VIEWS, MAX_STICKERS, STICKER_SIZE } from "../../shared/dish-view.js";
 
@@ -14,18 +13,15 @@ const camPost = (c) => ({ photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
 const camCaption = (c) => (c.capKind === "voice" && c.capVoice
   ? { cap: SAY.caption, capKind: "voice", capDur: "0:" + ("0" + Math.round(c.capVoice.ms / 1000)).slice(-2) }
   : { cap: (c.cap || "").trim(), capKind: "typed", capDur: "" });
-const FULL = "3 dishes a day max · the day ends at " + DAY_ENDS_AT + " am";
-const withLabels = (c) => c.ingredients.map((x) => c.labels.find((l) => l.t === x.t) || x).concat(c.labels.filter((l) => !c.ingredients.some((x) => x.t === l.t))).map(({ t, sub }) => ({ t, sub }));
+const withLabels = (c) => c.ingredients.map((x) => c.labels.find((l) => l.t === x.t) || x).concat(c.labels.filter((l) => !c.ingredients.some((x) => x.t === l.t))).map(({ t, sub }) => ({ t, sub, amount: "" }));
 const relabel = (labels) => labels.map((x, j) => lab(j, x.t, x.sub, x.px, x.py));
 
 export default {
   methods: {
-    fullToday() { return this.state.posts.filter((p) => p.who === "me" && p.days === 0).length >= XP.dailyPostLimit; },
     openCam() {
-      if (this.fullToday()) return this.toast(FULL);
       const last = this.state.posts.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins)[0];
       this.go({ s: "cam" });
-      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
+      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "", amount: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
     },
     setCam(patch) { this.setState({ cam: { ...this.state.cam, ...patch } }); },
     addSticker(id) {
@@ -74,11 +70,10 @@ export default {
     },
     postDish() {
       const c = this.state.cam;
-      if (this.fullToday()) return this.toast(FULL);
       const dish = (c.name || "").trim() || SAY.guess.dish;
       const id = "m" + Date.now();
       const post = {
-        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });

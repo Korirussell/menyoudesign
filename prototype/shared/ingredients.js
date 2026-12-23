@@ -7,7 +7,7 @@ export function ingredientChips(self, list, save) {
     const t = (self.state.adding || "").trim();
     if (self.state.adding === null) return;
     close();
-    if (t && !list.some((x) => x.t.toLowerCase() === t.toLowerCase())) save(list.concat([{ t, sub: "" }]));
+    if (t && !list.some((x) => x.t.toLowerCase() === t.toLowerCase())) save(list.concat([{ t, sub: "", amount: "" }]));
   };
   return {
     items: list.map((x, i) => ({ t: x.t, remove: () => save(list.filter((_, j) => j !== i)) })),

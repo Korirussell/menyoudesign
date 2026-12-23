@@ -8,7 +8,7 @@ One dish in full, with every review.
 
 - Top bar: back, dish name, **⋯** (More sheet).
 - "From <restaurant> ›" (tap → their restaurant), dish name, caption (full text, tap to hear it, same as the feed).
-- On a friend's dish, a line to its card: "Review it and adil tells you how ›", "How adil made it ›", "Where mahdy got it ›" or "Recipe card ›".
+- On a friend's dish, a line to its card: "How adil made it ›", "Where mahdy got it · order again ›", or "Recipe card ›" next to **Ask how they made it** when there's no recipe yet (see `menu-book/SPEC.md`).
 - On your own dish with a review and no recipe, the box that asks for it (see `menu-book/SPEC.md`).
 - Tags: Cooked, Takeout or Dorm hack, time ago, reviews and bites.
 - The dish card, same as the feed. Playing a review pops the reviewer's head out of the plate here too.

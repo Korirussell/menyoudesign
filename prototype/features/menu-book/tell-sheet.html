@@ -6,6 +6,7 @@
   <sc-if value="{{ tellOrder }}">
     <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:16px">The place<input value="{{ tellPlace }}" onInput="{{ onTellPlace }}" class="field" placeholder="The truck by the library"></label>
     <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:12px">Your order<input value="{{ tellText }}" onInput="{{ onTellText }}" class="field" placeholder="Three al pastor, extra green sauce"></label>
+    <div style="font-size:11.5px;color:#8A8A8A;margin:14px 0 7px">Next time</div><div style="display:flex;gap:6px"><sc-for list="{{ tellVerdicts }}" as="v"><button onClick="{{ v.pick }}" class="chip" style="background:{{ v.bg }};color:{{ v.fg }};border-color:{{ v.bd }}">{{ v.label }}</button></sc-for></div>
   </sc-if>
   <sc-if value="{{ tellHow }}">
     <div style="display:flex;gap:6px;margin:16px 0 10px"><sc-for list="{{ tellKinds }}" as="tk"><button onClick="{{ tk.pick }}" class="chip" style="background:{{ tk.bg }};color:{{ tk.fg }};border-color:#1A1A1A">{{ tk.name }}</button></sc-for></div>

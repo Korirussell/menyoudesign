@@ -26,6 +26,12 @@ export function foodNamed(dish, posts, guess) {
 const ASK = { cooked: "How did you make it?", dorm: "What's the hack?", takeout: "Where's it from?" };
 export const recipeQuestion = (source) => ASK[source];
 
+const ASK_FRIEND = { cooked: "Ask how they made it", dorm: "Ask for the hack", takeout: "Ask where it's from" };
+export const askFriend = (source) => ASK_FRIEND[source];
+
+export const VERDICTS = [["again", "Order again"], ["skip", "Skip"]];
+export const verdictName = (id) => (VERDICTS.find((v) => v[0] === id) || [null, ""])[1];
+
 export const cardName = (source) => (source === "takeout" ? "Order card" : "Recipe card");
 
-export const agoText = (ago) => (["now", "yesterday"].includes(ago) ? ago : ago + " ago");
+export const agoText = (ago) => (["now", "yesterday", "just for you"].includes(ago) ? ago : ago + " ago");

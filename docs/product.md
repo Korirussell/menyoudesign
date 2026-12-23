@@ -10,11 +10,11 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 ## The core loop
 
-1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Up to 3 dishes a day, and the day ends at 4 am.
+1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
-5. **The review opens the recipe.** After the first review the app asks the cook how they made it, and each friend hears it once they've reviewed.
+5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". A voice note becomes a recipe card with ingredients, steps and a shopping list. Every friend can open it. Takeout cards say "order again" or "skip".
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **Streaks** keep it going, slowly: they count weeks, and any post, review or reply keeps them.
 
@@ -24,9 +24,9 @@ Watch a head pop out of a plate and talk. Then give your birthday, name your res
 
 ## The three tabs
 
-- **Feed:** today's dishes, a caught up line, then leftovers from the last 3 days. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
+- **Feed:** today's dishes, a caught up line, then leftovers, which is everything before today. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
 - **Camera** (the middle button): the posting flow.
-- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu (3 slots), last month summed up by your chef, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
+- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, last month summed up by your chef, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
 
 A friend's restaurant looks the same, plus a review streak card and a greeting their chef speaks.
 

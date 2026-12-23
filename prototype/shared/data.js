@@ -24,7 +24,6 @@ export const ITEMS = Object.fromEntries(
 );
 export const FREE_HATS = levels.items.hats.filter((h) => h.free).map((h) => h.id);
 export const STREAK = levels.streak;
-export const LEFTOVER_DAYS = 3;
 export const UNLOCK = {};
 for (const [cat, list] of Object.entries(ITEMS))
   for (const it of list) (UNLOCK[it[2]] ||= []).push(it[1] + (cat === "hats" ? " hat" : cat === "tables" ? " table" : ""));
@@ -36,13 +35,15 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipe: lines.myVoiceRecipe, guess: lines.photoGuess };
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess };
 export const STICKER_PACKS = stickers;
 export const SOURCES = sources;
 
+export const toParts = (list) => list.map((x) => ({ t: x.text, sub: x.sub || "", amount: x.amount || "" }));
+
 const toPost = (p) => ({
     id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
-    recipe: p.recipe && { kind: p.recipe.kind, text: p.recipe.text, dur: p.recipe.duration || "", place: p.recipe.place || "" }, ingredients: p.ingredients.map((x) => ({ t: x.text, sub: x.sub })), checked: p.ingredientsChecked,
+    recipe: p.recipe && { kind: p.recipe.kind, text: p.recipe.text, dur: p.recipe.duration || "", place: p.recipe.place || "", steps: p.recipe.steps || [] }, ingredients: toParts(p.ingredients), checked: p.ingredientsChecked, askedBy: p.recipeAskedBy, verdict: p.verdict || null,
     photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
     view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: daysAgo(p.minutesAgo), bites: p.bites,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),

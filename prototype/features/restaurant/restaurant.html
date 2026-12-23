@@ -29,11 +29,12 @@
         <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500">{{ streakTitle }}</span><span style="font-size:12px;color:#8A8A8A">{{ streakSub }}</span></span><span style="font-size:12px;font-weight:500">{{ streakLeft }}</span></div>
       <div style="font-size:11px;color:#9A9A9A;padding:7px 2px 0">{{ freezeLine }}</div>
     </sc-if>
-    <div class="sec">Today's menu <span>{{ todayCount }} · resets at 4 am</span></div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <div class="sec">Today's menu <span>{{ todayCount }}</span></div>
+    <sc-if value="{{ todayGrid }}"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
       <sc-for list="{{ restPosts }}" as="p"><button onClick="{{ p.open }}" class="tile" style="{{ p.table }}"><img src="{{ p.img }}" alt="" style="width:{{ p.tileW }}px;transform:rotate({{ p.rot }}deg)"><span class="cnt">{{ p.revLabel }}</span></button></sc-for>
-      <sc-for list="{{ slots }}" as="sl"><button onClick="{{ sl.snap }}" class="tile empty">{{ sl.label }}</button></sc-for>
-    </div>
+      <sc-if value="{{ restMe }}"><button onClick="{{ openCam }}" class="tile empty">+ Snap</button></sc-if>
+    </div></sc-if>
+    <sc-if value="{{ todayNone }}"><div class="obox">{{ todayNoneLine }}</div></sc-if>
     <sc-if value="{{ recapReady }}"><button onClick="{{ openRecap }}" class="recaprow"><chef-head of="{{ meHead }}" size="38"></chef-head><span style="flex:1;line-height:1.35"><span style="display:block;font-size:14px;font-weight:500">Your {{ recapMonth }}, by your chef</span><span style="font-size:12px;color:#8A8A8A">{{ recapSub }}</span></span><span class="dur">▶ Play</span></button></sc-if>
     <sc-if value="{{ bookOn }}">
     <div class="sec">Menu book <button onClick="{{ openBook }}" style="font-size:11.5px;color:#8A8A8A">{{ bookCount }} ›</button></div>

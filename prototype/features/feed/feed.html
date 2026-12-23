@@ -1,5 +1,5 @@
 <sc-if value="{{ scrFeed }}">
-<div class="scroll" style="bottom:84px">
+<div class="scroll" onScroll="{{ feedScroll }}" style="bottom:84px">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 16px 2px">
     <span class="hand" style="font-size:36px;line-height:1">MenYou</span>
     <span style="display:flex;align-items:center;gap:10px">
@@ -14,9 +14,9 @@
     <sc-if value="{{ feedAlone }}"><div style="margin-top:26px;padding:18px;border:1.2px dashed #D0D0D0;border-radius:14px;text-align:center"><div style="font-size:16px;font-weight:500">Next up: your friends' dishes</div><div style="font-size:12.5px;color:#8A8A8A;line-height:1.5;margin-top:4px">Invite one friend and their food lands here.</div><button onClick="{{ openAdd }}" class="btn" style="width:100%;margin-top:14px">Invite friends</button><sc-if value="{{ noDishYet }}"><button onClick="{{ openCam }}" style="font-size:13px;padding:12px 0 0">or post your first dish</button></sc-if></div></sc-if>
     <sc-if value="{{ feedDone }}"><div class="caught"><span>You're all caught up</span></div></sc-if>
     <sc-if value="{{ hasLeftovers }}">
-    <div style="display:flex;align-items:baseline;gap:8px;padding:6px 2px 0"><span class="hand" style="font-size:30px;line-height:1">leftovers</span><span style="font-size:12px;color:#8A8A8A">from the last 3 days · still good</span></div>
+    <div style="display:flex;align-items:baseline;gap:8px;padding:6px 2px 0"><span class="hand" style="font-size:30px;line-height:1">leftovers</span><span style="font-size:12px;color:#8A8A8A">everything before today · still good</span></div>
     <sc-for list="{{ leftovers }}" as="p"><post-card of="{{ p }}"></post-card></sc-for>
-    <div style="text-align:center;font-size:12px;color:#A0A0A0;padding:26px 0 6px">Older dishes are on each friend's restaurant</div>
+    <sc-if value="{{ feedEnd }}"><div style="text-align:center;font-size:12px;color:#A0A0A0;padding:26px 0 6px">That's every dish so far</div></sc-if>
     </sc-if>
   </div>
   </sc-if>

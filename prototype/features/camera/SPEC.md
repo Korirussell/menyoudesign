@@ -26,7 +26,7 @@ Back on each step goes to the previous step (from "Looks good?", back to Snap).
 
 ## Rules
 
-- 3 dishes a day, and the day ends at 4 am. With 3 posted, the camera button shows "3 dishes a day max · the day ends at 4 am" instead of opening.
+- Post as many dishes as you like. The day ends at 4 am, which decides what counts as today.
 - The new dish goes to the top of the feed and your Today's menu.
 
 ## Demo only

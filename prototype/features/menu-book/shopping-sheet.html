@@ -1,0 +1,11 @@
+<sc-if value="{{ shopShow }}">
+<div class="sheet" style="padding-bottom:34px;max-height:640px;box-sizing:border-box">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">Shopping list</div>
+  <div style="font-size:12.5px;color:#8A8A8A;margin:3px 0 10px">{{ shopFor }}</div>
+  <sc-for list="{{ shopRows }}" as="x"><div style="display:flex;align-items:center;border-bottom:1px solid #F0F0F0"><button onClick="{{ x.tick }}" aria-pressed="{{ x.got }}" style="flex:1;display:flex;align-items:center;gap:12px;min-height:46px;text-align:left"><span class="tick" style="background:{{ x.bg }}">{{ x.mark }}</span><span style="flex:1;font-size:15px;color:{{ x.fg }};text-decoration:{{ x.line }}">{{ x.t }}</span><span style="font-size:13px;color:#8A8A8A">{{ x.amount }}</span></button><button onClick="{{ x.remove }}" aria-label="Remove {{ x.t }}" style="width:40px;height:44px;color:#8A8A8A">✕</button></div></sc-for>
+  <sc-if value="{{ shopNone }}"><div style="font-size:13px;color:#8A8A8A;padding:14px 0">Nothing left on it.</div></sc-if>
+  <div style="display:flex;gap:8px;margin-top:12px"><input value="{{ shopVal }}" onInput="{{ shopType }}" onKeyDown="{{ shopKey }}" class="field" style="margin:0;flex:1" placeholder="Add something" aria-label="Add to the shopping list"><button onClick="{{ shopAdd }}" class="btn ghost" style="height:44px;padding:0 18px;font-size:14px">Add</button></div>
+  <sc-if value="{{ shopSome }}"><button onClick="{{ shopCopy }}" class="btn" style="width:100%;margin-top:14px">Copy what's left</button></sc-if>
+</div>
+</sc-if>

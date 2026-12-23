@@ -10,8 +10,14 @@
   },
   "recipe": {
     "kind": "voice",
-    "text": "Rest the batter ten minutes, medium low heat, flip when the bubbles stay open.",
-    "duration": "0:06"
+    "text": "Rest the batter ten minutes, medium low heat, flip when the bubbles stay open. Extra butter.",
+    "duration": "0:07",
+    "steps": [
+      "Rest the batter for 10 minutes",
+      "Cook on medium low heat",
+      "Flip when the bubbles stay open",
+      "Extra butter"
+    ]
   },
   "image": "dish:pancakes",
   "isPhoto": false,
@@ -46,12 +52,14 @@
   ],
   "ingredients": [
     {
-      "text": "Butter",
-      "sub": "extra"
+      "text": "Pancake batter",
+      "sub": "fluffy",
+      "amount": ""
     },
     {
-      "text": "Pancakes",
-      "sub": "fluffy"
+      "text": "Butter",
+      "sub": "extra",
+      "amount": ""
     }
   ],
   "ingredientsChecked": true,
@@ -65,5 +73,6 @@
   ],
   "bites": [
     "adil"
-  ]
+  ],
+  "recipeAskedBy": []
 }

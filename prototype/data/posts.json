@@ -12,8 +12,14 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Croissant dough in the waffle iron, five minutes. Slice the banana thick and let it sit in the caramel until it goes dark.",
-      "duration": "0:09"
+      "text": "One tube of croissant dough in the waffle iron, five minutes. Slice two bananas thick and let them sit in half a cup of caramel until it goes dark. Sesame on top.",
+      "duration": "0:11",
+      "steps": [
+        "Press the croissant dough in the waffle iron for 5 minutes",
+        "Slice the bananas thick",
+        "Let them sit in the caramel until it goes dark",
+        "Pile it on, sesame on top"
+      ]
     },
     "image": "photo:croffle_cutout",
     "isPhoto": true,
@@ -69,20 +75,24 @@
     ],
     "ingredients": [
       {
+        "text": "Croissant dough",
+        "sub": "butter dough",
+        "amount": "1 tube"
+      },
+      {
+        "text": "Bananas",
+        "sub": "caramelized",
+        "amount": "2"
+      },
+      {
         "text": "Caramel",
-        "sub": "house-made"
-      },
-      {
-        "text": "Banana",
-        "sub": "caramelized"
-      },
-      {
-        "text": "Croffle",
-        "sub": "butter dough"
+        "sub": "house-made",
+        "amount": "half a cup"
       },
       {
         "text": "Sesame",
-        "sub": "crumble"
+        "sub": "crumble",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -116,7 +126,8 @@
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p2",
@@ -130,8 +141,13 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Cold bowl for the cream, and sugar the strawberries an hour before so they go syrupy.",
-      "duration": "0:06"
+      "text": "Two cups of cream in a cold bowl. Sugar the strawberries an hour before so they go syrupy, then stack it all on the sponge.",
+      "duration": "0:08",
+      "steps": [
+        "Sugar the strawberries an hour early so they go syrupy",
+        "Whip the cream in a cold bowl",
+        "Stack it all on the sponge"
+      ]
     },
     "image": "dish:shortcake",
     "isPhoto": false,
@@ -173,16 +189,24 @@
     ],
     "ingredients": [
       {
-        "text": "Strawberry",
-        "sub": "fresh"
+        "text": "Strawberries",
+        "sub": "fresh",
+        "amount": ""
+      },
+      {
+        "text": "Sugar",
+        "sub": "",
+        "amount": ""
       },
       {
         "text": "Cream",
-        "sub": "whipped"
+        "sub": "whipped",
+        "amount": "2 cups"
       },
       {
         "text": "Sponge",
-        "sub": "vanilla"
+        "sub": "vanilla",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -203,7 +227,8 @@
     "bites": [
       "adil",
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p8",
@@ -217,8 +242,13 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Pasta, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
-      "duration": "0:08"
+      "text": "One handful of penne, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
+      "duration": "0:08",
+      "steps": [
+        "Penne and water in a mug",
+        "Microwave for 4 minutes",
+        "Stir the cheese in after, never before"
+      ]
     },
     "image": "dish:pasta",
     "isPhoto": false,
@@ -246,12 +276,14 @@
     ],
     "ingredients": [
       {
-        "text": "Cheese",
-        "sub": "goes last"
+        "text": "Penne",
+        "sub": "",
+        "amount": "1 handful"
       },
       {
-        "text": "Penne",
-        "sub": "one handful"
+        "text": "Cheese",
+        "sub": "goes last",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -265,7 +297,8 @@
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p3",
@@ -319,24 +352,29 @@
     "ingredients": [
       {
         "text": "Soft egg",
-        "sub": "jammy"
+        "sub": "jammy",
+        "amount": ""
       },
       {
         "text": "Chili oil",
-        "sub": "homemade"
+        "sub": "homemade",
+        "amount": ""
       },
       {
         "text": "Noodles",
-        "sub": "fresh"
+        "sub": "fresh",
+        "amount": ""
       },
       {
         "text": "Scallion",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "p4",
@@ -351,7 +389,12 @@
     "recipe": {
       "kind": "voice",
       "text": "Loose balls of beef, screaming hot pan, smash once and never touch it again.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Roll the beef into loose balls",
+        "Get the pan screaming hot",
+        "Smash once and never touch it again"
+      ]
     },
     "image": "dish:burger",
     "isPhoto": false,
@@ -386,12 +429,19 @@
     ],
     "ingredients": [
       {
-        "text": "Bun",
-        "sub": "brioche"
+        "text": "Beef",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Buns",
+        "sub": "brioche",
+        "amount": ""
       },
       {
         "text": "Cheese",
-        "sub": "american"
+        "sub": "american",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -418,7 +468,8 @@
     ],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p5",
@@ -458,11 +509,13 @@
     "ingredients": [
       {
         "text": "Hot honey",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       },
       {
         "text": "Butter",
-        "sub": "salted"
+        "sub": "salted",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -498,6 +551,9 @@
     "bites": [
       "mahdy",
       "jennah"
+    ],
+    "recipeAskedBy": [
+      "adil"
     ]
   },
   {
@@ -542,11 +598,13 @@
     "ingredients": [
       {
         "text": "Pineapple",
-        "sub": "grilled"
+        "sub": "grilled",
+        "amount": ""
       },
       {
         "text": "Green sauce",
-        "sub": "get extra"
+        "sub": "get extra",
+        "amount": ""
       }
     ],
     "ingredientsChecked": true,
@@ -560,7 +618,9 @@
     "bites": [
       "adil",
       "jennah"
-    ]
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
   },
   {
     "id": "p6",
@@ -574,7 +634,12 @@
     },
     "recipe": {
       "kind": "typed",
-      "text": "Fold them wet, steam eight minutes, then crisp the bottoms in the same pan."
+      "text": "Fold them wet, steam eight minutes, then crisp the bottoms in the same pan.",
+      "steps": [
+        "Fold them wet",
+        "Steam for 8 minutes",
+        "Crisp the bottoms in the same pan"
+      ]
     },
     "image": "dish:dumplings",
     "isPhoto": false,
@@ -588,11 +653,13 @@
     "ingredients": [
       {
         "text": "Dumplings",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       },
       {
         "text": "Chili oil",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       }
     ],
     "ingredientsChecked": false,
@@ -606,7 +673,8 @@
     ],
     "bites": [
       "adil"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p7",
@@ -635,15 +703,18 @@
     "ingredients": [
       {
         "text": "Lettuce",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       },
       {
         "text": "Tomato",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       },
       {
         "text": "Cucumber",
-        "sub": ""
+        "sub": "",
+        "amount": ""
       }
     ],
     "ingredientsChecked": false,
@@ -654,6 +725,8 @@
         "kind": "typed"
       }
     ],
-    "bites": []
+    "bites": [],
+    "verdict": "skip",
+    "recipeAskedBy": []
   }
 ]
