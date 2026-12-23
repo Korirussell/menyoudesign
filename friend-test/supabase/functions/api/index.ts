@@ -7,7 +7,7 @@ const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mp4": "m4a", "audio/webm": "webm" };
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only"];
-const NOTES = ["opened", "played", "tapped_push", "reported"];
+const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched"];
 
 class Refused extends Error {}
 
@@ -45,8 +45,8 @@ async function keeping<T>(paths: (string | null)[], work: () => Promise<T>) {
   }
 }
 
-async function links(feed: any) {
-  const paths = [...feed.members.flatMap((m: any) => [m.closed, m.open]), ...feed.dishes.flatMap((d: any) => [d.photo, ...d.reviews.map((r: any) => r.recording)])].filter(Boolean);
+async function links({ members = [], dishes }: any) {
+  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, ...d.reviews.map((r: any) => r.recording)])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -93,6 +93,10 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await pushKeys();
     const feed = await sql("read_feed", { key });
     return { ...feed, links: await links(feed) };
+  },
+  past: async ({ key }) => {
+    const dishes = await sql("past_dishes", { key });
+    return { dishes, links: await links({ dishes }) };
   },
   post: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });

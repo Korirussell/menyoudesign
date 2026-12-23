@@ -108,6 +108,33 @@ await ana.getByRole("button", { name: "Play all" }).waitFor({ timeout: 20000 });
 const [length, levels] = query(`select r.recording || '|' || jsonb_array_length(r.levels) from reviews r where kind = 'voice' and dish_id in (select id from dishes where name = 'Midnight ramen') order by created_at desc limit 1`).split("|");
 assert.ok(length && Number(levels) >= 20);
 
+query("update dishes set created_at = now() - interval '12 days' where name = 'Midnight ramen'");
+await post(ana, "Pancakes");
+await ana.reload();
+await ana.getByText("Pancakes").waitFor();
+assert.equal(await ana.getByText("Midnight ramen").count(), 0);
+await ana.getByRole("button", { name: "Your dishes" }).click();
+await ana.getByText("Pancakes").waitFor();
+await shot(ana, "9-past");
+for (const words of ["dorm cam", "spicy"]) {
+  await ana.getByLabel("Search your dishes").fill(words);
+  await ana.getByText("Pancakes").waitFor({ state: "detached" });
+}
+await ana.getByLabel("Search your dishes").fill("pizza");
+await ana.getByText("Nothing matches that").waitFor();
+await ana.getByLabel("Search your dishes").fill("ramen");
+await ana.waitForTimeout(1500);
+await press(ana, "Midnight ramen");
+await ana.getByRole("button", { name: "Play Cam's review" }).click();
+await ana.locator(".talker").waitFor();
+await shot(ana, "9-past-dish");
+await press(ana, "Back");
+assert.equal(await ana.getByLabel("Search your dishes").inputValue(), "ramen");
+await press(ana, "Back");
+assert.deepEqual(query("select kind || count(*) from events where kind in ('looked_back', 'searched') and at > now() - interval '1 minute' group by kind order by kind").split("\n"), ["looked_back2", "searched1"]);
+query("update dishes set created_at = now() where name = 'Midnight ramen'");
+await ana.reload();
+
 await ana.getByRole("button", { name: "Settings" }).click();
 await shot(ana, "9-settings");
 const key = await ana.evaluate(() => localStorage.getItem("menyou-chef-key"));
@@ -128,7 +155,7 @@ await ben.getByText("Your head's on their plate").waitFor();
 assert.equal(await ben.getByText("Your review didn't send").count(), 0);
 
 const cooks = query("select add_group('Oak House', 'cooking')"), dee = await join(cooks, "Dee");
-await dee.getByText("Home cooking only until").waitFor();
+await dee.getByText("Your group shares home cooking only").waitFor();
 await dee.locator("input[type=file]").setInputFiles(PHOTO);
 assert.equal(await dee.getByRole("button", { name: "Takeout" }).count(), 0);
 await press(dee, "Put it on the menu");
