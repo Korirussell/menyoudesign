@@ -50,7 +50,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 ## After
 
 - **Bring your friends:** your invite link with Copy, **Scan a code**, **Show my code** (see `friends/SPEC.md`), and **Find friends in my contacts**. The contacts permission is only asked when that is tapped. The button says **Later** until you've added someone, then **Next**.
-- **Put it on your home screen:** a preview of the widget and the 3 taps to add it. **Got it · open my feed**.
+- **Put it on your home screen:** a preview of the small widget and the 3 taps to add it. **Got it · open my feed**.
 - You land in a feed with the founders' welcome dish. See `feed/SPEC.md`.
 
 ## Teach your chef to talk (later)

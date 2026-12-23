@@ -70,8 +70,8 @@ export default {
       pokeSound(this.voiceOf(who));
     },
     stopAll() {
-      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT", "_soundsT", "_sharedT"]) clearTimeout(this[k]);
-      clearInterval(this._recT);
+      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT", "_soundsT", "_sharedT", "_comebackT"]) clearTimeout(this[k]);
+      clearInterval(this._recT); clearInterval(this._holdT);
       try { speechSynthesis.cancel(); } catch (e) {}
       stopGibberish(); stopFlap(this, "v"); this.stopReacting();
       this.releaseRecPointer();

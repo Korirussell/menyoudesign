@@ -53,6 +53,15 @@
       "text": "mahdy reviewed your Hot Honey Pancakes",
       "sub": "yesterday",
       "opens": "dish:p5"
+    },
+    {
+      "id": "n5",
+      "kind": "bites",
+      "icon": "bite",
+      "from": "jennah",
+      "text": "2 friends bit your Hot Honey Pancakes",
+      "sub": "3 days ago",
+      "opens": "dish:p5"
     }
   ],
   "voice": {

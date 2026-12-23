@@ -31,7 +31,7 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 
 - Play all on a card or a single review in the dish screen.
 - The reviewer's head pops out of the plate (bigger, tilted), with their words in a bubble and the mouth flapping.
-- If the cook sent a thank-you, the cook's head answers right after that review.
+- Comebacks play right after the review they answer, in order, each from its own head (see `comeback/SPEC.md`).
 - A voice review plays your real recording if the mic was allowed. The demo friends' voice reviews, and yours without a mic, use speech as a stand-in, about 3.3 seconds. The words shown are always demo lines, not what you said.
 - A typed review plays in the reviewer's gibberish. The mouth opens on every syllable, so it lines up exactly. It lasts as long as the text takes.
 - Anything that navigates stops playback.

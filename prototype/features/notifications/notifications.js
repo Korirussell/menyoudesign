@@ -1,4 +1,14 @@
 import { PEOPLE } from "../../shared/data.js";
+import { plural } from "../../shared/context.js";
+
+const BITES_AT = "8 pm";
+
+function bitesToday(posts, blocked) {
+  const bitten = posts.filter((p) => p.who === "me" && p.days === 0).map((p) => ({ ...p, bites: p.bites.filter((b) => !blocked[b]) })).filter((p) => p.bites.length);
+  const biters = [...new Set(bitten.flatMap((p) => p.bites))];
+  if (!biters.length) return null;
+  return { who: biters[0], text: plural(biters.length, "friend") + " bit " + (bitten.length === 1 ? "your " + bitten[0].dish : bitten.length + " of your dishes"), post: bitten[0].id };
+}
 
 export default {
   methods: {
@@ -20,11 +30,16 @@ export default {
       ...s.friendRequests.map((r) => ({ text: r.who + " wants to be friends", sub: PEOPLE[r.who].rest, head: headOf(r.who), label: "Accept", tap: () => self.acceptFriend(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
       ...asks.map((a) => ({ text: a.from + " wants to share a clip of you", sub: "your review of " + s.posts.find((p) => p.id === a.post).dish, head: headOf(a.from), label: "Watch", tap: () => self.openClipAsk(a), open: () => self.openClipAsk(a) }))
     ];
+    const bites = bitesToday(s.posts, s.blocked);
+    const earlier = [
+      ...(bites ? [{ text: bites.text, sub: "so far today · one quiet note at " + BITES_AT, head: headOf(bites.who), open: () => self.go({ s: "dish", id: bites.post }) }] : []),
+      ...s.notifs.map((n) => ({ text: n.text, sub: n.sub, head: headOf(n.who), open: () => self.openGo(n.go) }))
+    ];
     return {
       waitingOnYou: waiting, hasWaiting: waiting.length > 0, bellDot: s.notifs.length > 0 || waiting.length > 0,
-      noNotifs: s.notifs.length === 0 && !waiting.length, hasEarlier: s.notifs.length > 0 && waiting.length > 0,
+      noNotifs: !earlier.length && !waiting.length, hasEarlier: earlier.length > 0 && waiting.length > 0,
       openNotifs: () => self.go({ s: "notifs" }),
-      notifs: s.notifs.map((n) => ({ text: n.text, sub: n.sub, head: headOf(n.who), open: () => self.openGo(n.go) })),
+      notifs: earlier,
 
       sheetNotifs: s.sheet === "notifs", notifAskHead: headOf(s.friends[0] || "me"), notifAskWho: s.friends[0] || "a friend",
       notifYes: () => self.setState({ sheet: null, iosPrompt: true }),

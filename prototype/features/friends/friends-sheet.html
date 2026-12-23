@@ -19,6 +19,6 @@
   <sc-if value="{{ friendsInvited }}"><sc-for list="{{ invited }}" as="iv"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0F0F0"><span style="width:38px;height:37px;box-sizing:border-box;border-radius:19px;border:1.2px dashed #B0B0B0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8A8A8A">{{ iv.ini }}</span>
     <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500;color:#8A8A8A">{{ iv.name }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ iv.sub }}</span></span><button onClick="{{ copyLink }}" class="obtn">Nudge</button></div></sc-for></sc-if>
   <div class="streakcard"><span style="font-size:22px">🧊</span><span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><span style="font-size:13.5px;font-weight:500">{{ freezeCount }}</span><span style="font-size:11.5px;color:#8A8A8A">Used by itself if you miss a week. A new one arrives on the 1st.</span></span></div>
-  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:12px">A streak counts weeks. Any post, or a review or reply between you, keeps it.</div>
+  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:12px">A streak counts weeks. Any post, or a review or comeback between you, keeps it.</div>
 </div>
 </sc-if>

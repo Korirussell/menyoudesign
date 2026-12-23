@@ -4,6 +4,9 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Friends go back and forth: anyone can add short comebacks under a review, 5 seconds or 60 characters, and they play in order after it. You can't go twice in a row. This replaces the cook's single thank-you; the cook's reactions stay. |
+| 2026-12-23 | Chomps reach the cook as one silent count a day ("3 friends bit your croffle"), with its own switch. Single bites still never notify. This changes the 2026-12-22 call that bites never notify. |
+| 2026-12-23 | The widget starts small, with medium and large as options. This replaces the one large size. |
 | 2026-12-22 | A dish's recipe is separate from its caption. The caption is asked for when you post; the recipe is asked for once the first review lands ("How did you make it?"), and takeout asks for the place and your order. You can wave it off, and the card still offers it. This changes the 2026-12-22 call that the caption is the recipe. |
 | 2026-12-22 | Friends hear how a dish was made after they review it, by voice or typed. The name, photo, caption and ingredients are always open, and so are takeout orders. No padlocks or blurring: the cook's head says "jennah tells you once you've reviewed it", and starts telling it when you do. |
 | 2026-12-22 | Friends can still open and search each other's menu books. A locked recipe says "Review it to hear how", and its words never turn up in search. |

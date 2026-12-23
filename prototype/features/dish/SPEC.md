@@ -12,8 +12,8 @@ One dish in full, with every review.
 - On your own dish with a review and no recipe, the box that asks for it (see `menu-book/SPEC.md`).
 - Tags: Cooked, Takeout or Dorm hack, time ago, reviews and bites.
 - The dish card, same as the feed. Playing a review pops the reviewer's head out of the plate here too.
-- **Reviews** list with count. Each row: head (tap to poke), name, transcript, duration pill ("typed" for a typed review, which plays in the reviewer's gibberish). Tap the row to play just that review; the pill turns black with ■ while playing. If the cook replied, their reaction sits on the reviewer's head and their thank-you is a small pill under the row.
-- On your own dish each friend's review has **Reply** (see `reply/SPEC.md`). **Share** shows on reviews you can turn into a video (see `share/SPEC.md`).
+- **Reviews** list with count. Each row: head (tap to poke), name, transcript, duration pill ("typed" for a typed review, which plays in the reviewer's gibberish). Tap the row to play just that review; the pill turns black with ■ while playing. The cook's reaction sits on the reviewer's head. Comebacks sit under the review, each with a small head and its own pill.
+- **Comeback** adds a line to that review's thread (see `comeback/SPEC.md`). **Share** shows on reviews you can turn into a video (see `share/SPEC.md`).
 - No reviews: "No reviews yet. Be the first to say something."
 
 ## Bottom bar

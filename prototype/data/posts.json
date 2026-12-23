@@ -92,13 +92,20 @@
         "transcript": "ok the char on these?? chef's kiss",
         "duration": "0:04",
         "kind": "voice",
-        "reply": {
-          "reaction": "heart",
-          "thanks": {
+        "reaction": "heart",
+        "comebacks": [
+          {
+            "author": "adil",
+            "kind": "voice",
             "transcript": "thank youuu, come over next time",
             "duration": "0:03"
+          },
+          {
+            "author": "jennah",
+            "kind": "typed",
+            "transcript": "say less, I'm outside"
           }
-        }
+        ]
       },
       {
         "author": "mahdy",
@@ -185,9 +192,7 @@
         "transcript": "this looks like a cloud fr",
         "duration": "0:03",
         "kind": "voice",
-        "reply": {
-          "reaction": "yum"
-        }
+        "reaction": "yum"
       },
       {
         "author": "me",
@@ -395,7 +400,15 @@
         "author": "mahdy",
         "transcript": "edges look crazy crispy",
         "duration": "0:03",
-        "kind": "voice"
+        "kind": "voice",
+        "comebacks": [
+          {
+            "author": "adil",
+            "kind": "voice",
+            "transcript": "I heard them from across the kitchen",
+            "duration": "0:03"
+          }
+        ]
       },
       {
         "author": "jennah",
@@ -457,7 +470,19 @@
       {
         "author": "mahdy",
         "transcript": "10/10 I would EAT the plate!!",
-        "kind": "typed"
+        "kind": "typed",
+        "comebacks": [
+          {
+            "author": "me",
+            "kind": "typed",
+            "transcript": "the plate is sold separately"
+          },
+          {
+            "author": "mahdy",
+            "kind": "typed",
+            "transcript": "put it on my tab"
+          }
+        ]
       },
       {
         "author": "jennah",

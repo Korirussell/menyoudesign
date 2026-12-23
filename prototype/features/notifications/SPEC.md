@@ -6,7 +6,7 @@ Opened from the bell on the feed.
 
 - Top bar with back and "Notifications".
 - One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`) or a restaurant (`rest:<who>`).
-- Footer: "You get five kinds of buzz…"
+- Footer: what buzzes and what stays silent.
 
 ## The 5 notifications
 
@@ -14,13 +14,17 @@ Each has its own switch in settings.
 
 | Kind | When | Example |
 |---|---|---|
-| Review | A friend reviews your dish, or a web guest's review waits for your okay | "mahdy reviewed your Hot Honey Pancakes" |
+| Review or comeback | A friend reviews your dish or answers you in a thread, or a web guest's review waits for your okay | "mahdy reviewed your Hot Honey Pancakes" |
 | Friend request | Someone asks to be friends. Once per person | "noor wants to be friends" |
 | Clip ask | A friend wants to share a clip of you. Once per clip | "jennah wants to share a clip of you" |
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
 | Streak nudge | Once a week at most, midweek or later, never at night | "adil cooked this week · keep your 6 weeks going", "no rush, 4 days left" |
 
-Bites, replies, thank-yous, used freezes and clips shared by a friend you always say yes to never send one. You see them in the app.
+## The daily bite count
+
+At 8 pm, one silent note if friends bit today's dishes: "3 friends bit your Banana Croffle", or "3 friends bit 2 of your dishes". No sound, no vibration, no bell dot, and nothing on a day without bites. Its switch is "Daily bite count · silent". Until 8 pm the notifications screen shows the count "so far today".
+
+Single bites, used freezes and clips shared by a friend you always say yes to never send one. You see them in the app.
 
 ## Waiting on you
 

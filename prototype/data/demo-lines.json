@@ -12,7 +12,12 @@
   },
   "myTypedReview": "ok the caramel drip is unreal",
   "myVoiceCaption": "first try at croffles, the caramel almost burned but we move",
-  "myThanks": "thank youuu, I'll save you a plate next time",
+  "myComeback": "say that again when you've tasted it",
+  "friendComebacks": {
+    "adil": "bold words from someone who burns toast",
+    "jennah": "ok but who taught you that",
+    "mahdy": "I'm screenshotting this"
+  },
   "myVoiceRecipe": "low heat, don't rush it, and salt it twice",
   "photoGuess": {
     "dish": "Banana Croffle",

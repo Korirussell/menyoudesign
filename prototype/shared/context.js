@@ -66,19 +66,24 @@ export function context(self) {
       type: () => self.openType(p.id),
       more: () => self.setState({ sheet: "more", sheetPost: p.id, sheetWho: p.who }),
       reviews: reviews.map((r, i) => {
-        const on = !!(playing && play.review === r.who && !play.thanks), thanking = !!(playing && play.review === r.who && play.thanks);
-        const reply = r.reply || {}, canReply = mine && r.who !== "me", canShare = self.canShare(p, r);
+        const talking = playing && play.review === r.who, on = talking && play.comeback === undefined, thread = self.comebacksOf(p, r);
+        const canComeBack = !p.demo && !!self.toAnswer(p, r), canShare = self.canShare(p, r), lastMine = thread.length > 0 && thread[thread.length - 1].who === "me";
         return {
           name: r.who === "me" ? "you" : PEOPLE[r.who].name, lvl: lvlFor(r.who), text: r.text, dur: (on ? "■ " : "▶ ") + (r.kind === "typed" ? "typed" : r.dur),
           head: headOf(r.who), bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A", last: i === reviews.length - 1 ? "none" : "1px solid #E6E6E6",
           tap: () => (on ? self.stopPlay() : self.playReview(p.id, r.who, false)),
-          canReply, replyLabel: r.reply ? "Edit reply" : "Reply", openReply: () => self.openReply(p.id, r.who),
+          comebacks: thread.map((c, n) => {
+            const now = talking && play.comeback === n;
+            return {
+              name: c.who === "me" ? "you" : PEOPLE[c.who].name, head: headOf(c.who), text: c.text, dur: (now ? "■ " : "▶ ") + (c.dur || "typed"), bg: now ? "#1A1A1A" : "#FFF", fg: now ? "#FFF" : "#1A1A1A",
+              tap: () => { if (now) return self.stopPlay(); self.stopPlay(); self.playComeback(p.id, r.who, n, false); }
+            };
+          }),
+          canComeBack, comebackLabel: lastMine ? "Change comeback" : "Comeback", openComeback: () => self.openComeback(p.id, r.who),
           canShare, share: () => self.openShare(p.id, r.who),
-          reacted: !!reply.reaction, reactionImg: reply.reaction ? stickerImg(reply.reaction) : "", cookHead: headOf(p.who),
-          thanked: !!reply.thanks, thanksDur: (thanking ? "■ " : "▶ ") + (reply.thanks ? reply.thanks.dur : ""), thanksBg: thanking ? "#1A1A1A" : "#FFF", thanksFg: thanking ? "#FFF" : "#1A1A1A",
-          tapThanks: () => (thanking ? self.stopPlay() : self.playThanks(p.id, r.who, false)),
+          reacted: !!r.reaction, reactionImg: r.reaction ? stickerImg(r.reaction) : "",
           canRemove: mine && r.who === "guest", remove: () => self.removeGuest(p.id),
-          extras: canReply || canShare || !!r.reply
+          extras: canComeBack || canShare
         };
       }),
       xpLine: "+" + XP.reviewReceived + " xp", xpSub: "to " + P.name + " · +" + XP.reviewGiven + " to you"

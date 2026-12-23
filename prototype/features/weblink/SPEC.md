@@ -23,7 +23,7 @@ Text a dish to someone without MenYou. They listen and leave one review in their
 
 - The review waits for the cook. It buzzes like any review and sits first under Waiting on you: "Priya reviewed your dish", **Listen**.
 - **Listen** opens the dish and plays it. A box above the reviews says "Only you can see this until you okay it", with **Put it on the plate** and **Remove**. Until then it's not in the count, on the plate, on the widget or on the web page.
-- Once okayed it's a review like any other, with the guest's head and name. The cook can still **Remove** it later, or reply. The guest isn't told about a no.
+- Once okayed it's a review like any other, with the guest's head and name. The cook can still **Remove** it later, or add a comeback. The guest isn't told about a no.
 - It can't be shared as a video and doesn't count for streaks.
 
 ## Stand-ins

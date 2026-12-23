@@ -12,7 +12,7 @@ const REST_MAX = 24, FREE_HATS = 6;
 const HELLO = { who: "jennah", text: "ok wait, the crunch on this?? 10/10!" }, HELLO_WAIT_MS = 600, HELLO_REST_MS = 900;
 const SOUNDS_WAIT_MS = 1600, ASK_SOUNDS_ON = ["feed", "dish"];
 const myFace = (open) => faceImg("kori", open);
-const WIDGET_STEPS = ["Hold an empty spot on your home screen", "Tap Edit, then Add Widget", "Search MenYou and pick the big one"];
+const WIDGET_STEPS = ["Hold an empty spot on your home screen", "Tap Edit, then Add Widget", "Search MenYou and start with the small one"];
 const firstName = () => PEOPLE.me.name[0].toUpperCase() + PEOPLE.me.name.slice(1);
 const nameIdeas = () => ["Kitchen", "Diner", "Midnight Snacks", "Table"].map((x) => firstName() + "'s " + x);
 const welcomeLine = (rest) => "welcome to " + rest.toLowerCase() + "! pull up a chair.";

@@ -23,17 +23,15 @@ export default {
       this.setState({ play: { post: postId, review: who, who, text: r.text }, seen: { ...this.state.seen, [postId]: true } });
       const ms = this.say(r.text, who, r.kind, r.recording);
       clearTimeout(this._next);
-      this._next = setTimeout(() => {
-        if (r.reply && r.reply.thanks) this.playThanks(postId, who, all);
-        else this.playAfter(postId, who, all);
-      }, Math.max(1800, ms + 500));
+      this._next = setTimeout(() => this.playComeback(postId, who, 0, all), Math.max(1800, ms + 500));
     },
-    playThanks(postId, who, all) {
-      const p = this.state.posts.find((x) => x.id === postId), { thanks } = p.reviews.find((x) => x.who === who).reply;
-      this.setState({ play: { post: postId, review: who, thanks: true, who: p.who, text: thanks.text } });
-      const ms = this.say(thanks.text, p.who, "voice", thanks.recording);
+    playComeback(postId, who, i, all) {
+      const p = this.state.posts.find((x) => x.id === postId), r = p.reviews.find((x) => x.who === who), line = r && this.comebacksOf(p, r)[i];
+      if (!line) return this.playAfter(postId, who, all);
+      this.setState({ play: { post: postId, review: who, comeback: i, who: line.who, text: line.text } });
+      const ms = this.say(line.text, line.who, line.kind, line.recording);
       clearTimeout(this._next);
-      this._next = setTimeout(() => this.playAfter(postId, who, all), Math.max(1800, ms + 500));
+      this._next = setTimeout(() => this.playComeback(postId, who, i + 1, all), Math.max(1800, ms + 500));
     },
     playAfter(postId, who, all) {
       const shown = this.state.posts.find((x) => x.id === postId).reviews.filter((r) => !this.state.blocked[r.who]);

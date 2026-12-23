@@ -15,7 +15,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
 5. **The review opens the recipe.** After the first review the app asks the cook how they made it, and each friend hears it once they've reviewed.
-6. **The cook answers** with a reaction or a 5-second thank-you.
+6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **Streaks** keep it going, slowly: they count weeks, and any post, review or reply keeps them.
 
 ## First minute
@@ -57,7 +57,7 @@ Every chef talks in their owner's own gibberish, like Animal Crossing. It starts
 
 ## Widgets
 
-- **Fresh from the kitchen:** a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark.
+- **Fresh from the kitchen**, small by default, medium and large if you like: a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark.
 
 ## Safety
 

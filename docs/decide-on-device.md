@@ -18,7 +18,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Onboarding | Face cut-out quality, one face only, and spotting a photo held up to the camera. |
 | Onboarding | Whether real people finish in under 60 seconds. Time it with friends. |
 | Camera | Lifting the food off its own plate for the Plate and Square views; sticker drag and pinch feel. |
-| Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at small size. |
+| Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at the small default size. |
 | Notifications | Wording of the gentle streak nudge, and which day of the week it should come. |
 | Performance | Feed scrolling with many photo cut-outs and heads. |
 | Chomp | The haptic and crunch on the bite, and finding the edge of real food for the bite mark. |

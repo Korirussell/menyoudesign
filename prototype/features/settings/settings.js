@@ -2,7 +2,7 @@ import { startState } from "../../shared/state.js";
 import { clearAgeBlocks } from "../../shared/age-block.js";
 
 const ROWS = [["voice", "Your chef's voice", (s) => (s.voice.sounds ? "your gibberish" : "house gibberish")], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
-const TOGGLES = [["reviews", "New reviews on your dishes"], ["requests", "Friend requests"], ["clips", "Friends asking to share a clip of you"], ["dishes", "Friends' new dishes · 2 a day at most"], ["streaks", "Gentle streak nudges"]];
+const TOGGLES = [["reviews", "Reviews and comebacks"], ["requests", "Friend requests"], ["clips", "Friends asking to share a clip of you"], ["dishes", "Friends' new dishes · 2 a day at most"], ["streaks", "Gentle streak nudges"], ["bites", "Daily bite count · silent"]];
 
 export default {
   vals({ s, self }) {

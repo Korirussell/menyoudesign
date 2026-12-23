@@ -1,8 +1,13 @@
 import { PEOPLE } from "../../shared/data.js";
+import { plural } from "../../shared/context.js";
 
-const STATES = [["new", "New dish"], ["bite", "Bite"], ["review", "Review"]];
+const MOMENTS = [["new", "New dish"], ["bite", "Bite"], ["review", "Review"]];
+const SIZES = [["small", "Small"], ["medium", "Medium"], ["large", "Large"]];
+const DISH_W = 358, DISH_SHOWN = { small: 170, medium: 200, large: DISH_W };
+const APPS = ["Photos", "Music", "MenYou", "Notes"];
 const bare = (d) => ({ ...d, labels: [], crowdBehind: false, crowdFront: false, playing: false, chomping: false });
 const namesOf = (list) => (list.length > 2 ? list.slice(0, -1).join(", ") + " and " + list[list.length - 1] : list.join(" and "));
+const chip = (on) => ({ bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A" });
 
 export default {
   methods: {
@@ -13,23 +18,27 @@ export default {
     }
   },
 
-  vals({ s, self, t, feed, visible, decorate, headOf, LEVELS }) {
+  vals({ s, self, feed, visible, decorate, headOf }) {
     const mine = visible.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins);
-    const friendDish = feed.find((p) => !p.mine);
-    const live = s.drop ? "review" : s.bite ? "bite" : "new", state = s.widgetShown || live;
+    const friendDish = visible.find((p) => feed.some((f) => f.id === p.id && !f.mine));
     const reviewed = s.drop ? mine.find((p) => p.id === s.drop.post) : mine.find((p) => p.reviews.length);
     const review = reviewed && (reviewed.reviews.find((r) => s.drop && r.who === s.drop.who) || reviewed.reviews[reviewed.reviews.length - 1]);
     const bitten = (s.bite && mine.find((p) => p.id === s.bite.post)) || mine.find((p) => p.bites.length), biters = bitten ? bitten.bites.filter((b) => !s.blocked[b]) : [];
-    const shows = { new: !!friendDish, bite: !!bitten, review: !!review };
+    const moments = {
+      new: friendDish && { post: friendDish, head: headOf(friendDish.who), who: PEOPLE[friendDish.who].name, line: "tap to take a bite", fresh: true, open: () => self.go({ s: "dish", id: friendDish.id }) },
+      bite: bitten && { post: bitten, heads: biters.slice(0, 3).map((b) => headOf(b)), who: plural(biters.length, "bite"), line: namesOf(biters.map((b) => PEOPLE[b].name)) + " took a bite", open: () => self.go({ s: "dish", id: bitten.id }) },
+      review: review && {
+        post: reviewed, pop: headOf(review.who), said: review.text, who: PEOPLE[review.who].name, line: PEOPLE[review.who].name + " reviewed your dish", dur: "▶ " + (review.dur || "typed"),
+        open: () => { self.go({ s: "dish", id: reviewed.id }); self.playReview(reviewed.id, review.who, false); }
+      }
+    };
+    const live = s.drop ? "review" : s.bite ? "bite" : "new", moment = s.widgetShown || live, size = s.widgetSize, shown = moments[moment];
+    const w = shown && { ...shown, post: null, dish: bare(decorate(shown.post)), name: shown.post.dish, talks: !!shown.pop, bitten: !!shown.heads, scale: DISH_SHOWN[size] / DISH_W };
     return {
-      wPost: friendDish || null, wNew: state === "new" && shows.new, wBite: state === "bite" && shows.bite, wReview: state === "review" && shows.review,
-      wStates: STATES.filter(([id]) => shows[id]).map(([id, label]) => ({ label, bg: state === id ? "#1A1A1A" : "#FFF", fg: state === id ? "#FFF" : "#1A1A1A", pick: () => self.setState({ widgetShown: id }) })),
-      biteDish: bitten ? bare(decorate(bitten)) : null, biteName: bitten ? bitten.dish : "", biteLine: namesOf(biters.map((b) => PEOPLE[b].name)) + " took a bite", biteHeads: biters.slice(0, 3).map((b) => headOf(b)),
-      openBite: () => bitten && self.go({ s: "dish", id: bitten.id }),
-      dropDish: reviewed ? bare(decorate(reviewed)) : null, dropWho: review ? PEOPLE[review.who].name : "", dropHead: review ? headOf(review.who) : null,
-      dropText: review ? review.text : "", dropDur: review && review.dur ? review.dur : "typed", dropXp: LEVELS,
-      openWPost: () => friendDish && self.go({ s: "dish", id: friendDish.id }),
-      openDrop: () => { if (review) { self.go({ s: "dish", id: reviewed.id }); self.playReview(reviewed.id, review.who, false); } }
+      w: w || {}, wSmall: !!w && size === "small", wMedium: !!w && size === "medium", wLarge: !!w && size === "large", wWide: size !== "small",
+      wMoments: MOMENTS.filter(([id]) => moments[id]).map(([id, label]) => ({ label, ...chip(moment === id), pick: () => self.setState({ widgetShown: id }) })),
+      wSizes: SIZES.map(([id, label]) => ({ label, ...chip(size === id), pick: () => self.setState({ widgetSize: id }) })),
+      wApps: APPS.map((name) => ({ name, bg: name === "MenYou" ? "#1A1A1A" : "#FFF" }))
     };
   }
 };
