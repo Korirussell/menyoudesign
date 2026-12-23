@@ -4,14 +4,11 @@
   <div style="font-size:12px;color:#8A8A8A;margin-bottom:10px">One widget, three moments. It changes by itself, tap a name to see each.</div>
   <div style="display:flex;gap:8px;margin-bottom:14px"><sc-for list="{{ wStates }}" as="ws"><button onClick="{{ ws.pick }}" class="chip" style="background:{{ ws.bg }};color:{{ ws.fg }};border-color:#1A1A1A">{{ ws.label }}</button></sc-for></div>
   <sc-if value="{{ wReview }}">
-    <button onClick="{{ openDrop }}" class="wd" style="width:358px;height:170px;display:block;text-align:left">
-      <span style="position:absolute;left:0;top:0;bottom:0;width:168px;background:#F7F7F7"></span>
-      <img src="{{ dropDish.img }}" alt="" style="position:absolute;left:18px;top:22px;width:128px;transform:rotate({{ dropDish.rot }}deg)">
-      <span style="position:absolute;left:96px;top:60px;transform:rotate(6deg)"><chef-head of="{{ dropHead }}" size="62" still></chef-head></span>
-      <span style="position:absolute;left:182px;top:14px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px">
-        <span style="font-size:10.5px;color:#8A8A8A;letter-spacing:.3px">{{ dropWho }} reviewed your dish</span>
-        <span class="bub" style="white-space:normal;font-size:12.5px">"{{ dropText }}"</span>
-        <span style="margin-top:auto;display:flex;gap:8px;align-items:center"><span class="dur" style="background:#1A1A1A;color:#FFF">▶ {{ dropDur }}</span><sc-if value="{{ dropXp }}"><span style="font-size:13px;font-weight:500">+15 xp</span></sc-if></span></span>
+    <button onClick="{{ openDrop }}" class="wd" style="width:358px;height:358px;display:block;text-align:left;{{ dropDish.table }}">
+      <span style="position:absolute;left:0;top:0;width:358px"><dish-card of="{{ dropDish }}"></dish-card></span>
+      <span style="position:absolute;left:186px;top:118px;transform:rotate(6deg)"><chef-head of="{{ dropHead }}" size="112" still></chef-head></span>
+      <span class="popsay"><span class="bub">{{ dropText }}</span></span>
+      <span style="position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:#FFF;border:1px solid #E4E4E4;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px"><span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-size:14px;font-weight:500">{{ dropDish.dish }}</span><span style="font-size:10.5px;color:#8A8A8A">{{ dropWho }} reviewed your dish</span></span><sc-if value="{{ dropXp }}"><span style="font-size:13px;font-weight:500">+15 xp</span></sc-if><span class="dur" style="background:#1A1A1A;color:#FFF">▶ {{ dropDur }}</span></span>
     </button>
   </sc-if>
   <sc-if value="{{ wBite }}">

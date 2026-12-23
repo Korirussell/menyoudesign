@@ -26,7 +26,7 @@ export default {
       wStates: STATES.filter(([id]) => shows[id]).map(([id, label]) => ({ label, bg: state === id ? "#1A1A1A" : "#FFF", fg: state === id ? "#FFF" : "#1A1A1A", pick: () => self.setState({ widgetShown: id }) })),
       biteDish: bitten ? bare(decorate(bitten)) : null, biteName: bitten ? bitten.dish : "", biteLine: namesOf(biters.map((b) => PEOPLE[b].name)) + " took a bite", biteHeads: biters.slice(0, 3).map((b) => headOf(b)),
       openBite: () => bitten && self.go({ s: "dish", id: bitten.id }),
-      dropDish: reviewed ? decorate(reviewed) : null, dropWho: review ? PEOPLE[review.who].name : "", dropHead: review ? headOf(review.who) : null,
+      dropDish: reviewed ? bare(decorate(reviewed)) : null, dropWho: review ? PEOPLE[review.who].name : "", dropHead: review ? headOf(review.who) : null,
       dropText: review ? review.text : "", dropDur: review && review.dur ? review.dur : "typed", dropXp: LEVELS,
       openWPost: () => friendDish && self.go({ s: "dish", id: friendDish.id }),
       openDrop: () => { if (review) { self.go({ s: "dish", id: reviewed.id }); self.playReview(reviewed.id, review.who, false); } }
