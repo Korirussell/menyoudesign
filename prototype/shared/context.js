@@ -1,7 +1,9 @@
 import { PEOPLE, ITEMS, XP, lvlOf, xpFor, isGuest } from "./data.js";
 import { dishView } from "./dish-view.js";
 import { crowdView } from "./crowd.js";
-import { chompView } from "./chomp-view.js";
+import { chompView } from "../features/chomp/chomp-view.js";
+import { crumbPile } from "../features/chomp/munch-view.js";
+import { startersFor } from "./starter-lines.js";
 import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { wantsRecipe } from "./recipe.js";
@@ -59,15 +61,18 @@ export function context(self) {
       hasCap: !!p.cap, capVoice: p.capKind === "voice", capTyped: p.capKind !== "voice", capDur: p.capKind === "voice" ? p.capDur : "",
       capOn: capPlaying, playCap: () => (capPlaying ? self.stopPlay() : self.playCaption(p.id)),
       head: headOf(p.who), lvl: lvlFor(p.who), nrev: reviews.length,
-      revLabel: [reviews.length || !bites.length ? plural(reviews.length, "review") : "", bites.length ? plural(bites.length, "bite") : ""].filter(Boolean).join(" · "),
+      revLabel: [bites.length || !reviews.length ? plural(bites.length, "chomp") : "", reviews.length ? plural(reviews.length, "review") : ""].filter(Boolean).join(" · "),
+      biters: bites, chompCount: bites.length, crumbPile: crumbPile(bites.length), hasPile: bites.length > 0, hasChomps: bites.length > 0, chompers: bites.slice(0, 6).map((b) => ({ head: headOf(b), name: b === "me" ? "you" : PEOPLE[b].name })),
       hasRev: reviews.length > 0, noRev: reviews.length === 0,
-      stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
+      stack: [...new Set([...bites, ...reviews.map((r) => r.who)])].slice(0, 4).map((who) => headOf(who)),
       labels: (p.labels || []).map(labelView),
       streak: !!open, streakLine: open ? "🔥 " + open.name + " · " + weekLine(open, s.weekLeft) : "",
       playing, popHead: talker ? shown(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
-      chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
-      waiting: mine && reviews.length === 0 && bites.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for the first bite" : "On your menu · invite friends so they can take a bite",
+      chompText: bitten ? "Chomped" : "Chomp", chompCls: "btn chompbtn" + (bitten ? " done" : ""), chomp: () => self.chomp(p.id),
+      waiting: mine && reviews.length === 0 && bites.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for the first chomp" : "On your menu · invite friends so they can take a chomp",
+      starting: !mine && !reviewed && !p.demo, starters: startersFor(p).map(({ text }) => ({ text, pick: () => self.openType(p.id, text) })),
+      tapDish: () => self.tapDish(p.id, mine),
       open: () => { self.go({ s: "dish", id: p.id }); self.setState({ seen: { ...self.state.seen, [p.id]: true } }); },
       openRest: () => (mine ? self.root("you") : self.go({ s: "rest", who: p.who })),
       playAll: () => (playing ? self.stopPlay() : self.playReview(p.id, reviews[0].who, true)),

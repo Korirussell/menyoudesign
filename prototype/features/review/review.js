@@ -1,4 +1,5 @@
 import { SAY, XP, PEOPLE } from "../../shared/data.js";
+import { startersFor } from "../../shared/starter-lines.js";
 import { ART } from "../../shared/assets.js";
 import { SOLO } from "../solo-roast/solo-roast.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
@@ -101,9 +102,9 @@ export default {
       };
       this._undoT = setTimeout(wait, 200);
     },
-    openType(postId) {
+    openType(postId, line = "") {
       this.stopPlay();
-      this.setState({ sheet: "type", sheetPost: postId, typed: SAY.typed });
+      this.setState({ sheet: "type", sheetPost: postId, typed: line, moreLines: 0 });
     },
     hearTyped() {
       const text = (this.state.typed || "").trim();
@@ -188,6 +189,8 @@ export default {
       typeBubble: typed.trim() || "…", typeTalking: typing, typeScale: typing ? 1.1 : 1,
       hearTyped: () => (play && play.typing ? self.stopPlay() : self.hearTyped()), hearLabel: play && play.typing ? "Stop" : "Hear it",
       postTyped: () => self.postTyped(),
+      typeStarters: tp ? startersFor(tp, s.moreLines).map(({ label, text }) => ({ label, text, on: text === typed ? "#1A1A1A" : "#E2E2E2", pick: () => self.setState({ typed: text }) })) : [], typeMore: () => self.setState({ moreLines: s.moreLines + 1 }),
+      recStarters: rec && rec.post !== SOLO && s.posts.some((p) => p.id === rec.post) ? startersFor(s.posts.find((p) => p.id === rec.post)) : [],
       recShow: !!rec,
       recImg: rec ? (rec.post === SOLO ? s.solo.photo : (s.posts.find((p) => p.id === rec.post) || {}).img) : "",
       recSec: rec ? "0:" + ("0" + Math.floor(rec.ms / 1000)).slice(-2) : "",

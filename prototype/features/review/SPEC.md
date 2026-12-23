@@ -1,6 +1,6 @@
 # Review
 
-**Status:** draft · **Owner:** Kori · **Files:** `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
+**Status:** draft · **Owner:** Kori · **Files:** `shared/starter-lines.js`, `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
 
 Leaving a review (voice note or typed), and playing reviews back.
 
@@ -23,6 +23,15 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 - **Hear it** plays it on the dish and holds the bar until 3 seconds after it ends.
 - **Undo** puts back what was there before, your older review included, and takes the week's credit back. "Taken back · nobody heard it".
 - A typed review has **Hear it** before posting, so it has no undo. Comebacks have **Remove**.
+
+## Starter lines
+
+For anyone who can't think of a joke. A review can hype, roast or just say something.
+
+- Under the buttons on every friend's dish you haven't reviewed: three lines in a row that scrolls sideways, one of each kind. Tap one and the type sheet opens with it filled in, ready to change or post.
+- The type sheet lists the three with **Hype it**, **Roast it** and **Just say it**, and **More lines** brings new ones.
+- While you hold to record, the three are on the screen to read out loud.
+- The lines come from what the food is (`data/starter-lines.json`), with a set that fits anything. They tease the food only, never the cook, a body or how much someone eats.
 
 ## Typed review (Aa)
 

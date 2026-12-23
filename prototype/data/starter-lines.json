@@ -1,0 +1,52 @@
+{
+  "any": {
+    "hype": ["ok chef's kiss", "10/10, no notes", "save me a plate", "I'd drive over for this"],
+    "roast": ["who hurt this food", "this plate needs a lawyer", "the smoke alarm was right", "gordon is on his way"],
+    "say": ["what's in this??", "I'm coming over", "is there more", "I can smell this from here"]
+  },
+  "croffles": {
+    "hype": ["that crunch better be LOUD", "caramel like that? 10/10"],
+    "roast": ["this croffle has commitment issues", "pick one, croissant or waffle"],
+    "say": ["where did you get a waffle iron", "wait, is that sesame"]
+  },
+  "pancakes": {
+    "hype": ["10/10 stack, I'd move in", "fluffy AND golden?? stop"],
+    "roast": ["a lil burnt on side two, huh", "flatter than my group project"],
+    "say": ["butter first or syrup first", "it's 9pm. I respect it"]
+  },
+  "ramen": {
+    "hype": ["that egg is PERFECT", "ok spicy, I see you"],
+    "roast": ["the noodles look scared", "the packet did all the work"],
+    "say": ["how spicy is it really", "is that chili oil homemade"]
+  },
+  "burgers": {
+    "hype": ["those edges are 10/10", "ok I need one of these"],
+    "roast": ["the bun is fighting for its LIFE", "that patty has seen things"],
+    "say": ["what's in the sauce", "single or double"]
+  },
+  "cake": {
+    "hype": ["this looks like a cloud", "I'd get married for this cake"],
+    "roast": ["the cream is doing ALL the work", "leaning tower of shortcake"],
+    "say": ["whose birthday did I miss", "is there a slice left"]
+  },
+  "pasta": {
+    "hype": ["my nonna would approve", "that sauce is 10/10"],
+    "roast": ["the microwave deserves the credit", "this pasta has given up"],
+    "say": ["what shape is that", "how much garlic"]
+  },
+  "salad": {
+    "hype": ["ok, that's a pretty salad", "the crunch on this, 10/10"],
+    "roast": ["the lettuce looks tired", "the dressing left early"],
+    "say": ["what's the dressing", "which dining hall is this"]
+  },
+  "tacos": {
+    "hype": ["TRUCK TACOS?? 10/10", "that salsa looks spicy, yes"],
+    "roast": ["the tortilla has resigned", "more lime, less regret"],
+    "say": ["which truck", "how long was the line"]
+  },
+  "dumplings": {
+    "hype": ["those folds?? chef's kiss", "I could eat twelve of those"],
+    "roast": ["one of these is not like the others", "who folded these, a mitten?"],
+    "say": ["steamed or fried", "what's inside"]
+  }
+}

@@ -28,7 +28,7 @@ export default {
         { who: "me", picture: "count", text: dishes.length + " dishes. " + (reviews ? plural(reviews, "review") + ". still cooking." : "not one review. cowards."), n: dishes.length, unit: "dishes", images: dishes.slice(-TILES).map((p) => p.img), sign },
         times > 2 && { who: "me", picture: "food", text: food + ". " + times + " times. somebody check on me.", line: food + " × " + times, images: dishes.filter((p) => p.food === food).slice(-FAN).map((p) => p.img), sign },
         ...best.map(({ post, r }) => ({ who: r.who, picture: "dish", text: r.text, look: decorate(post), sign: [post.dish, this.clipName(PLACE, r.who) + " said it"] })),
-        bitten && { who: "me", picture: "dish", text: "but this one? everybody bit it.", look: decorate(bitten), sign: [bitten.dish, plural(bitten.bites.length, "bite")] },
+        bitten && { who: "me", picture: "dish", text: "but this one? everybody chomped it.", look: decorate(bitten), sign: [bitten.dish, plural(bitten.bites.length, "chomp")] },
         { who: "me", picture: "end", text: "same time next year. bring napkins." }
       ].filter(Boolean);
     },

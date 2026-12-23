@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |
+| 2026-12-23 | Every dish offers three starter lines: hype, roast and just say it. They tease the food, never the person. |
 | 2026-12-23 | Roasting is not the goal of the app. Screens say "review" again, and a review can hype, roast or just say something. The link is "Review my plate". Only the Sunday Roast keeps the word. This undoes the earlier Dec 23 wording call below. |
 | 2026-12-23 | MenYou is mainly about roasting your friends' food, and the menu book is a quiet extra. Screens say "roast" where they said "review". Code and data keep `review`. |
 | 2026-12-23 | Your own dish has a "Roast my plate" link, for an Instagram story or a group chat. Anyone who taps it can bite or type a roast, and the cook okays each roast before friends see it. |
@@ -11,7 +13,6 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-23 | Nobody is asked about clips up front. In a clip or on a roast link, a friend is a doodle with the house voice until they okay their real face for that dish, and sharing buzzes them to ask. Anyone who says no is left out. This replaces asking once when you add each other. |
 | 2026-12-23 | You can be in several groups, and two people is enough for one. Each has its own name, link and streak. This replaces one group per person. |
 | 2026-12-23 | Any two people doing something in a week keep a group's streak. This replaces needing more than half. |
-| 2026-12-23 | MenYou is mainly about roasting your friends' food. The menu book is a quiet extra. |
 | 2026-12-23 | Clips are roast battles: two heads going back and forth, made from a review and its comebacks. This replaces the one-head clip. |
 | 2026-12-23 | You can make a clip alone, with a food photo from the camera roll. The house chef answers back. Faces still come only from the live camera, and dishes you post are still snapped live. |
 | 2026-12-23 | Bites show live on the cook's widget, plus one silent note 30 minutes after posting. This replaces the 8 pm daily count. |

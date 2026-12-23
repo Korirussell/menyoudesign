@@ -28,7 +28,7 @@ export default {
     ];
     const earlier = [
       ...bitesToday(s.posts, s.blocked).map((p) => ({
-        text: plural(p.bites.length, "friend") + " bit your " + p.dish, sub: p.mins < BITE_NOTE_MINS ? "live on your widget · one quiet note " + BITE_NOTE_MINS + " min after you posted" : p.ago,
+        text: plural(p.bites.length, "friend") + " chomped your " + p.dish, sub: p.mins < BITE_NOTE_MINS ? "live on your widget · one quiet note " + BITE_NOTE_MINS + " min after you posted" : p.ago,
         head: headOf(p.bites[p.bites.length - 1]), open: () => self.go({ s: "dish", id: p.id })
       })),
       ...s.notifs.map((n) => ({ text: n.text, sub: n.sub, head: headOf(n.who), open: () => self.openGo(n.go) }))

@@ -3,8 +3,8 @@ import { newCode } from "./link-code.js";
 import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts] = await Promise.all(
-  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts"].map(load)
+const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts, starters] = await Promise.all(
+  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts", "starter-lines"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
@@ -38,6 +38,7 @@ export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, 
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
 export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess, linkRoasts: lines.linkRoasts, webStarters: lines.webRoastStarters, roasts: lines.roastStarters, house: lines.houseComebacks };
+export const STARTERS = starters;
 export const STICKER_PACKS = stickers;
 export const SOURCES = sources;
 

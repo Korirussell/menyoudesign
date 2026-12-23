@@ -81,7 +81,12 @@ input{font:inherit}
 .caught:before,.caught:after{content:"";flex:1;height:1px;background:#EBEBEB}
 .mlink{white-space:nowrap;font-size:12px;font-weight:500;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .reacted{position:absolute;right:-9px;bottom:-5px;width:20px;height:20px}
-.chompbtn{width:118px;font-size:15px;box-sizing:border-box;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;flex-shrink:0}
+.chompbtn{flex:1.1;font-size:16px;box-sizing:border-box;white-space:nowrap}
+.chompbtn.done{background:#FFF;color:#9A9A9A;border:1.2px solid #E4E4E4}
+.saybtn{flex:1;font-size:14.5px;height:50px;box-sizing:border-box;white-space:nowrap;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;touch-action:none;user-select:none;-webkit-user-select:none}
+.starters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
+.starters::-webkit-scrollbar{display:none}
+.starter{flex-shrink:0;font-size:12.5px;color:#444;background:#F5F5F3;border-radius:15px;padding:7px 12px;white-space:nowrap}
 .chomper{position:absolute;z-index:5;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
 .crumb{position:absolute;z-index:5;border-radius:50%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:crumb .7s ease-out both}
 @keyframes crumb{0%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(calc(var(--dx)*1.5),calc(var(--dy)*1.2 + 44px));opacity:0}}
@@ -143,3 +148,21 @@ input{font:inherit}
 @keyframes writing{50%{opacity:.2;transform:translateY(-3px)}}
 .undo{position:absolute;left:16px;right:16px;z-index:45;display:flex;align-items:center;background:#1A1A1A;color:#FFF;border-radius:14px;padding:4px 4px 4px 16px;overflow:hidden;font-size:13px;animation:fi .25s ease both;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.muncher{position:absolute;z-index:4;width:74px;height:74px;transform:rotate(calc(var(--away)*-8deg))}
+.munch{position:absolute;inset:0;animation:munch .52s ease-in-out infinite;animation-delay:var(--beat)}
+.jaw{position:absolute;inset:0;animation:jaw .52s steps(1) infinite;animation-delay:var(--beat)}
+.jaw.shut{animation-name:jawshut}
+@keyframes jaw{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes jawshut{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes munch{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px) scale(1.04,.96)}}
+.cheeks{position:absolute;left:0;top:0;overflow:visible;opacity:0}
+.muncher.caught .munch,.muncher.run .munch{animation:caught .5s cubic-bezier(.3,1.6,.5,1) both}
+.muncher.caught .jaw,.muncher.run .jaw{animation:none;opacity:0}
+.muncher.caught .jaw.shut,.muncher.run .jaw.shut{opacity:1}
+.muncher.caught .cheeks,.muncher.run .cheeks{opacity:1}
+@keyframes caught{0%{transform:scale(1)}30%{transform:scale(1.34,.86) translateY(-4px)}60%{transform:scale(1.14,1.02) translateY(-9px)}100%{transform:scale(1.2,.98)}}
+.muncher.run{transform:translate(calc(var(--away)*250px),-26px) rotate(calc(var(--away)*38deg));transition:transform .42s cubic-bezier(.5,-.3,.8,.6)}
+.drop{position:absolute;z-index:4;border-radius:45%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:drop 1s cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(var(--drift),var(--fall)) rotate(160deg);opacity:0}}
+.settled{position:absolute;border-radius:45%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.muncher,.drop{display:none}}
