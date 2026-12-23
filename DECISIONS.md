@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Kori goes straight to a Swift app on TestFlight and shares it with friends there, not through the web link. Swift no longer waits for the friend test. This reverses "before any Swift" below. The test now runs on the Swift app and decides what comes next. |
+| 2026-12-22 | In the friend test, cooking groups stay home cooking only for all 4 weeks. Everyone gets a searchable list of their own past dishes, to see if anyone looks back. |
 | 2026-12-23 | A dish's recipe is separate from its caption. The caption is asked for when you post; the recipe is asked for once the first review lands ("How did you make it?"), and takeout asks for the place and your order. You can wave it off, and the card still offers it. This changes the 2026-12-22 call that the caption is the recipe. |
 | 2026-12-23 | Friends hear how a dish was made after they review it, by voice or typed. The name, photo, caption and ingredients are always open, and so are takeout orders. No padlocks or blurring: the cook's head says "jennah tells you once you've reviewed it", and starts telling it when you do. |
 | 2026-12-23 | Friends can still open and search each other's menu books. A locked recipe says "Review it to hear how", and its words never turn up in search. |

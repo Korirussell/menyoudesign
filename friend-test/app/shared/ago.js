@@ -5,4 +5,3 @@ export function ago(at) {
   const hours = Math.round(mins / 60);
   return hours < 24 ? hours + "h ago" : Math.round(hours / 24) + "d ago";
 }
-export const dateWords = (day) => new Date(day + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" });

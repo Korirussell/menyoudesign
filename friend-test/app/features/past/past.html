@@ -1,0 +1,10 @@
+<sc-if value="{{ onPast }}">
+<div class="top"><button class="icon" aria-label="Back" onClick="{{ leavePast }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">Your dishes</span><span class="quiet">{{ pastCount }}</span></div>
+<sc-if value="{{ pastList }}">
+  <sc-if value="{{ pastAny }}"><input class="field" type="search" aria-label="Search your dishes" placeholder="Ramen, May, takeout, a friend's name" value="{{ pastSearch }}" onInput="{{ searchPast }}"></sc-if>
+  <sc-for list="{{ pastRows }}" as="d"><button class="row past" onClick="{{ d.open }}"><img crossorigin="anonymous" loading="lazy" src="{{ d.photo }}" alt=""><span><b>{{ d.called }}</b><span class="quiet">{{ d.when }}</span></span><span>{{ d.tally }}</span></button></sc-for>
+  <sc-if value="{{ pastNoMatch }}"><div class="empty quiet">Nothing matches that. Try a dish, a month or a friend.</div></sc-if>
+  <sc-if value="{{ pastNone }}"><div class="empty"><div class="hand" style="font-size:30px">no dishes yet</div><div class="quiet">Every dish you post is kept here, with its reviews.</div></div></sc-if>
+</sc-if>
+<sc-for list="{{ pastOpened }}" as="d"><dish-card></dish-card></sc-for>
+</sc-if>
