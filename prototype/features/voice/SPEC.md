@@ -8,7 +8,7 @@
 - **Your sounds:** the 3 sounds (ba, ki, mo) as tiles, black when recorded. Tap one to hear it. "3 sounds in your voice", or "Using the house gibberish" if you skipped.
 - **Re-record my sounds** opens Teach your chef to talk.
 - **Fine-tune:** sliders 1–8 for Pitch (low–high) and Speed (slow–fast), applied on top of your sounds.
-- Footnote: "Your chef says your greeting, typed roasts and typed captions in this gibberish. Voice notes are always your real voice."
+- Footnote: "Your chef says your greeting, typed reviews and typed captions in this gibberish. Voice notes are always your real voice."
 
 ## How gibberish is made
 

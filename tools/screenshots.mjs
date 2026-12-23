@@ -39,7 +39,7 @@ const SHOTS = [
   ["share-doodle", ["menyou.openShare('p5', 'jennah')"], 1500],
   ["roast-link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 900],
   ["roast-link-page", ["menyou.openWebPage('p5')"]],
-  ["roast-link-friend-as-doodle", ["menyou.openWebPage('p5')", "menyou.playOnWeb(menyou.state.posts.find((p) => p.id === 'p5'), { who: 'jennah', kind: 'typed', text: 'SPICY honey?? to hide WHAT' })"], 700],
+  ["roast-link-friend-as-doodle", ["menyou.openWebPage('p5')", "menyou.playOnWeb(menyou.state.posts.find((p) => p.id === 'p5'), { who: 'jennah', kind: 'typed', text: 'wait is that SPICY honey??' })"], 700],
   ["roast-link-say-it-out-loud", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'app' })"]],
   ["roast-link-sent", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you' })", "menyou.postWebRoast()"], 1000],
   ["roast-link-chomp", ["menyou.openWebPage('p5')", "menyou.chomp('p5', menyou.state.weblink.who)"], 700],

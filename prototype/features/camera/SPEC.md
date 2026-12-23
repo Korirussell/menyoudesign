@@ -20,7 +20,7 @@ Snap, see it plated, post: two taps once the camera is open.
    - **Background:** all 8 tables.
    - **Stickers:** all 12 in a 6-column grid. Tap to add (max 5, toast "Up to 5 stickers"), drag to move, tap one on the dish to remove. "N of 5".
    - **Labels:** suggestion chips. Tap to add (max 4, toast "Up to 4 labels"), tap again or tap the label on the dish to remove. "N of 4".
-5. **Done:** "on the menu!" in handwriting, your chef cheering with the plate, "Now on N home screens", the count line, friends' heads, **Roast my plate · share the link** and **Back to feed**. With no friends yet: "Now show the group chat", **Send it to the group chat**, **Put it on my story** and **Later** (see `weblink/SPEC.md`).
+5. **Done:** "on the menu!" in handwriting, your chef cheering with the plate, "Now on N home screens", the count line, friends' heads, **Review my plate · share the link** and **Back to feed**. With no friends yet: "Now show the group chat", **Send it to the group chat**, **Put it on my story** and **Later** (see `weblink/SPEC.md`).
 
 Back on each step goes to the previous step (from "Looks good?", back to Snap).
 

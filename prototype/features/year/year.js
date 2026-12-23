@@ -6,13 +6,13 @@ import { CLIP } from "../../shared/clip-canvas.js";
 import { drawYear, preloadYear } from "../../shared/year-canvas.js";
 import { plural } from "../../shared/context.js";
 
-const MIN_DISHES = 5, ROASTS = 3, TILES = 8, FAN = 5, GAP_MS = 350, NOMINAL_MS = 2500, PLACE = "year-" + THIS_YEAR.name;
+const MIN_DISHES = 5, BEST = 3, TILES = 8, FAN = 5, GAP_MS = 350, NOMINAL_MS = 2500, PLACE = "year-" + THIS_YEAR.name;
 const heat = (r) => r.comebacks.length * 100 + (r.reaction ? 50 : 0) + r.text.length;
 
-function roastsOf(dishes, looks) {
+function bestOf(dishes, looks) {
   const all = dishes.flatMap((p) => p.reviews.map((r) => ({ post: p, r }))).filter(({ r }) => r.who !== "me" && r.who !== "guest" && looks(r.who) !== "out").sort((a, b) => heat(b.r) - heat(a.r));
   const picked = [];
-  for (const x of all) if (picked.length < ROASTS && !picked.some((y) => y.post === x.post) && picked.filter((y) => y.r.who === x.r.who).length < 2) picked.push(x);
+  for (const x of all) if (picked.length < BEST && !picked.some((y) => y.post === x.post) && picked.filter((y) => y.r.who === x.r.who).length < 2) picked.push(x);
   return picked;
 }
 
@@ -21,13 +21,13 @@ export default {
     yearDishes() { return this.state.posts.filter((p) => p.who === "me" && p.days <= THIS_YEAR.days).sort((a, b) => b.mins - a.mins); },
     yearScenes(decorate) {
       const dishes = this.yearDishes(), reviews = dishes.flatMap((p) => p.reviews).length, [[food, times]] = foodCounts(dishes);
-      const roasts = roastsOf(dishes, (who) => this.clipFace(PLACE, who)), bitten = dishes.filter((p) => p.bites.length > 1 && !roasts.some((x) => x.post === p)).sort((a, b) => b.bites.length - a.bites.length)[0];
+      const best = bestOf(dishes, (who) => this.clipFace(PLACE, who)), bitten = dishes.filter((p) => p.bites.length > 1 && !best.some((x) => x.post === p)).sort((a, b) => b.bites.length - a.bites.length)[0];
       const owner = PEOPLE.me.rest, sign = [owner, "my " + THIS_YEAR.name];
       return [
         { who: "me", picture: "title", text: "okay. my " + THIS_YEAR.name + " in food. be nice.", year: THIS_YEAR.name, blob: ART.blob_mango, sign },
-        { who: "me", picture: "count", text: dishes.length + " dishes. " + (reviews ? plural(reviews, "roast") + ". still cooking." : "not one roast. cowards."), n: dishes.length, unit: "dishes", images: dishes.slice(-TILES).map((p) => p.img), sign },
+        { who: "me", picture: "count", text: dishes.length + " dishes. " + (reviews ? plural(reviews, "review") + ". still cooking." : "not one review. cowards."), n: dishes.length, unit: "dishes", images: dishes.slice(-TILES).map((p) => p.img), sign },
         times > 2 && { who: "me", picture: "food", text: food + ". " + times + " times. somebody check on me.", line: food + " × " + times, images: dishes.filter((p) => p.food === food).slice(-FAN).map((p) => p.img), sign },
-        ...roasts.map(({ post, r }) => ({ who: r.who, picture: "dish", text: r.text, look: decorate(post), sign: [post.dish, this.clipName(PLACE, r.who) + " said it"] })),
+        ...best.map(({ post, r }) => ({ who: r.who, picture: "dish", text: r.text, look: decorate(post), sign: [post.dish, this.clipName(PLACE, r.who) + " said it"] })),
         bitten && { who: "me", picture: "dish", text: "but this one? everybody bit it.", look: decorate(bitten), sign: [bitten.dish, plural(bitten.bites.length, "bite")] },
         { who: "me", picture: "end", text: "same time next year. bring napkins." }
       ].filter(Boolean);

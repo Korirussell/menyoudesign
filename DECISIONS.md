@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Roasting is not the goal of the app. Screens say "review" again, and a review can hype, roast or just say something. The link is "Review my plate". Only the Sunday Roast keeps the word. This undoes the earlier Dec 23 wording call below. |
 | 2026-12-23 | MenYou is mainly about roasting your friends' food, and the menu book is a quiet extra. Screens say "roast" where they said "review". Code and data keep `review`. |
 | 2026-12-23 | Your own dish has a "Roast my plate" link, for an Instagram story or a group chat. Anyone who taps it can bite or type a roast, and the cook okays each roast before friends see it. |
 | 2026-12-23 | Talking with your real face needs the app. On the web you chomp or type, with a doodle head and no birthday. This replaces voice reviews on the web. |

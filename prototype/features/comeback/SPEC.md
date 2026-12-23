@@ -11,7 +11,7 @@ Friends go back and forth under a review. It replaces the cook's single thank-yo
 - You can't go twice in a row. If yours is the last line, the button says **Change comeback**, a new one replaces it, and **Remove** takes it off. Under your own review the button waits until someone answers you.
 - **Playing:** tap a review, or Play all, and the comebacks follow it in order, each from its own head. Tap one line to play from there.
 - **Reactions** (heart, yum, star, chili) stay with the cook, one per review, in the same sheet.
-- A comeback buzzes only the person it answers, under the "Roasts and comebacks" switch.
+- A comeback buzzes only the person it answers, under the "Reviews and comebacks" switch.
 - Recording your review again clears its thread.
 - On a web link only the cook's own comebacks play, and share videos leave comebacks out.
 - The founders' welcome dish has none.

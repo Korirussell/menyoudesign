@@ -2,7 +2,7 @@
 
 **Status:** draft · **Owner:** Kori (proposed) · **Files:** `share.html`, `share.js` (the picture is drawn in `shared/clip-canvas.js`, the word timing in `shared/captions.js`)
 
-Turns a review and its comebacks into a full-screen vertical roast battle for TikTok, Reels or Stories.
+Turns a review and its comebacks into a full-screen vertical back and forth between two heads for TikTok, Reels or Stories.
 
 ## The clip
 

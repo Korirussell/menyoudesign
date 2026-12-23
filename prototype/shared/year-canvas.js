@@ -43,7 +43,7 @@ const PICTURES = {
   },
   dish(g, { look }, elapsed, ms) { drawDish(g, look, 1 + 0.07 * Math.min(1, (elapsed == null ? ms : elapsed) / ms)); },
   end(g) {
-    write(g, "roast my plate", 500, "118px 'Nanum Pen Script', cursive");
+    write(g, "review my plate", 500, "118px 'Nanum Pen Script', cursive");
     write(g, "menyou.app", 575, "500 44px Inter, sans-serif", GREY);
   }
 };

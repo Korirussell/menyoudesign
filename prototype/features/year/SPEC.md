@@ -2,18 +2,18 @@
 
 **Status:** draft · **Owner:** Kori · **Files:** `year.html`, `year.js` (the picture is drawn in `shared/year-canvas.js`)
 
-"Your 2026, roasted": a full-screen video of your year in food, about 20 seconds, made to send around. Opened from the You tab.
+"Your 2026 in food": a full-screen video of your year in food, about 20 seconds, made to send around. Opened from the You tab.
 
 ## The video
 
 Same size and captions as a clip (see `share/SPEC.md`). It plays by itself:
 
 1. The year in handwriting. "okay. my 2026 in food. be nice."
-2. How many dishes, with your latest ones around the number. "23 dishes. 19 roasts. still cooking." With none: "not one roast. cowards."
+2. How many dishes, with your latest ones around the number. "23 dishes. 19 reviews. still cooking." With none: "not one review. cowards."
 3. The food you made most. "pasta. 12 times. somebody check on me." Skipped under 3 times.
-4. Your 3 best roasts: the friend's head pops out of the dish and says it. The best are the ones with the most comebacks, then a reaction, then the longest. One per dish, 2 per friend at most.
+4. Your 3 best reviews: the friend's head pops out of the dish and says it. The best are the ones with the most comebacks, then a reaction, then the longest. One per dish, 2 per friend at most.
 5. The dish most friends bit. "but this one? everybody bit it." Skipped if nothing got 2 bites.
-6. "roast my plate · menyou.app". "same time next year. bring napkins."
+6. "review my plate · menyou.app". "same time next year. bring napkins."
 
 **Play it** replays, **Share it** records it as it plays and opens the phone's share sheet, or downloads it.
 
@@ -29,4 +29,4 @@ The clip rule applies (`features/clip-okay`), and the okay is for this one video
 
 ## Simulated here
 
-The year is fixed (`THIS_YEAR` in `shared/cook-day.js`), and the dishes only go back to September. Friends' roasts play as gibberish, like in clips.
+The year is fixed (`THIS_YEAR` in `shared/cook-day.js`), and the dishes only go back to September. Friends' reviews play as gibberish, like in clips.

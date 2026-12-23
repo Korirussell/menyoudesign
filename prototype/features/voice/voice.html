@@ -11,7 +11,7 @@
   <button onClick="{{ reRecord }}" class="btn ghost" style="width:100%;margin-top:10px">Re-record my sounds</button>
   <div class="sec">Fine-tune</div>
   <sc-for list="{{ sliders }}" as="sl"><div style="display:flex;align-items:center;gap:8px;min-height:36px"><span style="width:80px;font-size:13px">{{ sl.label }}</span><span class="end">{{ sl.lo }}</span><input type="range" min="1" max="8" step="1" value="{{ sl.val }}" onInput="{{ sl.set }}" aria-label="{{ sl.label }}" style="flex:1;accent-color:#1A1A1A"><span class="end">{{ sl.hi }}</span></div></sc-for>
-  <div style="font-size:11px;color:#9A9A9A;text-align:center;margin-top:10px;line-height:1.5">Your chef says your greeting, typed roasts and typed captions in this gibberish. Voice notes are always your real voice.</div>
+  <div style="font-size:11px;color:#9A9A9A;text-align:center;margin-top:10px;line-height:1.5">Your chef says your greeting, typed reviews and typed captions in this gibberish. Voice notes are always your real voice.</div>
 </div>
 </div>
 </sc-if>

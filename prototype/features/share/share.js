@@ -73,7 +73,7 @@ export default {
     },
     async saveClip(postId, who) {
       this.setState({ share: { who, saving: true } });
-      const file = await this.recordClip(this._clip, "roast", () => this.playClipOf(postId, who));
+      const file = await this.recordClip(this._clip, "clip", () => this.playClipOf(postId, who));
       if (!this.state.share || !this._clip) return;
       this.setState({ share: { who, saving: false } });
       if (!file) return this.toast("This browser can't make videos");

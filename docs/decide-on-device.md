@@ -32,5 +32,5 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Share | Whether the captions line up with a real voice, and what TikTok, Reels and Stories cover up. |
 | Onboarding | Whether the first screen's talking head should make sound by itself, and whether it lands on a phone set to silent. |
 | Onboarding | Whether the talking-head video is ready the moment someone taps Send, and how it lands in Messages with the link. |
-| Roast link | The story picture with Instagram's link sticker on it, and typing a roast inside Instagram's own browser. |
+| Review link | The story picture with Instagram's link sticker on it, and typing a review inside Instagram's own browser. |
 | Widgets | Whether a bite mark shows up soon enough without a notification. |

@@ -89,10 +89,10 @@ export default {
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
       const posts = s.posts.map((p) => (p.id === post.id ? { ...p, reviews: p.reviews.concat([{ who, kind: "voice", text: SAY.auto.transcript, dur: "0:05" }]), bites: p.bites.includes(who) ? p.bites : p.bites.concat([who]) } : p));
-      const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " roasted your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
+      const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " reviewed your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
       this.setState({ posts, notifs, drop: { post: post.id, who } });
       this.friendKeeps(who);
-      this.gainXp(XP.reviewReceived, who + " roasted your " + post.dish);
+      this.gainXp(XP.reviewReceived, who + " reviewed your " + post.dish);
     }
   },
 
@@ -175,7 +175,7 @@ export default {
       },
       post: () => self.postDish(),
       camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Now show the group chat",
-      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "They can bite it or roast it without the app.",
+      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "They can bite it or review it without the app.",
       doneFaces: friendsShown.map((f) => headOf(f)),
       camAlone: friendsShown.length === 0, camTogether: friendsShown.length > 0, camSend: () => { self.makeLink(cam.id); self.sendLink(posted, "Demo · Messages opens with your dish"); self.root("feed"); self.askForNotifs(); },
       camRoast: () => { self.root("feed"); self.openLink(cam.id); },

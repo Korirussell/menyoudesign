@@ -6,7 +6,7 @@
     <svg width="358" height="440" style="position:absolute;inset:0" fill="none" stroke="#FFF" stroke-width="2"><path d="M30 60 V30 H60 M298 30 H328 V60 M328 380 V410 H298 M60 410 H30 V380"></path></svg>
   </div>
   <div style="position:absolute;left:0;right:0;top:566px;text-align:center;font-size:12.5px;color:#8A8A8A">Center the dish · we cut it out for you</div>
-  <button onClick="{{ openSolo }}" style="position:absolute;left:0;right:0;bottom:36px;font-size:13px;font-weight:500;padding:8px">Roast an old photo instead ›</button>
+  <button onClick="{{ openSolo }}" style="position:absolute;left:0;right:0;bottom:36px;font-size:13px;font-weight:500;padding:8px">Review an old photo instead ›</button>
   <button onClick="{{ shutter }}" aria-label="Take photo" style="position:absolute;left:157px;bottom:84px;width:76px;height:76px;border-radius:38px;border:2px solid #1A1A1A;display:flex;align-items:center;justify-content:center"><span style="width:62px;height:62px;border-radius:31px;background:#1A1A1A"></span></button>
 </sc-if>
 <sc-if value="{{ camCut }}"><div class="topbar"><button onClick="{{ camBackStep }}" class="iconbtn" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">Cutting it out</span><span style="font-size:12px;color:#9A9A9A;padding-right:8px"></span></div><div style="height:97px"></div>
@@ -66,7 +66,7 @@
     <span style="font-size:13px;color:#8A8A8A;margin-top:6px;padding:0 40px;line-height:1.5">{{ camDoneSub }}</span><span style="font-size:13px;margin-top:10px">{{ camTimes }}</span>
     <span style="display:flex;margin-top:26px"><sc-for list="{{ doneFaces }}" as="df"><span style="margin-right:-6px"><chef-head of="{{ df }}" size="34"></chef-head></span></sc-for></span>
   </div>
-  <div class="bottombar" style="border:none"><sc-if value="{{ camTogether }}"><button onClick="{{ camRoast }}" class="btn" style="width:100%">Roast my plate · share the link</button><button onClick="{{ camFinish }}" class="btn ghost" style="width:100%;margin-top:10px">Back to feed</button></sc-if><sc-if value="{{ camAlone }}"><button onClick="{{ camSend }}" class="btn" style="width:100%">Send it to the group chat</button><button onClick="{{ camRoast }}" class="btn ghost" style="width:100%;margin-top:10px">Put it on my story</button><button onClick="{{ camFinish }}" style="display:block;width:100%;font-size:13px;color:#8A8A8A;padding:12px 0 0">Later</button></sc-if></div>
+  <div class="bottombar" style="border:none"><sc-if value="{{ camTogether }}"><button onClick="{{ camRoast }}" class="btn" style="width:100%">Review my plate · share the link</button><button onClick="{{ camFinish }}" class="btn ghost" style="width:100%;margin-top:10px">Back to feed</button></sc-if><sc-if value="{{ camAlone }}"><button onClick="{{ camSend }}" class="btn" style="width:100%">Send it to the group chat</button><button onClick="{{ camRoast }}" class="btn ghost" style="width:100%;margin-top:10px">Put it on my story</button><button onClick="{{ camFinish }}" style="display:block;width:100%;font-size:13px;color:#8A8A8A;padding:12px 0 0">Later</button></sc-if></div>
 </sc-if>
 </div>
 </sc-if>

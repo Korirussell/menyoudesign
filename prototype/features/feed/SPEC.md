@@ -18,8 +18,8 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 - The dish as the owner styled it (view, background, stickers; see `camera/SPEC.md`), with up to 4 ingredient labels. Tap → dish screen.
 - Dish name (tap → dish screen), with its tag on the right: **Cooked** is a yellow badge with a chef's hat, **Takeout** and **Dorm hack** are plain outlines.
 - Caption, always whole. A mic icon and duration pill for a voice caption, a speech-bubble icon for a typed one. Tap it: the owner's head pops out of the plate and says it (voice note, or typed text in their gibberish).
-- Reviewer heads (up to 4), "N roasts · N bites", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
-- **Chomp** (outline pill), **Hold to roast** (black pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Bitten" once you've chomped. See `chomp/SPEC.md` and `review/SPEC.md`.
+- Reviewer heads (up to 4), "N reviews · N bites", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
+- **Chomp** (outline pill), **Hold to review** (black pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Bitten" once you've chomped. See `chomp/SPEC.md` and `review/SPEC.md`.
 - Your newest dish with a review or an ask and no recipe asks "How did you make it?" (see `menu-book/SPEC.md`).
 - Your own dish with no reviews shows a dashed box: "Your dish is on friends' home screens · waiting for the first bite".
 - With 3 or more reviews, up to 4 reviewers' heads peek out from around the plate and jostle, faster while a review plays. The one talking leaves the rim and pops out of the plate. In photo view they peek up from the bottom edge.
@@ -37,7 +37,7 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 - **Quiet day:** no dishes today, leftovers still show.
 - **Empty** (no posts at all, or the "Show the empty feed" demo switch in settings): a drawn table with your chef carrying a plate, "Your table's empty", **Invite friends** (opens the friends sheet), "or post your first dish", and your invite link with **Copy**.
 - **New person:** the founders' welcome dish (kori & adil, "just for you"), with a review from Adil that says "hold below and you pop out here". You can play it, hold to review or type, like any dish. Below it, "Next up: your friends' dishes" with **Invite friends** and "or post your first dish". The friends pill says "+ Add" and the bell has no dot. The welcome dish leaves the feed once a friend's first dish arrives (not in the prototype).
-- Your own dish while you have no friends says "On your menu · invite friends so they can roast it".
+- Your own dish while you have no friends says "On your menu · invite friends so they can review it".
 - Blocked people's posts and posts you reported are never shown.
 
 ## Data

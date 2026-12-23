@@ -2,7 +2,7 @@
 
 ## The hook
 
-Your friend is eating something. You hold a button and roast it, and the roast pops out of their plate as your talking chef head. That's the app. The menu book, a searchable record of what you ate, is a quiet extra.
+Your friend is eating something. You take a chomp out of it, or hold a button and say something, and your talking chef head pops out of their plate. That's the app. A review can hype it, roast it or just say something. The menu book, a searchable record of what you ate, is a quiet extra.
 
 ## Who it's for
 
@@ -13,7 +13,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
-4. **Friends roast it** (a "review" in the code and data). Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
+4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
 5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". Every friend can hear it on the recipe card. Takeout cards say "order again" or "skip", and add up to a list of spots ranked by the group.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
@@ -49,7 +49,7 @@ There are no coins, no shop, and nothing to buy.
 
 ## Groups and streaks
 
-You can be in several groups, and two people is enough for one. Each has its own link and a streak that counts weeks, Monday to Sunday. A post, a roast or a comeback puts you in for the week, and any two people keep the streak. Each group holds one freeze that's used by itself on a missed week, and a new one arrives on the 1st.
+You can be in several groups, and two people is enough for one. Each has its own link and a streak that counts weeks, Monday to Sunday. A post, a review or a comeback puts you in for the week, and any two people keep the streak. Each group holds one freeze that's used by itself on a missed week, and a new one arrives on the 1st.
 
 ## Voices
 
@@ -65,7 +65,7 @@ Nobody under 16 can join (the exact rules need a legal check before launch). Eve
 
 ## Sharing
 
-A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Roast my plate" link for your story or a group chat, where anyone can bite or type a roast and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
+A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Review my plate" link for your story or a group chat, where anyone can bite or type a review and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
 
 ## Adding friends
 
