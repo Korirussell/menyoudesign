@@ -16,6 +16,7 @@ export default {
       notifsOn: s.notifPermission === "on", notifsOff: s.notifPermission !== "on",
       emptyBg: s.emptyDemo ? "#1A1A1A" : "#DADADA", emptyKx: s.emptyDemo ? 20 : 2,
       flipEmpty: () => self.setState({ emptyDemo: !s.emptyDemo }),
+      sundayBg: s.sunday ? "#1A1A1A" : "#DADADA", sundayKx: s.sunday ? 20 : 2, flipSunday: () => self.setState({ sunday: !s.sunday }),
       badCutBg: s.badCut ? "#1A1A1A" : "#DADADA", badCutKx: s.badCut ? 20 : 2, flipBadCut: () => self.setState({ badCut: !s.badCut }),
       rename: () => self.go({ s: "onb-name" }), myRest: s.me.rest, faceState: s.me.doodle ? "a doodle for now" : "live camera only", retakeFace: () => self.openFace(), startNew: () => self.startNewcomer(), startJoining: () => self.startNewcomer(true),
       resetDemo: () => { clearAgeBlocks(); self.reset(); self.toast("Demo reset"); },
