@@ -4,12 +4,12 @@
   <div style="position:absolute;left:16px;right:16px;top:110px;height:440px;border-radius:4px;overflow:hidden;background:#E9E7E2">
     <img src="{{ faceStandIn }}" alt="" style="position:absolute;left:69px;top:113px;width:220px;height:213px">
     <video id="selfie" autoplay="true" muted="true" playsinline="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video>
-    <svg width="358" height="440" style="position:absolute;inset:0" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="{{ faceDash }}"></ellipse></svg>
+    <svg width="358" height="440" style="position:absolute;inset:0" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="7 7"></ellipse></svg>
     <span class="bub" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:15px;padding:8px 16px">{{ faceCue }}</span>
     <sc-if value="{{ faceFlash }}"><span class="fadeout" style="position:absolute;inset:0;background:#FFF;animation-duration:.3s;animation-delay:0s"></span></sc-if>
   </div>
-  <div style="position:absolute;left:30px;right:30px;top:564px;text-align:center;font-size:12.5px;color:#8A8A8A;line-height:1.5">Live camera only, so every chef is really them.<br>Two quick snaps: mouth closed, then open.</div>
-  <button onClick="{{ faceSnap }}" aria-label="Take photo" style="position:absolute;left:157px;bottom:104px;width:76px;height:76px;border-radius:38px;border:2px solid #1A1A1A;display:flex;align-items:center;justify-content:center;opacity:{{ faceShutterOp }}"><span style="width:62px;height:62px;border-radius:31px;background:#1A1A1A"></span></button>
+  <div style="position:absolute;left:30px;right:30px;top:564px;text-align:center;font-size:12.5px;color:#8A8A8A;line-height:1.5">Live camera only, so every chef is really them.<br>{{ faceShot }}. One press each.</div>
+  <button onClick="{{ faceSnap }}" aria-label="{{ faceShot }}" style="position:absolute;left:157px;bottom:104px;width:76px;height:76px;border-radius:38px;border:2px solid #1A1A1A;display:flex;align-items:center;justify-content:center"><span style="width:62px;height:62px;border-radius:31px;background:#1A1A1A"></span></button>
   <button onClick="{{ faceNoCam }}" style="position:absolute;left:0;right:0;bottom:40px;font-size:13px;padding:8px;color:#8A8A8A">Camera not working?</button>
 </sc-if>
 <sc-if value="{{ faceOff }}">

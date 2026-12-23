@@ -32,7 +32,10 @@ async function join(code, name, shots) {
   await press(page, "Next: your face");
   await page.waitForFunction(() => document.getElementById("selfie")?.videoWidth > 0);
   if (shots) await shot(page, "2-face");
-  await press(page, "Snap");
+  await press(page, "Snap 1 of 2");
+  await page.waitForTimeout(1500);
+  assert.equal(await page.getByText("That's my chef").count(), 0);
+  await press(page, "Snap 2 of 2");
   await page.getByRole("button", { name: "mango hat" }).click();
   if (shots) await shot(page, "3-chef");
   await press(page, "That's my chef");

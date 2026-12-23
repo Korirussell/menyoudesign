@@ -2,10 +2,10 @@
 <div class="top"><button class="icon" aria-label="Back" onClick="{{ leaveFace }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">Snap your face</span></div>
 <sc-if value="{{ faceLive }}">
   <div class="lens"><video id="selfie" autoplay="true" muted="true" playsinline="true"></video>
-  <svg viewBox="0 0 358 440" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="{{ faceDash }}"></ellipse></svg>
-  <span class="bub">{{ faceCue }}</span></div>
-  <div class="quiet" style="text-align:center;margin-bottom:16px">Two quick snaps: mouth closed, then open.</div>
-  <button class="btn" disabled="{{ snapping }}" onClick="{{ snapFace }}">Snap</button>
+  <svg viewBox="0 0 358 440" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="7 7"></ellipse></svg>
+  <span class="bub">{{ faceCue }}</span><sc-if value="{{ faceFlash }}"><span class="fadeout" style="position:absolute;inset:0;background:#FFF;animation-duration:.3s;animation-delay:0s"></span></sc-if></div>
+  <div class="quiet" style="text-align:center;margin-bottom:16px">Two pictures, one press each. Your chef talks by switching between them.</div>
+  <button class="btn" onClick="{{ snapFace }}">{{ snapLabel }}</button>
 </sc-if>
 <sc-if value="{{ faceOff }}">
   <div class="big">The camera didn't open</div>

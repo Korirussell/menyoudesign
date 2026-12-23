@@ -13,7 +13,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Camera | Shutter feel, flash, front/back camera. |
 | Voice | Whether 8 recorded sounds give enough variety, how much to speed them up, and how gibberish sounds through the phone speaker. |
 | Onboarding | Recording 8 sounds: mic permission timing, noisy kitchens, or record one sentence and slice it instead. |
-| Onboarding | Face cut-out quality, waiting for the mouth to really open before the second snap, one face only, and spotting a photo held up to the camera. |
+| Onboarding | Face cut-out quality, one face only, and spotting a photo held up to the camera. |
 | Onboarding | Whether real people finish in under 60 seconds. Time it with friends. |
 | Camera | Lifting the food off its own plate for the Plate and Square views; sticker drag and pinch feel. |
 | Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at small size. |
