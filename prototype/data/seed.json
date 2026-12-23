@@ -3,29 +3,56 @@
   "hat": "midnight",
   "table": "plain",
   "banner": "striped",
-  "streaks": {
-    "adil": {
+  "groups": [
+    {
+      "id": "crew",
+      "name": "croffle crew",
+      "members": [
+        "adil",
+        "jennah",
+        "mahdy"
+      ],
+      "in": [
+        "adil",
+        "jennah",
+        "mahdy"
+      ],
       "weeks": 6,
-      "turn": "yours"
+      "mealDays": [
+        "sun"
+      ]
     },
-    "jennah": {
+    {
+      "id": "brunch",
+      "name": "sunday brunch",
+      "members": [
+        "jennah"
+      ],
+      "in": [
+        "jennah"
+      ],
       "weeks": 3,
-      "turn": "theirs"
-    },
-    "mahdy": {
-      "weeks": 0,
-      "turn": "none"
+      "mealDays": [
+        "sun"
+      ]
     }
-  },
+  ],
+  "groupWaiting": [
+    {
+      "from": "lena",
+      "group": "crew",
+      "ago": "20 min"
+    }
+  ],
   "notifications": [
     {
       "id": "n1",
       "kind": "streak",
       "icon": "flame",
-      "from": "adil",
-      "text": "adil cooked this week · keep your 6 weeks going",
+      "from": "jennah",
+      "text": "jennah cooked this week · one more keeps sunday brunch going",
       "sub": "no rush, 4 days left",
-      "opens": "dish:p1"
+      "opens": "group:brunch"
     },
     {
       "id": "n2",
@@ -46,6 +73,15 @@
       "opens": "dish:p4"
     },
     {
+      "id": "n6",
+      "kind": "ask",
+      "icon": "mic",
+      "from": "adil",
+      "text": "adil wants to know how you made your Hot Honey Pancakes",
+      "sub": "yesterday",
+      "opens": "dish:p5"
+    },
+    {
       "id": "n4",
       "kind": "review",
       "icon": "mic",
@@ -53,29 +89,50 @@
       "text": "mahdy reviewed your Hot Honey Pancakes",
       "sub": "yesterday",
       "opens": "dish:p5"
+    },
+    {
+      "id": "n5",
+      "kind": "bites",
+      "icon": "bite",
+      "from": "jennah",
+      "text": "2 friends chomped your Hot Honey Pancakes",
+      "sub": "3 days ago",
+      "opens": "dish:p5"
     }
   ],
   "voice": {
     "pitch": 4,
     "speed": 5,
-    "sounds": 8
+    "sounds": 3
   },
   "streakFreezes": 1,
   "streakWeekDaysLeft": 4,
-  "clipAsks": [
+  "clipOkays": {},
+  "friendsAlwaysOkay": {
+    "crew": [
+      "adil"
+    ]
+  },
+  "clipsToFinish": [
     {
-      "dish": "p5",
-      "reviewer": "jennah",
-      "from": "me",
-      "to": "jennah",
-      "answer": "yes"
-    },
-    {
-      "dish": "p2",
-      "reviewer": "me",
+      "id": "clip-jennah",
       "from": "jennah",
-      "to": "me",
-      "answer": "waiting"
+      "dish": "Birthday Cake",
+      "food": "cake",
+      "photo": "cake_birthday_photo",
+      "line": "tell me this isn't ART"
     }
+  ],
+  "clipsOfMe": [
+    {
+      "id": "c1",
+      "from": "jennah",
+      "dish": "p2",
+      "face": "doodle"
+    }
+  ],
+  "savedDishes": [
+    "jennah-b2",
+    "mahdy-b1"
   ]
 }

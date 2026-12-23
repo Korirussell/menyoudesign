@@ -4,6 +4,74 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Styling is back: plate views, backgrounds and stickers, behind one optional Style button next to Post it. Posting still takes two taps. This undoes part of the posting call below; labels, captions and tags stay parked. |
+| 2026-12-23 | Posting is four things: the photo, its name, who sees it (all friends or one group) and Post it. The app picks the plate and background. Style, tags, ingredients and captions are parked behind `?later`. |
+| 2026-12-23 | The menu book, recipes and the monthly recap are off the screens and parked behind `?later`. The You tab shows your older dishes as plain tiles instead. |
+| 2026-12-23 | A dish can go to one group instead of all friends. |
+| 2026-12-23 | The ranked list covers dining halls too, as "Where to eat". You add a place after posting with "Ate out? Rank it". |
+| 2026-12-23 | The Sunday Roast: a weekly awards clip for each group, out at noon on Sunday. Your own chef hosts it, and friends follow the clip rule. The jokes are about the food, never the person. |
+| 2026-12-23 | Struggle meal night: every Sunday at 6 pm everyone in a group gets the same nudge to post what they're eating, open until 4 am. A group can turn on more days. One table and one buzz a night for all your groups, and nothing is marked late. |
+| 2026-12-23 | "Always okay for this group" is offered right after someone's first yes to a clip, never before. It covers the people in the group at that moment, not later joiners, and can be turned off. This adds to the per-dish okay. |
+| 2026-12-23 | Someone without the app can answer a link with their real face in a mini app (an App Clip) that opens from the link. It's designed now and can only be built with the iPhone app. |
+| 2026-12-23 | Naming your restaurant is no longer part of sign-up. You start as "Kori's Kitchen" and rename it from your restaurant or settings. |
+| 2026-12-23 | Recording your own 3 sounds is saved for later, behind `?later`. Everyone's chef uses the house voice, with pitch and speed to make it their own. |
+| 2026-12-23 | Review links are filtered: slurs, comments about bodies or eating, and contact details never reach the cook. One review per phone, a birthday before anything is sent, and the cook can report a sender. This replaces the web page having no birthday. Chomping still needs none. |
+| 2026-12-23 | You review your own food photo, send it to a friend, and their comeback finishes the clip. Answering is the okay for their face in that clip. This replaces the drawn house chef, who is gone. |
+| 2026-12-23 | The app helps you add the widget right after your first dish or your first group, whichever comes first, once. The notification ask comes after it. |
+| 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |
+| 2026-12-23 | Every dish offers three starter lines: hype, roast and just say it. They tease the food, never the person. |
+| 2026-12-23 | The demo dishes are real, messy snapshots instead of drawings, still cut out onto plates. Of 36 test photos, 29 cut out cleanly. The rest show why the framed photo stays as a fallback. |
+| 2026-12-23 | Roasting is not the goal of the app. Screens say "review" again, and a review can hype, roast or just say something. The link is "Review my plate". Only the Sunday Roast keeps the word. This undoes the earlier Dec 23 wording call below. |
+| 2026-12-23 | MenYou is mainly about roasting your friends' food, and the menu book is a quiet extra. Screens say "roast" where they said "review". Code and data keep `review`. |
+| 2026-12-23 | Your own dish has a "Roast my plate" link, for an Instagram story or a group chat. Anyone who taps it can bite or type a roast, and the cook okays each roast before friends see it. |
+| 2026-12-23 | Talking with your real face needs the app. On the web you chomp or type, with a doodle head and no birthday. This replaces voice reviews on the web. |
+| 2026-12-23 | Nobody is asked about clips up front. In a clip or on a roast link, a friend is a doodle with the house voice until they okay their real face for that dish, and sharing buzzes them to ask. Anyone who says no is left out. This replaces asking once when you add each other. |
+| 2026-12-23 | You can be in several groups, and two people is enough for one. Each has its own name, link and streak. This replaces one group per person. |
+| 2026-12-23 | Any two people doing something in a week keep a group's streak. This replaces needing more than half. |
+| 2026-12-23 | Clips are roast battles: two heads going back and forth, made from a review and its comebacks. This replaces the one-head clip. |
+| 2026-12-23 | You can make a clip alone, with a food photo from the camera roll. The house chef answers back. Faces still come only from the live camera, and dishes you post are still snapped live. |
+| 2026-12-23 | Bites show live on the cook's widget, plus one silent note 30 minutes after posting. This replaces the 8 pm daily count. |
+| 2026-12-23 | A voice review waits 5 seconds before it goes out, with Hear it and Undo. |
+| 2026-12-23 | iPhone only. No Android is planned. |
+| 2026-12-23 | The first iPhone version is the core: faces, posting, chomps, roasts, comebacks, clips, the roast link and the widget. Styling, the closet and recaps come later. It starts once a grade is good enough. |
+| 2026-12-23 | "Ask how they made it" buzzes the cook, once per dish at most. This changes the same day's call that it never buzzes. |
+| 2026-12-23 | Recipe cards are a simple voice or typed note in the first version. The AI write-up and the shopping list are parked behind `?ai`, and come back if people ask. |
+| 2026-12-23 | Takeout spots become a list ranked by each group, from the "Order again" and "Skip" people already tap. |
+| 2026-12-23 | A yearly recap: a funny video to share, with friends in it only as the clip rule allows. This reverses the 2026-12-22 skip. |
+| 2026-12-23 | A bad cut-out becomes a plain framed photo, by itself or with one tap. |
+| 2026-12-23 | You have to be 16 to join or to leave a voice review on the web. This raises the 13 of 2026-12-22. |
+| 2026-12-23 | Everyone sees the age we worked out ("21 years old") and says yes or fixes it before moving on. The block only starts after that yes, so a typo can't lock anyone out. |
+| 2026-12-23 | The face pictures are asked for as "normal face", then "yell at the food!", with Keep it or Retake. "I'm in public" gives you a doodle chef for now, and the app reminds you quietly in the notifications screen. |
+| 2026-12-23 | Your new talking head can be sent to the group chat with one tap, as a short video with your group link. |
+| 2026-12-23 | Someone with no friends yet is asked to snap what they're eating and send it to their group chat. The founders' pancake stays under that in the feed. |
+| 2026-12-23 | One friend group per person. One link brings the whole group chat in, anyone already in the group okays each new person, and everyone in it becomes friends. |
+| 2026-12-23 | The group shares one weekly streak. A post, a review or a comeback puts you in for the week, and more than half of the group keeps it. One freeze for the group. This replaces the streaks between two friends. |
+| 2026-12-23 | Being in clips is asked once, when you add each other. A yes covers every clip and web link until you turn it off. Anyone who said no is left out, and you see each clip a friend shares of you. This replaces asking per clip, Always yes and the clip-ask notification. |
+| 2026-12-23 | On a web link anyone can chomp or type with a doodle head, with no name, birthday or face. Only a voice review asks for them. This replaces the birthday and selfie for every web guest. The cook still okays anything typed or said. |
+| 2026-12-23 | Recipes are open to every friend, reviewed or not. This reverses the 2026-12-22 call to hear it after a review, and its locked cards and search. |
+| 2026-12-23 | A friend's dish with no recipe has "Ask how they made it". The cook sees it under their dish and it never buzzes. |
+| 2026-12-23 | AI writes a voice note up as ingredients, steps and a shopping list, all editable. It never makes up an amount, and the card says it's unchecked until the cook has looked. The prototype fakes this step. |
+| 2026-12-23 | Takeout cards say "Order again" or "Skip", and friends see which. |
+| 2026-12-23 | No limit on dishes a day. This reverses the 2026-12-10 call of 3 a day. |
+| 2026-12-23 | Leftovers are everything before today, not the last 3 days. This changes the 2026-12-22 feed call. |
+| 2026-12-23 | Friends go back and forth: anyone can add short comebacks under a review, 5 seconds or 60 characters, and they play in order after it. You can't go twice in a row. This replaces the cook's single thank-you; the cook's reactions stay. |
+| 2026-12-23 | Chomps reach the cook as one silent count a day ("3 friends bit your croffle"), with its own switch. Single bites still never notify. This changes the 2026-12-22 call that bites never notify. |
+| 2026-12-23 | The widget starts small, with medium and large as options. This replaces the one large size. |
+| 2026-12-22 | A dish's recipe is separate from its caption. The caption is asked for when you post; the recipe is asked for once the first review lands ("How did you make it?"), and takeout asks for the place and your order. You can wave it off, and the card still offers it. This changes the 2026-12-22 call that the caption is the recipe. |
+| 2026-12-22 | Friends hear how a dish was made after they review it, by voice or typed. The name, photo, caption and ingredients are always open, and so are takeout orders. No padlocks or blurring: the cook's head says "jennah tells you once you've reviewed it", and starts telling it when you do. |
+| 2026-12-22 | Friends can still open and search each other's menu books. A locked recipe says "Review it to hear how", and its words never turn up in search. |
+| 2026-12-22 | A friend's dish can be saved to your menu book, reviewed or not. It's a pointer, not a copy: it keeps the cook's name, stays locked until you review it, and goes if they delete it or one of you blocks the other. The cook isn't told. |
+| 2026-12-22 | Ingredients are guessed from the photo so a card is never blank. A guess is marked as one, to friends too, until the cook fixes it or taps Looks right, and guesses are never drawn on the dish. |
+| 2026-12-22 | Your chef sums up last month: a short recap of your own food on the You tab, for months with 3 or more dishes. It never buzzes and it isn't shareable yet. The yearly recap stays skipped. |
+| 2026-12-22 | The first screen plays a 3-second talking head before it asks for anything. |
+| 2026-12-22 | Your own voice is 3 sounds (ba, ki, mo), not 8, and the app asks for them after your first voice review instead of the first typed one. Typed reviews use the house voice until then. This reverses the 2026-12-22 call to keep 8. |
+| 2026-12-22 | Sign-up gives you a random hat colour. You change it in the closet, not during sign-up. |
+| 2026-12-22 | Someone under 13 stays blocked on that phone, or that browser for a web link. Going back, closing the app or a new birthday doesn't get around it. We keep only "blocked", never the birthday. |
+| 2026-12-22 | Friend requests and asks to share a clip buzz too, so there are 5 kinds of notification, each with its own switch. This replaces the 3-kind rule. |
+| 2026-12-22 | "Always yes": you can let one friend share clips of you without asking each time. You see every clip they share and can turn it off whenever you like. It adds to the yes-per-clip rule, which stays for everyone else. |
+| 2026-12-22 | A dish link ends in 12 random letters and numbers, never the dish name. Turning a link off kills that code for good. |
+| 2026-12-22 | The cook okays a web guest's review before any friend sees it. |
+| 2026-12-22 | Web guests take the same two live selfie pictures, so their real head pops out of the plate. A drawn head is only for when the camera doesn't work. They still give a birthday first. |
 | 2026-12-22 | The two face pictures take one press each, mouth closed and then open. Taking both from one press felt broken on a real iPhone. |
 | 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
 | 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |

@@ -13,7 +13,7 @@ The look is HEYTEA-like: a clean white page with thin ink drawing and a few cray
 7. **Handwriting is rare.** `Nanum Pen Script` only for the logo and one-line moments ("on the menu", "level up"). Everything else is Inter at 300–500 weight.
 8. **Motion is small and bouncy.** Heads pop (`.pop`), sheets slide up from the bottom, the mouth flaps while talking. Nothing slides in from the side.
 9. **Sheets come from the bottom** with a grab bar and a dimmed scrim. Never side panels.
-10. **Copy is lowercase-friendly and short.** "Hold to review", "Your table's empty", "3 dishes a day max · the day ends at 4 am". Separators are " · ".
+10. **Copy is lowercase-friendly and short.** "Hold to review", "Your table's empty", "everything before today · still good". Separators are " · ".
 
 ## Sizes
 
@@ -24,5 +24,5 @@ The look is HEYTEA-like: a clean white page with thin ink drawing and a few cray
 ## Where the pieces live
 
 - Shared CSS classes: `prototype/styles.css`.
-- Art: `prototype/assets/art`, dishes `prototype/assets/dishes`, faces `prototype/assets/faces`.
+- Art: `prototype/assets/art`, food photos `prototype/assets/photos` (credits in `CREDITS.md` there), faces `prototype/assets/faces`.
 - Reference screenshots of every screen: `screenshots/`.

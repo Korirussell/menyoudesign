@@ -2,7 +2,7 @@
 
 ## The hook
 
-Your friend is eating something. You hold a button and leave a voice review, and it pops out of their plate as your talking chef head. That's the app.
+Your friend is eating something. You take a chomp out of it, or hold a button and say something, and your talking chef head pops out of their plate. That's the app. A review can hype it, roast it or just say something. 
 
 ## Who it's for
 
@@ -10,24 +10,26 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 ## The core loop
 
-1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Up to 3 dishes a day, and the day ends at 4 am.
+1. **Post a dish.** Snap it, see it cut out and plated, pick all friends or one group, post it. The app picks the plate and background, and an optional Style button changes them or adds stickers. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
-3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
-4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
-5. **The cook answers** with a reaction or a 5-second thank-you.
-6. **Streaks** keep it going, slowly: they count weeks, and any post, review or reply keeps them.
+3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. It's the app's like. The bite stays, so popular dishes get eaten, and friends who chomped a dish are caught munching on it as you scroll to it, with more crumbs for more chomps.
+4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
+5. **The Sunday Roast.** Every Sunday at noon the group's week becomes a short awards clip: most chomped, roast of the week, crime of the week, loudest chef.
+6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
+7. **Struggle meal night.** Every Sunday at 6 pm the whole group gets the same nudge: post what you're eating, however sad it is. Groups can turn on more days.
+8. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
 
 ## First minute
 
-Give your birthday, name your restaurant, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review. You record your own 8 sounds the first time you type a review, and the app asks for notifications after your first post.
+Watch a head pop out of a plate and talk. Then give your birthday, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Then one tap sends that head to your group chat, and the next step is to snap what you're eating and send that too. Your feed also has one welcome dish from the founders. Your place starts as "Kori's Kitchen" and you can rename it later. The app asks for notifications after your first post.
 
 ## The three tabs
 
-- **Feed:** today's dishes, a caught up line, then leftovers from the last 3 days. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
+- **Feed:** today's dishes, a caught up line, then leftovers, which is everything before today. Each card shows the plated dish, the reviewers' heads, Play all, Chomp and Hold to review.
 - **Camera** (the middle button): the posting flow.
-- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu (3 slots), your menu book of searchable recipe cards, simple counts, your closet, and settings.
+- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, your year as a video to share, where to eat ranked by your group (takeout and dining halls), your older dishes, simple counts, your closet, and settings.
 
-A friend's restaurant looks the same, plus a review streak card and a greeting their chef speaks.
+A friend's restaurant looks the same, plus the streak you share and a greeting their chef speaks.
 
 ## Levels (held until after launch)
 
@@ -46,30 +48,32 @@ Total XP to reach level L is `25 × L × (L − 1)`. Titles: dishwasher (1–2),
 
 There are no coins, no shop, and nothing to buy.
 
-## Review streaks
+## Groups and streaks
 
-A streak with a friend counts weeks, Monday to Sunday. It stays alive when you both do something that week: any post, or a review or reply to each other. Each friend shows one of four states: **your turn** (they're in this week, with the days left), **their turn**, **both ✓** (kept), or **none**. Everyone holds one streak freeze that's used by itself on a missed week, and a new one arrives on the 1st.
+You can be in several groups, and two people is enough for one. Each has its own link and a streak that counts weeks, Monday to Sunday. A post, a review or a comeback puts you in for the week, and any two people keep the streak. Each group holds one freeze that's used by itself on a missed week, and a new one arrives on the 1st.
 
 ## Voices
 
-Every chef talks in their owner's own gibberish, like Animal Crossing. It starts with the house voice, and the first time you type a review you record 8 short sounds (ba, ki, mo, pe, nu, ta, ri, so), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
+Every chef talks in gibberish, like Animal Crossing. Everyone uses the house voice for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders make it yours. Recording 3 sounds of your own is saved for later. Voice notes are always your real voice.
 
 ## Widgets
 
-- **Fresh from the kitchen:** a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark.
+- **Fresh from the kitchen**, small by default, medium and large if you like: a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark. The app helps you add it once, right after your first dish or your first group.
 
 ## Safety
 
-Nobody under 13 can join or leave a web review (the exact rules need a legal check before launch). Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
+Nobody under 16 can join (the exact rules need a legal check before launch). Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
 
 ## Sharing
 
-A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or on a web link you text to a friend, who can listen and leave one review before installing (`features/weblink/SPEC.md`). Nobody's face or voice leaves until they say yes to that clip.
+A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Review my plate" link for your story or a group chat, where anyone can chomp or type a review and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
+
+You can also start a clip from an old food photo: say something to it, send it to one friend, and their comeback finishes it (`features/start-clip/SPEC.md`).
 
 ## Adding friends
 
-Scan a friend's code at the table and you're both in. Links, contacts and exact usernames send a request they accept. See `features/friends/SPEC.md`.
+One group link brings the whole chat in, and someone in the group okays each person. Scan a friend's code at the table and you're both in. Contacts and exact usernames send a request they accept. See `features/friends/SPEC.md`.
 
 ## Not in v1
 
-Levels, XP and unlocks (held), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.
+Levels, XP and unlocks (held), recipes, the menu book, the monthly recap, dish captions and ingredient labels (all parked behind `?later`), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.

@@ -1,0 +1,11 @@
+<sc-if value="{{ sheetClips }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">Clips with you in them</div>
+  <div class="srow" style="min-height:64px;gap:14px;margin-top:6px"><span style="flex:1;line-height:1.4"><span style="font-weight:500">Friends can put me in clips</span><br><span style="font-size:12px;color:#8A8A8A">As a doodle with the house voice, until you okay your real face in that clip. Off leaves you out of all of them.</span></span><button onClick="{{ clipsFlip }}" class="tgl" style="background:{{ clipsOnBg }}" aria-label="Friends can put me in clips"><span style="left:{{ clipsOnKx }}px"></span></button></div>
+  <sc-if value="{{ alwaysOn }}"><div class="sec">Always okay for</div><sc-for list="{{ alwaysRows }}" as="ar"><div class="srow" style="min-height:66px;gap:14px"><span style="display:flex;padding-right:6px"><sc-for list="{{ ar.heads }}" as="h"><span style="margin-right:-6px"><chef-head of="{{ h }}" size="26" still></chef-head></span></sc-for></span><span style="flex:1;line-height:1.4"><span style="font-weight:500">{{ ar.name }}</span><br><span style="font-size:12px;color:#8A8A8A">{{ ar.sub }}</span><sc-if value="{{ ar.hasNew }}"><br><span style="font-size:12px;color:#8A8A8A">{{ ar.newLine }}. <button onClick="{{ ar.cover }}" style="color:#1A1A1A;text-decoration:underline">Cover them too</button></span></sc-if></span><button onClick="{{ ar.flip }}" class="tgl" style="background:{{ ar.bg }}" aria-label="Always okay for {{ ar.name }}"><span style="left:{{ ar.kx }}px"></span></button></div></sc-for></sc-if>
+  <sc-if value="{{ clipsHas }}"><div class="sec">Shared so far</div>
+  <sc-for list="{{ clipsOfMe }}" as="c"><button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #F0F0F0"><chef-head of="{{ c.head }}" size="32" still></chef-head><span style="flex:1;line-height:1.4"><span style="font-size:13.5px;font-weight:500">{{ c.title }}</span><br><span style="font-size:11.5px;color:#8A8A8A">{{ c.sub }}</span></span><span style="color:#9A9A9A">›</span></button></sc-for></sc-if>
+  <button onClick="{{ closeSheet }}" class="btn" style="width:100%;margin-top:18px">Done</button>
+</div>
+</sc-if>

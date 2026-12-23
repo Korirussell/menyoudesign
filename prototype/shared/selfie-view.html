@@ -1,0 +1,6 @@
+<img src="{{ c.standIn }}" alt="" style="position:absolute;left:69px;top:113px;width:220px;height:213px">
+<video id="{{ c.id }}" autoplay="true" muted="true" playsinline="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video>
+<svg width="358" height="440" style="position:absolute;inset:0" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="7 7"></ellipse></svg>
+<span class="bub" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:15px;padding:8px 16px">{{ c.cue }}</span>
+<sc-if value="{{ c.flash }}"><span class="fadeout" style="position:absolute;inset:0;background:#FFF;animation-duration:.3s;animation-delay:0s"></span></sc-if>
+<sc-if value="{{ c.yelling }}"><span class="headin" style="position:absolute;left:99px;bottom:-34px"><img src="{{ c.food }}" alt="" style="display:block;width:160px"></span></sc-if>

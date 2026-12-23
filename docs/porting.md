@@ -11,7 +11,7 @@ Start this only when every `SPEC.md` is marked **ready**. It's done on a Mac wit
 
 ## Prompt per feature
 
-Port one feature per branch (`port/<feature>`), in this order: shell, feed, dish, review, camera, restaurant, levels, friends, notifications, settings, voice, moderation, widgets, chomp, reply, share. Skip the held parts of levels.
+Port one feature per branch (`port/<feature>`), in this order: shell, feed, dish, review, camera, restaurant, levels, friends, notifications, settings, voice, moderation, widgets, chomp, comeback, share. Skip the held parts of levels.
 
 > Read CLAUDE.md, DECISIONS.md, docs/style.md and docs/data-model.md. Port `prototype/features/<feature>` to SwiftUI in `ios/Packages/Features/<Feature>`. Match the HTML screens pixel for pixel at 390×844 and match every behaviour in its SPEC.md, including every state. Use the mock backend. Follow the code rules in CLAUDE.md. When done, list anything in the spec you couldn't match.
 
@@ -23,7 +23,7 @@ Then compare the simulator against `screenshots/` side by side, and fix the diff
 - Voice: `AVSpeechSynthesizer.write` into `AVAudioEngine` with time-pitch and EQ for presets and sliders.
 - Recording: real microphone, the same 2–20 second limits, slide left to cancel.
 - Camera: real capture and subject cut-out (Vision `VNGenerateForegroundInstanceMaskRequest`).
-- Widgets: WidgetKit targets for the two widgets in `features/widgets`.
+- Widgets: WidgetKit targets for the one widget, in three sizes, in `features/widgets`.
 - Everything in `docs/decide-on-device.md` gets decided during the port.
 
 ## After the port

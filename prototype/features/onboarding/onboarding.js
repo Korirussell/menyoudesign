@@ -1,43 +1,70 @@
 import { PEOPLE, ITEMS } from "../../shared/data.js";
-import { ART, DISH, faceImg } from "../../shared/assets.js";
+import { LATER } from "../../shared/flags.js";
+import { ART, PANCAKES, faceImg } from "../../shared/assets.js";
 import { newcomerState } from "../../shared/state.js";
-import { ageFrom, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
-import { startSelfie, stopSelfie, snapSelfie } from "../../shared/selfie.js";
+import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
+import { ageBlocks, blockAge, clearAgeBlocks } from "../../shared/age-block.js";
+import { startSelfie, stopSelfie, nextSnap, selfieView, shotLine } from "../../shared/selfie.js";
+import { CLIP, drawClip, preloadClip } from "../../shared/clip-canvas.js";
+import { groupLink, copy, JOIN_DEMO } from "../friends/friends.js";
 import { SOUNDS, startMic, stopMic, playSound, forgetSounds, gibberishVoice } from "../../shared/gibberish.js";
 
 const MAX_HOLD_MS = 1500;
 const SAMPLE = "hi! welcome to my kitchen, you have to try the croffle";
 const REST_MAX = 24, FREE_HATS = 6;
-const DOUBLE_TAP_MS = 500;
-const CUES = { ready: "mouth closed", open: "now say ahh!" };
-const WIDGET_STEPS = ["Hold an empty spot on your home screen", "Tap Edit, then Add Widget", "Search MenYou and pick the big one"];
+const HELLO_TAIL_MS = 700, HELLO_MS = 3000, JOIN_MS = 5000;
+const HELLO = { who: "jennah", text: "ok who hurt these pancakes?? 10/10!" }, HELLO_WAIT_MS = 600, HELLO_REST_MS = 900;
+const SOUNDS_WAIT_MS = 1600, ASK_SOUNDS_ON = ["feed", "dish"];
+const myFace = (open) => faceImg("kori", open);
 const firstName = () => PEOPLE.me.name[0].toUpperCase() + PEOPLE.me.name.slice(1);
 const nameIdeas = () => ["Kitchen", "Diner", "Midnight Snacks", "Table"].map((x) => firstName() + "'s " + x);
 const welcomeLine = (rest) => "welcome to " + rest.toLowerCase() + "! pull up a chair.";
 
 export default {
   methods: {
-    startNewcomer() {
+    startNewcomer(joining = false) {
       this.stopAll();
       forgetSounds("me");
-      this.setState(newcomerState());
+      this.setState({ ...newcomerState(), joining: joining ? "yes" : null });
+      if (this.state.ageBlock.signup) return this.setState({ route: [{ s: "too-young" }] });
+      this.setState({ hello: "wait" });
+      this._next = setTimeout(() => this.playHello(), HELLO_WAIT_MS);
+    },
+    playHello() {
+      this.stopPlay();
+      this.setState({ hello: "talk", play: { greet: "hello", ...HELLO } });
+      const ms = this.say(HELLO.text, HELLO.who);
+      this._next = setTimeout(() => this.endHello(), ms + HELLO_REST_MS);
+    },
+    endHello() {
+      this.stopPlay();
+      this.setState({ hello: "done" });
+    },
+    unblockAge() {
+      clearAgeBlocks();
+      this.startNewcomer();
     },
     getStarted() {
-      if (this.state.tooYoung) return this.go({ s: "too-young" });
-      if (this.state.onb) return this.go({ s: "onb-name" });
-      this.setState({ birthday: EMPTY_BIRTHDAY });
+      if (this.state.onb) return this.openFace();
+      this.setState({ birthday: EMPTY_BIRTHDAY, birthdaySure: false });
       this._startedAt = Date.now();
       this.go({ s: "onb-birthday" });
+    },
+    checkBirthday() {
+      if (ageFrom(this.state.birthday) === null) return this.toast("Check that date");
+      this.setState({ birthdaySure: true });
     },
     signIn() {
       const age = ageFrom(this.state.birthday);
       if (age === null) return this.toast("Check that date");
-      this.setState({ birthday: EMPTY_BIRTHDAY });
+      this.setState({ birthday: EMPTY_BIRTHDAY, birthdaySure: false });
       if (age < MIN_AGE) {
-        this.setState({ tooYoung: true, route: [{ s: "onb-welcome" }, { s: "too-young" }] });
+        blockAge("signup");
+        this.setState({ ageBlock: ageBlocks(), route: [{ s: "too-young" }] });
         return;
       }
-      this.setState({ onb: { startedAt: this._startedAt || Date.now(), tookS: 0, contacts: false }, route: [{ s: "onb-welcome" }, { s: "onb-name" }] });
+      this.setState({ onb: { startedAt: this._startedAt || Date.now(), tookS: 0, contacts: false }, route: [{ s: "onb-welcome" }] });
+      this.openFace();
     },
     leaveName() {
       if (!this.state.me.rest.trim()) this.setState({ me: { ...this.state.me, rest: nameIdeas()[0] } });
@@ -47,7 +74,6 @@ export default {
       const rest = this.state.me.rest.trim();
       if (!rest) return this.toast("Give your restaurant a name");
       this.setState({ me: { ...this.state.me, rest } });
-      if (this.state.onb) return this.openFace();
       this.back();
       this.toast("New sign's up");
     },
@@ -60,23 +86,26 @@ export default {
       startSelfie("selfie", () => this.top().s === "face");
     },
     snapFace() {
-      const { step, c, at } = this.state.selfie;
-      if (step === "ready") return this.setState({ selfie: { step: "open", c: snapSelfie("selfie") || faceImg("kori", false), at: Date.now() } });
-      if (step !== "open" || Date.now() - at < DOUBLE_TAP_MS) return;
-      const o = snapSelfie("selfie") || faceImg("kori", true);
-      stopSelfie();
-      this.setState({ selfie: { step: "got", c, o } });
+      this.setState({ selfie: nextSnap(this.state.selfie, "selfie", myFace) });
     },
     leaveFace() {
       stopSelfie();
       this.back();
     },
     keepFace() {
-      const { c, o } = this.state.selfie;
-      this.setState({ me: { ...this.state.me, c, o } });
+      const { c, o, doodle } = this.state.selfie;
+      this.setState({ me: { ...this.state.me, c, o, doodle: !!doodle } });
       if (this.state.onb) return this.openShop();
       this.back();
-      this.toast("New face, same chef");
+      this.toast(doodle ? "Doodle chef on" : "New face, same chef");
+    },
+    askForSounds() {
+      clearTimeout(this._soundsT);
+      this._soundsT = setTimeout(() => {
+        const { voice, soundsAsked, sheet, rec } = this.state;
+        if (!LATER || voice.sounds || soundsAsked || sheet || rec || !ASK_SOUNDS_ON.includes(this.top().s)) return;
+        this.setState({ sheet: "sounds", soundsAsked: true });
+      }, SOUNDS_WAIT_MS);
     },
     openTeach(reviewOf = null) {
       this.go({ s: "teach" });
@@ -117,34 +146,84 @@ export default {
       const tookS = Math.round((Date.now() - this.state.onb.startedAt) / 1000);
       this.go({ s: "onb-open" });
       this.setState({ onb: { ...this.state.onb, tookS } });
-      this._next = setTimeout(() => this.sayWelcome(), 600);
+      this._helloFile = null;
+      this._next = setTimeout(() => this.recordHello(), 600);
     },
     sayWelcome() {
       const text = welcomeLine(this.state.me.rest);
       this.stopPlay();
       this.setState({ play: { greet: "onb", who: "me", text } });
       const ms = this.say(text, "me");
-      this._next = setTimeout(() => this.setState({ play: null }), ms + 1200);
+      this.setState({ play: { ...this.state.play, ms, startedAt: Date.now() } });
+      return new Promise((done) => {
+        this._next = setTimeout(() => { this.setState({ play: null }); done(); }, ms + HELLO_TAIL_MS);
+      });
+    },
+    async recordHello() {
+      const canvas = Object.assign(document.createElement("canvas"), { width: CLIP.w, height: CLIP.h });
+      let on = true;
+      const paint = () => {
+        const v = this._helloView;
+        if (v) drawClip(canvas, { ...v, elapsed: v.startedAt ? Date.now() - v.startedAt : null });
+        if (on) requestAnimationFrame(paint);
+      };
+      paint();
+      this._helloFile = this.recordClip(canvas, "chef", () => this.sayWelcome());
+      await this._helloFile;
+      on = false;
+    },
+    async sendHello() {
+      if (this.state.onb.sending) return;
+      this.setState({ onb: { ...this.state.onb, sending: true } });
+      const file = await (this._helloFile || this.recordHello().then(() => this._helloFile)), link = groupLink(this.state.groups[0]);
+      if (!this.state.onb) return;
+      this.setState({ onb: { ...this.state.onb, sending: false, sent: true } });
+      copy("https://" + link);
+      if (!file) return this.toast("This browser can't make videos · your link is copied");
+      await this.handOver(file, { text: "come eat with me on MenYou https://" + link, done: "Video saved, link copied · drop both in the chat" });
+    },
+    snapFirst() {
+      this.finishOnboarding();
+      this.openCam();
+    },
+    reviewFirst() {
+      this.finishOnboarding();
+      this.openStartClip();
     },
     finishOnboarding() {
       this.root("feed");
+      if (this.state.joining) {
+        this.setState({ joining: "waiting" });
+        this._joinT = setTimeout(() => this.letIn(), JOIN_MS);
+      }
       this.setState({ onb: null, teach: null, selfie: null });
     }
   },
 
-  vals({ s, self, t: at, V, play, hatFill }) {
+  vals({ s, self, t: at, V, play, hatFill, headOf, decorate }) {
     const t = s.teach || { got: SOUNDS.map(() => false), hold: null };
     const n = t.got.filter(Boolean).length, hearing = !!(play && play.greet === "teach");
     const selfie = s.selfie || { step: "ready" }, first = !!s.onb, talking = !!(play && play.greet === "onb");
+    const helloing = !!(play && play.greet === "hello"), met = s.hello === "done", myHat = ITEMS.hats.find((h) => h[0] === s.hat);
     const me = s.me, demo = s.posts.find((p) => p.demo);
+    self._helloView = at.s === "onb-open" && demo ? {
+      look: decorate(demo), heads: [headOf("me", talking)], dish: me.rest, by: "come eat with me", text: welcomeLine(me.rest), ms: (talking && play.ms) || HELLO_MS, startedAt: talking ? play.startedAt : null
+    } : null;
+    if (self._helloView) preloadClip(self._helloView.look, self._helloView.heads);
     return {
+      onbSend: () => self.sendHello(), onbSendLabel: s.onb && s.onb.sending ? "One second…" : s.onb && s.onb.sent ? "Send it again" : "Send it to the group chat", onbSendCls: s.onb && s.onb.sent ? "btn ghost" : "btn", onbNextCls: s.onb && s.onb.sent ? "btn" : "btn ghost",
+      onbSnap: () => self.snapFirst(), onbOldPhoto: () => self.reviewFirst(), onbJoining: !!s.joining, onbJoinLine: JOIN_DEMO + " sent you a group link",
       onbWelcome: at.s === "onb-welcome", onbBirthday: at.s === "onb-birthday", onbTooYoung: at.s === "too-young", onbDrawnHead: { face: ART.chef_closed, openFace: ART.chef_open, hat: hatFill },
+      ageAsking: !s.birthdaySure, ageChecking: s.birthdaySure, ageTitle: s.birthdaySure ? "Did we get that right?" : "When's your birthday?", ageCheck: birthdayCheck(s.birthday || EMPTY_BIRTHDAY),
+      ageNext: () => self.checkBirthday(), ageFix: () => self.setState({ birthdaySure: false }), ageBack: () => (s.birthdaySure ? self.setState({ birthdaySure: false }) : self.back()),
       onbStart: () => self.getStarted(), birthdayFields: birthdayFields(s.birthday || EMPTY_BIRTHDAY, (birthday) => self.setState({ birthday })), onbName: at.s === "onb-name", onbOpen: at.s === "onb-open",
-      onbInvite: at.s === "onb-invite", onbWidget: at.s === "onb-widget", onbFace: at.s === "face",
+      onbInvite: at.s === "onb-invite", onbFace: at.s === "face",
       onbBack: () => (at.s === "face" ? self.leaveFace() : at.s === "onb-name" ? self.leaveName() : self.back()),
-      onbBlob: ART.blob_mango, onbDish: demo ? demo.img : DISH.pancakes, onbDishName: demo ? demo.dish : "", onbAwning: ART["aw_" + PEOPLE.me.aw], onbWindow: ART.win,
-      onbHeads: [["jennah", 34, 60, -10], ["adil", 206, 104, 8], ["mahdy", 82, 178, 4]].map(([who, x, y, rot]) => ({
-        face: faceImg(who, who === "jennah"), hat: PEOPLE[who].hat, css: `position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg)`
+      onbBlob: ART.blob_mango, onbDish: demo ? demo.img : PANCAKES, onbDishName: demo ? demo.dish : "", onbAwning: ART["aw_" + PEOPLE.me.aw], onbWindow: ART.win,
+      helloHead: headOf(HELLO.who, helloing), helloIn: s.hello !== "wait", helloCss: met ? "transform:none" : "transform:translate(106px,58px) scale(1.7) rotate(10deg)",
+      helloSays: helloing || met, helloLine: HELLO.text, helloDone: met, helloSkip: () => (met ? self.playHello() : self.endHello()),
+      onbHeads: [["adil", 206, 104, 8], ["mahdy", 82, 178, 4]].map(([who, x, y, rot]) => ({
+        head: headOf(who), css: `position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg)`
       })),
       onbSignIn: () => self.signIn(),
       onbRest: me.rest, onbRestMax: REST_MAX, onbSign: me.rest.trim() || "Your restaurant",
@@ -153,33 +232,35 @@ export default {
         const on = me.rest === idea;
         return { t: idea, bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A", pick: () => self.setState({ me: { ...me, rest: idea } }) };
       }),
-      onbNamed: () => self.keepName(), onbNamedLabel: first ? "Next: your face" : "Save", onbNameCount: first ? "1 of 2" : "",
+      onbNamed: () => self.keepName(),
 
-      faceTitle: selfie.step === "got" ? "That's your chef" : "Snap your face", faceCount: first ? "2 of 2" : "",
+      faceTitle: selfie.step === "got" ? (selfie.doodle ? "Your chef for now" : "That's your chef") : "Now your face",
       faceLive: ["ready", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: selfie.step === "got",
-      faceStandIn: faceImg("kori", selfie.step === "open"), faceCue: CUES[selfie.step] || "",
-      faceFlash: selfie.step === "open", faceShot: selfie.step === "open" ? "Picture 2 of 2: mouth open" : "Picture 1 of 2: mouth closed",
+      faceView: selfieView("selfie", selfie, myFace), faceShot: shotLine(selfie),
       facePlain: ART.chef_closed, faceMine: selfie.c || PEOPLE.me.c,
       faceSnap: () => self.snapFace(),
       faceNoCam: () => { stopSelfie(); self.setState({ selfie: { step: "off" } }); },
       faceSettings: () => { self.startFace(); self.toast("Demo · iPhone Settings opens here, then the camera comes back"); },
-      faceDrawn: () => { self.setState({ selfie: { step: "got", c: ART.chef_closed, o: ART.chef_open } }); },
+      faceDrawn: () => { stopSelfie(); self.setState({ selfie: { step: "got", c: ART.chef_closed, o: ART.chef_open, doodle: true } }); },
       faceAgain: () => self.startFace(),
-      faceKeep: () => self.keepFace(), faceKeepLabel: first ? "Open my restaurant" : "Keep this face",
+      faceKeep: () => self.keepFace(), faceKeepLabel: selfie.doodle ? "Use the doodle for now" : "Keep it", faceAgainLabel: selfie.doodle ? "Snap my face instead" : "Retake", faceHello: selfie.doodle ? "hello, doodle" : "hello, chef",
+      faceHatGiven: first, faceHatPick: !first, faceHatName: myHat[1],
       faceHats: ITEMS.hats.slice(0, FREE_HATS).map((h) => ({ name: h[1], color: h[3], bd: s.hat === h[0] ? "#1A1A1A" : "#EBEBEB", pick: () => self.setState({ hat: h[0] }) })),
 
       onbTalking: talking, onbLine: talking ? play.text : "", onbTalkFace: talking && V.open ? PEOPLE.me.o : PEOPLE.me.c, onbTalkScale: talking && V.on ? 1.12 : 1,
-      onbTalkSub: s.onb && s.onb.tookS && s.onb.tookS <= 60 ? "Open in " + s.onb.tookS + " seconds. This is the house voice. Teach it yours the first time you type a review." : "This is the house voice. Teach it yours the first time you type a review.",
+      onbTalkSub: s.onb && s.onb.tookS && s.onb.tookS <= 60 ? "Open in " + s.onb.tookS + " seconds. Rename your kitchen any time." : "Rename your kitchen any time.",
       onbReplay: () => (talking ? self.stopPlay() : self.sayWelcome()), onbReplayLabel: talking ? "Stop" : "▶ Say it again",
-      onbToInvite: () => self.go({ s: "onb-invite" }), onbToWidget: () => self.go({ s: "onb-widget" }), onbFinish: () => self.finishOnboarding(),
+      onbToInvite: () => self.go({ s: "onb-invite" }), onbFinish: () => self.finishOnboarding(),
       onbAskContacts: !!s.onb && !s.onb.contacts, onbHasContacts: !!s.onb && s.onb.contacts,
       onbFindContacts: () => self.setState({ onb: { ...s.onb, contacts: true } }),
-      onbInviteLabel: Object.values(s.requested).some(Boolean) || s.friends.length ? "Next" : "Later",
-      onbWidgetSteps: WIDGET_STEPS.map((step, i) => ({ n: i + 1, t: step })),
+      onbInviteLabel: Object.values(s.requested).some(Boolean) || s.friends.length ? "Open my feed" : "Later",
+
+      sheetSounds: s.sheet === "sounds", soundsHead: headOf("me"), soundsYes: () => self.openTeach(),
+      ageUnblock: () => self.unblockAge(), ageLeave: () => self.reset(),
 
       scrTeach: at.s === "teach",
       teachBack: () => self.back(),
-      teachCount: n + " of 8", teachForReview: !!t.reviewOf, teachWhy: !t.reviewOf,
+      teachCount: n + " of " + SOUNDS.length, teachForReview: !!t.reviewOf, teachWhy: !t.reviewOf,
       teachTiles: SOUNDS.map((snd, i) => {
         const rec = t.hold === i, has = t.got[i];
         return {
@@ -200,7 +281,7 @@ export default {
         self._next = setTimeout(() => self.setState({ play: null }), ms + 400);
       },
       teachHearLabel: hearing ? "Stop" : "Hear my gibberish",
-      teachDoneLabel: n === 8 ? (t.reviewOf ? "Done · type my review" : "Done") : t.reviewOf ? "Not now · use the house voice" : "Skip · use the house voice",
+      teachDoneLabel: n === SOUNDS.length ? (t.reviewOf ? "Done · back to my review" : "Done") : t.reviewOf ? "Not now · use the house voice" : "Skip · use the house voice",
       teachDone: () => self.finishTeach()
     };
   }

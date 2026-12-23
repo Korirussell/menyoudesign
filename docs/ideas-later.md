@@ -19,12 +19,12 @@ Saved for updates after launch. Not in v1. ⭐ marks the ones to do first.
 
 ## Growth
 
-- **Menu Wrapped:** a monthly or yearly recap narrated by your chef (most-reviewed dish, top critic, longest streak).
+- **Monthly recap:** built, behind `?later` (`features/recap`).
 
 ## Useful extras
 
-- **Locked voice recipes:** the voice caption already is the recipe card (see `features/menu-book/SPEC.md`). Later, a cook could keep one locked until you review.
-- **Close-friends-only dishes.**
+- **Menu book and recipes:** searchable cards of everything you made, how you made it, asking a friend, saving theirs. Built, behind `?later` (`features/menu-book`).
+- **Labels and captions on a dish:** ingredient labels, and a typed or voice caption. Built, behind `?later` (`features/camera`).
 
 ## Shelved
 
