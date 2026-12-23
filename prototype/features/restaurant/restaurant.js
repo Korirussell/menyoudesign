@@ -2,7 +2,7 @@ import { PEOPLE, titleOf } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { foodCounts } from "../../shared/food.js";
 import { bookTile } from "../menu-book/menu-book.js";
-import { weekLine } from "../../shared/group.js";
+import { weekLine, groupsWith, longestStreak } from "../../shared/group.js";
 
 const BOOK_TILES = 10, BOOK_FOODS = 3;
 
@@ -27,7 +27,7 @@ export default {
     const saved = me ? visible.filter((p) => s.saved.includes(p.id)) : [];
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
-    const grouped = s.group.members.includes(restWho);
+    const [ours] = me ? [] : groupsWith(s.groups, restWho).sort((a, b) => b.weeks - a.weeks);
     const fresh = me && s.newHere;
 
     return {
@@ -38,8 +38,8 @@ export default {
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
       restPosts, todayCount: restPosts.length ? plural(restPosts.length, "dish", "dishes") : "", todayGrid: me || restPosts.length > 0, todayNone: !me && !restPosts.length, todayNoneLine: "Nothing from " + RP.name + " yet today",
-      statStreak: s.group.weeks,
-      streakShow: grouped, streakTitle: plural(s.group.weeks, "week", "weeks") + " with the group", streakSub: weekLine(s.group, s.weekLeft),
+      statStreak: longestStreak(s.groups),
+      streakShow: !!ours, streakTitle: ours ? plural(ours.weeks, "week", "weeks") + " with " + ours.name : "", streakSub: ours ? weekLine(ours, s.weekLeft) : "",
       bookOn: all.length + saved.length > 0, bookNew: all.length + saved.length === 0, bookCount: plural(all.length, "dish", "dishes") + (saved.length ? " · " + saved.length + " saved" : ""),
       bookPrompt: me ? "How did I make that?" : "What does " + RP.name + " make?", openBook: () => self.openBook(restWho),
       bookFoods: foodCounts(all).filter(([, n]) => n > 1).slice(0, BOOK_FOODS).map(([food, n]) => ({ label: food + " × " + n, pick: () => self.openBook(restWho, food) })),

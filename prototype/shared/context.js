@@ -1,4 +1,4 @@
-import { PEOPLE, ITEMS, XP, lvlOf, xpFor } from "./data.js";
+import { PEOPLE, ITEMS, XP, lvlOf, xpFor, isGuest } from "./data.js";
 import { dishView } from "./dish-view.js";
 import { crowdView } from "./crowd.js";
 import { chompView } from "./chomp-view.js";
@@ -6,19 +6,29 @@ import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { wantsRecipe } from "./recipe.js";
 import { sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
-import { weekLine } from "./group.js";
+import { weekLine, groupsWith, keptThisWeek } from "./group.js";
 
 export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
 const BUBBLE_LINE = 42, LINES_OVER_HEAD = 3, HEAD_TOP = 112;
 const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length / BUBBLE_LINE) - LINES_OVER_HEAD);
 
+const hatOfMe = (s) => ITEMS.hats.find((h) => h[0] === s.hat)[3];
+
+export function headFor(self, who, talking) {
+  const s = self.state, V = s.v, P = PEOPLE[who];
+  return {
+    who, face: talking && V.open ? P.o : P.c, openFace: P.o, hat: who === "me" ? hatOfMe(s) : P.hat, lvl: who === "me" ? lvlOf(s.xp) : P.lvl,
+    ...(talking ? { open: V.open, loud: V.loud, side: V.side, shout: V.shout, hop: V.hop, fx: s.fx } : {})
+  };
+}
+
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
   Object.assign(PEOPLE.me, s.me);
   Object.assign(PEOPLE.guest, s.guest);
   const lvl = lvlOf(s.xp), need = xpFor(lvl + 1), have = xpFor(lvl);
-  const hatFill = ITEMS.hats.find((h) => h[0] === s.hat)[3];
+  const hatFill = hatOfMe(s);
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);
   const hatOf = (who) => (who === "me" ? hatFill : PEOPLE[who].hat);
   const lvlFor = (who) => (who === "me" ? lvl : PEOPLE[who].lvl);
@@ -26,10 +36,7 @@ export function context(self) {
   const friendsShown = s.friends.filter((f) => !s.blocked[f]);
   const newOf = (who) => visible.some((p) => p.who === who && p.days === 0 && !s.seen[p.id]);
 
-  const headOf = (who, talking) => ({
-    who, face: talking && V.open ? PEOPLE[who].o : PEOPLE[who].c, openFace: PEOPLE[who].o, hat: hatOf(who), lvl: lvlFor(who),
-    ...(talking ? { open: V.open, loud: V.loud, side: V.side, shout: V.shout, hop: V.hop, fx: s.fx } : {})
-  });
+  const headOf = (who, talking) => headFor(self, who, talking);
 
   const decorate = (p) => {
     const P = PEOPLE[p.who], playing = !!(play && play.post === p.id && !play.clip), mine = p.who === "me";
@@ -37,6 +44,7 @@ export function context(self) {
     const reviewed = reviews.some((r) => r.who === "me"), bitten = bites.includes("me");
     const capPlaying = playing && !!play.cap, talker = playing ? play.who : null, said = playing ? play.text : "";
     const view = dishView({ ...p, bites }), first = reviews.find((r) => r.who !== "me"), askers = p.askedBy.filter((who) => !s.blocked[who]);
+    const open = mine ? null : groupsWith(s.groups, p.who).find((g) => !keptThisWeek(g) && !g.in.includes("me"));
     return {
       id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id),
       recipeLine: !p.recipe ? cardName(p.source) : p.source === "takeout" ? "Where " + P.name + " got it" + (p.verdict ? " · " + verdictName(p.verdict).toLowerCase() : "") : "How " + P.name + " made it",
@@ -55,7 +63,7 @@ export function context(self) {
       hasRev: reviews.length > 0, noRev: reviews.length === 0,
       stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
       labels: (p.labels || []).map(labelView),
-      streak: !mine && s.group.members.includes(p.who) && !s.group.in.includes("me"), streakLine: "🔥 " + weekLine(s.group, s.weekLeft),
+      streak: !!open, streakLine: open ? "🔥 " + open.name + " · " + weekLine(open, s.weekLeft) : "",
       playing, popHead: talker ? headOf(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
@@ -84,7 +92,7 @@ export function context(self) {
           canComeBack, comebackLabel: lastMine ? "Change comeback" : "Comeback", openComeback: () => self.openComeback(p.id, r.who),
           canShare, share: () => self.openShare(p.id, r.who),
           reacted: !!r.reaction, reactionImg: r.reaction ? stickerImg(r.reaction) : "",
-          canRemove: mine && r.who === "guest", remove: () => self.removeGuest(p.id),
+          canRemove: mine && isGuest(r.who), remove: () => self.removeGuest(p.id),
           extras: canComeBack || canShare
         };
       }),

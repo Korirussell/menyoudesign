@@ -1,0 +1,14 @@
+<sc-if value="{{ sheetClipOkay }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="height:190px;border-radius:4px;background:#F7F7F7;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <span class="bub" style="font-size:13px;max-width:290px">{{ okayLine }}</span>
+    <div style="display:flex;align-items:flex-end;gap:44px;margin-top:34px"><span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px"><chef-head of="{{ okayDoodle }}" size="72" still></chef-head>now</span><span style="font-size:20px;color:#9A9A9A;padding-bottom:44px">→</span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#8A8A8A"><span style="opacity:.55"><chef-head of="{{ okayReal }}" size="72" still></chef-head></span>if you say yes</span></div>
+  </div>
+  <div style="font-size:20px;font-weight:500;line-height:1.3;margin-top:18px;text-align:center">{{ okayTitle }}</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:6px 14px 0;text-align:center">{{ okayDish }}. You're a doodle with the house voice in it, so nobody can tell it's you.</div>
+  <button onClick="{{ okayHear }}" style="display:block;margin:10px auto 14px;font-size:13px;font-weight:500;padding:4px 10px">{{ okayHearLabel }}</button>
+  <button onClick="{{ okayYes }}" class="btn" style="width:100%">Show my real face and voice</button>
+  <div style="display:flex;gap:8px;margin-top:10px"><button onClick="{{ okayNo }}" class="btn ghost" style="flex:1;height:48px;font-size:14px">Leave me out</button><button onClick="{{ okayStay }}" class="btn ghost" style="flex:1;height:48px;font-size:14px">Stay a doodle</button></div>
+</div>
+</sc-if>

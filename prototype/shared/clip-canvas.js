@@ -4,14 +4,25 @@ import { captionAt } from "./captions.js";
 export const CLIP = { w: 1080, h: 1920 };
 const W = 720, H = 1280;
 const INK = "#1A1A1A", GREY = "#8A8A8A", SCALE = 3.1, CENTER = { x: 360, y: 500 };
-const HEAD = { x: 165, y: 650, size: 390 }, POP_MS = 420, ZOOM = 0.07;
+const HEAD = { x: 165, y: 650, size: 390 }, POP_MS = 420, ZOOM = 0.07, FACE_SCALE = 4;
 const CAPTION = { y: 235, size: 92, small: 54, gap: 34, max: 640 };
-const images = {};
+const images = {}, faces = {};
 const hat = { puff: new Path2D(HAT.puff), folds: new Path2D(HAT.folds), band: new Path2D(HAT.band) };
 
 function image(src) {
   if (!images[src]) { images[src] = new Image(); images[src].src = src; }
   return images[src].complete && images[src].naturalWidth ? images[src] : null;
+}
+
+function faceImage(src) {
+  const img = image(src);
+  if (!img || !src.endsWith(".svg")) return img;
+  if (!faces[src]) {
+    const { naturalWidth: w, naturalHeight: h } = img, layer = Object.assign(document.createElement("canvas"), { width: w * FACE_SCALE, height: h * FACE_SCALE });
+    layer.getContext("2d").drawImage(img, 0, 0, layer.width, layer.height);
+    faces[src] = Object.assign(layer, { naturalWidth: layer.width, naturalHeight: layer.height });
+  }
+  return faces[src];
 }
 
 function cover(g, img, x, y, w, h) {
@@ -74,7 +85,7 @@ function drawDish(g, look, zoom) {
 const bounce = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 
 function drawHead(g, head, popped) {
-  const { x, y, size } = HEAD, face = image(head.face), loud = head.open ? head.loud || 0 : 0;
+  const { x, y, size } = HEAD, face = faceImage(head.face), loud = head.open ? head.loud || 0 : 0;
   image(head.openFace);
   if (!face || popped <= 0) return;
   g.save();

@@ -8,29 +8,8 @@ const others = (post, review) => [post.who, review.who].filter((who) => who !== 
 
 export default {
   methods: {
-    saidNo(post, review) { return others(post, review).find((who) => !this.state.clipYes.got[who]); },
-    clipCanLeave(post, review) { return review.who !== "guest" && !this.saidNo(post, review); },
-    canShare(post, review) { return (post.who === "me" || review.who === "me") && !post.demo && this.clipCanLeave(post, review); },
-    setClipYes(names, on) {
-      const { clipYes } = this.state;
-      this.setState({ clipYes: { ...clipYes, given: { ...clipYes.given, ...Object.fromEntries(names.map((who) => [who, on])) } } });
-    },
-    askAboutClips(who) { this.setState({ sheet: "clip-ask", clipAskOf: who }); },
-    answerClips(yes) {
-      const { clipAskOf, group } = this.state;
-      this.setClipYes(clipAskOf ? [clipAskOf] : group.members, yes);
-      this.setState({ sheet: null });
-      this.toast(yes ? "You'll see every clip they share" : "You're left out of their clips");
-    },
-    stopClips(who) {
-      this.setClipYes([who], false);
-      this.back();
-      this.toast("No new clips of you from " + who);
-    },
-    openSharedClip(postId, who) {
-      this.go({ s: "share", id: postId, theirs: true });
-      this.setState({ share: { who, saving: false } });
-      this.playClipOf(postId, who);
+    canShare(post, review) {
+      return (post.who === "me" || review.who === "me") && !post.demo && this.clipFace(post, post.who) !== "out" && this.clipFace(post, review.who) !== "out";
     },
     openShare(postId, who) {
       this.go({ s: "share", id: postId });
@@ -38,10 +17,10 @@ export default {
       this.playClipOf(postId, who);
     },
     playClipOf(postId, who) {
-      const r = this.state.posts.find((p) => p.id === postId).reviews.find((x) => x.who === who);
+      const post = this.state.posts.find((p) => p.id === postId), r = post.reviews.find((x) => x.who === who);
       this.stopPlay();
       this.setState({ play: { clip: true, post: postId, who, text: r.text } });
-      const ms = this.say(r.text, who, "typed", r.recording);
+      const ms = this.clipSay(post, who, { text: r.text, kind: "typed", recording: r.recording });
       this.setState({ play: { ...this.state.play, ms, startedAt: Date.now() } });
       return new Promise((done) => {
         clearTimeout(this._next);
@@ -79,8 +58,9 @@ export default {
       if (!this.state.share || !this._clip) return;
       this.setState({ share: { who, saving: false } });
       if (!file) return this.toast("This browser can't make videos");
-      const post = this.state.posts.find((p) => p.id === postId), [seenBy] = others(post, { who });
-      await this.handOver(file, { done: "Video saved" + (seenBy ? " · " + seenBy + " can see you shared it" : "") });
+      const post = this.state.posts.find((p) => p.id === postId);
+      this.askForFaces(post, others(post, { who }));
+      await this.handOver(file, { done: "Video saved" });
     },
     async handOver(file, { text, done }) {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -95,30 +75,21 @@ export default {
     }
   },
 
-  vals({ s, self, t, play, decorate, headOf, friendsShown }) {
+  vals({ s, self, t, play, decorate }) {
     const post = t.s === "share" && s.share ? s.posts.find((p) => p.id === t.id) : null, { who, saving } = s.share || {};
-    const review = post && post.reviews.find((r) => r.who === who), playing = !!(play && play.clip), theirs = !!(review && t.theirs);
+    const review = post && post.reviews.find((r) => r.who === who), playing = !!(play && play.clip);
     self._clipView = review ? {
-      look: decorate(post), head: headOf(who, playing), dish: post.dish, by: PEOPLE[post.who].rest, text: review.text,
+      look: decorate(post), head: self.clipHead(post, who, playing), dish: post.dish, by: self.clipFace(post, post.who) === "doodle" ? "A friend's kitchen" : PEOPLE[post.who].rest, text: review.text,
       ms: (playing && play.ms) || NOMINAL_MS, startedAt: playing ? play.startedAt : null
     } : null;
     if (self._clipView) preloadClip(self._clipView.look, self._clipView.head);
-    const other = review ? others(post, review)[0] : "", left = review && post.who === "me" ? post.reviews.filter((r) => r.who !== "guest" && self.saidNo(post, r)).map((r) => r.who) : [];
-    const yes = friendsShown.filter((f) => s.clipYes.given[f]), asker = s.clipAskOf;
+    const other = review ? others(post, review)[0] : "", left = review && post.who === "me" ? post.reviews.filter((r) => self.clipFace(post, r.who) === "out").map((r) => r.who) : [];
     return {
-      sheetClips: s.sheet === "clips", openClips: () => self.setState({ sheet: "clips" }), clipNames: yes.length ? yes.join(", ") : "nobody", clipNobody: !friendsShown.length,
-      clipPeople: friendsShown.map((name) => {
-        const on = !!s.clipYes.given[name];
-        return { name, head: headOf(name), bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setClipYes([name], !on) };
-      }),
-      sheetClipAsk: s.sheet === "clip-ask", clipAskWho: asker || "your group", clipAskHeads: (asker ? [asker] : s.group.members).map((f) => headOf(f)),
-      clipAskYes: () => self.answerClips(true), clipAskNo: () => self.answerClips(false),
-
       scrShare: !!review, clipRef: (self._clipRef ||= (el) => self.mountClip(el)), clipW: CLIP.w, clipH: CLIP.h,
-      sharePicks: review && !theirs && post.who === "me" ? post.reviews.filter((r) => self.clipCanLeave(post, r)).map((r) => {
+      sharePicks: review && post.who === "me" ? post.reviews.filter((r) => self.clipFace(post, r.who) !== "out").map((r) => {
         const on = r.who === who;
         return {
-          head: headOf(r.who), name: r.who, bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A",
+          head: self.clipHead(post, r.who), name: self.clipName(post, r.who), bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A",
           pick: () => {
             if (saving) return;
             self.setState({ share: { who: r.who, saving: false } });
@@ -126,11 +97,9 @@ export default {
           }
         };
       }) : [],
-      shareMine: !!review && !theirs, shareTheirs: theirs,
-      shareNote: (other ? other + " said yes to clips and sees that you shared it." : "Only you are in this one.") + (left.length ? " " + left.join(" and ") + " said no, so they're left out." : ""),
+      shareNote: (!other ? "Only you are in this one." : self.clipFace(post, other) === "doodle" ? other + " is a doodle until they okay their real face. We ask when you share it." : other + " okayed their real face in this one.") + (left.length ? " " + left.join(" and ") + " said no, so they're left out." : ""),
       shareReplay: () => !saving && (playing ? self.stopPlay() : self.playClipOf(post.id, who)), shareReplayLabel: playing ? "Stop" : "Play it",
-      shareSave: () => !saving && self.saveClip(post.id, who), shareSaveLabel: saving ? "Making your video…" : "Share it",
-      theirsTitle: theirs ? other + " shared this clip of you" : "", theirsFine: () => self.back(), theirsStop: () => self.stopClips(other), theirsStopLabel: "No more from " + other
+      shareSave: () => !saving && self.saveClip(post.id, who), shareSaveLabel: saving ? "Making your video…" : "Share it"
     };
   }
 };

@@ -54,7 +54,7 @@ export default {
       const posts = this.state.posts.map((p) => (p.id !== postId ? p : { ...p, reviews: p.reviews.filter((x) => x.who !== "me").concat([mine]) }));
       this.setState({ posts });
       const kept = this.keepStreaks(before.who);
-      const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · " + this.state.group.weeks + " weeks for the group" : "";
+      const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · streak kept ✓" : "";
       if (gain) this.gainXp(gain, "review posted" + extra);
       else this.toast("Review replaced");
       if (review.kind === "voice") this.askForSounds();

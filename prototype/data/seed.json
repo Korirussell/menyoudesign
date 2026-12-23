@@ -3,21 +3,38 @@
   "hat": "midnight",
   "table": "plain",
   "banner": "striped",
-  "group": {
-    "members": [
-      "adil",
-      "jennah",
-      "mahdy"
-    ],
-    "in": [
-      "adil",
-      "jennah"
-    ],
-    "weeks": 6
-  },
+  "groups": [
+    {
+      "id": "crew",
+      "name": "croffle crew",
+      "members": [
+        "adil",
+        "jennah",
+        "mahdy"
+      ],
+      "in": [
+        "adil",
+        "jennah",
+        "mahdy"
+      ],
+      "weeks": 6
+    },
+    {
+      "id": "brunch",
+      "name": "sunday brunch",
+      "members": [
+        "jennah"
+      ],
+      "in": [
+        "jennah"
+      ],
+      "weeks": 3
+    }
+  ],
   "groupWaiting": [
     {
       "from": "lena",
+      "group": "crew",
       "ago": "20 min"
     }
   ],
@@ -26,19 +43,10 @@
       "id": "n1",
       "kind": "streak",
       "icon": "flame",
-      "from": "adil",
-      "text": "adil and jennah are in this week · one more keeps your 6 weeks",
-      "sub": "no rush, 4 days left",
-      "opens": "dish:p1"
-    },
-    {
-      "id": "n5",
-      "kind": "shared",
-      "icon": "mic",
       "from": "jennah",
-      "text": "jennah shared a clip of you",
-      "sub": "2 hr · Strawberry Shortcake",
-      "opens": "clip:p2/me"
+      "text": "jennah cooked this week · one more keeps sunday brunch going",
+      "sub": "no rush, 4 days left",
+      "opens": "group:brunch"
     },
     {
       "id": "n2",
@@ -84,16 +92,17 @@
   },
   "streakFreezes": 1,
   "streakWeekDaysLeft": 4,
-  "clipYes": {
-    "given": [
-      "adil",
-      "jennah"
-    ],
-    "got": [
-      "adil",
-      "jennah"
-    ]
+  "clipOkays": {
+    "p5/adil": "yes"
   },
+  "clipsOfMe": [
+    {
+      "id": "c1",
+      "from": "jennah",
+      "dish": "p2",
+      "face": "doodle"
+    }
+  ],
   "savedDishes": [
     "jennah-b2",
     "mahdy-b1"

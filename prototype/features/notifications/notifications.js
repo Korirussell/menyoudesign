@@ -27,7 +27,8 @@ export default {
     const waiting = [
       ...(guest ? [{ text: PEOPLE.guest.name + " reviewed your dish", sub: s.posts.find((p) => p.id === guest.post).dish + " · okay it before friends hear it", head: headOf("guest"), label: "Listen", tap: hear, open: hear }] : []),
       ...s.friendRequests.map((r) => ({ text: r.who + " wants to be friends", sub: PEOPLE[r.who].rest, head: headOf(r.who), label: "Accept", tap: () => self.acceptFriend(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
-      ...s.groupWaiting.map((r) => ({ text: r.who + " wants to join your group", sub: "from your group link", head: headOf(r.who), label: "Let in", tap: () => self.okayGroup(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
+      ...s.groupWaiting.map((r) => ({ text: r.who + " wants to join " + s.groups.find((g) => g.id === r.group).name, sub: "from the group link", head: headOf(r.who), label: "Let in", tap: () => self.okayGroup(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
+      ...s.clipsOfMe.filter((c) => !c.seen && s.clipsOn).map((c) => ({ text: c.from + " shared a clip with you in it", sub: "you're a doodle until you okay your face", head: headOf(c.from), label: "Look", tap: () => self.openClipOkay(c.id), open: () => self.openClipOkay(c.id) })),
       ...(s.me.doodle ? [{ text: "Your chef is still a doodle", sub: "snap your face when nobody's looking", head: headOf("me"), label: "Snap it", tap: () => self.openFace(), open: () => self.openFace() }] : [])
     ];
     const bites = bitesToday(s.posts, s.blocked);

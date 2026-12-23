@@ -1,4 +1,5 @@
 import { FEED_PAGE } from "../../shared/state.js";
+import { longestStreak } from "../../shared/group.js";
 
 const NEAR_END = 900;
 
@@ -12,8 +13,8 @@ export default {
       hasFeed: feed.length > 0 && !s.emptyDemo,
       emptyFeed: feed.length === 0 || s.emptyDemo,
       pillFaces: friendsShown.slice(0, 3).map((f) => headOf(f)),
-      groupWeeksN: s.group.weeks,
-      feedAlone: friendsShown.length === 0, feedDone: friendsShown.length > 0, pillFlame: s.group.members.length > 0, feedJoining: s.joining === "waiting", feedStart: friendsShown.length === 0 && !s.joining, noDishYet: !s.posts.some((p) => p.who === "me"), dishSent: s.posts.some((p) => p.who === "me"), pillNew: friendsShown.length === 0,
+      groupWeeksN: longestStreak(s.groups),
+      feedAlone: friendsShown.length === 0, feedDone: friendsShown.length > 0, pillFlame: s.groups.some((g) => g.members.length > 0), feedJoining: s.joining === "waiting", feedStart: friendsShown.length === 0 && !s.joining, noDishYet: !s.posts.some((p) => p.who === "me"), dishSent: s.posts.some((p) => p.who === "me"), pillNew: friendsShown.length === 0,
       newCount: friendsShown.filter(newOf).length
     };
   }

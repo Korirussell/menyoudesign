@@ -129,7 +129,7 @@ export default {
   vals({ s, self, t, play, decorate, headOf }) {
     const linked = s.sheet === "link" ? s.posts.find((p) => p.id === s.sheetPost) : null;
     const shown = t.s === "web" ? s.posts.find((p) => p.id === t.id) : null, w = s.weblink || {};
-    const canLeave = (post, r) => r.who === "guest" || self.clipCanLeave(post, r);
+    const canLeave = (post, r) => r.who === "guest" || self.clipFace(post, r.who) !== "out";
     const open = shown ? shown.reviews.filter((r) => canLeave(shown, r)) : [], kept = shown ? shown.reviews.length - open.length : 0;
     const page = shown ? decorate({ ...shown, reviews: open }) : null;
     const waiting = t.s === "dish" && s.guestWaiting && s.guestWaiting.post === t.id ? s.guestWaiting : null, hearing = !!(play && play.who === "guest");
@@ -140,7 +140,7 @@ export default {
       guestOkay: () => self.okayGuest(), guestRemove: () => self.removeGuest(waiting.post),
 
       sheetLink: !!linked, linkAddress: linked ? addressOf(s.links[linked.id]) : "", linkImg: linked ? linked.img : "", linkDish: linked ? linked.dish : "", linkOn: !!(linked && s.links[linked.id] && s.links[linked.id].sent),
-      linkPeople: linked ? linked.reviews.filter((r) => r.who !== "guest").map((r) => ({ head: headOf(r.who), name: r.who, status: self.clipCanLeave(linked, r) ? "on the page ✓" : "said no to clips · left out" })) : [],
+      linkPeople: linked ? linked.reviews.filter((r) => r.who !== "guest").map((r) => ({ head: headOf(r.who), name: r.who, status: self.clipFace(linked, r.who) !== "out" ? "on the page ✓" : "said no to clips · left out" })) : [],
       linkHasPeople: !!linked && linked.reviews.some((r) => r.who !== "guest"),
       linkText: () => self.sendLink(linked, "Demo · Messages opens with your link"), linkCopy: () => self.sendLink(linked, "Link copied"), linkOff: () => self.closeLink(linked.id),
       linkPeek: () => self.openWebPage(linked.id), openLink: () => self.openLink(t.id),

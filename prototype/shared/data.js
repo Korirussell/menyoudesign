@@ -14,6 +14,7 @@ export const PEOPLE = Object.fromEntries(
     lvl: p.level, hat: p.hat, inClips: p.inClips, mutuals: p.mutualFriends || [], voice: { pitch: p.voice.pitch, speed: p.voice.speed }
   }])
 );
+export const isGuest = (who) => who.startsWith("guest");
 export const FRIENDS = people.friends;
 export const INVITED = people.invited;
 export const CONTACTS = contacts;
@@ -53,26 +54,27 @@ const toPost = (p) => ({
 export const startPosts = () => [...posts, ...menuBook].map(toPost);
 export const welcomePost = () => ({ ...toPost(welcome), demo: true });
 
-const yesTo = (names) => Object.fromEntries(names.map((who) => [who, true]));
-
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
+
+const withCode = (group) => ({ ...group, code: newCode() });
+export const emptyGroup = (name) => ({ id: newCode(), name, code: newCode(), members: [], in: [], weeks: 0 });
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], group: { code: newCode(), members: [], in: [], weeks: 0 }, groupWaiting: [], notifs: [], notifPermission: "unasked", soundsAsked: false, clipYes: { given: {}, got: {} }, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], groups: [emptyGroup("my group")], groupWaiting: [], notifs: [], notifPermission: "unasked", soundsAsked: false, clipOkays: {}, clipsOfMe: [], xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], notifPermission: "on", soundsAsked: true, clipYes: { given: yesTo(seed.clipYes.given), got: yesTo(seed.clipYes.got) },
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], notifPermission: "on", soundsAsked: true, clipOkays: { ...seed.clipOkays }, clipsOfMe: seed.clipsOfMe.map((c) => ({ id: c.id, from: c.from, post: c.dish, face: c.face, seen: false })),
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
-    group: { ...seed.group, code: newCode() }, groupWaiting: seed.groupWaiting.map((r) => ({ who: r.from, ago: r.ago })),
+    groups: seed.groups.map(withCode), groupWaiting: seed.groupWaiting.map((r) => ({ who: r.from, group: r.group, ago: r.ago })),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,
     notifs: seed.notifications.map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
     voice: { ...seed.voice }
   };
 }
 
-export const groupSeed = () => ({ group: { ...seed.group, code: newCode() }, friends: [...FRIENDS], clipYes: { given: {}, got: yesTo(seed.clipYes.got) } });
+export const groupSeed = () => ({ groups: [withCode(seed.groups[0])], friends: [...FRIENDS] });

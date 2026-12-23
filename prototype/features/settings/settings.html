@@ -9,7 +9,7 @@
   <sc-if value="{{ notifsOff }}"><button onClick="{{ turnOnNotifs }}" class="srow"><span>Notifications are off</span><span style="font-weight:500">Turn on ›</span></button></sc-if>
   <sc-if value="{{ notifsOn }}"><sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for></sc-if>
   <div class="sgroup">Sharing</div>
-  <button onClick="{{ openClips }}" class="srow"><span>Clips with you in them</span><span style="color:#9A9A9A">{{ clipNames }} ›</span></button>
+  <button onClick="{{ openClips }}" class="srow"><span>Clips with you in them</span><span style="color:#9A9A9A">{{ clipsState }} ›</span></button>
   <div class="sgroup">About</div>
   <button onClick="{{ privacy }}" class="srow"><span>Privacy</span><span style="color:#9A9A9A">›</span></button>
   <button onClick="{{ rules }}" class="srow"><span>Community rules</span><span style="color:#9A9A9A">›</span></button>

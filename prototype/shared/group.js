@@ -1,6 +1,8 @@
-export const sizeOf = (group) => group.members.length + 1;
-export const neededIn = (group) => Math.floor(sizeOf(group) / 2) + 1;
-export const keptThisWeek = (group) => group.in.length >= neededIn(group);
+const KEEPS_IT = 2;
+
+export const keptThisWeek = (group) => group.in.length >= KEEPS_IT;
+export const groupsWith = (groups, who) => groups.filter((g) => who === "me" || g.members.includes(who));
+export const longestStreak = (groups) => Math.max(0, ...groups.filter((g) => g.members.length).map((g) => g.weeks));
 
 export function withIn(group, who) {
   if (!group.members.length || group.in.includes(who)) return group;
@@ -9,8 +11,8 @@ export function withIn(group, who) {
 }
 
 export function weekLine(group, daysLeft) {
-  const inLine = group.in.length + " of " + sizeOf(group) + " in this week";
-  if (keptThisWeek(group)) return inLine + " · kept ✓";
-  const left = neededIn(group) - group.in.length;
-  return inLine + " · " + left + " more keeps it · " + daysLeft + (daysLeft === 1 ? " day" : " days") + " left";
+  if (keptThisWeek(group)) return "kept this week ✓";
+  const left = " · " + daysLeft + (daysLeft === 1 ? " day" : " days") + " left";
+  if (!group.in.length) return "any 2 of you keep it" + left;
+  return (group.in[0] === "me" ? "you're" : group.in[0] + "'s") + " in · one more keeps it" + left;
 }

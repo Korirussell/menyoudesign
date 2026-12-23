@@ -1,4 +1,4 @@
-import { PEOPLE, SOURCES } from "../../shared/data.js";
+import { PEOPLE, SOURCES, isGuest } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { LAST_MONTH } from "../../shared/cook-day.js";
 import { foodCounts } from "../../shared/food.js";
@@ -11,7 +11,7 @@ const top = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
 
 function monthOf(posts, blocked) {
   const dishes = posts.filter((p) => p.who === "me" && p.days <= LAST_MONTH.from && p.days >= LAST_MONTH.to).sort((a, b) => b.mins - a.mins);
-  const reviews = dishes.flatMap((p) => p.reviews).filter((r) => !blocked[r.who] && PEOPLE[r.who] && r.who !== "guest"), talkers = {};
+  const reviews = dishes.flatMap((p) => p.reviews).filter((r) => !blocked[r.who] && PEOPLE[r.who] && !isGuest(r.who)), talkers = {};
   for (const r of reviews) talkers[r.who] = (talkers[r.who] || 0) + 1;
   const love = (p) => p.reviews.length + p.bites.length;
   return { dishes, food: foodCounts(dishes)[0], talker: top(talkers), reviews, best: [...dishes].sort((a, b) => love(b) - love(a)).find((p) => love(p) > 0) };

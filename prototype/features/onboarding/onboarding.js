@@ -175,7 +175,7 @@ export default {
     async sendHello() {
       if (this.state.onb.sending) return;
       this.setState({ onb: { ...this.state.onb, sending: true } });
-      const file = await (this._helloFile || this.recordHello().then(() => this._helloFile)), link = groupLink(this.state.group);
+      const file = await (this._helloFile || this.recordHello().then(() => this._helloFile)), link = groupLink(this.state.groups[0]);
       if (!this.state.onb) return;
       this.setState({ onb: { ...this.state.onb, sending: false, sent: true } });
       copy("https://" + link);
