@@ -37,7 +37,6 @@ const SHOTS = [
   ["solo-roast-4-last-word", ["menyou.openSolo()", "menyou.setSolo({ photo: 'assets/photos/croffle_photo.webp', step: 'roast', answer: 1 })", "menyou.sayRoast({ kind: 'typed', text: 'who hurt this food', dur: '' })", "menyou.lastWord()"], 500],
   ["share-ready", ["menyou.openShare('p5', 'adil')"], 4400],
   ["share-doodle", ["menyou.openShare('p5', 'jennah')"], 1500],
-  ["link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 500],
   ["roast-link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 900],
   ["roast-link-page", ["menyou.openWebPage('p5')"]],
   ["roast-link-friend-as-doodle", ["menyou.openWebPage('p5')", "menyou.playOnWeb(menyou.state.posts.find((p) => p.id === 'p5'), { who: 'jennah', kind: 'typed', text: 'SPICY honey?? to hide WHAT' })"], 700],

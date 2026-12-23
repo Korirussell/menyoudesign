@@ -5,7 +5,7 @@ export default {
     return {
       scrDish: t.s === "dish" && !!dish,
       d: dish || {},
-      dishPlayLabel: dish && dish.playLabel === "Stop" ? "Stop" : "Play all reviews",
+      dishPlayLabel: dish && dish.playLabel === "Stop" ? "Stop" : "Play all roasts",
       dishMine: dish ? dish.mine : false,
       dishOther: dish ? !dish.mine : false
     };

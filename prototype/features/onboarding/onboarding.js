@@ -282,7 +282,7 @@ export default {
         self._next = setTimeout(() => self.setState({ play: null }), ms + 400);
       },
       teachHearLabel: hearing ? "Stop" : "Hear my gibberish",
-      teachDoneLabel: n === SOUNDS.length ? (t.reviewOf ? "Done · back to my review" : "Done") : t.reviewOf ? "Not now · use the house voice" : "Skip · use the house voice",
+      teachDoneLabel: n === SOUNDS.length ? (t.reviewOf ? "Done · back to my roast" : "Done") : t.reviewOf ? "Not now · use the house voice" : "Skip · use the house voice",
       teachDone: () => self.finishTeach()
     };
   }

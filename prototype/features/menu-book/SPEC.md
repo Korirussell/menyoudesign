@@ -28,12 +28,12 @@ An ink-edged index card. Also opened from the dish screen.
 - **Edit** (top right, your own): every ingredient becomes a field, with ✕ to remove and **+ Add an ingredient**. **Done** drops empty rows.
 - A guess says "Guessed from the photo" with **Looks right** on yours, and "Guessed from the photo · mahdy hasn't checked" on a friend's. Editing anything counts as checking.
 - **Save** (top right, friends' dishes only) keeps it in your book, **Saved ✓** takes it out.
-- **See the dish and N reviews.**
+- **See the dish and N roasts.**
 - **The other 11 times:** the same food by the same person. Tap → that card.
 
 ## Asking for the recipe
 
-- Once a dish of yours has its first review, or a friend asks, and it has no recipe, a box shows under it in the feed and on the dish screen: "jennah's review is in", "How did you make it?", **Tell them** and ✕. The question follows the tag: "What's the hack?", "Where's it from?".
+- Once a dish of yours has its first review, or a friend asks, and it has no recipe, a box shows under it in the feed and on the dish screen: "jennah's roast is in", "How did you make it?", **Tell them** and ✕. The question follows the tag: "What's the hack?", "Where's it from?".
 - ✕ puts it away for that dish. The recipe card keeps a button with the same question. The feed shows this box on one dish at a time, the newest.
 - **Tell them** opens a sheet. Cooked and Dorm hack: **Voice** (hold, up to 15 seconds) or **Type**, "Kept in your menu book. Friends can hear it." Takeout: **The place** and **Your order**, either one is enough, with up to 3 places your group has already used to tap instead of typing, and "Next time": **Order again** or **Skip**.
 - Saving with nothing in it: toast "Say it or type it first" or "Add the place or your order".

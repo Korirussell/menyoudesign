@@ -59,9 +59,9 @@ export default {
       this.setState({ posts });
       const kept = this.keepStreaks(before.who);
       const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · streak kept ✓" : "";
-      const thanks = () => (gain ? this.gainXp(gain, "review posted" + extra) : this.toast("Review replaced"));
+      const thanks = () => (gain ? this.gainXp(gain, "roast posted" + extra) : this.toast("Roast replaced"));
       if (review.kind === "typed") return thanks();
-      this.offerUndo({ text: already ? "New review goes out" : "Your review goes out", revert: () => this.takeBack(before, groups), hear: () => this.playReview(postId, "me", false), then: () => { thanks(); this.askForSounds(); } });
+      this.offerUndo({ text: already ? "New roast goes out" : "Your roast goes out", revert: () => this.takeBack(before, groups), hear: () => this.playReview(postId, "me", false), then: () => { thanks(); this.askForSounds(); } });
     },
     takeBack(before, groups) {
       this.setState({ groups, posts: this.state.posts.map((p) => (p.id === before.id ? { ...p, reviews: before.reviews } : p)) });
@@ -169,7 +169,7 @@ export default {
       this.releaseRecPointer();
       this.setState({ rec: null, v: { on: false, open: false } });
       const buffer = await takeRecording();
-      if (r.dx < CANCEL_DX) { this.toast("Review cancelled"); return; }
+      if (r.dx < CANCEL_DX) { this.toast("Roast cancelled"); return; }
       if (r.ms < MIN_MS) { this.toast("Hold a little longer · at least 2 seconds"); return; }
       const recording = buffer && r.levels.length ? { buffer, levels: r.levels, stepMs: STEP_MS } : null;
       this.postReview(r.post, { kind: "voice", recording, text: r.line, dur: "0:" + ("0" + Math.min(20, Math.round(r.ms / 1000))).slice(-2) });

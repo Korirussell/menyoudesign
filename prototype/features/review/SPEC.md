@@ -8,18 +8,18 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 
 ## Recording (hold to review)
 
-- Press and hold the Hold to review button. A full-screen overlay opens: "Reviewing <name>'s dish", the dish, your chef head with a flapping mouth, a live waveform, your words appearing as a transcript, and a timer.
+- Press and hold the Hold to review button. A full-screen overlay opens: "Roasting <name>'s dish", the dish, your chef head with a flapping mouth, a live waveform, your words appearing as a transcript, and a timer.
 - Rules: **minimum 2 seconds, maximum 20 seconds** (stops itself at 20).
 - Hint under the timer: "Keep holding · min 2 sec" → "Release to post · slide ← to cancel" → "Release to cancel" once you've slid more than 90px left.
 - Release:
-  - slid left → toast "Review cancelled", nothing saved.
+  - slid left → toast "Roast cancelled", nothing saved.
   - under 2 seconds → toast "Hold a little longer · at least 2 seconds".
-  - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
-- A review puts you in for the group's week ("Review posted"). See `friends/SPEC.md`.
+  - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Roast replaced").
+- A review puts you in for the group's week ("Roast posted"). See `friends/SPEC.md`.
 
 ## Undo
 
-- After a voice review, a bar says "Your review goes out in a sec" for 5 seconds, with **Hear it** and **Undo**. Friends get nothing until it closes. A line runs down as the time goes.
+- After a voice review, a bar says "Your roast goes out in a sec" for 5 seconds, with **Hear it** and **Undo**. Friends get nothing until it closes. A line runs down as the time goes.
 - **Hear it** plays it on the dish and holds the bar until 3 seconds after it ends.
 - **Undo** puts back what was there before, your older review included, and takes the week's credit back. "Taken back · nobody heard it".
 - A typed review has **Hear it** before posting, so it has no undo. Comebacks have **Remove**.
@@ -27,10 +27,10 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 ## Typed review (Aa)
 
 - Typing never stops you to record sounds. While you use the house voice, the sheet says so and offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).
-- The round **Aa** button next to Hold to review opens a sheet: "Type a review", "<name>'s dish", "Your chef says it in your own gibberish."
+- The round **Aa** button next to Hold to review opens a sheet: "Type a roast", "<name>'s dish", "Your chef says it in your own gibberish."
 - A preview: the dish, your chef head and a bubble with what you've typed so far.
-- A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one review per dish".
-- **Hear it** plays it in your gibberish with the mouth flapping (becomes **Stop**). **Post review** posts it.
+- A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one roast per dish".
+- **Hear it** plays it in your gibberish with the mouth flapping (becomes **Stop**). **Post roast** posts it.
 - Under 3 characters: toast "Type a little more · at least 3 letters".
 - Same rules as a voice review: one review per person per dish, so a typed review replaces a voice one and the other way round.
 

@@ -65,7 +65,7 @@ export default {
       rpN: m.dishes.length, rpKinds: page.kinds || "", rpTiles: m.dishes.slice(0, GRID).map((p) => bookTile(self, p)),
       rpFoodLine: m.food ? m.food[0] + " × " + m.food[1] : "",
       rpFan: m.food ? m.dishes.filter((p) => p.food === m.food[0]).slice(0, FAN).map((p, i, all) => ({ img: p.img, css: `position:absolute;left:${177 - 65 + (i - (all.length - 1) / 2) * 56}px;top:${40 + (i % 2) * 46}px;width:130px;transform:rotate(${(i - (all.length - 1) / 2) * 7}deg)` })) : [],
-      rpTalkerHead: talker ? headOf(talker) : null, rpTalkerLine: talker ? PEOPLE[talker].name + " · " + m.talker[1] + (m.talker[1] === 1 ? " review" : " reviews") : "",
+      rpTalkerHead: talker ? headOf(talker) : null, rpTalkerLine: talker ? PEOPLE[talker].name + " · " + m.talker[1] + (m.talker[1] === 1 ? " roast" : " roasts") : "",
       rpQuote: talker ? m.reviews.filter((r) => r.who === talker).sort((a, b) => b.text.length - a.text.length)[0].text : "",
       rpBestCard: m.best ? decorate(m.best) : {}, rpMore: m.dishes.length > LIST ? "and " + (m.dishes.length - LIST) + " more" : "",
       rpList: m.dishes.slice(0, LIST).map((p) => ({ dish: p.dish, tag: SOURCES.find((x) => x.id === p.source).name.toLowerCase() }))

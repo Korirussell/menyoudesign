@@ -179,7 +179,7 @@ export default {
       tellHear: () => { const ms = self.say(tell.said, "me", "voice"); clearTimeout(self._next); self._next = setTimeout(() => self.stopPlay(), ms); },
       tellVerdicts: VERDICTS.map(([id, label]) => ({ label, ...chip(tell.verdict === id), pick: () => setTell({ verdict: tell.verdict === id ? null : id }) })),
       tellSave: () => self.saveTell(),
-      rcSeeDish: () => self.seeDishOf(post.id), rcSeeLabel: card.nrev ? "See the dish and " + card.nrev + (card.nrev === 1 ? " review" : " reviews") : "See the dish",
+      rcSeeDish: () => self.seeDishOf(post.id), rcSeeLabel: card.nrev ? "See the dish and " + card.nrev + (card.nrev === 1 ? " roast" : " roasts") : "See the dish",
       rcOthers: others.map((p) => bookTile(self, p)), rcHasOthers: others.length > 0,
       rcOthersLabel: post ? (others.length === 1 ? "The other time" : "The other " + others.length + " times") : ""
     };

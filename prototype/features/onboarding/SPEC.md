@@ -15,7 +15,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 ## Welcome
 
 - Just MenYou in handwriting and a plate. A head pops out of it and says "ok who hurt these pancakes?? 10/10!" with its hat flying off. About 3 seconds, by itself, with nothing to tap yet. The words are in a bubble too, for phones on silent.
-- Then two more heads pop up, with "Post what you eat. Friends pop out of the plate." **Get started** starts the clock.
+- Then two more heads pop up, with "Post what you eat. Friends pop out of the plate and roast it." **Get started** starts the clock.
 - Tapping the plate skips the demo, and plays it again once it's over.
 
 ## Birthday
@@ -65,15 +65,15 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 
 ## Teach your chef to talk (later)
 
-- A moment after your first **voice** review, a sheet asks "Want typed reviews to sound like you too? Record 3 sounds, about 10 seconds." **Record 3 sounds** or **Not now**. It asks once. It waits for the next voice review if you've moved on to another screen or sheet.
+- A moment after your first **voice** review, a sheet asks "Want typed roasts to sound like you too? Record 3 sounds, about 10 seconds." **Record 3 sounds** or **Not now**. It asks once. It waits for the next voice review if you've moved on to another screen or sheet.
 - Also opens from **Re-record my sounds** in the voice settings, and **Record my own** in the type sheet.
 - Top bar: back, "Teach your chef to talk", "N of 3".
 - Your chef head with a bubble: "teach me to talk!", then "say “ki”" while you hold a sound, then the sample line when you hear it back.
-- "Hold a sound and say it once. Your chef mixes the 3 into your own gibberish for typed reviews, captions and your greeting."
+- "Hold a sound and say it once. Your chef mixes the 3 into your own gibberish for typed roasts, captions and your greeting."
 - 3 big sound tiles: ba, ki, mo. Dashed and grey until recorded ("hold"), black while recording ("● listening"), ink outline once recorded ("✓ got it").
 - Hold a tile to record, release to stop (it stops by itself after 1.5 seconds). The clip is trimmed of silence and played back at once. Holding a recorded tile records it again.
 - **Hear my gibberish** says "hi! welcome to my kitchen, you have to try the croffle" in what you've recorded so far. Toast "Record a sound first" if none.
-- Bottom: **Done** when all 3 are recorded, otherwise **Skip · use the house voice**. From the type sheet they say **Done · back to my review** and **Not now · use the house voice**, and bring you back to it. "Your sounds are only used for your chef. Never sold or used for training."
+- Bottom: **Done** when all 3 are recorded, otherwise **Skip · use the house voice**. From the type sheet they say **Done · back to my roast** and **Not now · use the house voice**, and bring you back to it. "Your sounds are only used for your chef. Never sold or used for training."
 
 ## Demo only
 

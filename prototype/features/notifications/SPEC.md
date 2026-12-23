@@ -14,7 +14,7 @@ Each has its own switch in settings.
 
 | Kind | When | Example |
 |---|---|---|
-| Review or comeback | A friend reviews your dish or answers you in a thread, or roasts from your link wait for your okay (one buzz per dish) | "mahdy reviewed your Hot Honey Pancakes" |
+| Review or comeback | A friend reviews your dish or answers you in a thread, or roasts from your link wait for your okay (one buzz per dish) | "mahdy roasted your Hot Honey Pancakes" |
 | Someone wants in | A friend request, or someone using a group link. Once per person | "noor wants to be friends", "lena wants to join croffle crew" |
 | Clip of you | A friend shared a clip or roast link with you in it, or okayed their face in yours. Once per dish | "jennah shared a clip with you in it" |
 | Recipe ask | A friend taps "Ask how they made it". Once per dish, however many ask | "adil wants to know how you made your Hot Honey Pancakes" |
@@ -34,7 +34,7 @@ Above the rest: roasts from your link (**Look**, see `weblink/SPEC.md`), friend 
 ## Asking for permission
 
 - After your **first post**, when you go back to the feed. Never during sign-up.
-- Our own sheet first: "Hear it when adil reviews your dish?", what else buzzes, **Turn on notifications** and **Not now**.
+- Our own sheet first: "Hear it when adil roasts your dish?", what else buzzes, **Turn on notifications** and **Not now**.
 - Only **Turn on notifications** opens the iPhone's own question, because iOS lets an app ask once.
 - After Not now we don't ask again. Settings has a **Turn on** row. If the iPhone's question was refused, that row opens iPhone Settings.
 
@@ -47,4 +47,4 @@ Above the rest: roasts from your link (**Look**, see `weblink/SPEC.md`), friend 
 
 ## Empty
 
-"Nothing yet. When a friend reviews your dish, it shows up here." The bell on the feed has no dot.
+"Nothing yet. When a friend roasts your dish, it shows up here." The bell on the feed has no dot.

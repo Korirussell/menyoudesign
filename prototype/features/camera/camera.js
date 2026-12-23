@@ -89,10 +89,10 @@ export default {
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
       const posts = s.posts.map((p) => (p.id === post.id ? { ...p, reviews: p.reviews.concat([{ who, kind: "voice", text: SAY.auto.transcript, dur: "0:05" }]), bites: p.bites.includes(who) ? p.bites : p.bites.concat([who]) } : p));
-      const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " reviewed your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
+      const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " roasted your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
       this.setState({ posts, notifs, drop: { post: post.id, who } });
       this.friendKeeps(who);
-      this.gainXp(XP.reviewReceived, who + " reviewed your " + post.dish);
+      this.gainXp(XP.reviewReceived, who + " roasted your " + post.dish);
     }
   },
 
