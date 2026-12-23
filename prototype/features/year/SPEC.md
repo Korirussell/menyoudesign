@@ -19,7 +19,7 @@ Same size and captions as a clip (see `share/SPEC.md`). It plays by itself:
 
 ## Friends in it
 
-The clip rule applies (see `clip-okay/SPEC.md`). A friend who said yes shows as themselves. One who hasn't answered is a doodle in the house voice, named "a friend", and gets a buzz to okay their face when you share. Anyone who said no is left out, and so are blocked people and web guests. A line under the video says who is a doodle and who is left out.
+The clip rule applies (`features/clip-okay`), and the okay is for this one video. Until a friend okays it they're a doodle in the house voice, named "a friend". Sharing sends them a buzz to okay their real face, and the next share uses it. Anyone who keeps out of clips or said no is left out, and so are blocked people and web guests. A line under the video says who is a doodle and who is left out.
 
 ## Rules
 

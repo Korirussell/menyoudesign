@@ -26,8 +26,7 @@ const verdictLine = ({ again, skip }) => [again.length ? again.length + " would 
 export default {
   methods: {
     groupsNow() {
-      const s = this.state;
-      return (s.groups || [{ id: "group", name: "your group", members: s.group.members }]).filter((g) => g.members.length);
+      return this.state.groups.filter((g) => g.members.length);
     },
     spotsOf(group) {
       const { posts, blocked, hidden } = this.state;
@@ -42,7 +41,7 @@ export default {
       const key = spotKey(post.recipe.place);
       for (const group of this.groupsNow()) {
         const at = this.spotsOf(group).findIndex((spot) => spot.key === key);
-        if (at >= 0) return "No. " + (at + 1) + " on " + (group.name === "your group" ? "your group" : group.name) + "'s takeout list";
+        if (at >= 0) return "No. " + (at + 1) + " on the " + group.name + " takeout list";
       }
       return "";
     },
@@ -54,6 +53,7 @@ export default {
 
   vals({ s, self, t, headOf }) {
     const groups = self.groupsNow(), on = t.s === "spots", home = t.s === "you", group = groups.find((g) => g.id === s.spots) || groups[0];
+    const looking = s.sheet === "group" && s.groups.find((g) => g.id === s.groupId), theirs = looking && looking.members.length ? self.spotsOf(looking) : [];
     const spots = group && (on || home) ? self.spotsOf(group) : [], good = spots.filter((x) => x.score >= 0), bad = spots.filter((x) => x.score < 0);
     const row = (x, i) => {
       const quoted = x.orders.find((p) => p.cap), said = [...x.again, ...x.skip], pick = x.orders.find((p) => p.verdict === "again") || x.orders[0];
@@ -64,7 +64,7 @@ export default {
       };
     };
     return {
-      scrSpots: on, openSpots: () => self.openSpots(), spotsReady: home && spots.length > 0, spotsTop: good.length ? good[0].place + " is winning" : "nothing worth ordering twice yet",
+      scrSpots: on, groupHasSpots: theirs.length > 0, groupSpotsTop: theirs.length && theirs[0].score >= 0 ? theirs[0].place + " is winning" : "nothing worth ordering twice yet", openGroupSpots: () => self.openSpots(looking.id), openSpots: () => self.openSpots(), spotsBy: groups.length > 1 ? "your groups" : "your group", spotsReady: home && spots.length > 0, spotsTop: good.length ? good[0].place + " is winning" : "nothing worth ordering twice yet",
       spotGroups: groups.length > 1 ? groups.map((g) => ({ name: g.name, bg: g === group ? "#1A1A1A" : "#FFF", fg: g === group ? "#FFF" : "#1A1A1A", pick: () => self.setState({ spots: g.id }) })) : [],
       spotCount: plural(spots.length, "spot"), spotRows: good.map(row), spotBad: bad.map((x, i) => row(x, good.length + i)), hasSpotBad: bad.length > 0, spotNone: spots.length === 0
     };

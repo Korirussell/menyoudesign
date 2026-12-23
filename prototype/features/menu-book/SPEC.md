@@ -49,7 +49,7 @@ An ink-edged index card. Also opened from the dish screen.
 ## Order again or skip
 
 - On your own order card, "Next time": **Order again** or **Skip**. Tap again to clear it.
-- Friends read "mahdy would order it again" or "mahdy says skip it" on the card, and "Where mahdy got it · order again ›" on the dish. "No. 1 on your group's takeout list" opens the list (see `spots/SPEC.md`).
+- Friends read "mahdy would order it again" or "mahdy says skip it" on the card, and "Where mahdy got it · order again ›" on the dish. "No. 1 on the croffle crew takeout list" opens the list (see `spots/SPEC.md`).
 - Rows in the book show it too, and search finds "order again" and "skip".
 
 ## Saving a friend's dish

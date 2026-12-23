@@ -6,8 +6,9 @@
 
 ## Opening it
 
-- "Takeout, ranked by your group" on the You tab, with who is winning.
-- "No. 1 on your group's takeout list" on an order card.
+- "Takeout, ranked by your group" (or "your groups") on the You tab, with who is winning.
+- "Takeout, ranked" on a group's sheet, with that group's winner.
+- "No. 1 on the croffle crew takeout list" on an order card, for the first group that has it.
 - In several groups, chips at the top switch between them.
 
 ## A row

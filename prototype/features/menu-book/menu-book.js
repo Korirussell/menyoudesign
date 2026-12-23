@@ -55,7 +55,7 @@ export default {
       const told = voice && !order ? { kind: "voice", text: tell.said, dur: tell.dur, place: "", steps: [] } : { kind: "typed", text, dur: "", place, steps: [] };
       if (!order && AI_RECIPES) return this.writeRecipe(id, told);
       this.changePost(id, { recipe: told, verdict: tell.verdict });
-      this.toast(order && place && this.groupsNow().length ? "Saved · it's on the group's takeout list" : "Saved to your menu book");
+      this.toast(order && place && this.groupsNow().length ? "Saved · it counts on your takeout list" : "Saved to your menu book");
     },
     writeRecipe(id, recipe) {
       const post = this.state.posts.find((p) => p.id === id), heard = recipe.kind === "voice" ? myRecipe(post.food) : { steps: stepsFrom(recipe.text), ingredients: [] };
