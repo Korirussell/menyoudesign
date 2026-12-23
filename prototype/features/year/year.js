@@ -19,6 +19,7 @@ function roastsOf(dishes, looks) {
 export default {
   methods: {
     clipLookOf(who) {
+      if (this.clipFace) return this.clipFace("year-" + THIS_YEAR.name, who);
       const said = this.state.clipYes.got[who];
       return said ? "real" : said === false ? "out" : "doodle";
     },
