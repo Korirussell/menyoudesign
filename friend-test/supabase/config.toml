@@ -1,0 +1,26 @@
+project_id = "menyou-friend-test"
+
+[api]
+enabled = true
+schemas = ["public"]
+
+[db]
+major_version = 17
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+[local_smtp]
+enabled = false
+
+[auth]
+enabled = false
+
+[functions.api]
+verify_jwt = false

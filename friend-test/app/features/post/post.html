@@ -1,0 +1,7 @@
+<sc-if value="{{ onPost }}">
+<div class="top"><button class="icon" aria-label="Back" onClick="{{ dropDraft }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">Your dish</span></div>
+<img src="{{ draftUrl }}" alt="Your dish" style="display:block;width:100%;aspect-ratio:1/.86;object-fit:cover;border-radius:4px;background:#F7F7F7">
+<input class="field" aria-label="Dish name" placeholder="Name it if you want" value="{{ draftName }}" onInput="{{ nameDish }}">
+<sc-if value="{{ anyFood }}"><div class="chips"><sc-for list="{{ sources }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></sc-if>
+<button class="btn" disabled="{{ busy }}" onClick="{{ postDish }}">{{ postLabel }}</button>
+</sc-if>

@@ -1,0 +1,11 @@
+<sc-if value="{{ onCode }}">
+<div class="hand" style="font-size:44px;margin-top:30px">MenYou</div>
+<div class="big">What's your group code?</div>
+<div class="quiet">It's the 6 letters and numbers in your invite.</div>
+<input class="field code" aria-label="Group code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8" value="{{ groupCode }}" onInput="{{ typeCode }}">
+<button class="btn" disabled="{{ noCode }}" onClick="{{ findGroup }}">Find my group</button>
+<div class="big" style="font-size:16px;margin-top:56px">Already joined?</div>
+<div class="quiet">Use the chef key from your settings. If you don't have it, text Kori.</div>
+<input class="field code" style="font-size:16px" aria-label="Chef key" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="16" value="{{ chefKey }}" onInput="{{ typeKey }}">
+<button class="btn ghost" disabled="{{ noKey }}" onClick="{{ comeBack }}">Get back in</button>
+</sc-if>

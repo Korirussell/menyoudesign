@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
 | 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |
 | 2026-12-22 | An age check comes before Apple sign-in. Under 13 can't join, no account is made, and the phone doesn't offer a second try. The web review asks too. We keep the answer, not the date. The legal rules still need a proper check before launch. |
 | 2026-12-22 | The app asks for notifications after your first post, never during sign-up. Our own sheet comes first, then the iPhone's. |

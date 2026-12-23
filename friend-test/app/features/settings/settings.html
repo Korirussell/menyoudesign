@@ -1,0 +1,11 @@
+<sc-if value="{{ onSettings }}">
+<div class="top"><button class="icon" aria-label="Back" onClick="{{ toFeed }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">Settings</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0 24px"><chef-head of="{{ mineHead }}" size="96"></chef-head><b style="font-weight:500">{{ mineName }}</b></div>
+<button class="row" onClick="{{ flipPush }}"><span>Notifications</span><span>{{ pushWords }}</span></button>
+<button class="row" onClick="{{ newFace }}"><span>Your face and hat</span><span>Snap again</span></button>
+<button class="row" onClick="{{ shareInvite }}"><span>Invite your group</span><span>{{ groupName }}</span></button>
+<button class="row" onClick="{{ copyKey }}"><span>Chef key</span><span class="key">{{ myKey }}</span></button>
+<div class="quiet" style="margin-top:8px">Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.</div>
+<button class="row" style="margin-top:28px" onClick="{{ askLeave }}"><span>Leave and delete everything</span><span></span></button>
+<div class="quiet" style="margin-top:20px">Something broken? Text Kori.</div>
+</sc-if>

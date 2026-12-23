@@ -1,0 +1,10 @@
+<sc-if value="{{ onType }}">
+<div class="scrim" onClick="{{ closeSheet }}"></div>
+<div class="sheet"><div class="grab"></div>
+  <div style="display:flex;justify-content:center;padding:36px 0 6px"><chef-head of="{{ typingHead }}" size="92"></chef-head></div>
+  <input class="field" aria-label="Your review" placeholder="Your chef says it in gibberish" value="{{ typed }}" onInput="{{ typeWords }}">
+  <div class="quiet" style="display:flex;justify-content:space-between;margin:-6px 0 14px"><span>Try CAPS, ? or "so spicy"</span><span>{{ typedCount }}</span></div>
+  <button class="btn" disabled="{{ tooShort }}" onClick="{{ sendTyped }}">Send review</button>
+  <button class="btn ghost" disabled="{{ tooShort }}" onClick="{{ hearTyped }}">Hear it first</button>
+</div>
+</sc-if>

@@ -13,7 +13,7 @@ npm start
 
 Open http://localhost:3000. The page needs a local server, so double-clicking `index.html` won't work.
 
-On a phone: every push to `main` publishes the prototype to GitHub Pages (Settings → Pages → Source: GitHub Actions, once).
+The prototype isn't published anywhere. GitHub Pages holds only the friend test (see `friend-test/README.md`), because the prototype has real people's faces in it.
 
 Screenshots of every screen and state are in `screenshots/`. To refresh them after a change:
 
@@ -42,6 +42,7 @@ prototype/
   data/               mock data as JSON (the first draft of the data model)
   runtime/            the small template renderer and the mouth-flap timing
   assets/             faces, dishes, art
+friend-test/          the temporary shared web app for the 30-day friend test
 screenshots/          every screen, generated
 tools/                the screenshot script
 .claude/commands/     /new-screen, /check-spec, /port-feature

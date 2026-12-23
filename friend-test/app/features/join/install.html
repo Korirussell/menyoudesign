@@ -1,0 +1,12 @@
+<sc-if value="{{ onInstall }}">
+<div class="hand" style="font-size:44px;margin-top:30px">MenYou</div>
+<div class="big">Put MenYou on your home screen first</div>
+<div class="quiet">It opens like an app from there, and it's the only way your friends' dishes can send you a notification.</div>
+<ol class="steps">
+  <li><b>1</b><span>Tap Share in Safari. On newer iPhones it's inside the ••• button.</span></li>
+  <li><b>2</b><span>Tap Add to Home Screen, then Add.</span></li>
+  <li><b>3</b><span>Open MenYou from your home screen and join there.</span></li>
+</ol>
+<sc-if value="{{ hasCode }}"><div class="promise" style="text-align:center"><span class="quiet">Your group code, in case it asks</span><div class="key" style="font-size:26px;margin-top:6px">{{ groupCode }}</div></div></sc-if>
+<button class="textlink" onClick="{{ stayInBrowser }}">Stay in the browser, without notifications</button>
+</sc-if>
