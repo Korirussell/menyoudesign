@@ -1,5 +1,5 @@
 import { PEOPLE, SAY } from "../../shared/data.js";
-import { PHOTO, imageOf } from "../../shared/assets.js";
+import { PHOTO, photoImg } from "../../shared/assets.js";
 import { readPhoto } from "../../shared/food-photo.js";
 import { startersFor } from "../../shared/starter-lines.js";
 
@@ -11,7 +11,7 @@ const TITLES = { pick: "Start a clip", say: "Say something to it", last: "Get th
 
 const photoPost = (id, who, { photo, food, name }, review) => ({
   id, who, dish: name.trim() || NO_NAME, food, source: "cooked", cap: "", capKind: "typed", capDur: "", recipe: null, ingredients: [], checked: true, askedBy: [], verdict: null,
-  view: "photo", photo: true, full: photo, img: photo, table: "plain", stickers: [], labels: [], ago: "now", mins: 0, days: 0, bites: [], reviews: [review]
+  view: "photo", full: photo, img: photo, table: "plain", stickers: [], labels: [], ago: "now", mins: 0, days: 0, bites: [], reviews: [review]
 });
 
 export default {
@@ -33,7 +33,7 @@ export default {
       const { starting, answering, clipsToFinish } = this.state;
       if (id === MY_CLIP) return { img: starting.photo, lines: SAY.me, who: "me", say: (line) => this.sayToFood(line) };
       const ask = answering && clipsToFinish.find((c) => c.id === id);
-      return ask ? { img: imageOf(ask.photo), lines: SAY.comebackStarters, who: ask.from, say: (line) => this.finishClip(line) } : null;
+      return ask ? { img: photoImg(ask.photo), lines: SAY.comebackStarters, who: ask.from, say: (line) => this.finishClip(line) } : null;
     },
     sayToFood(line) {
       const { starting, clips } = this.state, mine = { who: "me", ...line };
@@ -103,7 +103,7 @@ export default {
     setAnswering(patch) { this.setState({ answering: { ...this.state.answering, ...patch } }); },
     finishClip(line) {
       const { id } = this.top(), { clipsToFinish, clipOkays, clips, answering } = this.state, ask = clipsToFinish.find((c) => c.id === id);
-      const post = photoPost(id, ask.from, { photo: imageOf(ask.photo), food: ask.food, name: ask.dish }, { who: ask.from, kind: "typed", text: ask.line, dur: "", comebacks: [{ who: "me", ...line }] });
+      const post = photoPost(id, ask.from, { photo: photoImg(ask.photo), food: ask.food, name: ask.dish }, { who: ask.from, kind: "typed", text: ask.line, dur: "", comebacks: [{ who: "me", ...line }] });
       this.setState({ clips: { ...clips, [id]: post }, clipOkays: { ...clipOkays, [id + "/" + ask.from]: "yes", [id + "/me"]: answering.doodle ? "doodle" : "yes" }, clipsToFinish: clipsToFinish.filter((c) => c.id !== id), answering: null });
       this.back();
       this.openShare(id, ask.from);
@@ -132,7 +132,7 @@ export default {
       startLines: step === "words" ? [mine, ...mine.comebacks].flatMap((line, i) => (line.who === "me" ? [{ text: line.text, set: (e) => self.setWords(i, e.target.value.slice(0, TYPED_MAX)) }] : [])) : [], startFixed: () => self.showClip(),
       clipIsMine: onClip === MY_CLIP, clipLastWord: () => self.changeClip("last"), clipLastLabel: mine && mine.comebacks.length > 1 ? "New last word" : "Get the last word", clipFix: () => self.changeClip("words"),
 
-      scrFinish: !!ask, finishWho: ask ? ask.from : "", finishDish: ask ? ask.dish : "", finishPhoto: ask ? imageOf(ask.photo) : "", finishLine: ask ? ask.line : "",
+      scrFinish: !!ask, finishWho: ask ? ask.from : "", finishDish: ask ? ask.dish : "", finishPhoto: ask ? photoImg(ask.photo) : "", finishLine: ask ? ask.line : "",
       finishHead: ask ? headOf(ask.from, talking) : null, finishMe: headOf(a.doodle ? "guest" : "me"), finishHear: () => (talking ? self.stopPlay() : self.hearClipAsk(ask)),
       finishDoodleText: a.doodle ? "You're a doodle in this one" : "Your real face is in this one", finishFlip: () => self.setAnswering({ doodle: !a.doodle }), finishFlipText: a.doodle ? "Use my face" : "Be a doodle",
       finishIdeas: SAY.comebackStarters.map((text) => ({ text, pick: () => self.setAnswering({ typing: true, text }) })),
