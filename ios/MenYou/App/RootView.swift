@@ -66,7 +66,8 @@ private struct TabBar: View {
         }
         .padding(.top, 10)
         .frame(height: 56, alignment: .top)
-        .background(alignment: .top) { Color.white.ignoresSafeArea(); Color.line.frame(height: 1) }
+        .background(alignment: .top) { Color.line.frame(height: 1) }
+        .background { Color.white.ignoresSafeArea() }
     }
 
     private func tab(_ tab: AppState.Tab, _ name: String, _ icon: String) -> some View {
