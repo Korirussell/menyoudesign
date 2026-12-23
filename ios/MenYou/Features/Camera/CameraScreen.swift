@@ -21,6 +21,7 @@ struct CameraScreen: View {
     @State private var plate = PlateStyle.porcelain
     @State private var posted: String?
     @State private var decorating: Dish?
+    @State private var fixing: Shot?
     private enum Step { case snap, off, cutting(UIImage), ready(Shot), done(Shot) }
     private static let longestName = 40
 
@@ -36,8 +37,19 @@ struct CameraScreen: View {
                 case .done(let shot): done(shot)
                 }
             }
+            if let shot = fixing {
+                FixCutOut(shot: shot) { fixed in
+                    if let fixed {
+                        if plate == .photo { plate = .porcelain }
+                        step = .ready(fixed)
+                    }
+                    fixing = nil
+                }
+                .transition(.move(edge: .bottom))
+            }
             ToastView(text: app.toast)
         }
+        .animation(.easeOut(duration: 0.25), value: fixing == nil)
         .task { source = app.lastSource; await open() }
         .onDisappear { camera.stop() }
         .sheet(item: $decorating) { StickerSheet(dish: $0).fittedSheet() }
@@ -84,7 +96,7 @@ struct CameraScreen: View {
             TopBar(title: "Looks good?") { Task { await open() } }
             ScrollViewReader { reader in ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    PlatePicker(shot: shot, plate: $plate)
+                    PlatePicker(shot: shot, plate: $plate) { fixing = shot }
                     TextField("What is it?", text: $name).inkField().font(.inter(17, .medium)).accessibilityLabel("Dish name").id("name")
                         .onChange(of: name) { _, now in name = String(now.prefix(Self.longestName)) }
                     if app.feed?.cookingOnly != true {
@@ -146,7 +158,7 @@ struct CameraScreen: View {
 
     private func cutOut(_ photo: UIImage) async -> Shot {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return Shot(photo: photo, cutout: SampleKitchen.cutout) }
+        if app.kitchen is SampleKitchen { return CutOut.shot(photo, things: SampleKitchen.things) }
         #endif
         return await CutOut.make(from: photo)
     }

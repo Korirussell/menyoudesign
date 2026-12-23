@@ -4,16 +4,29 @@ import Vision
 
 struct Shot {
     let photo: UIImage
-    let cutout: UIImage?
+    var cutout: UIImage?
+    var things: [CutMask] = []
+    var mask: CutMask?
+    var found: CutMask?
+
+    var blank: CutMask { CutMask(width: Int(photo.size.width * photo.scale), height: Int(photo.size.height * photo.scale)) }
+
+    func cut(to mask: CutMask) -> Shot {
+        var shot = self
+        shot.mask = mask
+        shot.cutout = photo.cgImage.flatMap { mask.cutOut(of: $0, side: CutOut.side) }.map { UIImage(cgImage: $0) }
+        return shot
+    }
 }
 
 enum CutOut {
-    private static let side = 800.0, longest = 1200.0
+    static let side = 800
+    private static let longest = 1200.0, most = 8
 
     static func make(from raw: UIImage) async -> Shot {
         await Task.detached(priority: .userInitiated) {
             let photo = framed(raw)
-            return Shot(photo: photo, cutout: lift(photo))
+            return shot(photo, things: things(in: photo))
         }.value
     }
 
@@ -25,29 +38,23 @@ enum CutOut {
         }
     }
 
-    private static func lift(_ photo: UIImage) -> UIImage? {
-        guard let picture = photo.cgImage else { return nil }
-        let request = VNGenerateForegroundInstanceMaskRequest(), handler = VNImageRequestHandler(cgImage: picture)
-        guard (try? handler.perform([request])) != nil, let found = request.results?.first, let instance = middle(of: found),
-              let pixels = try? found.generateMaskedImage(ofInstances: instance, from: handler, croppedToInstancesExtent: true) else { return nil }
-        let food = CIImage(cvPixelBuffer: pixels)
-        guard let cut = CIContext().createCGImage(food, from: food.extent) else { return nil }
-        let scale = side / max(food.extent.width, food.extent.height), size = CGSize(width: food.extent.width * scale, height: food.extent.height * scale)
-        return draw(CGSize(width: side, height: side), opaque: false) {
-            UIImage(cgImage: cut).draw(in: CGRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height))
-        }
+    static func shot(_ photo: UIImage, things: [CutMask]) -> Shot {
+        let plain = Shot(photo: photo, things: things), middle = CGRect(x: 0.25, y: 0.25, width: 0.5, height: 0.5)
+        guard let food = things.max(by: { $0.share(of: middle) < $1.share(of: middle) }), food.share(of: middle) > 0 else { return plain }
+        var shot = plain.cut(to: food)
+        shot.found = food
+        return shot
     }
 
-    private static func middle(of found: VNInstanceMaskObservation) -> IndexSet? {
-        let mask = found.instanceMask
-        CVPixelBufferLockBaseAddress(mask, .readOnly)
-        defer { CVPixelBufferUnlockBaseAddress(mask, .readOnly) }
-        guard let dots = CVPixelBufferGetBaseAddress(mask)?.assumingMemoryBound(to: UInt8.self) else { return nil }
-        let w = CVPixelBufferGetWidth(mask), h = CVPixelBufferGetHeight(mask), row = CVPixelBufferGetBytesPerRow(mask)
-        var counts: [Int: Int] = [:]
-        for y in h / 4..<h * 3 / 4 { for x in w / 4..<w * 3 / 4 { counts[Int(dots[y * row + x]), default: 0] += 1 } }
-        counts[0] = nil
-        return counts.max { $0.value < $1.value }.map { IndexSet(integer: $0.key) }
+    private static func things(in photo: UIImage) -> [CutMask] {
+        guard let picture = photo.cgImage else { return [] }
+        let request = VNGenerateForegroundInstanceMaskRequest(), handler = VNImageRequestHandler(cgImage: picture), kitchen = CIContext()
+        guard (try? handler.perform([request])) != nil, let found = request.results?.first else { return [] }
+        return found.allInstances.prefix(most).compactMap { one in
+            guard let pixels = try? found.generateScaledMaskForImage(forInstances: IndexSet(integer: one), from: handler) else { return nil }
+            let mask = CIImage(cvPixelBuffer: pixels)
+            return kitchen.createCGImage(mask, from: mask.extent, format: .L8, colorSpace: CGColorSpaceCreateDeviceGray()).flatMap(CutMask.init)
+        }
     }
 
     private static func draw(_ size: CGSize, opaque: Bool, _ work: () -> Void) -> UIImage {

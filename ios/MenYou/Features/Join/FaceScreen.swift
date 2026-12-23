@@ -5,7 +5,10 @@ struct FaceScreen: View {
     @State private var camera = Camera(.front)
     @State private var step = Step.closed
     @State private var flash = false
+    @State private var first: Snap?
+    @State private var misses = 0
     private enum Step { case closed, open, off, got }
+    private struct Snap { let photo: UIImage, head: SnappedHead? }
 
     private var chef: Face { Face(closed: app.joining.closed, open: app.joining.open, hat: app.joining.hat) }
 
@@ -29,13 +32,16 @@ struct FaceScreen: View {
         VStack(spacing: 14) {
             ZStack(alignment: .top) {
                 CameraView(camera: camera)
-                FaceGuide()
-                Bubble(text: step == .closed ? "mouth closed" : "now say ahh!", size: 15).padding(.top, 22)
+                #if DEBUG
+                if app.kitchen is SampleKitchen { Image(uiImage: SampleKitchen.selfie(open: step == .open)).resizable().scaledToFill().frame(width: CameraView.window.width, height: CameraView.window.height) }
+                #endif
+                FaceGuide().frame(width: CameraView.window.width, height: CameraView.window.height)
+                Bubble(text: app.busy ? "cutting you out…" : step == .closed ? "mouth closed" : "now say ahh!", size: 15).padding(.top, 22)
                 Color.white.opacity(flash ? 1 : 0).allowsHitTesting(false)
             }
             .frame(width: CameraView.window.width, height: CameraView.window.height)
             .clipShape(.rect(cornerRadius: 4))
-            Text("Live camera only, so every chef is really them.\nTwo pictures, one press each.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4)
+            Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4)
             Spacer()
             Shutter(label: step == .closed ? "Snap 1 of 2: mouth closed" : "Snap 2 of 2: mouth open") { snap() }.disabled(app.busy)
             Spacer()
@@ -80,23 +86,45 @@ struct FaceScreen: View {
 
     private func open() async {
         step = .closed
+        misses = 0
+        #if DEBUG
+        if app.kitchen is SampleKitchen { return }
+        #endif
         if await !camera.start() { step = .off }
     }
 
     private func snap() {
         app.busyWith {
-            guard let photo = await camera.snap() else { return app.say("The camera's still opening. Try again in a second") }
+            guard let photo = await photo() else { return app.say("The camera's still opening. Try again in a second") }
             flash = true
             withAnimation(.easeOut(duration: 0.3)) { flash = false }
-            let face = FaceCut.oval(from: photo)
-            if step == .closed {
-                app.joining.closed = face
-                step = .open
-            } else {
-                camera.stop()
-                keep(app.joining.closed, face)
+            let head = await FaceCut.head(in: photo)
+            #if targetEnvironment(simulator)
+            if head == nil, app.kitchen is SampleKitchen {
+                if step == .closed { return step = .open }
+                return keep(UIImage(named: "sample-me-closed"), UIImage(named: "sample-me-open"))
             }
+            #endif
+            if head == nil, misses == 0 {
+                misses += 1
+                return app.say("Couldn't see your whole head. Face the light, fit it in the outline and snap again")
+            }
+            misses = 0
+            guard step == .open, let first else {
+                first = Snap(photo: photo, head: head)
+                return step = .open
+            }
+            camera.stop()
+            let chef = await FaceCut.stickers(closed: first.head, open: head)
+            keep(chef?.closed ?? FaceCut.oval(from: first.photo), chef?.open ?? FaceCut.oval(from: photo))
         }
+    }
+
+    private func photo() async -> UIImage? {
+        #if DEBUG
+        if app.kitchen is SampleKitchen { return SampleKitchen.selfie(open: step == .open) }
+        #endif
+        return await camera.snap()
     }
 
     private func keep(_ closed: UIImage?, _ open: UIImage?) {
@@ -127,11 +155,13 @@ private struct HatPicker: View {
 }
 
 private struct FaceGuide: View {
+    private static let head = VectorPath("M179 66C252 66 290 118 285 196C304 192 306 238 280 246C270 312 226 356 179 356C132 356 88 312 78 246C52 238 54 192 73 196C68 118 106 66 179 66Z", in: CameraView.window)
+
     var body: some View {
         let window = CGRect(origin: .zero, size: CameraView.window)
         ZStack {
-            Path { $0.addRect(window); $0.addEllipse(in: FaceCut.oval) }.fill(.white.opacity(0.62), style: FillStyle(eoFill: true))
-            Path(ellipseIn: FaceCut.oval).stroke(Color.ink, style: StrokeStyle(lineWidth: 1.6, dash: [7, 7]))
+            Path { $0.addRect(window); $0.addPath(Self.head.path(in: window)) }.fill(.white.opacity(0.62), style: FillStyle(eoFill: true))
+            Self.head.stroke(Color.ink, style: StrokeStyle(lineWidth: 1.6, dash: [7, 7]))
         }
         .allowsHitTesting(false)
     }
@@ -140,6 +170,23 @@ private struct FaceGuide: View {
 enum FaceCut {
     static let oval = CGRect(x: 79, y: 86, width: 200, height: 256)
     private static let page = CGSize(width: 300, height: 291), head = CGSize(width: 212, height: 271)
+
+    private static let longest = 1600.0
+
+    static func head(in photo: UIImage) async -> SnappedHead? {
+        let scale = min(1, longest / max(photo.size.width, photo.size.height)), size = CGSize(width: (photo.size.width * scale).rounded(), height: (photo.size.height * scale).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let upright = UIGraphicsImageRenderer(size: size, format: format).image { _ in photo.draw(in: CGRect(origin: .zero, size: size)) }.cgImage
+        return await Task.detached(priority: .userInitiated) { upright.flatMap(FaceSticker.find) }.value
+    }
+
+    static func stickers(closed: SnappedHead?, open: SnappedHead?) async -> (closed: UIImage, open: UIImage)? {
+        guard let closed, let open else { return nil }
+        return await Task.detached(priority: .userInitiated) {
+            FaceSticker.pair(closed: closed, open: open).map { (UIImage(cgImage: $0.closed, scale: 2, orientation: .up), UIImage(cgImage: $0.open, scale: 2, orientation: .up)) }
+        }.value
+    }
 
     static func oval(from photo: UIImage) -> UIImage {
         let format = UIGraphicsImageRendererFormat()

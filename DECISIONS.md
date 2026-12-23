@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Faces are cut-out stickers of the real head, hair and ears included, with a white edge and an ink line. No more circles. |
+| 2026-12-23 | You can fix a plate's cut-out by hand before posting: tap a thing, erase, or bring back. |
 | 2026-12-23 | The iPhone app is built now, straight in Swift with this prototype as the guide, and the demo goes out on TestFlight. Core first: face, posting with cut-outs, chomps, reviews, comebacks, the widget and notifications. Clips and the Sunday Roast come right after. |
 | 2026-12-23 | A dish has exactly two buttons, Chomp and Review. Review opens typing, starter lines and a mic. |
 | 2026-12-23 | Hold Chomp for a size: nibble, chomp or devour. A tap is a chomp. For 3 seconds after, the app asks you to talk with your mouth full. |

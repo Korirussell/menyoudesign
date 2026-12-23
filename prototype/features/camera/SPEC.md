@@ -61,6 +61,11 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
 
 - No limit on dishes a day.
 - **Swipe the picture to change the plate** before posting: Porcelain, Paper plate, Diner, Cafeteria tray, Tin foil, Fancy (a cloche) and Just the photo. It starts on Porcelain. This replaces the Style button and the View and Background tabs.
-- If the cut-out fails there's only the photo, and the app says so.
+- If the cut-out fails there's only the photo, and the app says so. **Cut it out yourself** opens the same screen as Fix cut-out.
+- **Fix cut-out**, under the plate, opens the full photo with the removed parts dimmed:
+  - **Tap a thing** adds or takes off a whole thing the phone found, like a cable or a second bowl.
+  - **Erase** and **Bring back** are a brush with a size slider. The brush circle sits just above your finger so you can see it.
+  - Two fingers zoom and move. **Undo** goes back up to 20 steps, **Start over** goes back to the phone's own cut-out.
+  - **Done** puts it on the plate you picked. The full photo is kept until you post.
 - **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
 - A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.

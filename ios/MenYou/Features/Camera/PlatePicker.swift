@@ -3,6 +3,7 @@ import SwiftUI
 struct PlatePicker: View {
     let shot: Shot
     @Binding var plate: PlateStyle
+    let fix: () -> Void
 
     private var plates: [PlateStyle] { shot.cutout == nil ? [.photo] : PlateStyle.allCases }
 
@@ -22,6 +23,7 @@ struct PlatePicker: View {
             } else {
                 Text("Couldn't cut this one out cleanly, so it's the photo").font(.inter(12)).foregroundStyle(Color.quiet)
             }
+            Button(shot.cutout == nil ? "Cut it out yourself" : "Fix cut-out", action: fix).buttonStyle(.quiet)
         }
         .frame(maxWidth: .infinity)
     }

@@ -36,6 +36,7 @@ final class SampleKitchen: Kitchen {
         case "post":
             let ending = files[0].type == "image/png" ? ".png" : ".jpg"
             dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending, plate: body["plate"] as? String), at: 0)
+            faces[dishes[0].photo] = files[0].data
             return Data(#"{"id":"\#(dishes[0].id)"}"#.utf8)
         case "garnish":
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
@@ -66,6 +67,7 @@ final class SampleKitchen: Kitchen {
 
     func file(_ link: String) async throws -> Data {
         if let face = faces[link] { return face }
+        if link.hasPrefix("faces/"), let face = UIImage(named: "sample-" + link.dropFirst(6))?.pngData() { return face }
         if link.hasPrefix("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
         return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!
     }

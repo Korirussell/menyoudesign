@@ -34,10 +34,10 @@ struct SettingsScreen: View {
                     PokeableHead(who: app.feed?.me ?? "", size: 96)
                     Text(app.me?.name ?? "").font(.inter(17, .medium))
                     Text(app.feed?.group ?? "").font(.inter(13)).foregroundStyle(Color.quiet)
+                    Button("Snap your face again") { app.changeFace() }.buttonStyle(.quiet).frame(width: 220).padding(.top, 6)
                 }
                 .frame(maxWidth: .infinity).padding(.top, 60).padding(.bottom, 24)
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
-                row("Your face and hat", "Snap again") { app.changeFace() }
                 row("Widget on your home screen", "Show me how") { app.sheet = .addWidget }
                 row("Chef key", chefKey) {
                     UIPasteboard.general.string = ChefKey.saved

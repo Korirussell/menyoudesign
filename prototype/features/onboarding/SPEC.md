@@ -98,3 +98,11 @@ Per user: restaurant name, two face images (closed and open mouth), hat, 3 short
 ## Decide on device
 
 See `docs/decide-on-device.md`: face cut-out, spotting an open mouth, blocking photos of photos, mic permission timing, noisy kitchens.
+
+## On iPhone
+
+- The guide is a head outline with ears: "Your whole head in the outline, hair and ears too."
+- Each head is cut out along its real outline, without neck, shoulders or background. Hair past the jaw stays, trimmed round at the chin.
+- The two pictures are levelled and lined up by the eyes, so the head doesn't jump when the mouth opens. The mouth sits where the head splits to talk, and the hair sits under the hat.
+- If the phone can't find your head, it asks once: "Couldn't see your whole head. Face the light, fit it in the outline and snap again." If it misses again, you get the old oval, so nobody gets stuck.
+- **Snap your face again** is under your head in the You tab. Faces saved before this stay oval until that person snaps again.
