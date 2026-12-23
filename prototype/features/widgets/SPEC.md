@@ -1,23 +1,48 @@
 # Widgets
 
-**Status:** draft · **Owner:** Adil · **Files:** `widgets.html`, `widgets.js`
+**Status:** draft · **Owner:** Adil · **Files:** `widgets.html`, `add-widget.html`, `widgets.js`
 
-"Home screen preview", opened from settings. Shows the one launch widget live with demo data. Tap it to do what it will do on the home screen. The chips New dish, Bite and Review are for the demo: they show each moment without waiting for it.
+"Home screen preview", opened from settings. Shows the one launch widget live with demo data, in all three sizes. Small, Medium and Large switch the size. Tap it to do what it will do on the home screen. The chips New dish, Chomp and Review are for the demo: they show each moment without waiting for it.
 
-## Fresh from the kitchen (large)
+## Fresh from the kitchen
 
-It changes by itself. The newest moment on your own dish wins for a few hours, then it goes back to friends' dishes.
+| Size | What fits |
+|---|---|
+| **Small** (the default) | The dish on its table, and one line: the friend's name, "2 chomps" with heads, or the reviewer's name with their head popping out of the plate |
+| **Medium** | The dish on the left; its name, who did what, and the whole review on the right |
+| **Large** | The dish filling the widget, the whole review in a bubble over it, and a bar with the details |
 
-- **New dish:** a friend's newest dish on their table, their head, name, "tap to take a bite". Tap → that dish.
-- **Bite** (after someone chomps your dish): your dish with the bite marks on it, "mahdy and jennah took a bite" and their heads. It's quiet: no notification, no sound, no badge. Tap → your dish.
-- **Review drop** (after someone reviews your dish): their head pops out of your plate, "<name> reviewed your dish", the transcript in a bubble, a play pill. Tap → the dish, playing the review. A review beats a bite.
+It changes by itself and keeps the size you picked. The newest moment on your own dish wins for a few hours, then it goes back to friends' dishes.
+
+- **New dish:** a friend's newest dish on their table, their head, name, "tap to take a chomp". Tap → that dish.
+- **Chomp** (after someone chomps your dish): your dish with the bite marks on it, "mahdy and jennah just took a chomp" and their heads. It updates live, bite by bite, and stays quiet: no notification, no sound, no badge. Tap → your dish.
+- **Review drop** (after someone reviews your dish): their head pops out of your plate, "<name> reviewed your dish", the whole review in a bubble, a play pill. Tap → the dish, playing the review. A review beats a bite.
 
 In the demo, mahdy bites 3 seconds after you post and jennah reviews after 6.
+
+## Putting it on the home screen
+
+- A sheet shows up once, right after your first dish or when your first group gets its second person, whichever is first: a small moving home screen plays the three steps, and the step it's on lights up below.
+- **Go do it** closes the app to the home screen. **Not now** leaves it, and "How to put it on my home screen" stays in the preview in settings.
+- After a first dish, the notification ask comes once this sheet is closed.
+- An iPhone app can't add its own widget, so a person has to do the three steps. The app can tell when the widget is there, and never asks if it is.
 
 ## Around them
 
 Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
 
+## On iPhone
+
+- The first build has the small size only. It shows friends' newest dish, never your own yet, so the chomp and review moments on your dish come later.
+- Under the plate: the cook's name, the dish's name and a **Chomp** button. Chomp takes a normal bite without opening the app. Nibble and devour stay in the app.
+- After your chomp the bite mark shows and the button reads "Chomped". When the whole group has chomped it shows the clean plate.
+- Tap anywhere else → the app, at that dish.
+- No dishes: "Kitchen's quiet". Not in a group: "Open the app to join your group". Without a connection it keeps the last dish.
+- It updates when the feed changes while the app is open, right after a chomp, and about every 30 minutes otherwise. iOS decides the exact time.
+- The sheet with the three steps shows once: when you're in a group with someone else in it, or right after your first dish. It never shows if the widget is already there. "Widget on your home screen" in the You tab opens it again.
+- iPhone apps can't close themselves, so **Go do it** closes the sheet and says "Swipe up to your home screen and hold an empty spot".
+- On iOS 17 step 2 reads "Tap + in the corner", because the Edit menu came with iOS 18.
+
 ## Decide on device
 
-Update speed and the small size.
+Update speed, and whether faces read well at the small size.

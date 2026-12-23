@@ -1,4 +1,5 @@
-export const SOUNDS = ["ba", "ki", "mo", "pe", "nu", "ta", "ri", "so"];
+export const SOUNDS = ["ba", "ki", "mo"];
+const HOUSE_SOUNDS = [...SOUNDS, "pe", "nu", "ta", "ri", "so"];
 
 const FORMANTS = { a: [800, 1250], i: [300, 2250], o: [480, 880], e: [470, 1900], u: [340, 820] };
 const NOISY = "kptsr";
@@ -59,13 +60,10 @@ function synth(sound, f0, wobble) {
 const synthCache = {};
 function synthKit(f0, seed) {
   const key = Math.round(f0) + ":" + seed;
-  return (synthCache[key] ||= SOUNDS.map((s, i) => synth(s, f0, 1 + (((seed + i * 7) % 9) - 4) * 0.015)));
+  return (synthCache[key] ||= HOUSE_SOUNDS.map((s, i) => synth(s, f0, 1 + (((seed + i * 7) % 9) - 4) * 0.015)));
 }
 
-export function kitFor(who) {
-  const mine = recorded[who] || [];
-  return { clips: SOUNDS.map((_, i) => mine[i] || null), real: mine.filter(Boolean).length };
-}
+const clipsOf = (who) => (recorded[who] || []).filter(Boolean);
 
 export function stopGibberish() {
   while (live.length) try { live.pop().stop(); } catch (e) {}
@@ -131,23 +129,25 @@ function scoreOf(text, stepMs) {
   return { notes, ms: Math.round(t + 50) };
 }
 
+const HOUSE_SPREAD = 0.022, OWN_SPREAD = 0.05;
+
 export function speakGibberish(text, voice) {
   const a = audio();
   stopGibberish();
-  const { f0, stepMs, who } = voice, kit = kitFor(who), synthed = synthKit(f0, hash(who) % 97);
+  const { f0, stepMs, who } = voice, clips = clipsOf(who), synthed = synthKit(f0, hash(who) % 97);
   const t0 = a.currentTime + 0.05, { notes, ms } = scoreOf(text, stepMs);
   for (const n of notes) {
-    const h = hash(n.chunk), idx = h % SOUNDS.length, rate = (1 + (((h >> 4) % 9) - 4) * 0.022) * n.pitch, clip = kit.clips[idx];
+    const h = hash(n.chunk), step = ((h >> 4) % 9) - 4, clip = clips[h % clips.length], rate = (1 + step * (clip ? OWN_SPREAD : HOUSE_SPREAD)) * n.pitch;
     if (clip) playClip(clip, t0 + n.at / 1000, RECORDED_RATE * (f0 / 180) * rate, (n.len * 1.3) / 1000, 0.6 * n.gain, n.bend);
-    else playClip(synthed[idx], t0 + n.at / 1000, n.len > stepMs ? rate * 0.6 : rate, (n.len * 1.15) / 1000, 0.3 * n.gain, n.bend);
+    else playClip(synthed[h % HOUSE_SOUNDS.length], t0 + n.at / 1000, n.len > stepMs ? rate * 0.6 : rate, (n.len * 1.15) / 1000, 0.3 * n.gain, n.bend);
   }
   return { ms, beats: notes.map(({ at, len, loud, shout, hop }) => ({ at, len, loud, shout, hop })) };
 }
 
 export function pokeSound(voice) {
-  const idx = Math.floor(Math.random() * SOUNDS.length), clip = kitFor(voice.who).clips[idx], at = audio().currentTime + 0.01;
+  const pick = Math.random(), clips = clipsOf(voice.who), clip = clips[Math.floor(pick * clips.length)], at = audio().currentTime + 0.01;
   if (clip) playClip(clip, at, RECORDED_RATE * (voice.f0 / 180) * 1.15, 0.3, 0.8, 1.3);
-  else playClip(synthKit(voice.f0, hash(voice.who) % 97)[idx], at, 1.15, 0.2, 0.35, 1.3);
+  else playClip(synthKit(voice.f0, hash(voice.who) % 97)[Math.floor(pick * HOUSE_SOUNDS.length)], at, 1.15, 0.2, 0.35, 1.3);
 }
 
 export function crunch() {
@@ -223,7 +223,7 @@ export async function stopMic(who, idx) {
 export function forgetSounds(who) { delete recorded[who]; }
 
 export function playSound(who, idx, f0) {
-  const clip = kitFor(who).clips[idx];
+  const clip = (recorded[who] || [])[idx];
   stopGibberish();
   if (clip) playClip(clip, audio().currentTime + 0.02, RECORDED_RATE * (f0 / 180), MAX_CLIP_S, 0.9);
   else playClip(synthKit(f0, hash(who) % 97)[idx], audio().currentTime + 0.02, 1, 0.4, 0.35);

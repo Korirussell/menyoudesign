@@ -79,9 +79,14 @@ input{font:inherit}
 .lean{position:absolute;inset:0;transform-origin:50% 90%;transition:transform .08s linear}
 .caught{display:flex;align-items:center;gap:12px;font-size:12px;color:#8A8A8A;padding:30px 0 20px}
 .caught:before,.caught:after{content:"";flex:1;height:1px;background:#EBEBEB}
-.mlink{font-size:12px;font-weight:500;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mlink{white-space:nowrap;font-size:12px;font-weight:500;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .reacted{position:absolute;right:-9px;bottom:-5px;width:20px;height:20px}
-.chompbtn{width:118px;font-size:15px;box-sizing:border-box;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;flex-shrink:0}
+.chompbtn{flex:1.1;font-size:16px;box-sizing:border-box;white-space:nowrap}
+.chompbtn.done{background:#FFF;color:#9A9A9A;border:1.2px solid #E4E4E4}
+.saybtn{flex:1;font-size:14.5px;height:50px;box-sizing:border-box;white-space:nowrap;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;touch-action:none;user-select:none;-webkit-user-select:none}
+.starters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
+.starters::-webkit-scrollbar{display:none}
+.starter{flex-shrink:0;font-size:12.5px;color:#444;background:#F5F5F3;border-radius:15px;padding:7px 12px;white-space:nowrap}
 .chomper{position:absolute;z-index:5;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
 .crumb{position:absolute;z-index:5;border-radius:50%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:crumb .7s ease-out both}
 @keyframes crumb{0%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(calc(var(--dx)*1.5),calc(var(--dy)*1.2 + 44px));opacity:0}}
@@ -125,3 +130,62 @@ input{font:inherit}
 .others{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
 .others .mini{width:66px;flex-shrink:0}
 .holdbtn{width:100%;height:44px;touch-action:none;user-select:none;-webkit-user-select:none}
+.addchip{width:96px;box-sizing:border-box;outline:none;border-color:#1A1A1A;background:#FFF;color:#1A1A1A}
+.recipeask{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 6px 10px 12px;border:1.2px solid #1A1A1A;border-radius:14px}
+.recaprow{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border:1.2px solid #E4E4E4;border-radius:14px;text-align:left}
+.recapbars{position:absolute;left:18px;right:18px;top:56px;display:flex;gap:5px;z-index:4}
+.recapbars span{flex:1;height:3px;border-radius:2px}
+.recappic{position:absolute;left:18px;right:18px;top:112px;height:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fixrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.fixrow input,.fixrow textarea{flex:1;min-width:0;box-sizing:border-box;border:1.2px solid #DADADA;border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;line-height:1.35;color:#1A1A1A;outline:none;resize:none}
+.fixrow input:focus,.fixrow textarea:focus{border-color:#1A1A1A}
+.fixrow button{width:28px;height:38px;flex-shrink:0;color:#8A8A8A}
+.tick{width:22px;height:22px;box-sizing:border-box;border:1.2px solid #1A1A1A;border-radius:50%;color:#FFF;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.writing{display:flex;gap:4px}
+.writing i{width:6px;height:6px;border-radius:50%;background:#1A1A1A;animation:writing 1s infinite}
+.writing i:nth-child(2){animation-delay:.15s}
+.writing i:nth-child(3){animation-delay:.3s}
+@keyframes writing{50%{opacity:.2;transform:translateY(-3px)}}
+.undo{position:absolute;left:16px;right:16px;z-index:45;display:flex;align-items:center;background:#1A1A1A;color:#FFF;border-radius:14px;padding:4px 4px 4px 16px;overflow:hidden;font-size:13px;animation:fi .25s ease both;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.muncher{position:absolute;z-index:4;width:74px;height:74px;transform:rotate(calc(var(--away)*-8deg))}
+.munch{position:absolute;inset:0;animation:munch .52s ease-in-out infinite;animation-delay:var(--beat)}
+.jaw{position:absolute;inset:0;animation:jaw .52s steps(1) infinite;animation-delay:var(--beat)}
+.jaw.shut{animation-name:jawshut}
+@keyframes jaw{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes jawshut{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes munch{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px) scale(1.04,.96)}}
+.cheeks{position:absolute;left:0;top:0;overflow:visible;opacity:0}
+.muncher.caught .munch,.muncher.run .munch{animation:caught .5s cubic-bezier(.3,1.6,.5,1) both}
+.muncher.caught .jaw,.muncher.run .jaw{animation:none;opacity:0}
+.muncher.caught .jaw.shut,.muncher.run .jaw.shut{opacity:1}
+.muncher.caught .cheeks,.muncher.run .cheeks{opacity:1}
+@keyframes caught{0%{transform:scale(1)}30%{transform:scale(1.34,.86) translateY(-4px)}60%{transform:scale(1.14,1.02) translateY(-9px)}100%{transform:scale(1.2,.98)}}
+.muncher.run{transform:translate(calc(var(--away)*250px),-26px) rotate(calc(var(--away)*38deg));transition:transform .42s cubic-bezier(.5,-.3,.8,.6)}
+.drop{position:absolute;z-index:4;border-radius:45%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:drop 1s cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(var(--drift),var(--fall)) rotate(160deg);opacity:0}}
+.settled{position:absolute;border-radius:45%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.muncher,.drop{display:none}}
+.mini-home{position:relative;height:212px;border-radius:4px;background:#EDEDEB;overflow:hidden}
+.mini-apps{position:absolute;left:190px;top:24px;display:grid;grid-template-columns:repeat(3,38px);gap:16px 14px}
+.mini-apps span{height:38px;border-radius:10px;background:#FFF;animation:wiggle 9s infinite}
+.mini-step{position:absolute;inset:0;opacity:0;animation:ministep 9s infinite}
+.mini-edit{animation-delay:-6s}
+.mini-touch{position:absolute;width:34px;height:34px;border-radius:17px;background:rgba(26,26,26,.14);border:1.4px solid #1A1A1A;box-sizing:border-box;animation:minitouch 1.5s ease-in-out infinite}
+.mini-pill{position:absolute;left:18px;top:14px;font-size:12px;font-weight:500;background:#FFF;border-radius:12px;padding:4px 12px}
+.mini-menu{position:absolute;left:18px;top:44px;width:132px;background:#FFF;border-radius:12px;font-size:12px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.mini-menu>*{display:block;padding:9px 12px;font-weight:300;border-bottom:1px solid #F0F0F0}
+.mini-menu>b{font-weight:500}
+.mini-widget{position:absolute;left:22px;top:33px;width:146px;height:146px;animation:miniwidget 9s infinite}
+.mini-line{display:flex;align-items:center;gap:12px;padding:7px 4px;font-size:13.5px;color:#B0B0B0;animation:miniline 9s infinite}
+.mini-n{width:24px;height:24px;border-radius:12px;border:1.2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;box-sizing:border-box}
+@keyframes ministep{0%,31%{opacity:1}33.3%,97%{opacity:0}100%{opacity:1}}
+@keyframes minitouch{0%,100%{transform:scale(1.15);opacity:.4}40%,75%{transform:scale(.85);opacity:1}}
+@keyframes miniwidget{0%,66%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}73%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes miniline{0%,31%{color:#1A1A1A}33.3%,100%{color:#B0B0B0}}
+@keyframes wiggle{0%,15%{transform:none}16%{transform:rotate(-3deg)}18%{transform:rotate(3deg)}20%{transform:rotate(-3deg)}22%{transform:rotate(3deg)}24%{transform:rotate(-3deg)}26%{transform:rotate(3deg)}28%{transform:rotate(-3deg)}30%{transform:rotate(3deg)}33%,100%{transform:none}}
+.thinking{display:inline-flex;gap:5px;padding:12px 14px}
+.thinking i{width:7px;height:7px;border-radius:4px;background:#1A1A1A;animation:think 1.1s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}
+.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes think{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}

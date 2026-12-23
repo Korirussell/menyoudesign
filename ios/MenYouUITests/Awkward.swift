@@ -1,0 +1,179 @@
+import XCTest
+
+final class Awkward: Diner {
+    func testAFullHouseWithLongNames() {
+        open(joined: true, with: ["-crowd"])
+        shoot("1-feed")
+        press("Play all")
+        sleep(1)
+        shoot("2-long bubble")
+        press("Stop")
+        app.buttons["Review"].firstMatch.tap()
+        see("Need a line?")
+        type(String(repeating: "WOW ", count: 25), into: "Your review")
+        shoot("3-review")
+        XCTAssertEqual((app.textFields["Your review"].value as? String)?.utf16.count, 80)
+        app.swipeDown(velocity: .fast)
+        app.swipeDown(velocity: .fast)
+        scroll(to: app.buttons["All 6 reviews"])
+        press("All 6 reviews")
+        shoot("4-all reviews")
+        let nameless = app.staticTexts["Bartholomew Wolfe IV"].firstMatch
+        scroll(to: nameless)
+        shoot("5-no name")
+        app.swipeUp()
+        shoot("6-after")
+        press("Post a dish")
+        press("Take photo")
+        press("Post it")
+        see("Now on 7 friends' feeds")
+        sleep(1)
+        shoot("7-done")
+        press("Back to feed")
+        sleep(2)
+        press("Not now")
+        sleep(1)
+        XCTAssertTrue(app.buttons["Delete this dish"].firstMatch.isHittable)
+        shoot("8-mine without a name")
+        press("You")
+        sleep(1)
+        shoot("9-you")
+    }
+
+    func testNoInternetAtTheDoor() {
+        open(joined: true, with: ["-offline"], expecting: "Couldn't reach the kitchen")
+        shoot("1-closed")
+        press("Try again")
+        see("No connection. Try again")
+        press("You")
+        sleep(1)
+        shoot("2-you")
+        press("Post a dish")
+        press("Take photo")
+        type("Lost croffle", into: "Dish name")
+        press("Post it")
+        see("No connection. Try again")
+        shoot("3-post failed")
+        XCTAssertTrue(app.buttons["Post it"].isEnabled)
+    }
+
+    func testTheSignalDrops() {
+        open(joined: true, with: ["-dropout"])
+        press("Chomp")
+        see("No connection. Try again")
+        gone("Chomped")
+        shoot("1-chomp put back")
+        press("Review")
+        type("nice one", into: "Your review")
+        press("Post review")
+        see("That didn't send.")
+        shoot("2-review kept")
+        press("Try again")
+        see("That didn't send.")
+    }
+
+    func testImpatientTaps() {
+        open(joined: true, with: ["-slow"])
+        let chomp = app.buttons["Chomp"].firstMatch
+        chomp.tap(withNumberOfTaps: 4, numberOfTouches: 1)
+        see("Chomped")
+        press("Post a dish")
+        press("Take photo")
+        let post = app.buttons["Post it"].firstMatch
+        XCTAssertTrue(post.waitForExistence(timeout: 20))
+        post.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+        shoot("1-posting")
+        see("on the menu!")
+        press("Back to feed")
+        sleep(5)
+        XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
+    }
+
+    func testLongEmojiFits() {
+        open(joined: true)
+        press("Review")
+        type(String(repeating: "🍕", count: 45), into: "Your review")
+        XCTAssertEqual((app.textFields["Your review"].value as? String)?.utf16.count, 80)
+        shoot("1-pizza")
+    }
+
+    func testBigTextAndNoMotion() {
+        open(joined: true, with: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL", "-crowd"])
+        shoot("1-feed")
+        app.buttons["Review"].firstMatch.tap()
+        sleep(1)
+        shoot("2-review")
+        app.swipeDown(velocity: .fast)
+        app.buttons["Comeback"].firstMatch.tap()
+        sleep(1)
+        shoot("3-comeback")
+        app.swipeDown(velocity: .fast)
+        press("Post a dish")
+        press("Take photo")
+        XCTAssertTrue(app.buttons["Post it"].firstMatch.waitForExistence(timeout: 20))
+        shoot("4-post")
+        press("Post it")
+        see("on the menu!")
+        shoot("5-done")
+        press("Add stickers")
+        sleep(1)
+        shoot("6-stickers")
+        app.swipeDown(velocity: .fast)
+        press("Back to feed")
+        sleep(3)
+        shoot("7-ask")
+        press("Not now")
+        press("You")
+        sleep(1)
+        shoot("8-you")
+    }
+
+    func testTheMicIsRefused() {
+        open(joined: true)
+        press("Review")
+        hold("Hold to talk", for: 2)
+        refuseIfAsked()
+        hold("Hold to talk", for: 2)
+        shoot("1-refused")
+        type("typed instead", into: "Your review")
+        press("Post review")
+        gone("Need a line?")
+        see("Redo review")
+    }
+
+    func testTheCameraIsRefused() {
+        open(joined: true, with: ["-nocamera"])
+        press("Post a dish")
+        refuseIfAsked()
+        see("The camera is off")
+        shoot("1-dish")
+        app.buttons["Back"].firstMatch.tap()
+        press("You")
+        press("Snap your face again")
+        see("The camera is off")
+        shoot("2-face")
+        press("Use a drawn face for now")
+        press("Keep this face")
+        see("Snap your face again")
+        shoot("3-drawn")
+    }
+
+    func testOldRoundFacesNextToCutOuts() {
+        for dark in [false, true] {
+            let light = dark ? "dark" : "light"
+            open(joined: true, dark: dark, with: ["-oldfaces"])
+            shoot("1-feed \(light)")
+            press("Play all")
+            sleep(6)
+            shoot("2-talking \(light)")
+            press("Stop")
+            scroll(to: app.staticTexts["Last night's croffle"].firstMatch)
+            shoot("3-munching \(light)")
+        }
+    }
+
+    private func refuseIfAsked() {
+        let no = home.alerts.buttons["Don\u{2019}t Allow"]
+        if no.waitForExistence(timeout: 5) { no.tap() }
+    }
+}

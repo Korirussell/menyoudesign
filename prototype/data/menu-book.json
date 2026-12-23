@@ -6,12 +6,20 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
-      "kind": "voice",
-      "text": "Let the butter go nutty, then sage, then a big splash of pasta water.",
-      "duration": "0:06"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Half a stick of butter, let it go nutty, then ten sage leaves, then a big splash of pasta water.",
+      "duration": "0:07",
+      "steps": [
+        "Let the butter go nutty",
+        "Crisp the sage in it",
+        "Add a big splash of pasta water"
+      ]
+    },
+    "image": "pasta_butter_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -34,6 +42,24 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pasta",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Butter",
+        "sub": "browned",
+        "amount": "half a stick"
+      },
+      {
+        "text": "Sage",
+        "sub": "crisped",
+        "amount": "10 leaves"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -43,7 +69,8 @@
     ],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b2",
@@ -52,12 +79,20 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
-      "kind": "voice",
-      "text": "Toast the pepper first. Pecorino off the heat with pasta water, or it clumps.",
-      "duration": "0:08"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Toast the pepper first. Two cups of pecorino, off the heat, with pasta water, or it clumps.",
+      "duration": "0:08",
+      "steps": [
+        "Toast the pepper first",
+        "Take the pan off the heat",
+        "Stir in the pecorino with pasta water so it doesn't clump"
+      ]
+    },
+    "image": "pasta_cheese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -80,6 +115,24 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pasta",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Pecorino",
+        "sub": "off the heat",
+        "amount": "2 cups"
+      },
+      {
+        "text": "Black pepper",
+        "sub": "toasted",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -95,7 +148,8 @@
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b3",
@@ -104,12 +158,20 @@
     "food": "ramen",
     "source": "dorm",
     "caption": {
-      "kind": "voice",
-      "text": "Instant noodles, one egg, peanut butter in the broth. Trust me.",
-      "duration": "0:05"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Instant noodles, one egg, a spoon of peanut butter in the broth. Trust me.",
+      "duration": "0:05",
+      "steps": [
+        "Cook the instant noodles",
+        "Drop in the egg",
+        "Stir the peanut butter into the broth"
+      ]
+    },
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -132,6 +194,24 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Instant noodles",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Egg",
+        "sub": "soft",
+        "amount": "1"
+      },
+      {
+        "text": "Peanut butter",
+        "sub": "",
+        "amount": "1 spoon"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -140,7 +220,8 @@
         "duration": "0:03"
       }
     ],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b4",
@@ -150,10 +231,14 @@
     "source": "takeout",
     "caption": {
       "kind": "typed",
-      "text": "The place on 4th. Ask for the chili crisp on the side."
+      "text": ""
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Pork dumplings, chili crisp on the side",
+      "place": "Lotus Thai on 4th"
+    },
+    "image": "dumplings_box_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -169,10 +254,20 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chili crisp",
+        "sub": "on the side",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "adil"
-    ]
+    ],
+    "verdict": null,
+    "recipeAskedBy": []
   },
   {
     "id": "b5",
@@ -181,12 +276,20 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Cook the tomato paste until it turns brick red, then vodka, then cream.",
-      "duration": "0:07"
+      "duration": "0:07",
+      "steps": [
+        "Cook the tomato paste until it turns brick red",
+        "Add the vodka",
+        "Add the cream last"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_vodka_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -209,6 +312,19 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tomato paste",
+        "sub": "brick red",
+        "amount": ""
+      },
+      {
+        "text": "Cream",
+        "sub": "last",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -219,7 +335,8 @@
     "bites": [
       "adil",
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b6",
@@ -228,12 +345,20 @@
     "food": "pancakes",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Rest the batter ten minutes. Medium low, flip when the bubbles stay open.",
-      "duration": "0:07"
+      "duration": "0:07",
+      "steps": [
+        "Rest the batter for 10 minutes",
+        "Cook on medium low",
+        "Flip when the bubbles stay open"
+      ]
     },
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "image": "pancakes_stack_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -256,16 +381,30 @@
         "pointY": 150
       }
     ],
+    "ingredients": [
+      {
+        "text": "Butter",
+        "sub": "salted",
+        "amount": ""
+      },
+      {
+        "text": "Batter",
+        "sub": "rested",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
-        "transcript": "fluffy!!",
+        "transcript": "these have more bounce than my mattress",
         "kind": "typed"
       }
     ],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b30",
@@ -274,12 +413,19 @@
     "food": "croffles",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Press them longer than you think, five full minutes, sugar on both sides.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Sugar both sides",
+        "Press for 5 full minutes"
+      ]
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -302,6 +448,19 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Caramel",
+        "sub": "house-made",
+        "amount": ""
+      },
+      {
+        "text": "Croffle",
+        "sub": "butter dough",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -312,7 +471,8 @@
     "bites": [
       "jennah"
     ],
-    "originalPhoto": "photo:croffle_photo"
+    "originalPhoto": "croffle_photo",
+    "recipeAskedBy": []
   },
   {
     "id": "b7",
@@ -321,12 +481,20 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Garlic in cold oil, bring it up slow, lemon zest at the end.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Start the garlic in cold oil",
+        "Bring it up slow",
+        "Lemon zest at the end"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_garlic_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -349,10 +517,24 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Lemon",
+        "sub": "zest only",
+        "amount": ""
+      },
+      {
+        "text": "Garlic",
+        "sub": "slow",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b8",
@@ -362,10 +544,18 @@
     "source": "dorm",
     "caption": {
       "kind": "typed",
-      "text": "Last night’s tacos, no shells, bag of lettuce, crushed chips on top."
+      "text": ""
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Last night’s tacos, no shells, bag of lettuce, crushed chips on top.",
+      "steps": [
+        "Pull last night's tacos out of their shells",
+        "Toss with a bag of lettuce",
+        "Crush chips on top"
+      ]
+    },
+    "image": "taco_salad_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -381,6 +571,14 @@
         "pointY": 120
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chips",
+        "sub": "crushed",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -389,7 +587,8 @@
         "duration": "0:02"
       }
     ],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b9",
@@ -398,12 +597,18 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Ice cube in the blender keeps the pesto green.",
-      "duration": "0:04"
+      "duration": "0:04",
+      "steps": [
+        "Blend the pesto with an ice cube so it stays green"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_pesto_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -426,10 +631,24 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pesto",
+        "sub": "kept cold",
+        "amount": ""
+      },
+      {
+        "text": "Walnuts",
+        "sub": "instead of pine nuts",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b10",
@@ -438,12 +657,20 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Loose balls, screaming hot pan, smash once and leave it alone.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Roll the beef into loose balls",
+        "Get the pan screaming hot",
+        "Smash once and leave it alone"
+      ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_fries_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -466,6 +693,19 @@
         "pointY": 160
       }
     ],
+    "ingredients": [
+      {
+        "text": "Beef",
+        "sub": "loose balls",
+        "amount": ""
+      },
+      {
+        "text": "Onion",
+        "sub": "smashed in",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -482,7 +722,8 @@
     "bites": [
       "adil",
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b11",
@@ -491,12 +732,19 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Whole block of feta, cherry tomatoes, forty minutes at four hundred.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Whole block of feta and the cherry tomatoes in a dish",
+        "Bake 40 minutes at 400"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_bolognese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -519,8 +767,22 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Feta",
+        "sub": "whole block",
+        "amount": ""
+      },
+      {
+        "text": "Tomatoes",
+        "sub": "cherry",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b12",
@@ -529,12 +791,20 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Hot oil over raw garlic and chili flakes, then soy, then noodles.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Pour hot oil over raw garlic and chili flakes",
+        "Add the soy",
+        "Add the noodles"
+      ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -557,6 +827,19 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chili flakes",
+        "sub": "hot oil",
+        "amount": ""
+      },
+      {
+        "text": "Garlic",
+        "sub": "raw",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -566,7 +849,8 @@
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b13",
@@ -575,12 +859,20 @@
     "food": "pasta",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Rice cooker pasta. Same water, no draining, butter at the end.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Cook the pasta in the rice cooker",
+        "Don't drain it",
+        "Butter at the end"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_butter_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -596,8 +888,17 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Butter",
+        "sub": "too much",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b14",
@@ -606,12 +907,19 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Pan off the heat before the eggs go in. Third try and no scramble.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Take the pan off the heat",
+        "Then add the eggs, so they don't scramble"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_cheese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -634,6 +942,19 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Egg yolk",
+        "sub": "off the heat",
+        "amount": ""
+      },
+      {
+        "text": "Bacon",
+        "sub": "crispy",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -643,7 +964,8 @@
     ],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b15",
@@ -652,34 +974,39 @@
     "food": "cake",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Cold bowl for the cream. Slice the berries early with sugar.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Slice the berries early with sugar",
+        "Whip the cream in a cold bowl"
+      ]
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "image": "cake_birthday_photo",
     "blob": "mango",
-    "view": "sticker",
+    "view": "frame",
     "table": "butcher",
     "stickers": [],
     "ago": "8 weeks",
     "minutesAgo": 83580,
-    "labels": [
+    "labels": [],
+    "ingredients": [
       {
         "text": "Cream",
         "sub": "cold bowl",
-        "slot": 0,
-        "pointX": 196,
-        "pointY": 92
+        "amount": ""
       },
       {
         "text": "Strawberry",
         "sub": "sugared",
-        "slot": 2,
-        "pointX": 120,
-        "pointY": 170
+        "amount": ""
       }
     ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -691,7 +1018,9 @@
     "bites": [
       "jennah",
       "adil"
-    ]
+    ],
+    "recipeAskedBy": [],
+    "originalPhoto": "cake_birthday_photo"
   },
   {
     "id": "b16",
@@ -701,27 +1030,36 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
-      "text": "Undercook the pasta by three minutes, the oven finishes it."
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Undercook the pasta by three minutes, the oven finishes it.",
+      "steps": [
+        "Undercook the pasta by 3 minutes",
+        "Let the oven finish it"
+      ]
+    },
+    "image": "pasta_bake_photo",
     "blob": "mango",
-    "view": "sticker",
+    "view": "frame",
     "table": "plain",
     "stickers": [],
     "ago": "9 weeks",
     "minutesAgo": 90780,
-    "labels": [
+    "labels": [],
+    "ingredients": [
       {
         "text": "Tuna",
         "sub": "canned",
-        "slot": 0,
-        "pointX": 210,
-        "pointY": 110
+        "amount": ""
       }
     ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": [],
+    "originalPhoto": "pasta_bake_photo"
   },
   {
     "id": "b17",
@@ -730,12 +1068,18 @@
     "food": "tacos",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Char the tortillas right on the burner, ten seconds a side.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Char the tortillas on the burner, 10 seconds a side"
+      ]
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "tacos_home_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -758,16 +1102,30 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tortilla",
+        "sub": "charred",
+        "amount": ""
+      },
+      {
+        "text": "Lime",
+        "sub": "lots",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
-        "transcript": "invite me next time",
+        "transcript": "folded like a fitted sheet",
         "kind": "typed"
       }
     ],
     "bites": [
       "adil"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "b18",
@@ -776,12 +1134,19 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Take the sausage out of the skin and let it get properly brown.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Take the sausage out of its skin",
+        "Let it get properly brown"
+      ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_takeout_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -804,8 +1169,22 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Sausage",
+        "sub": "no skin",
+        "amount": ""
+      },
+      {
+        "text": "Fennel",
+        "sub": "seeds",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b19",
@@ -815,10 +1194,17 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
-      "text": "Everything in one pot, stir a lot, the starch makes the sauce."
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Everything in one pot, stir a lot, the starch makes the sauce.",
+      "steps": [
+        "Everything in one pot",
+        "Stir a lot, the starch makes the sauce"
+      ]
+    },
+    "image": "pasta_vodka_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -834,8 +1220,17 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Basil",
+        "sub": "end",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b20",
@@ -845,10 +1240,16 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
-      "text": "Jar sauce. We all start somewhere."
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Jar sauce. We all start somewhere.",
+      "steps": [
+        "Open the jar"
+      ]
+    },
+    "image": "pasta_penne_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -864,6 +1265,14 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Sauce",
+        "sub": "from a jar",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -871,7 +1280,8 @@
         "kind": "typed"
       }
     ],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "b31",
@@ -880,12 +1290,19 @@
     "food": "croffles",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Croissant dough from the tube works fine. Do not open the iron early.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Croissant dough from the tube",
+        "Don't open the iron early"
+      ]
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -908,17 +1325,31 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Caramel",
+        "sub": "house-made",
+        "amount": ""
+      },
+      {
+        "text": "Croffle",
+        "sub": "butter dough",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
-        "transcript": "save me one",
+        "transcript": "it looks like it lost a fight",
         "kind": "typed"
       }
     ],
     "bites": [
       "jennah"
     ],
-    "originalPhoto": "photo:croffle_photo"
+    "originalPhoto": "croffle_photo",
+    "recipeAskedBy": []
   },
   {
     "id": "adil-b1",
@@ -927,12 +1358,19 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Mustard on the raw side before the flip.",
-      "duration": "0:04"
+      "duration": "0:04",
+      "steps": [
+        "Mustard on the raw side",
+        "Then flip"
+      ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_box_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -948,8 +1386,23 @@
         "pointY": 108
       }
     ],
-    "reviews": [],
-    "bites": []
+    "ingredients": [
+      {
+        "text": "Mustard",
+        "sub": "before the flip",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "the mustard thing is real",
+        "kind": "typed"
+      }
+    ],
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "adil-b2",
@@ -958,12 +1411,19 @@
     "food": "tacos",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Two tortillas and an iron. Do not tell housing.",
-      "duration": "0:04"
+      "duration": "0:04",
+      "steps": [
+        "Fill two tortillas",
+        "Press them with an iron"
+      ]
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "quesadilla_pan_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -979,8 +1439,17 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cheese",
+        "sub": "melted by iron",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "adil-b3",
@@ -990,10 +1459,17 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
-      "text": "Whatever was in the fridge, plus cream."
+      "text": ""
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Whatever was in the fridge, plus cream.",
+      "steps": [
+        "Whatever is in the fridge",
+        "Plus cream"
+      ]
+    },
+    "image": "pasta_penne_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -1009,8 +1485,17 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cream",
+        "sub": "yes",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "adil-b4",
@@ -1019,12 +1504,19 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Charcoal, not gas. Salt right before.",
-      "duration": "0:05"
+      "duration": "0:05",
+      "steps": [
+        "Light the charcoal, not the gas",
+        "Salt right before they go on"
+      ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_fries_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -1040,22 +1532,38 @@
         "pointY": 108
       }
     ],
+    "ingredients": [
+      {
+        "text": "Salt",
+        "sub": "right before",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "jennah-b1",
     "author": "jennah",
-    "dish": "Matcha Pancakes",
+    "dish": "Banana Pancakes",
     "food": "pancakes",
     "source": "cooked",
     "caption": {
-      "kind": "voice",
-      "text": "Sift the matcha or you get lumps.",
-      "duration": "0:04"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Mash one banana into the batter, slice the other on top.",
+      "duration": "0:04",
+      "steps": [
+        "Mash one banana into the batter",
+        "Slice the other on top"
+      ]
+    },
+    "image": "pancakes_banana_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -1064,29 +1572,44 @@
     "minutesAgo": 11580,
     "labels": [
       {
-        "text": "Matcha",
+        "text": "Banana",
         "sub": "sifted",
         "slot": 0,
         "pointX": 196,
         "pointY": 122
       }
     ],
+    "ingredients": [
+      {
+        "text": "Banana",
+        "sub": "sifted",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "jennah-b2",
     "author": "jennah",
-    "dish": "Lemon Cake",
+    "dish": "Carrot Cake",
     "food": "cake",
     "source": "cooked",
     "caption": {
-      "kind": "voice",
-      "text": "Rub the zest into the sugar with your fingers first.",
-      "duration": "0:05"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Squeeze the carrots out first or it never sets.",
+      "duration": "0:05",
+      "steps": [
+        "Squeeze the carrots out first"
+      ]
+    },
+    "image": "cake_carrot_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1095,15 +1618,30 @@
     "minutesAgo": 24540,
     "labels": [
       {
-        "text": "Lemon",
+        "text": "Carrot",
         "sub": "zest in sugar",
         "slot": 0,
         "pointX": 196,
         "pointY": 92
       }
     ],
-    "reviews": [],
-    "bites": []
+    "ingredients": [
+      {
+        "text": "Carrot",
+        "sub": "zest in sugar",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "squeezing the carrots changed my life",
+        "kind": "typed"
+      }
+    ],
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "jennah-b3",
@@ -1113,10 +1651,16 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
-      "text": "Salt the tomatoes ten minutes early."
+      "text": ""
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Salt the tomatoes ten minutes early.",
+      "steps": [
+        "Salt the tomatoes 10 minutes early"
+      ]
+    },
+    "image": "salad_kale_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -1132,22 +1676,37 @@
         "pointY": 120
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tomato",
+        "sub": "salted",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "jennah-b4",
     "author": "jennah",
-    "dish": "Vanilla Cake",
+    "dish": "Firework Cake",
     "food": "cake",
     "source": "cooked",
     "caption": {
-      "kind": "voice",
-      "text": "Room temperature eggs. That is the whole secret.",
-      "duration": "0:05"
+      "kind": "typed",
+      "text": ""
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Pour all the icings at once and do not look back.",
+      "duration": "0:05",
+      "steps": [
+        "Pour all the icings at once"
+      ]
+    },
+    "image": "cake_rainbow_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -1156,15 +1715,24 @@
     "minutesAgo": 57660,
     "labels": [
       {
-        "text": "Eggs",
+        "text": "Icing",
         "sub": "room temp",
         "slot": 0,
         "pointX": 196,
         "pointY": 92
       }
     ],
+    "ingredients": [
+      {
+        "text": "Icing",
+        "sub": "room temp",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "mahdy-b1",
@@ -1173,12 +1741,15 @@
     "food": "ramen",
     "source": "takeout",
     "caption": {
-      "kind": "voice",
-      "text": "Counter seat, extra noodles, always.",
-      "duration": "0:04"
+      "kind": "typed",
+      "text": "counter seat, I live here now"
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Tonkotsu, extra noodles, always",
+      "place": "The Spot"
+    },
+    "image": "ramen_tonkotsu_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1194,8 +1765,18 @@
         "pointY": 124
       }
     ],
+    "ingredients": [
+      {
+        "text": "Broth",
+        "sub": "don’t share",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "verdict": "again",
+    "recipeAskedBy": []
   },
   {
     "id": "mahdy-b2",
@@ -1204,12 +1785,18 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Fry the kimchi first until it goes dark.",
-      "duration": "0:04"
+      "duration": "0:04",
+      "steps": [
+        "Fry the kimchi until it goes dark"
+      ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -1225,8 +1812,23 @@
         "pointY": 124
       }
     ],
-    "reviews": [],
-    "bites": []
+    "ingredients": [
+      {
+        "text": "Kimchi",
+        "sub": "fried",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "trying this tonight",
+        "kind": "typed"
+      }
+    ],
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "mahdy-b3",
@@ -1235,12 +1837,19 @@
     "food": "dumplings",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Water in the pan, lid on, then let it fry dry.",
-      "duration": "0:06"
+      "duration": "0:06",
+      "steps": [
+        "Water in the pan, lid on",
+        "Let it fry dry"
+      ]
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "image": "dumplings_fried_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -1256,8 +1865,17 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pork",
+        "sub": "with ginger",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "mahdy-b4",
@@ -1266,12 +1884,19 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Miso goes in off the heat.",
-      "duration": "0:03"
+      "duration": "0:03",
+      "steps": [
+        "Take the pot off the heat",
+        "Stir in the miso"
+      ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_garlic_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -1287,7 +1912,244 @@
         "pointY": 124
       }
     ],
+    "ingredients": [
+      {
+        "text": "Miso",
+        "sub": "off the heat",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
+  },
+  {
+    "id": "adil-b5",
+    "author": "adil",
+    "dish": "Truck Tacos Again",
+    "food": "tacos",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": "I followed the smell"
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Two al pastor, one birria, extra lime",
+      "place": "The truck by the library"
+    },
+    "image": "tacos_paper_cutout",
+    "blob": "mango",
+    "view": "sticker",
+    "table": "check",
+    "stickers": [],
+    "ago": "2 weeks",
+    "minutesAgo": 21000,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [
+      "mahdy"
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
+  },
+  {
+    "id": "adil-b6",
+    "author": "adil",
+    "dish": "Dining Hall Mystery Pasta",
+    "food": "pasta",
+    "source": "dining",
+    "caption": {
+      "kind": "typed",
+      "text": "it was grey"
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "The pasta. do not get the pasta.",
+      "place": "North dining hall"
+    },
+    "image": "pasta_mystery_photo",
+    "blob": "mango",
+    "view": "frame",
+    "table": "butcher",
+    "stickers": [],
+    "ago": "3 weeks",
+    "minutesAgo": 31000,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [],
+    "verdict": "skip",
+    "recipeAskedBy": [],
+    "originalPhoto": "pasta_mystery_photo"
+  },
+  {
+    "id": "jennah-b5",
+    "author": "jennah",
+    "dish": "Tonkotsu Date Night",
+    "food": "ramen",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": "mahdy was right, don't tell them"
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Tonkotsu, soft egg, no bamboo",
+      "place": "The Spot"
+    },
+    "image": "ramen_tonkotsu_cutout",
+    "blob": "mango",
+    "view": "sticker",
+    "table": "tatami",
+    "stickers": [],
+    "ago": "2 weeks",
+    "minutesAgo": 22500,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [
+      "adil"
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
+  },
+  {
+    "id": "jennah-b6",
+    "author": "jennah",
+    "dish": "Lotus Dumplings",
+    "food": "dumplings",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Dumplings, skip the noodles",
+      "place": "Lotus Thai on 4th"
+    },
+    "image": "dumplings_box_cutout",
+    "blob": "mango",
+    "view": "sticker",
+    "table": "picnic",
+    "stickers": [],
+    "ago": "3 weeks",
+    "minutesAgo": 30500,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [],
+    "verdict": "again",
+    "recipeAskedBy": []
+  },
+  {
+    "id": "adil-b7",
+    "author": "adil",
+    "dish": "Late Night Grill Burger",
+    "food": "burgers",
+    "source": "dining",
+    "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "The grill, after 9. Ask for it crispy.",
+      "place": "West dining hall"
+    },
+    "image": "burger_fries_cutout",
+    "blob": "mango",
+    "view": "plate",
+    "table": "butcher",
+    "stickers": [],
+    "ago": "4 days",
+    "minutesAgo": 5900,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "mahdy",
+        "transcript": "why does this look better than yours",
+        "kind": "typed"
+      }
+    ],
+    "bites": [
+      "mahdy",
+      "jennah"
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
+  },
+  {
+    "id": "mahdy-b5",
+    "author": "mahdy",
+    "dish": "Waffle Station Pancakes",
+    "food": "pancakes",
+    "source": "dining",
+    "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "The pancakes, not the waffles",
+      "place": "West dining hall"
+    },
+    "image": "pancakes_stack_cutout",
+    "blob": "mango",
+    "view": "plate",
+    "table": "check",
+    "stickers": [],
+    "ago": "1 week",
+    "minutesAgo": 10200,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [
+      "jennah"
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
+  },
+  {
+    "id": "jennah-b7",
+    "author": "jennah",
+    "dish": "Taco Bar Tuesday",
+    "food": "tacos",
+    "source": "dining",
+    "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Taco bar on Tuesdays, that's it",
+      "place": "South dining hall"
+    },
+    "image": "tacos_home_cutout",
+    "blob": "mango",
+    "view": "plate",
+    "table": "picnic",
+    "stickers": [],
+    "ago": "8 days",
+    "minutesAgo": 11600,
+    "labels": [],
+    "ingredients": [],
+    "ingredientsChecked": true,
+    "reviews": [],
+    "bites": [
+      "adil"
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
   }
 ]

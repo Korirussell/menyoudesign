@@ -1,0 +1,30 @@
+name: iPhone app
+on:
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build it for a real iPhone
+        run: xcodebuild build -quiet -project ios/MenYou.xcodeproj -scheme MenYou -configuration Release -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Use it in a simulator
+        run: |
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')
+          xcodebuild test -quiet -project ios/MenYou.xcodeproj -scheme MenYou -destination id=$phone -derivedDataPath build -resultBundlePath result.xcresult
+      - name: Pull out the screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path result.xcresult --output-path screenshots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

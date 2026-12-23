@@ -1,0 +1,76 @@
+import Foundation
+
+struct Upload {
+    let name, type: String
+    let data: Data
+}
+
+struct Refused: LocalizedError {
+    let reason: String
+    static let words = [
+        "unknown_group": "That code doesn't match a group", "group_full": "That group is full", "unknown_chef": "That chef key doesn't match anyone",
+        "unknown_dish": "That dish is gone", "three_a_day": "3 dishes a day max · the day ends at 4 am", "cooking_only": "Your group is home cooking only for now",
+        "too_short": "Type a little more", "unknown_review": "That review is gone", "your_turn_is_over": "Wait for someone to answer you first", "bad_file": "That didn't save right. Try again"
+    ]
+    var errorDescription: String? { Self.words[reason] }
+}
+
+struct Unreachable: LocalizedError {
+    var errorDescription: String? { "No connection. Try again" }
+}
+
+struct KitchenDown: LocalizedError {
+    var errorDescription: String? { "The kitchen's down. Try again in a minute" }
+}
+
+protocol Kitchen {
+    func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data
+    func file(_ link: String) async throws -> Data
+}
+
+extension Kitchen {
+    @discardableResult
+    func ask(_ what: String, _ body: [String: Any] = [:], files: [Upload] = []) async throws -> Data {
+        try await ask(what, body, files: files, key: ChefKey.saved)
+    }
+}
+
+struct LiveKitchen: Kitchen {
+    private static let door = URL(string: "https://shztjiprabaprzioqhrt.supabase.co/functions/v1/api")!
+
+    func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+        var question = body
+        question["do"] = what
+        question["key"] = key
+        var form = Form()
+        form.add("ask", try JSONSerialization.data(withJSONObject: question))
+        for file in files { form.add(file.name, file.data, type: file.type) }
+        var request = URLRequest(url: Self.door, timeoutInterval: 40)
+        request.httpMethod = "POST"
+        request.setValue("multipart/form-data; boundary=\(form.boundary)", forHTTPHeaderField: "Content-Type")
+        guard let (data, response) = try? await URLSession.shared.upload(for: request, from: form.finished) else { throw Unreachable() }
+        if (response as? HTTPURLResponse)?.statusCode == 200 { return data }
+        let reason = (try? JSONDecoder().decode([String: String].self, from: data))?["error"] ?? ""
+        if Refused.words[reason] != nil { throw Refused(reason: reason) }
+        throw KitchenDown()
+    }
+
+    func file(_ link: String) async throws -> Data {
+        let (data, response) = try await URLSession.shared.data(from: URL(string: link, relativeTo: Self.door)!)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw Unreachable() }
+        return data
+    }
+}
+
+private struct Form {
+    let boundary = "menyou-" + UUID().uuidString
+    private var body = Data()
+
+    mutating func add(_ name: String, _ data: Data, type: String? = nil) {
+        body += Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"".utf8)
+        if let type { body += Data("; filename=\"\(name)\"\r\nContent-Type: \(type)".utf8) }
+        body += Data("\r\n\r\n".utf8) + data + Data("\r\n".utf8)
+    }
+
+    var finished: Data { body + Data("--\(boundary)--\r\n".utf8) }
+}

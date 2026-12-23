@@ -1,0 +1,94 @@
+import SwiftUI
+import WidgetKit
+
+@Observable @MainActor
+final class AppState {
+    enum Screen { case opening, code, agree, name, face, home }
+    enum Tab { case feed, you }
+    enum Sheet: Identifiable {
+        case review(Dish, String), stickers(Dish), comeback(Dish, String), push, addWidget, leave
+        var id: String {
+            switch self {
+            case .review(let dish, _): "review" + dish.id
+            case .stickers(let dish): "stickers" + dish.id
+            case .comeback(let dish, let who): "comeback" + dish.id + who
+            case .push: "push"
+            case .addWidget: "addWidget"
+            case .leave: "leave"
+            }
+        }
+    }
+
+    let kitchen: any Kitchen
+    let mouth = Mouth()
+    let speaker = Speaker()
+    let recorder = Recorder()
+    let pantry = Pantry()
+    @ObservationIgnored var notifications: Notifications?
+
+    var screen = Screen.opening
+    var tab = Tab.feed
+    var sheet: Sheet?
+    var cameraOpen = false
+    var busy = false
+    var toast = ""
+    var feed: Feed? {
+        didSet { if feed?.newestFromFriends?.bites != oldValue?.newestFromFriends?.bites || feed?.newestFromFriends?.id != oldValue?.newestFromFriends?.id { updateWidget() } }
+    }
+    var joining = Joining()
+    var playing: Playing?
+    var chomping: Chomping?
+    var recording: Recording?
+    var sizing: String?
+    var mouthFull: String?
+    var swats = 0
+    var outgoing: Outgoing?
+    var unsent: ReviewDraft?
+    var scrollTo: String?
+    var linkedDish: String?
+
+    @ObservationIgnored var toastTask: Task<Void, Never>?
+    @ObservationIgnored var playTask: Task<Void, Never>?
+    @ObservationIgnored var undoTask: Task<Void, Never>?
+    @ObservationIgnored var recordTask: Task<Void, Never>?
+    @ObservationIgnored var watching: Task<Void, Never>?
+    @ObservationIgnored var leftAt: Date?
+
+    init(kitchen: any Kitchen) { self.kitchen = kitchen }
+
+    var me: Member? { feed.flatMap { feed in feed.members.first { $0.id == feed.me } } }
+    func member(_ id: String) -> Member? { feed?.members.first { $0.id == id } }
+    func name(of id: String) -> String { id == feed?.me ? "you" : member(id)?.name ?? "" }
+
+    func face(_ id: String) -> Face {
+        guard let member = member(id) else { return .drawn(hat: .classic) }
+        return Face(closed: pantry.images[member.closed], open: pantry.images[member.open], hat: member.hat)
+    }
+
+    func updateWidget() { WidgetCenter.shared.reloadAllTimelines() }
+
+    func say(_ words: String) {
+        toastTask?.cancel()
+        toast = words
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { toast = "" }
+        }
+    }
+
+    func busyWith(_ work: @escaping () async throws -> Void) {
+        guard !busy else { return }
+        busy = true
+        Task {
+            do { try await work() } catch { say(error.localizedDescription) }
+            busy = false
+        }
+    }
+
+    func hush() {
+        playTask?.cancel()
+        speaker.stop()
+        mouth.shut()
+        playing = nil
+    }
+}

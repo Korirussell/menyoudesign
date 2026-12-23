@@ -1,25 +1,161 @@
 {
+  "comebackStarters": [
+    "and yet you ate ALL of it",
+    "say that again... to its face",
+    "you licked the plate. I was there"
+  ],
   "myReviews": [
-    "the banana caramel ratio is crazy",
-    "ok this is actually so good",
+    "this croffle has commitment issues",
+    "annoyingly good. I'm mad about it",
     "need this recipe asap",
     "this is spicy in the best way, ten out of ten"
   ],
   "autoReview": {
     "author": "jennah",
-    "transcript": "wait this looks so good, the crunch?? save me one",
+    "transcript": "I can hear that crunch from HERE. save me one",
     "afterSeconds": 6
   },
-  "myTypedReview": "ok the caramel drip is unreal",
+  "myTypedReview": "that's not a drizzle, that's a FLOOD",
   "myVoiceCaption": "first try at croffles, the caramel almost burned but we move",
-  "myThanks": "thank youuu, I'll save you a plate next time",
-  "myVoiceRecipe": "low heat, don't rush it, and salt it twice",
+  "myComeback": "say that again when you've tasted it",
+  "friendComebacks": {
+    "adil": "bold words from someone who burns toast",
+    "jennah": "ok but who taught you that",
+    "mahdy": "I'm screenshotting this"
+  },
   "photoGuess": {
     "dish": "Banana Croffle",
-    "food": "croffles"
+    "food": "croffles",
+    "ingredients": [
+      "Banana",
+      "Caramel",
+      "Chocolate"
+    ]
   },
   "autoBite": {
     "author": "mahdy",
     "afterSeconds": 3
-  }
+  },
+  "myVoiceRecipes": {
+    "pancakes": {
+      "text": "two cups of flour, one egg, a cup of milk. low heat, don't rush it, and the hot honey goes on while they're still hot",
+      "ingredients": [
+        {
+          "text": "Flour",
+          "amount": "2 cups"
+        },
+        {
+          "text": "Egg",
+          "amount": "1"
+        },
+        {
+          "text": "Milk",
+          "amount": "1 cup"
+        },
+        {
+          "text": "Hot honey",
+          "amount": ""
+        }
+      ],
+      "steps": [
+        "Mix the flour, egg and milk",
+        "Cook on low heat, don't rush it",
+        "Hot honey on while they're still hot"
+      ]
+    },
+    "croffles": {
+      "text": "one tube of croissant dough, five minutes in the iron, two bananas, and salt the caramel or it's just sugar",
+      "ingredients": [
+        {
+          "text": "Croissant dough",
+          "amount": "1 tube"
+        },
+        {
+          "text": "Banana",
+          "amount": "2"
+        },
+        {
+          "text": "Caramel",
+          "amount": ""
+        },
+        {
+          "text": "Salt",
+          "amount": ""
+        }
+      ],
+      "steps": [
+        "Press the croissant dough in the iron for 5 minutes",
+        "Slice the bananas on top",
+        "Salt the caramel and pour it over"
+      ]
+    },
+    "other": {
+      "text": "low heat, don't rush it, and salt it twice",
+      "ingredients": [
+        {
+          "text": "Salt",
+          "amount": ""
+        }
+      ],
+      "steps": [
+        "Keep the heat low",
+        "Don't rush it",
+        "Salt it twice"
+      ]
+    }
+  },
+  "recipeAnswer": {
+    "dish": "p3",
+    "afterSeconds": 5,
+    "duration": "0:09",
+    "text": "Four cloves of garlic, low, until they're gold. Two spoons of chili oil. Noodles three minutes, egg six and a half.",
+    "ingredients": [
+      {
+        "text": "Garlic",
+        "amount": "4 cloves"
+      },
+      {
+        "text": "Chili oil",
+        "amount": "2 spoons"
+      },
+      {
+        "text": "Noodles",
+        "amount": ""
+      },
+      {
+        "text": "Soft egg",
+        "amount": "1"
+      }
+    ],
+    "steps": [
+      "Fry the garlic low until it's gold",
+      "Stir in the chili oil",
+      "Boil the noodles for 3 minutes",
+      "Boil the egg for 6 and a half"
+    ]
+  },
+  "linkReviews": [
+    {
+      "name": "priya",
+      "text": "ok this is actually gorgeous, who are you"
+    },
+    {
+      "name": "someone",
+      "text": "should you be eating that"
+    },
+    {
+      "name": "dev",
+      "text": "gordon would cry, and not in a good way"
+    },
+    {
+      "name": "sofia",
+      "text": "save me a bite or we're not friends"
+    }
+  ],
+  "webReviewStarters": [
+    "this looks SO good",
+    "who hurt you",
+    "save me a bite"
+  ],
+  "miniAppReview": "ok I'd eat this off the floor, no questions"
 }

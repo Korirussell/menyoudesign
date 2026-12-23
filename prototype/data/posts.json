@@ -10,12 +10,22 @@
       "text": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
       "duration": "0:07"
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "recipe": {
+      "kind": "voice",
+      "text": "One tube of croissant dough in the waffle iron, five minutes. Slice two bananas thick and let them sit in half a cup of caramel until it goes dark. Sesame on top.",
+      "duration": "0:11",
+      "steps": [
+        "Press the croissant dough in the waffle iron for 5 minutes",
+        "Slice the bananas thick",
+        "Let them sit in the caramel until it goes dark",
+        "Pile it on, sesame on top"
+      ]
+    },
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "plain",
-    "originalPhoto": "photo:croffle_photo",
+    "originalPhoto": "croffle_photo",
     "stickers": [
       {
         "id": "sparkle",
@@ -62,30 +72,61 @@
         "pointY": 205
       }
     ],
+    "ingredients": [
+      {
+        "text": "Croissant dough",
+        "sub": "butter dough",
+        "amount": "1 tube"
+      },
+      {
+        "text": "Bananas",
+        "sub": "caramelized",
+        "amount": "2"
+      },
+      {
+        "text": "Caramel",
+        "sub": "house-made",
+        "amount": "half a cup"
+      },
+      {
+        "text": "Sesame",
+        "sub": "crumble",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
-        "transcript": "ok the char on these?? chef's kiss",
+        "transcript": "did the smoke alarm help you plate this??",
         "duration": "0:04",
         "kind": "voice",
-        "reply": {
-          "reaction": "heart",
-          "thanks": {
-            "transcript": "thank youuu, come over next time",
+        "reaction": "heart",
+        "comebacks": [
+          {
+            "author": "adil",
+            "kind": "voice",
+            "transcript": "it's called CARAMELIZED",
             "duration": "0:03"
+          },
+          {
+            "author": "jennah",
+            "kind": "typed",
+            "transcript": "it's called evidence"
           }
-        }
+        ]
       },
       {
         "author": "mahdy",
-        "transcript": "bro made a croffle at 1am, respect",
+        "transcript": "bro made a croffle at 1am. respect",
         "duration": "0:04",
         "kind": "voice"
       }
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p2",
@@ -97,8 +138,17 @@
       "kind": "typed",
       "text": "Sponge from scratch, way too much cream, zero regrets."
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Two cups of cream in a cold bowl. Sugar the strawberries an hour before so they go syrupy, then stack it all on the sponge.",
+      "duration": "0:08",
+      "steps": [
+        "Sugar the strawberries an hour early so they go syrupy",
+        "Whip the cream in a cold bowl",
+        "Stack it all on the sponge"
+      ]
+    },
+    "image": "cake_strawberry_cutout",
     "blob": "pink",
     "view": "sticker",
     "table": "check",
@@ -135,40 +185,70 @@
         "pointY": 170
       }
     ],
+    "ingredients": [
+      {
+        "text": "Strawberries",
+        "sub": "fresh",
+        "amount": ""
+      },
+      {
+        "text": "Sugar",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Cream",
+        "sub": "whipped",
+        "amount": "2 cups"
+      },
+      {
+        "text": "Sponge",
+        "sub": "vanilla",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
         "transcript": "this looks like a cloud fr",
         "duration": "0:03",
         "kind": "voice",
-        "reply": {
-          "reaction": "yum"
-        }
+        "reaction": "yum"
       },
       {
         "author": "me",
         "kind": "typed",
-        "transcript": "the cream to cake ratio is PERFECT"
+        "transcript": "the cream is doing ALL the work here"
       }
     ],
     "bites": [
       "adil",
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p8",
     "author": "jennah",
-    "dish": "Microwave Mug Pasta",
+    "dish": "Microwave Penne",
     "food": "pasta",
     "source": "dorm",
     "caption": {
-      "kind": "voice",
-      "text": "Pasta, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
-      "duration": "0:08"
+      "kind": "typed",
+      "text": "dinner in four minutes, do not judge the bowl"
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "One handful of penne, water, one bowl, four minutes. The cheese goes in after or it glues itself shut.",
+      "duration": "0:08",
+      "steps": [
+        "Penne and water in a bowl",
+        "Microwave for 4 minutes",
+        "Stir the cheese in after, never before"
+      ]
+    },
+    "image": "pasta_penne_cutout",
     "blob": "peach",
     "view": "plate",
     "table": "butcher",
@@ -191,17 +271,32 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Penne",
+        "sub": "",
+        "amount": "1 handful"
+      },
+      {
+        "text": "Cheese",
+        "sub": "goes last",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
-        "transcript": "the mug?? you are unwell and I respect it",
+        "transcript": "the microwave?? you are unwell and I respect it",
         "kind": "voice",
         "duration": "0:04"
       }
     ],
     "bites": [
       "mahdy"
-    ]
+    ],
+    "recipeAskedBy": [],
+    "group": "brunch"
   },
   {
     "id": "p3",
@@ -213,8 +308,8 @@
       "kind": "typed",
       "text": "Chili oil I made last week finally earned its place."
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "recipe": null,
+    "image": "ramen_garlic_cutout",
     "blob": "peach",
     "view": "square",
     "table": "marble",
@@ -251,8 +346,32 @@
         "pointY": 162
       }
     ],
+    "ingredients": [
+      {
+        "text": "Soft egg",
+        "sub": "jammy",
+        "amount": ""
+      },
+      {
+        "text": "Chili oil",
+        "sub": "homemade",
+        "amount": ""
+      },
+      {
+        "text": "Noodles",
+        "sub": "fresh",
+        "amount": ""
+      },
+      {
+        "text": "Scallion",
+        "sub": "",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
-    "bites": []
+    "bites": [],
+    "recipeAskedBy": []
   },
   {
     "id": "p4",
@@ -264,8 +383,17 @@
       "kind": "typed",
       "text": "Double smash, crispy edges."
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "voice",
+      "text": "Loose balls of beef, screaming hot pan, smash once and never touch it again.",
+      "duration": "0:05",
+      "steps": [
+        "Roll the beef into loose balls",
+        "Get the pan screaming hot",
+        "Smash once and never touch it again"
+      ]
+    },
+    "image": "burger_double_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -295,22 +423,49 @@
         "pointY": 160
       }
     ],
+    "ingredients": [
+      {
+        "text": "Beef",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Buns",
+        "sub": "brioche",
+        "amount": ""
+      },
+      {
+        "text": "Cheese",
+        "sub": "american",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
-        "transcript": "edges look crazy crispy",
+        "transcript": "that burger has seen things",
         "duration": "0:03",
-        "kind": "voice"
+        "kind": "voice",
+        "comebacks": [
+          {
+            "author": "adil",
+            "kind": "voice",
+            "transcript": "it's seen you eat three",
+            "duration": "0:03"
+          }
+        ]
       },
       {
         "author": "jennah",
-        "transcript": "ok i need one of these",
+        "transcript": "ok I need one of these",
         "kind": "typed"
       }
     ],
     "bites": [
       "jennah"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p5",
@@ -322,8 +477,8 @@
       "kind": "typed",
       "text": "they said it couldn't be brunch at 9pm..."
     },
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "recipe": null,
+    "image": "pancakes_ugly_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "picnic",
@@ -346,11 +501,36 @@
         "pointY": 116
       }
     ],
+    "ingredients": [
+      {
+        "text": "Hot honey",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Butter",
+        "sub": "salted",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
         "transcript": "10/10 I would EAT the plate!!",
-        "kind": "typed"
+        "kind": "typed",
+        "comebacks": [
+          {
+            "author": "me",
+            "kind": "typed",
+            "transcript": "the plate is sold separately"
+          },
+          {
+            "author": "mahdy",
+            "kind": "typed",
+            "transcript": "then I'll take the plate"
+          }
+        ]
       },
       {
         "author": "jennah",
@@ -359,13 +539,28 @@
       },
       {
         "author": "adil",
-        "transcript": "edges look a lil burnt... still want it",
-        "kind": "typed"
+        "transcript": "a lil burnt... like your group projects",
+        "kind": "typed",
+        "comebacks": [
+          {
+            "author": "me",
+            "kind": "typed",
+            "transcript": "you ate FOUR of them"
+          },
+          {
+            "author": "adil",
+            "kind": "typed",
+            "transcript": "under PROTEST!"
+          }
+        ]
       }
     ],
     "bites": [
       "mahdy",
       "jennah"
+    ],
+    "recipeAskedBy": [
+      "adil"
     ]
   },
   {
@@ -376,10 +571,14 @@
     "source": "takeout",
     "caption": {
       "kind": "typed",
-      "text": "Three for nine bucks from the truck by the library. Get the green sauce."
+      "text": "worth the line, twice"
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Three al pastor, extra green sauce",
+      "place": "The truck by the library"
+    },
+    "image": "tacos_truck_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "check",
@@ -402,17 +601,32 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pineapple",
+        "sub": "grilled",
+        "amount": ""
+      },
+      {
+        "text": "Green sauce",
+        "sub": "get extra",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
-        "transcript": "you went without me??",
+        "transcript": "you went without me?? and it SHOWS",
         "kind": "typed"
       }
     ],
     "bites": [
       "adil",
       "jennah"
-    ]
+    ],
+    "verdict": "again",
+    "recipeAskedBy": []
   },
   {
     "id": "p6",
@@ -424,8 +638,16 @@
       "kind": "typed",
       "text": "folded every single one myself. never again."
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Fold them wet, steam eight minutes, then crisp the bottoms in the same pan.",
+      "steps": [
+        "Fold them wet",
+        "Steam for 8 minutes",
+        "Crisp the bottoms in the same pan"
+      ]
+    },
+    "image": "dumplings_fried_cutout",
     "blob": "sky",
     "view": "sticker",
     "table": "tatami",
@@ -433,6 +655,19 @@
     "ago": "2 days",
     "minutesAgo": 3000,
     "labels": [],
+    "ingredients": [
+      {
+        "text": "Dumplings",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Chili oil",
+        "sub": "",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": false,
     "reviews": [
       {
         "author": "jennah",
@@ -443,20 +678,25 @@
     ],
     "bites": [
       "adil"
-    ]
+    ],
+    "recipeAskedBy": []
   },
   {
     "id": "p7",
     "author": "jennah",
     "dish": "Dining Hall Salad Bar",
     "food": "salad",
-    "source": "takeout",
+    "source": "dining",
     "caption": {
       "kind": "typed",
       "text": "I am a rabbit now"
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "recipe": {
+      "kind": "typed",
+      "text": "Kale, chickpeas, way too much ranch",
+      "place": "North dining hall"
+    },
+    "image": "salad_kale_cutout",
     "blob": "matcha",
     "view": "sticker",
     "table": "plain",
@@ -464,6 +704,24 @@
     "ago": "5 days",
     "minutesAgo": 7300,
     "labels": [],
+    "ingredients": [
+      {
+        "text": "Lettuce",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Tomato",
+        "sub": "",
+        "amount": ""
+      },
+      {
+        "text": "Cucumber",
+        "sub": "",
+        "amount": ""
+      }
+    ],
+    "ingredientsChecked": false,
     "reviews": [
       {
         "author": "adil",
@@ -471,6 +729,8 @@
         "kind": "typed"
       }
     ],
-    "bites": []
+    "bites": [],
+    "verdict": "skip",
+    "recipeAskedBy": []
   }
 ]

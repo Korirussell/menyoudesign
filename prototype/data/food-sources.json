@@ -2,16 +2,25 @@
   {
     "id": "cooked",
     "name": "Cooked",
-    "hint": "You made it"
+    "hint": "You made it",
+    "eatenOut": false
   },
   {
     "id": "takeout",
     "name": "Takeout",
-    "hint": "Ordered, a snack or the dining hall"
+    "hint": "Ordered, or a snack",
+    "eatenOut": true
+  },
+  {
+    "id": "dining",
+    "name": "Dining hall",
+    "hint": "Swiped in",
+    "eatenOut": true
   },
   {
     "id": "dorm",
     "name": "Dorm hack",
-    "hint": "Microwave, kettle or mini fridge"
+    "hint": "Microwave, kettle or mini fridge",
+    "eatenOut": false
   }
 ]

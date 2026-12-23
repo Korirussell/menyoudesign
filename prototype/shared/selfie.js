@@ -1,3 +1,5 @@
+import { PANCAKES } from "./assets.js";
+
 const W = 300, H = 291, HEAD = { w: 212, h: 271 };
 const VIEW = { w: 358, h: 440 }, OVAL = { x: 79, y: 86, w: 200, h: 256 };
 
@@ -35,3 +37,18 @@ export function snapSelfie(videoId) {
   g.drawImage(video, sx, sy, sw, sh, (W - HEAD.w) / 2, (H - HEAD.h) / 2, HEAD.w, HEAD.h);
   return canvas.toDataURL("image/webp", 0.9);
 }
+
+const DOUBLE_TAP_MS = 500;
+const CUES = { ready: "normal face", open: "yell at the food!" };
+
+export function nextSnap(selfie, videoId, standIn) {
+  const { step, c, at } = selfie;
+  if (step === "ready") return { step: "open", c: snapSelfie(videoId) || standIn(false), at: Date.now() };
+  if (step !== "open" || Date.now() - at < DOUBLE_TAP_MS) return selfie;
+  const o = snapSelfie(videoId) || standIn(true);
+  stopSelfie();
+  return { step: "got", c, o };
+}
+
+export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open", yelling: step === "open", food: PANCAKES });
+export const shotLine = ({ step }) => (step === "open" ? "Picture 2 of 2" : "Picture 1 of 2");

@@ -1,0 +1,16 @@
+<sc-if value="{{ sheetAddWidget }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div class="mini-home">
+    <span class="mini-apps"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="mini-step mini-hold"><span class="mini-touch" style="left:58px;top:96px"></span></span>
+    <span class="mini-step mini-edit"><span class="mini-pill">Edit</span><span class="mini-menu"><b>Add Widget</b><span>Customize</span><span>Edit Pages</span></span><span class="mini-touch" style="left:96px;top:62px"></span></span>
+    <span class="wd mini-widget" style="{{ addDish.table }}"><span style="position:absolute;left:0;top:0;width:358px;height:292px;transform-origin:0 0;transform:scale({{ addScale }})"><dish-card of="{{ addDish }}"></dish-card></span><span style="position:absolute;left:7px;right:7px;bottom:7px;height:28px;background:#FFF;border:1px solid #E4E4E4;border-radius:10px;display:flex;align-items:center;gap:6px;padding:0 7px;font-size:11px;font-weight:500;z-index:5"><chef-head of="{{ addHead }}" size="17" still></chef-head>{{ addName }}</span></span>
+  </div>
+  <div style="font-size:20px;font-weight:500;margin-top:18px;text-align:center;line-height:1.25">{{ addTitle }}</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:6px 8px 8px;text-align:center">New dishes and chomps show up there without opening the app.</div>
+  <sc-for list="{{ addSteps }}" as="ws"><div class="mini-line" style="{{ ws.css }}"><span class="mini-n">{{ ws.n }}</span>{{ ws.text }}</div></sc-for>
+  <button onClick="{{ addNow }}" class="btn" style="width:100%;margin-top:14px">Go do it</button>
+  <button onClick="{{ addLater }}" class="btn ghost" style="width:100%;margin-top:10px">Not now</button>
+</div>
+</sc-if>

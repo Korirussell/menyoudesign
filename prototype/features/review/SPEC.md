@@ -1,8 +1,10 @@
 # Review
 
-**Status:** draft · **Owner:** Kori · **Files:** `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
+**Status:** draft · **Owner:** Kori · **Files:** `shared/starter-lines.js`, `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
 
 Leaving a review (voice note or typed), and playing reviews back.
+
+A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`).
 
 ## Recording (hold to review)
 
@@ -12,12 +14,29 @@ Leaving a review (voice note or typed), and playing reviews back.
 - Release:
   - slid left → toast "Review cancelled", nothing saved.
   - under 2 seconds → toast "Hold a little longer · at least 2 seconds".
+  - leaving the app, or a call coming in, while you hold → nothing is sent. "Stopped when you left · hold to try again".
   - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
-- A review keeps this week's streak with that friend ("Review posted · streak kept with adil"). If you had no streak, it starts one and it becomes their turn. See `friends/SPEC.md`.
+- A review puts you in for the group's week ("Review posted"). See `friends/SPEC.md`.
+
+## Undo
+
+- After a voice review, a bar says "Your review goes out in a sec" for 5 seconds, with **Hear it** and **Undo**. Friends get nothing until it closes. A line runs down as the time goes.
+- **Hear it** plays it on the dish and holds the bar until 3 seconds after it ends.
+- **Undo** puts back what was there before, your older review included, and takes the week's credit back. "Taken back · nobody heard it".
+- A typed review has **Hear it** before posting, so it has no undo. Comebacks have **Remove**.
+
+## Starter lines
+
+For anyone who can't think of a joke. A review can hype, roast or just say something.
+
+- Under the buttons on every friend's dish you haven't reviewed: three lines in a row that scrolls sideways, one of each kind. Tap one and the type sheet opens with it filled in, ready to change or post.
+- The type sheet lists the three with **Hype it**, **Roast it** and **Just say it**, and **More lines** brings new ones.
+- While you hold to record, the three are on the screen to read out loud.
+- The lines come from what the food is (`data/starter-lines.json`), with a set that fits anything. They tease the food only, never the cook, a body or how much someone eats.
 
 ## Typed review (Aa)
 
-- The first time you type a review without your own sounds, **Teach your chef to talk** opens first (see `onboarding/SPEC.md`). Recording or skipping brings you back here. While you use the house voice, the sheet says so and offers **Record my own**.
+- Typing never stops you to record sounds. Typed reviews play in the house voice for now. Behind `?later`, the sheet offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).
 - The round **Aa** button next to Hold to review opens a sheet: "Type a review", "<name>'s dish", "Your chef says it in your own gibberish."
 - A preview: the dish, your chef head and a bubble with what you've typed so far.
 - A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one review per dish".
@@ -29,7 +48,7 @@ Leaving a review (voice note or typed), and playing reviews back.
 
 - Play all on a card or a single review in the dish screen.
 - The reviewer's head pops out of the plate (bigger, tilted), with their words in a bubble and the mouth flapping.
-- If the cook sent a thank-you, the cook's head answers right after that review.
+- Comebacks play right after the review they answer, in order, each from its own head (see `comeback/SPEC.md`).
 - A voice review plays your real recording if the mic was allowed. The demo friends' voice reviews, and yours without a mic, use speech as a stand-in, about 3.3 seconds. The words shown are always demo lines, not what you said.
 - A typed review plays in the reviewer's gibberish. The mouth opens on every syllable, so it lines up exactly. It lasts as long as the text takes.
 - Anything that navigates stops playback.
@@ -43,8 +62,16 @@ Leaving a review (voice note or typed), and playing reviews back.
 
 ## Data
 
-Review: author, dish, kind (`voice` or `typed`), transcript, and for voice the audio and duration. Streak state per friend.
+Review: author, dish, kind (`voice` or `typed`), transcript, and for voice the audio and duration.
 
 ## Decide on device
 
 Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See `docs/decide-on-device.md`.
+
+## On iPhone
+
+- A friend's dish has two buttons, **Chomp** and **Review**. After you review, the second says **Redo review**.
+- **Review** opens one sheet with everything: the preview, three starter lines with **More lines**, the text field with **Hear it** and **Post review**, and **Hold to talk**. While you hold, the waveform and timer take the place of the text field and the lines stay up to read out loud.
+- The line set comes from the dish's name, because the app doesn't guess the food yet.
+- A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. The dish shows your new review once it's out. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
+- Not built yet: starter lines in the feed itself.

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "croffle_cutout",
+    "hasPlate": true,
+    "halfWidth": 0.33,
+    "halfHeight": 0.4
+  },
+  {
+    "id": "burger_box_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.45
+  },
+  {
+    "id": "burger_double_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.4
+  },
+  {
+    "id": "burger_fries_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.35
+  },
+  {
+    "id": "cake_carrot_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.34
+  },
+  {
+    "id": "cake_rainbow_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.35
+  },
+  {
+    "id": "cake_strawberry_cutout",
+    "halfWidth": 0.45,
+    "halfHeight": 0.46
+  },
+  {
+    "id": "dumplings_box_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.37
+  },
+  {
+    "id": "dumplings_fried_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.42
+  },
+  {
+    "id": "pancakes_banana_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.38
+  },
+  {
+    "id": "pancakes_plate_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.37
+  },
+  {
+    "id": "pancakes_stack_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.39
+  },
+  {
+    "id": "pancakes_ugly_cutout",
+    "halfWidth": 0.37,
+    "halfHeight": 0.46
+  },
+  {
+    "id": "pasta_bolognese_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.41
+  },
+  {
+    "id": "pasta_butter_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.36
+  },
+  {
+    "id": "pasta_cheese_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.38
+  },
+  {
+    "id": "pasta_garlic_cutout",
+    "halfWidth": 0.44,
+    "halfHeight": 0.46
+  },
+  {
+    "id": "pasta_penne_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.28
+  },
+  {
+    "id": "pasta_pesto_cutout",
+    "halfWidth": 0.41,
+    "halfHeight": 0.46
+  },
+  {
+    "id": "pasta_takeout_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.32
+  },
+  {
+    "id": "pasta_vodka_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.45
+  },
+  {
+    "id": "quesadilla_pan_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.33
+  },
+  {
+    "id": "ramen_garlic_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.33
+  },
+  {
+    "id": "ramen_kimchi_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.35
+  },
+  {
+    "id": "ramen_tonkotsu_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.34
+  },
+  {
+    "id": "salad_kale_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.38
+  },
+  {
+    "id": "taco_salad_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.44
+  },
+  {
+    "id": "tacos_home_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.33
+  },
+  {
+    "id": "tacos_paper_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.4
+  },
+  {
+    "id": "tacos_truck_cutout",
+    "halfWidth": 0.46,
+    "halfHeight": 0.27
+  }
+]

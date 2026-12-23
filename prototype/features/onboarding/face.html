@@ -1,34 +1,32 @@
 <sc-if value="{{ onbFace }}">
-<div class="screen"><div class="topbar"><button onClick="{{ onbBack }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">{{ faceTitle }}</span><span style="font-size:12px;color:#9A9A9A;padding-right:8px">{{ faceCount }}</span></div>
+<div class="screen"><div class="topbar"><button onClick="{{ onbBack }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">{{ faceTitle }}</span></div>
 <sc-if value="{{ faceLive }}">
   <div style="position:absolute;left:16px;right:16px;top:110px;height:440px;border-radius:4px;overflow:hidden;background:#E9E7E2">
-    <img src="{{ faceStandIn }}" alt="" style="position:absolute;left:69px;top:113px;width:220px;height:213px">
-    <video id="selfie" autoplay="true" muted="true" playsinline="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video>
-    <svg width="358" height="440" style="position:absolute;inset:0" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="7 7"></ellipse></svg>
-    <span class="bub" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:15px;padding:8px 16px">{{ faceCue }}</span>
-    <sc-if value="{{ faceFlash }}"><span class="fadeout" style="position:absolute;inset:0;background:#FFF;animation-duration:.3s;animation-delay:0s"></span></sc-if>
+    <selfie-view of="{{ faceView }}"></selfie-view>
   </div>
-  <div style="position:absolute;left:30px;right:30px;top:564px;text-align:center;font-size:12.5px;color:#8A8A8A;line-height:1.5">Live camera only, so every chef is really them.<br>{{ faceShot }}. One press each.</div>
+  <div style="position:absolute;left:30px;right:30px;top:564px;text-align:center;font-size:12.5px;color:#8A8A8A;line-height:1.5">{{ faceShot }}. Live camera only, so it's really you.</div>
   <button onClick="{{ faceSnap }}" aria-label="{{ faceShot }}" style="position:absolute;left:157px;bottom:104px;width:76px;height:76px;border-radius:38px;border:2px solid #1A1A1A;display:flex;align-items:center;justify-content:center"><span style="width:62px;height:62px;border-radius:31px;background:#1A1A1A"></span></button>
-  <button onClick="{{ faceNoCam }}" style="position:absolute;left:0;right:0;bottom:40px;font-size:13px;padding:8px;color:#8A8A8A">Camera not working?</button>
+  <button onClick="{{ faceDrawn }}" class="obtn" style="position:absolute;left:50%;transform:translateX(-50%);bottom:52px;color:#1A1A1A">I'm in public</button>
+  <button onClick="{{ faceNoCam }}" style="position:absolute;left:0;right:0;bottom:18px;font-size:11.5px;padding:6px;color:#9A9A9A">Camera not working?</button>
 </sc-if>
 <sc-if value="{{ faceOff }}">
   <div style="position:absolute;left:16px;right:16px;top:110px;height:440px;border-radius:4px;background:#F7F7F7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px">
     <span class="hd" style="width:120px;height:119px"><img src="{{ facePlain }}" alt="" style="width:120px;height:119px"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="hat"><path d="M8.5 25C2.5 24.5 1 15.5 6 12.2C4.6 5.6 12.4 2 17 5.6C19.2 0.8 27.6 0.6 28.6 5.8C33.6 3 40.4 8 36.4 14C40 18.6 36.6 25 31.5 25Z" fill="{{ hatFill }}"></path><path d="M14.5 24C13.4 19 14.2 14 16.6 10.6M25.5 24C26.6 19 25.8 14 23.4 10.6" stroke-width="1"></path><path d="M8.5 23.5H31.5L30.6 32.6Q20 35 9.4 32.6Z" fill="#FFFFFF"></path></svg></span>
     <span style="font-size:20px;font-weight:500;margin-top:14px">The camera is off</span>
-    <span style="font-size:13px;color:#8A8A8A;line-height:1.5;padding:0 40px">Turn it on for MenYou in Settings, or start with a drawn face and snap yours later.</span>
+    <span style="font-size:13px;color:#8A8A8A;line-height:1.5;padding:0 40px">Turn it on for MenYou in Settings, or be a doodle for now and snap yours later.</span>
   </div>
-  <div class="bottombar"><button onClick="{{ faceSettings }}" class="btn" style="width:100%">Open Settings</button><button onClick="{{ faceDrawn }}" class="btn ghost" style="width:100%;margin-top:10px">Use a drawn face for now</button></div>
+  <div class="bottombar"><button onClick="{{ faceSettings }}" class="btn" style="width:100%">Open Settings</button><button onClick="{{ faceDrawn }}" class="btn ghost" style="width:100%;margin-top:10px">Be a doodle for now</button></div>
 </sc-if>
 <sc-if value="{{ faceGot }}">
   <div style="position:absolute;left:16px;right:16px;top:110px;height:330px;border-radius:4px;background:#F7F7F7;display:flex;align-items:center;justify-content:center">
     <span class="headin" style="margin-top:44px"><span class="hd" style="width:168px;height:167px"><img src="{{ faceMine }}" alt="" style="width:168px;height:167px"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="hat"><path d="M8.5 25C2.5 24.5 1 15.5 6 12.2C4.6 5.6 12.4 2 17 5.6C19.2 0.8 27.6 0.6 28.6 5.8C33.6 3 40.4 8 36.4 14C40 18.6 36.6 25 31.5 25Z" fill="{{ hatFill }}"></path><path d="M14.5 24C13.4 19 14.2 14 16.6 10.6M25.5 24C26.6 19 25.8 14 23.4 10.6" stroke-width="1"></path><path d="M8.5 23.5H31.5L30.6 32.6Q20 35 9.4 32.6Z" fill="#FFFFFF"></path></svg></span></span>
-    <span class="hand" style="position:absolute;left:0;right:0;top:14px;text-align:center;font-size:28px;color:#8A8A8A">hello, chef</span>
+    <span class="hand" style="position:absolute;left:0;right:0;top:14px;text-align:center;font-size:28px;color:#8A8A8A">{{ faceHello }}</span>
   </div>
-  <div style="position:absolute;left:18px;right:18px;top:452px"><div class="sec">Pick a hat<span>change it anytime</span></div>
+  <sc-if value="{{ faceHatGiven }}"><div style="position:absolute;left:30px;right:30px;top:470px;text-align:center"><div style="font-size:20px;font-weight:500">You got the {{ faceHatName }} hat</div><div style="font-size:13px;color:#8A8A8A;margin-top:6px">Change it any time in your closet.</div></div></sc-if>
+  <sc-if value="{{ faceHatPick }}"><div style="position:absolute;left:18px;right:18px;top:452px"><div class="sec">Pick a hat<span>change it anytime</span></div>
     <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"><sc-for list="{{ faceHats }}" as="fh"><button onClick="{{ fh.pick }}" class="htile" style="border-color:{{ fh.bd }};padding:12px 0 8px"><span class="hd" style="width:44px;height:36px"><svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" width="44" height="36" style="display:block"><path d="M8.5 25C2.5 24.5 1 15.5 6 12.2C4.6 5.6 12.4 2 17 5.6C19.2 0.8 27.6 0.6 28.6 5.8C33.6 3 40.4 8 36.4 14C40 18.6 36.6 25 31.5 25Z" fill="{{ fh.color }}"></path><path d="M14.5 24C13.4 19 14.2 14 16.6 10.6M25.5 24C26.6 19 25.8 14 23.4 10.6" stroke-width="1"></path><path d="M8.5 23.5H31.5L30.6 32.6Q20 35 9.4 32.6Z" fill="#FFFFFF"></path></svg></span><span style="font-size:10px;margin-top:4px">{{ fh.name }}</span></button></sc-for></div>
-  </div>
-  <div class="bottombar"><button onClick="{{ faceKeep }}" class="btn" style="width:100%">{{ faceKeepLabel }}</button><button onClick="{{ faceAgain }}" class="btn ghost" style="width:100%;margin-top:10px">Snap it again</button></div>
+  </div></sc-if>
+  <div class="bottombar"><button onClick="{{ faceKeep }}" class="btn" style="width:100%">{{ faceKeepLabel }}</button><button onClick="{{ faceAgain }}" class="btn ghost" style="width:100%;margin-top:10px">{{ faceAgainLabel }}</button></div>
 </sc-if>
 </div>
 </sc-if>
