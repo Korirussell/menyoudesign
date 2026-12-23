@@ -31,9 +31,12 @@ The mock data in `prototype/data/` is the first draft of the real data model. Wh
 - XP (held) is a ledger of events (`review_received`, `review_given`, `streak_week`, `streak_milestone`), never a stored number that gets edited. Level is computed from the total.
 - A person can be in several groups. A group has a name, a random link code, members and one streak. Each week (Monday to Sunday) it stores who is in, and `weeks` goes up when the second person is.
 - Someone using the group link is only a request until a member okays it. Then they become friends with every member.
-- A clip okay belongs to one person and one dish, and is `asked`, `yes` or `no`. Without a `yes`, their face, name, recording and restaurant name never leave the server, not even hidden in the page. With a `no`, neither do their words.
+- A clip okay belongs to one person and one dish, and is `asked`, `yes` or `no`. Without a `yes`, their face, name, recording and restaurant name never leave the server, not even hidden in the page. With a `no`, neither do their words. "Always okay" is a separate row per person and group, holding the list of people it covered when it was switched on. The order is: a no to the dish, then an okay for the dish, then always okay.
 - A dish link is a random code with an end date, stored apart from the dish. Turned off, the code is never used again.
-- A review from a link belongs to one dish and one browser, with a line of text, an optional name and no account. It's `waiting` until the cook okays it, and only the cook and the sender can read it until then.
+- A review from a link belongs to one dish and one browser, with a line of text, an optional name and no account. The word filter runs on the server before it's stored, and what it stops is only counted, never kept. It's `waiting` until the cook okays it, and only the cook and the sender can read it until then.
+- One review per phone for each link. A reported sender is blocked from all of that cook's links, and the report keeps the line.
+- A face from the mini app belongs to one review. It's deleted with it, or moves into the account if that person joins. `inClips` says whether the cook may use it in a clip, and starts off.
+- A group's `mealDays` lists the weekdays of struggle meal night and always has `sun`. The table is worked out from the dishes posted after 6 pm and never stored.
 - Only "16 or older" is stored, or on the phone itself, "blocked". A birthday never is.
 - Blocking hides both people from each other everywhere: feed, friends, widgets, notifications.
 - A reported dish is hidden from the reporter at once.

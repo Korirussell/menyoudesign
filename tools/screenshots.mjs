@@ -6,8 +6,14 @@ const BASE = process.env.MENYOU_URL || "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 
 const PAGES = 3;
+const PARKED = /^(menu-book|recipe-card|dish-asked|feed-recipe-ask|tell-sheet|recap-|camera-4-style|teach-voice|sounds-sheet)/;
 
 const NEWCOMER = ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.checkBirthday()", "menyou.signIn()"];
+
+const LINK_REVIEWS = ["menyou.makeLink('p5')", ...[["priya", "gordon would cry"], ["dev", "who hurt you"]].map(([who, text]) => `menyou.sendToCook('p5', menyou.newVisitor('${who}'), { kind: 'typed', text: '${text}', dur: '' })`)];
+const MINI_APP = ["menyou.openMiniApp(menyou.state.posts.find((p) => p.id === 'p5'))", "menyou.startMini()"];
+const MINI_FACE = [...MINI_APP, "menyou.setMini({ aged: true })", "menyou.miniSpeak()"];
+const MINI_TAKE = [...MINI_FACE, "menyou.doodleMini()", "menyou.patchVisitor(menyou.state.mini.who, { c: 'assets/faces/jennah_closed.webp', o: 'assets/faces/jennah_open.webp', real: true })", "menyou.checkTake({ kind: 'typed', text: 'ok I would eat this off the floor', dur: '' })"];
 
 const SHOTS = [
   ["feed", []],
@@ -45,15 +51,28 @@ const SHOTS = [
   ["feed-caught", ["menyou.setState({ munch: { p1: 'gone' } })", "document.querySelector('.scroll').scrollTop = 380"], 330],
   ["share-ready", ["menyou.openShare('p5', 'adil')"], 4400],
   ["share-doodle", ["menyou.openShare('p5', 'jennah')"], 1500],
-  ["roast-link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 900],
-  ["roast-link-page", ["menyou.openWebPage('p5')"]],
-  ["roast-link-friend-as-doodle", ["menyou.openWebPage('p5')", "menyou.playOnWeb(menyou.state.posts.find((p) => p.id === 'p5'), { who: 'jennah', kind: 'typed', text: 'wait is that SPICY honey??' })"], 700],
-  ["roast-link-say-it-out-loud", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'app' })"]],
-  ["roast-link-sent", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you' })", "menyou.postWebRoast()"], 1000],
-  ["roast-link-chomp", ["menyou.openWebPage('p5')", "menyou.chomp('p5', menyou.state.weblink.who)"], 700],
-  ["roast-link-type", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you' })"]],
-  ["roasts-to-okay", ["menyou.addRoast('p5', menyou.newVisitor('priya'), 'gordon would cry'); menyou.addRoast('p5', menyou.newVisitor('dev'), 'who hurt you')", "menyou.go({ s: 'dish', id: 'p5' })"]],
-  ["notifications-roasts-to-okay", ["menyou.addRoast('p5', menyou.newVisitor('priya'), 'gordon would cry'); menyou.addRoast('p5', menyou.newVisitor('dev'), 'who hurt you')", "menyou.go({ s: 'notifs' })"]],
+  ["review-link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 900],
+  ["review-link-page", ["menyou.openWebPage('p5')"]],
+  ["review-link-type", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you' })"]],
+  ["review-link-blocked-words", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'should you be eating that' })", "menyou.postWebReview()"]],
+  ["review-link-birthday", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you' })", "menyou.postWebReview()"]],
+  ["review-link-sent", ["menyou.openWebPage('p5')", "menyou.setWeblink({ text: 'who hurt you', aged: true })", "menyou.postWebReview()"], 1000],
+  ["review-link-chomp", ["menyou.openWebPage('p5')", "menyou.chomp('p5', menyou.state.weblink.who)"], 700],
+  ["link-reviews-to-okay", [...LINK_REVIEWS, "menyou.go({ s: 'dish', id: 'p5' })", "document.querySelector('.screen .scroll').scrollTop = 330"]],
+  ["link-review-no-thanks", [...LINK_REVIEWS, "menyou.go({ s: 'dish', id: 'p5' })", "menyou.turnDownLinkReview(menyou.state.linkReviews[1])"], 500],
+  ["notifications-link-reviews", [...LINK_REVIEWS, "menyou.go({ s: 'notifs' })"]],
+  ["mini-app-1-card", ["menyou.openMiniApp(menyou.state.posts.find((p) => p.id === 'p5'))"], 700],
+  ["mini-app-2-plate", MINI_APP],
+  ["mini-app-3-birthday", [...MINI_APP, "menyou.miniSpeak()"]],
+  ["mini-app-4-face", MINI_FACE],
+  ["mini-app-5-say-it", [...MINI_FACE, "menyou.doodleMini()", "menyou.patchVisitor(menyou.state.mini.who, { c: 'assets/faces/jennah_closed.webp', o: 'assets/faces/jennah_open.webp', real: true })"]],
+  ["mini-app-6-check", MINI_TAKE, 500],
+  ["mini-app-7-sent", [...MINI_TAKE, "menyou.setMini({ name: 'zee' })", "menyou.sendTake()"], 500],
+  ["meal-night-buzz", ["menyou.makeSunday(true)"], 700],
+  ["meal-night-you-ate", ["menyou.setState({ sunday: true, posts: menyou.state.posts.map((p) => (p.id === 'p5' ? { ...p, mins: 3, days: 0 } : p)) })"]],
+  ["meal-night-days", ["menyou.openGroup('crew')", "menyou.toggleMealDay('crew', 'wed')"], 500],
+  ["always-okay-ask", ["menyou.openClipOkay('c1')", "menyou.answerClip('real')"], 500],
+  ["always-okay-new-member", ["menyou.setAlways('crew', true)", "menyou.patchGroup('crew', (g) => ({ members: g.members.concat(['lena']) }))", "menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'clips' })"], 500],
   ["review-cancel", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: -110, line: 'this croffle has commitment issues', who: 'adil' } })"]],
   ["camera-1-snap", ["menyou.openCam()"]],
   ["camera-2-cut", ["menyou.openCam()", "menyou.setCam({ step: 'cut' })"], 700],
@@ -114,14 +133,13 @@ const SHOTS = [
   ["onboarding-birthday-check", ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.checkBirthday()"]],
   ["onboarding-from-group-link", ["menyou.startNewcomer(true)"], 4400],
   ["onboarding-too-young", ["menyou.startNewcomer()", "menyou.go({ s: 'too-young' })"]],
-  ["onboarding-1-name", NEWCOMER],
-  ["onboarding-2-face", [...NEWCOMER, "menyou.openFace()"]],
-  ["onboarding-2-face-yell", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
-  ["onboarding-2-face-camera-off", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'off' } })"]],
-  ["onboarding-2-face-hat", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'got' } })"], 700],
+  ["restaurant-rename", ["menyou.go({ s: 'settings' })", "[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Restaurant name')).click()"]],
+  ["onboarding-face", [...NEWCOMER, "menyou.openFace()"]],
+  ["onboarding-face-yell", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
+  ["onboarding-face-camera-off", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'off' } })"]],
+  ["onboarding-face-hat", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'got' } })"], 700],
   ["onboarding-head-talks", [...NEWCOMER, "menyou.openShop()"], 1500],
   ["onboarding-invite", [...NEWCOMER, "menyou.go({ s: 'onb-invite' })", "menyou.setState({ onb: { contacts: true } })"]],
-  ["onboarding-widget", [...NEWCOMER, "menyou.go({ s: 'onb-widget' })"]],
   ["feed-new-person", [...NEWCOMER, "menyou.finishOnboarding()"]],
   ["restaurant-new-person", [...NEWCOMER, "menyou.finishOnboarding()", "menyou.root('you')"]]
 ];
@@ -134,7 +152,7 @@ async function shoot() {
   const page = await browser.newPage({ viewport: { width: 600, height: 920 }, deviceScaleFactor: 2 });
   while (queue.length) {
     const [number, name, steps, wait = 350] = queue.shift();
-    await page.goto(BASE);
+    await page.goto(BASE + (PARKED.test(name) ? "/?later" : ""));
     await page.waitForFunction(() => window.menyou);
     await page.evaluate(() => {
       let byte = 0;

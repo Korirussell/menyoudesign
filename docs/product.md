@@ -13,14 +13,15 @@ Friends who eat together, or wish they did: college friends and roommates first.
 1. **Post a dish.** Snap it, see it cut out and plated, pick all friends or one group, post it. The app picks the plate and background. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. It's the app's like. The bite stays, so popular dishes get eaten, and friends who chomped a dish are caught munching on it as you scroll to it, with more crumbs for more chomps.
-4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
+4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
 5. **The Sunday Roast.** Every Sunday at noon the group's week becomes a short awards clip: most chomped, roast of the week, crime of the week, loudest chef.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
-7. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
+7. **Struggle meal night.** Every Sunday at 6 pm the whole group gets the same nudge: post what you're eating, however sad it is. Groups can turn on more days.
+8. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
 
 ## First minute
 
-Watch a head pop out of a plate and talk. Then give your birthday, name your restaurant, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Then one tap sends that head to your group chat, and the next step is to snap what you're eating and send that too. Your feed also has one welcome dish from the founders. You record 3 sounds of your own after your first voice review, and the app asks for notifications after your first post.
+Watch a head pop out of a plate and talk. Then give your birthday, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Then one tap sends that head to your group chat, and the next step is to snap what you're eating and send that too. Your feed also has one welcome dish from the founders. Your place starts as "Kori's Kitchen" and you can rename it later. The app asks for notifications after your first post.
 
 ## The three tabs
 
@@ -53,7 +54,7 @@ You can be in several groups, and two people is enough for one. Each has its own
 
 ## Voices
 
-Every chef talks in their owner's own gibberish, like Animal Crossing. It starts with the house voice, and after your first voice review you can record 3 short sounds (ba, ki, mo), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
+Every chef talks in gibberish, like Animal Crossing. Everyone uses the house voice for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders make it yours. Recording 3 sounds of your own is saved for later. Voice notes are always your real voice.
 
 ## Widgets
 

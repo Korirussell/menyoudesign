@@ -22,11 +22,11 @@ Opens from the friends pill on the feed or Invite friends.
 - **The group sheet:** rename it by typing, everyone's head (faded until they're in this week), the week line, **+ mahdy** chips to add friends, **The Sunday Roast** (last week's awards), **Where to eat, ranked**, **Text the group link**, **New link** (the old one stops working) and **Leave group**. You stay friends when you leave.
 - The link is menyou.app/g/ and 12 random letters and numbers. Using it only puts you in line: someone in the group has to let you in. Then you're friends with everyone in it.
 - A new person starts with an empty "my group". The first friend they add goes in it by themselves, so the streak can start with two.
-- All your friends see all your dishes. A group is for the link and the streak, not for who sees what.
+- **Struggle meal night:** the days the group eats together (`meal-night/SPEC.md`).
 
 ## Streaks
 
-- A week runs Monday to Sunday and ends at 4 am, like the day. A post, a roast or a comeback puts you in, in every group you're in. Bites don't.
+- A week runs Monday to Sunday and ends at 4 am, like the day. A post, a review or a comeback puts you in, in every group you're in. Chomps don't.
 - **Any two people keep it.** The number goes up when the second one is in, and adding more friends never makes it harder. The rules are in `shared/group.js`.
 - One freeze per group is used by itself on a missed week. A new one arrives on the 1st.
 - The feed pill and your You tab show your longest streak. A friend's restaurant shows the longest one you share, and a dish shows a group that still needs someone.

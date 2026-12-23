@@ -8,7 +8,7 @@ Opened from the bell on the feed.
 - One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`), a recipe card (`recipe:<id>`), a restaurant (`rest:<who>`) or a group (`group:<id>`).
 - Footer: what buzzes and what stays silent.
 
-## The 6 notifications
+## The 7 notifications
 
 Each has its own switch in settings.
 
@@ -19,13 +19,14 @@ Each has its own switch in settings.
 | Clip of you | A friend shared a clip or review link with you in it, or okayed their face in yours. Once per dish | "jennah shared a clip with you in it" |
 | Sunday Roast | Noon on Sunday, once per group with 3 dishes that week | "The Sunday Roast is in" |
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
+| Struggle meal night | 6 pm on Sunday and any other day your group picked. One a night, however many groups (`meal-night/SPEC.md`) | "Struggle meal night", "adil's already eating. What have you got?" |
 | Streak nudge | Once a week at most, midweek or later, never at night | "jennah cooked this week · one more keeps sunday brunch going", "no rush, 4 days left" |
 
-## The bite note
+## The chomp note
 
-30 minutes after you post, one silent note if friends bit that dish: "3 friends bit your Banana Croffle". One per dish. No sound, no vibration, no bell dot, and nothing if nobody bit. Its switch is "Bites, 30 minutes after you post · silent". Bites land on your widget as they happen, and the notifications screen shows the count so far.
+30 minutes after you post, one silent note if friends chomped that dish: "3 friends chomped your Banana Croffle". One per dish. No sound, no vibration, no bell dot, and nothing if nobody did. Its switch is "Chomps, 30 minutes after you post · silent". Chomps land on your widget as they happen, and the notifications screen shows the count so far.
 
-Single bites and used freezes never send one. You see them in the app.
+Single chomps and used freezes never send one. You see them in the app.
 
 ## Waiting on you
 

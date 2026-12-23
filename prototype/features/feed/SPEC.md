@@ -9,6 +9,7 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 - **MenYou** logo in handwriting, left.
 - **Friends pill:** up to 3 friends' heads plus a flame and the weeks of your longest group streak. Opens the friends sheet.
 - **What are you eating?** With no friends yet, a card above the welcome dish: "Snap it and send it to your group chat." **Snap it**, **Text my group link**. After the first post it becomes "Get the group in here". If you came from a group link it says "Waiting at the door" until someone lets you in.
+- **Struggle meal night:** on those nights the table sits on top of the feed until 4 am (`meal-night/SPEC.md`).
 - **Bell**, with a coral dot when something is new or waiting on you. Opens notifications.
 
 - **The Sunday Roast**, from noon on Sunday until 4 am, one row per group. See `sunday-roast/SPEC.md`.

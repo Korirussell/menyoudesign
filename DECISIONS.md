@@ -9,6 +9,12 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-23 | A dish can go to one group instead of all friends. |
 | 2026-12-23 | The ranked list covers dining halls too, as "Where to eat". You add a place after posting with "Ate out? Rank it". |
 | 2026-12-23 | The Sunday Roast: a weekly awards clip for each group, out at noon on Sunday. Your own chef hosts it, and friends follow the clip rule. The jokes are about the food, never the person. |
+| 2026-12-23 | Struggle meal night: every Sunday at 6 pm everyone in a group gets the same nudge to post what they're eating, open until 4 am. A group can turn on more days. One table and one buzz a night for all your groups, and nothing is marked late. |
+| 2026-12-23 | "Always okay for this group" is offered right after someone's first yes to a clip, never before. It covers the people in the group at that moment, not later joiners, and can be turned off. This adds to the per-dish okay. |
+| 2026-12-23 | Someone without the app can answer a link with their real face in a mini app (an App Clip) that opens from the link. It's designed now and can only be built with the iPhone app. |
+| 2026-12-23 | Naming your restaurant is no longer part of sign-up. You start as "Kori's Kitchen" and rename it from your restaurant or settings. |
+| 2026-12-23 | Recording your own 3 sounds is saved for later, behind `?later`. Everyone's chef uses the house voice, with pitch and speed to make it their own. |
+| 2026-12-23 | Review links are filtered: slurs, comments about bodies or eating, and contact details never reach the cook. One review per phone, a birthday before anything is sent, and the cook can report a sender. This replaces the web page having no birthday. Chomping still needs none. |
 | 2026-12-23 | You review your own food photo, send it to a friend, and their comeback finishes the clip. Answering is the okay for their face in that clip. This replaces the drawn house chef, who is gone. |
 | 2026-12-23 | The app helps you add the widget right after your first dish or your first group, whichever comes first, once. The notification ask comes after it. |
 | 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |

@@ -35,7 +35,7 @@ For anyone who can't think of a joke. A review can hype, roast or just say somet
 
 ## Typed review (Aa)
 
-- Typing never stops you to record sounds. While you use the house voice, the sheet says so and offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).
+- Typing never stops you to record sounds. Typed reviews play in the house voice for now. Behind `?later`, the sheet offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).
 - The round **Aa** button next to Hold to review opens a sheet: "Type a review", "<name>'s dish", "Your chef says it in your own gibberish."
 - A preview: the dish, your chef head and a bubble with what you've typed so far.
 - A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one review per dish".

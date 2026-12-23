@@ -19,7 +19,7 @@ One dish in full, with every review.
 
 - Friend's dish: the group's week ("sunday brunch · jennah's in · one more keeps it · 4 days left") while a group you share still needs someone, then **Chomp**, **Hold to review** and **Aa**.
 - Your dish: **Review my plate · share the link** (see `weblink/SPEC.md`), then **Ate out? Rank it** (or its card, once you have) and **Play all reviews**.
-- Reviews from your link wait in a box above the reviews, each with **Okay** and ✕. After an okay it's a normal row, still with **Remove** (see `weblink/SPEC.md`).
+- Reviews from your link wait in a box above the reviews, each with **Okay** and ✕, and a line saying how many the word filter stopped. After an okay it's a normal row, still with **Remove** (see `weblink/SPEC.md`).
 
 ## States
 
