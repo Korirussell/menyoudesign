@@ -41,7 +41,7 @@ An ink-edged index card. Also opened from the dish screen.
 
 - A friend's recipe opens once you review that dish, by voice or typed. A chomp doesn't open it. Reviewing an old dish works too.
 - Always open: photo, name, tag, caption, ingredients, and the whole order card for takeout.
-- Locked, the card says "jennah tells you once you've reviewed it." next to her head, with the review buttons at the bottom. Review it there and she starts telling it by herself. From anywhere else the toast says "Review posted · jennah's recipe is open".
+- Locked, the card says "jennah tells you once you've reviewed it." next to their head, with the review buttons at the bottom. Review it there and they start telling it on their own. From anywhere else the toast says "Review posted · jennah's recipe is open".
 - The dish screen has a line to the card: "Review it and adil tells you how ›", then "How adil made it ›", or "Where mahdy got it ›".
 - No recipe yet: "mahdy hasn't said yet." Nothing is locked.
 
