@@ -1,0 +1,15 @@
+<sc-if value="{{ typeShow }}">
+<div class="sheet" style="top:auto;bottom:0;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;font-weight:500">Type a review</span><span style="font-size:12px;color:#9A9A9A">{{ typeWho }} dish</span></div>
+  <div style="font-size:12.5px;color:#8A8A8A;margin-top:4px"><sc-if value="{{ typeHouse }}">Your chef says it in the house voice. <button onClick="{{ typeTeach }}" class="mlink" style="padding:0;color:#1A1A1A">Record my own</button></sc-if><sc-if value="{{ typeMine }}">Your chef says it in your own gibberish.</sc-if></div>
+  <div style="position:relative;height:150px;margin-top:12px;border-radius:4px;background:#F7F7F7">
+    <img src="{{ typeImg }}" alt="" style="position:absolute;left:14px;top:22px;width:106px;opacity:.9">
+    <span style="position:absolute;left:170px;top:66px;transform:scale({{ typeScale }});transition:transform .3s cubic-bezier(.3,1.6,.5,1)"><chef-head of="{{ typeHead }}" size="70" badge></chef-head></span>
+    <span class="bub" style="position:absolute;left:130px;right:12px;top:10px;white-space:normal">{{ typeBubble }}</span>
+  </div>
+  <input value="{{ typeVal }}" onInput="{{ onTyped }}" maxlength="{{ typeMax }}" class="field" placeholder="what did you think?" aria-label="Your review" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:#9A9A9A;margin-top:6px"><span>Same rules as voice · one review per dish</span><span>{{ typeCount }}</span></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button onClick="{{ hearTyped }}" class="btn ghost" style="flex:1;height:50px">{{ hearLabel }}</button><button onClick="{{ postTyped }}" class="btn" style="flex:2">Post review</button></div>
+</div>
+</sc-if>

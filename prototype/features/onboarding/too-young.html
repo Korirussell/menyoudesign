@@ -1,0 +1,9 @@
+<sc-if value="{{ onbTooYoung }}">
+<div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px;box-sizing:border-box;gap:10px">
+  <span style="margin-bottom:14px"><chef-head of="{{ onbDrawnHead }}" size="120" still></chef-head></span>
+  <span class="hand" style="font-size:29px;white-space:nowrap;line-height:1">the kitchen's not open yet</span>
+  <span style="font-size:20px;font-weight:500">You can't join MenYou right now</span>
+  <span style="font-size:13px;color:#8A8A8A;line-height:1.5">We didn't make an account, and we didn't keep your birthday or anything else about you.</span>
+  <button onClick="{{ resetDemo }}" class="btn ghost" style="width:100%;margin-top:18px">Demo · start over</button>
+</div>
+</sc-if>

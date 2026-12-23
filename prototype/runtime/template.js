@@ -3,6 +3,12 @@ import { h } from "../vendor/preact.js";
 const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
 const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
 
+const parts = {};
+
+export function definePart(tag, html, vals) {
+  parts[tag] = { tree: parse(html), vals };
+}
+
 export function parse(html) {
   const t = document.createElement("template");
   t.innerHTML = html;
@@ -57,5 +63,6 @@ export function render(node, scope) {
     const as = node.getAttribute("as");
     return list.flatMap((item) => children(node, { ...scope, [as]: item }));
   }
+  if (parts[tag]) return children(parts[tag].tree, { ...scope, ...parts[tag].vals(props(node, scope), scope) });
   return h(tag, props(node, scope), ...children(node, scope));
 }

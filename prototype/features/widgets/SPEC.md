@@ -2,25 +2,21 @@
 
 **Status:** draft · **Owner:** Adil · **Files:** `widgets.html`, `widgets.js`
 
-"Home screen preview", opened from settings. Shows the launch widgets live with demo data. Tap a widget to do what it will do on the home screen.
+"Home screen preview", opened from settings. Shows the one launch widget live with demo data. Tap it to do what it will do on the home screen. The chips New dish, Bite and Review are for the demo: they show each moment without waiting for it.
 
-## Fresh from the kitchen (large, lead widget)
+## Fresh from the kitchen (large)
 
-- Normal: a friend's newest dish on their table, their head, name, "tap to taste & review". Tap → that dish.
-- **Review drop** (after someone reviews your dish): their head pops out of your plate, "<name> reviewed your dish", the transcript in a bubble, a play pill and the XP. Tap → the dish, playing the review.
+It changes by itself. The newest moment on your own dish wins for a few hours, then it goes back to friends' dishes.
 
-## Your turn (small)
+- **New dish:** a friend's newest dish on their table, their head, name, "tap to take a bite". Tap → that dish.
+- **Bite** (after someone chomps your dish): your dish with the bite marks on it, "mahdy and jennah took a bite" and their heads. It's quiet: no notification, no sound, no badge. Tap → your dish.
+- **Review drop** (after someone reviews your dish): their head pops out of your plate, "<name> reviewed your dish", the transcript in a bubble, a play pill. Tap → the dish, playing the review. A review beats a bite.
 
-- The friend whose turn it is, their head, "your turn", "12 days with adil", "ends at midnight". Tap → their restaurant.
-- Nobody: "✓ all caught up · every streak kept today".
+In the demo, mahdy bites 3 seconds after you post and jennah reviews after 6.
 
 ## Around them
 
 Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
-
-## Stand-ins
-
-The review drop's "0:05" and "+20 xp" are fixed.
 
 ## Decide on device
 

@@ -1,6 +1,10 @@
 import { PEOPLE, lvlOf } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { startState } from "../../shared/state.js";
+import { LEVELS } from "../../shared/flags.js";
+import { reactionsIn, REACTION_MS } from "../../shared/reactions.js";
+import { speakGibberish, stopGibberish, gibberishVoice, playRecording, pokeSound } from "../../shared/gibberish.js";
+import { talk, flapTo, flapLoudness, stopFlap } from "../../runtime/talk.js";
 
 export default {
   methods: {
@@ -14,25 +18,66 @@ export default {
       this.setState({ toast: { text, k: Date.now() } });
       this._toastT = setTimeout(() => this.setState({ toast: null }), 2600);
     },
-    say(text, who) {
-      try {
-        const p = PEOPLE[who] || PEOPLE.me, u = new SpeechSynthesisUtterance(text);
-        if (who === "me") {
-          const v = this.state.voice;
+    voiceOf(who) { return gibberishVoice(who, who === "me" ? this.state.voice : PEOPLE[who].voice); },
+    say(text, who, kind, recording) {
+      stopGibberish();
+      try { speechSynthesis.cancel(); } catch (e) {}
+      const ms = this.speak(text, who, kind, recording);
+      this.reactTo(text, ms);
+      return ms;
+    },
+    speak(text, who, kind, recording) {
+      if (recording) {
+        flapLoudness(this, "v", recording.levels, recording.stepMs);
+        return playRecording(recording.buffer);
+      }
+      if (kind === "voice") {
+        const v = who === "me" ? this.state.voice : PEOPLE[who].voice;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
           u.pitch = Math.max(0.1, Math.min(2, 0.35 + (v.pitch - 1) * 0.22));
           u.rate = Math.max(0.6, Math.min(1.6, 0.7 + (v.speed - 1) * 0.12));
-        } else { u.pitch = p.pitch; u.rate = p.rate; }
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-      } catch (e) {}
+          speechSynthesis.speak(u);
+        } catch (e) {}
+        talk(this, "v");
+        return 3300;
+      }
+      const { ms, beats } = speakGibberish(text, this.voiceOf(who));
+      flapTo(this, "v", beats, ms);
+      return ms;
+    },
+    reactTo(text, ms) {
+      this.stopReacting();
+      this._fx = reactionsIn(text).flatMap(({ id, at }) => [
+        setTimeout(() => this.setState({ fx: id }), at * ms),
+        setTimeout(() => this.setState({ fx: this.state.fx === id ? null : this.state.fx }), at * ms + REACTION_MS)
+      ]);
+    },
+    stopReacting() {
+      (this._fx || []).forEach(clearTimeout);
+      this._fx = [];
+      if (this.state.fx) this.setState({ fx: null });
+    },
+    pokeHead(e, who) {
+      e.stopPropagation();
+      e.preventDefault();
+      const head = e.currentTarget, img = head.querySelector("img"), shut = img.src;
+      head.animate([{ transform: "scale(1)" }, { transform: "scale(1.22,.72)" }, { transform: "scale(.86,1.16)" }, { transform: "scale(1.06,.95)" }, { transform: "scale(1)" }], { duration: 460, easing: "ease-out" });
+      if (!this.state.play) {
+        img.src = PEOPLE[who].o;
+        setTimeout(() => { img.src = shut; }, 190);
+      }
+      pokeSound(this.voiceOf(who));
     },
     stopAll() {
-      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT"]) clearTimeout(this[k]);
+      for (const k of ["_faceT", "_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT"]) clearTimeout(this[k]);
       clearInterval(this._recT);
       try { speechSynthesis.cancel(); } catch (e) {}
+      stopGibberish(); stopFlap(this, "v"); this.stopReacting();
       this.releaseRecPointer();
     },
     gainXp(n, why) {
+      if (!LEVELS) return this.toast(why[0].toUpperCase() + why.slice(1));
       const before = lvlOf(this.state.xp), xp = this.state.xp + n, after = lvlOf(xp);
       this.setState({ xp, levelUp: after > before ? after : this.state.levelUp });
       this.toast("+" + n + " xp · " + why);
@@ -53,6 +98,7 @@ export default {
       goFeed: () => self.root("feed"), goYou: () => self.root("you"),
       back: () => self.back(),
       anySheet: !!s.sheet, closeSheet: () => self.setState({ sheet: null }),
+      levelsOn: LEVELS, pokeHead: (e, who) => self.pokeHead(e, who),
       flameImg: ART.flame,
       toastShow: !!s.toast, toastText: s.toast ? s.toast.text : ""
     };

@@ -1,4 +1,4 @@
-import { startPosts, seedState } from "./data.js";
+import { startPosts, welcomePost, seedState, newcomerSeed } from "./data.js";
 
 export function startState() {
   return {
@@ -6,9 +6,13 @@ export function startState() {
     ...seedState(),
     posts: startPosts(), seen: {}, blocked: {}, hidden: {},
     sheet: null, sheetPost: null, sheetWho: null, search: "", requested: {},
-    play: null, v: { on: false, open: false }, rec: null,
-    cam: null, toast: null, levelUp: null, levelTab: "closet", cat: "hats",
+    play: null, v: { on: false, open: false }, fx: null, rec: null, chomp: null, reply: null, share: null, videoAsks: "ask",
+    cam: null, capRec: null, book: null, toast: null, levelUp: null, levelTab: "closet", cat: "hats",
     emptyDemo: false, deleted: false, notifOn: { reviews: true, streaks: true, dishes: true },
-    drop: null, sayIdx: 0
+    drop: null, sayIdx: 0, typed: "", teach: null, selfie: null, onb: null, newHere: false, iosPrompt: false, birthday: null, links: {}, tooYoung: false, bite: null, guest: null, widgetShown: null, weblink: null, scan: null, findText: ""
   };
+}
+
+export function newcomerState() {
+  return { ...startState(), ...newcomerSeed(), route: [{ s: "onb-welcome" }], posts: [welcomePost()], sayIdx: 1, newHere: true };
 }

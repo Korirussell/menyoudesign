@@ -1,0 +1,143 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
+
+const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const kitchen = supabase.storage.from("kitchen");
+const HOUR = 3600;
+const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
+const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mp4": "m4a", "audio/webm": "webm" };
+const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only"];
+const NOTES = ["opened", "played", "tapped_push", "reported"];
+
+class Refused extends Error {}
+
+type Ask = { do: string; key: string; [name: string]: any };
+
+async function sql(name: string, args: Record<string, unknown> = {}) {
+  const { data, error } = await supabase.rpc(name, args);
+  if (!error) return data;
+  if (REASONS.includes(error.message)) throw new Refused(error.message);
+  throw new Error(name + ": " + error.message);
+}
+
+async function store(folder: string, file: File | null, family: string) {
+  const type = (file?.type || "").split(";")[0], ending = KINDS[type];
+  if (!file || !ending || !type.startsWith(family)) throw new Refused("bad_file");
+  const path = `${folder}/${crypto.randomUUID()}.${ending}`;
+  const { error } = await kitchen.upload(path, await file.arrayBuffer(), { contentType: type });
+  if (error) throw error;
+  return path;
+}
+
+async function clear(paths: (string | null)[]) {
+  const real = paths.filter(Boolean) as string[];
+  if (!real.length) return;
+  const { error } = await kitchen.remove(real);
+  if (error) throw error;
+}
+
+async function keeping<T>(paths: (string | null)[], work: () => Promise<T>) {
+  try {
+    return await work();
+  } catch (e) {
+    await clear(paths);
+    throw e;
+  }
+}
+
+async function links(feed: any) {
+  const paths = [...feed.members.flatMap((m: any) => [m.closed, m.open]), ...feed.dishes.flatMap((d: any) => [d.photo, ...d.reviews.map((r: any) => r.recording)])].filter(Boolean);
+  if (!paths.length) return {};
+  const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
+  if (error) throw error;
+  return Object.fromEntries(data.filter((x) => x.signedUrl).map((x) => [x.path, x.signedUrl.slice(x.signedUrl.indexOf("/storage/"))]));
+}
+
+async function pushKeys() {
+  const kept = await sql("keep_push_keys", { public_key: null, private_key: null });
+  if (kept.push_public) return kept;
+  const made = webpush.generateVAPIDKeys();
+  return await sql("keep_push_keys", { public_key: made.publicKey, private_key: made.privateKey });
+}
+
+async function tell(ask: Ask, dish: string, about: string, site: string) {
+  const { from, dish: named, to } = await sql("tell_about", { key: ask.key, dish, about });
+  if (!to.length) return;
+  const keys = await pushKeys(), plate = named || "your dish";
+  const words = about === "told_review" ? { title: `${from} reviewed ${plate}`, body: "Their head is on your plate. Tap to hear it." } : { title: `${from} posted ${named || "a dish"}`, body: "Take a bite before it's gone." };
+  const vapidDetails = { subject: site, publicKey: keys.push_public, privateKey: keys.push_private };
+  await Promise.all(to.map((ear: any) =>
+    webpush.sendNotification(ear, JSON.stringify({ ...words, dish }), { vapidDetails, TTL: 12 * HOUR, timeout: 8000 }).catch((e: any) => {
+      if (e.statusCode === 404 || e.statusCode === 410) return sql("forget_push", { gone: ear.endpoint });
+      console.error("push failed", e.statusCode || e.message);
+    })
+  ));
+}
+
+function later(work: Promise<unknown>) {
+  const quiet = work.catch((e) => console.error(e));
+  (globalThis as any).EdgeRuntime?.waitUntil(quiet);
+}
+
+const file = (form: FormData, name: string) => form.get(name) as File | null;
+
+const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promise<unknown>> = {
+  group: async ({ code }) => (await sql("group_info", { code })) || Promise.reject(new Refused("unknown_group")),
+  join: async (ask, form) => {
+    if (ask.agreed !== true) throw new Refused("must_agree");
+    if (!(await sql("group_info", { code: ask.code }))) throw new Refused("unknown_group");
+    const faces = [await store("faces", file(form, "closed"), "image/"), await store("faces", file(form, "open"), "image/")];
+    return { key: await keeping(faces, () => sql("join_group", { code: ask.code, name: ask.name, hat: ask.hat, face_closed: faces[0], face_open: faces[1] })) };
+  },
+  feed: async ({ key }) => {
+    await pushKeys();
+    const feed = await sql("read_feed", { key });
+    return { ...feed, links: await links(feed) };
+  },
+  post: async (ask, form, site) => {
+    await sql("who_is", { key: ask.key });
+    const photo = await store("dishes", file(form, "photo"), "image/");
+    const id = await keeping([photo], () => sql("add_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo }));
+    later(tell(ask, id, "told_post", site));
+    return { id };
+  },
+  bite: ({ key, dish }) => sql("add_bite", { key, dish }),
+  review: async (ask, form, site) => {
+    await sql("who_is", { key: ask.key });
+    const words = (ask.words || "").trim(), spoken = ask.kind === "voice";
+    if (!spoken && words.length < 3) throw new Refused("too_short");
+    const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
+    const replaced = await keeping([recording], () => sql("add_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words: spoken ? null : words, recording, levels: spoken ? ask.levels : null }));
+    await clear([replaced]);
+    later(tell(ask, ask.dish, "told_review", site));
+  },
+  unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
+  face: async (ask, form) => {
+    await sql("who_is", { key: ask.key });
+    const faces = [await store("faces", file(form, "closed"), "image/"), await store("faces", file(form, "open"), "image/")];
+    await clear(await keeping(faces, () => sql("change_face", { key: ask.key, hat: ask.hat, face_closed: faces[0], face_open: faces[1] })));
+  },
+  pushOn: ({ key, endpoint, keys }) => sql("set_push", { key, endpoint, keys }),
+  pushOff: ({ key }) => sql("drop_push", { key }),
+  note: ({ key, kind, dish, detail }) => {
+    if (!NOTES.includes(kind)) throw new Refused("bad_note");
+    return sql("note", { key, kind, dish: dish || null, detail: detail || null });
+  },
+  leave: async ({ key }) => clear(await sql("leave_test", { key }))
+};
+
+const reply = (body: unknown, status = 200) => Response.json(body ?? {}, { status, headers: OPEN_DOOR });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: OPEN_DOOR });
+  try {
+    const form = await req.formData(), ask = JSON.parse(String(form.get("ask"))) as Ask, answer = ANSWERS[ask.do];
+    if (!answer) return reply({ error: "unknown_ask" }, 400);
+    const origin = req.headers.get("origin") || "", site = origin.startsWith("https://") ? origin : "https://example.com";
+    return reply(await answer(ask, form, site));
+  } catch (e) {
+    if (e instanceof Refused) return reply({ error: e.message }, 400);
+    console.error(e);
+    return reply({ error: "kitchen_fire" }, 500);
+  }
+});

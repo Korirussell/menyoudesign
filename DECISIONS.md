@@ -4,6 +4,42 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
+| 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |
+| 2026-12-22 | An age check comes before Apple sign-in. Under 13 can't join, no account is made, and the phone doesn't offer a second try. The web review asks too. We keep the answer, not the date. The legal rules still need a proper check before launch. |
+| 2026-12-22 | The app asks for notifications after your first post, never during sign-up. Our own sheet comes first, then the iPhone's. |
+| 2026-12-22 | A chomp on your dish quietly updates your widget with the bite mark and who took it. Still no notification. |
+| 2026-12-22 | Streaks count weeks, Monday to Sunday. Any post keeps all of yours, and a review or reply keeps the one with that friend. One freeze saves a missed week, with a new one on the 1st. This replaces the 48-hour window. |
+| 2026-12-22 | Friends are added by scanning a code at the table (both in at once), by link, by contacts or by exact username. Everything except the code needs the other person to accept. A request shows in the app and never buzzes, and turning one down is silent. |
+| 2026-12-22 | A dish can be texted as a link. A friend without the app listens and leaves one review in the browser, as a drawn head with their name. The link works for 7 days, and the cook can turn it off or remove the review. |
+| 2026-12-22 | Nothing with a friend in it leaves MenYou until they say yes to that exact clip. The same yes covers the video and the web link. A setting stops friends from asking at all. This replaces the opt-out. |
+| 2026-12-22 | The share video is a full-screen 1080×1920 clip: the head pops out of a huge plate and every word is captioned as it's said. |
+| 2026-12-22 | All food counts: home cooking, takeout, snacks and dining hall. Every dish carries a tag, Cooked, Takeout or Dorm hack, and Cooked gets the chef's hat badge. This reverses the same day's takeout skip. |
+| 2026-12-22 | Posting is snap, see it plated, post. The name is guessed from the photo and the tag starts on whatever you posted last. Views, backgrounds, stickers and labels sit behind a Style button. This replaces the 4 numbered steps. |
+| 2026-12-22 | The menu book is a searchable set of recipe cards. A dish's caption is its recipe, ingredients come from its labels, and each card counts how often you've made that food ("12th time making pasta"). You can say the recipe later. Friends can open and search each other's book. |
+| 2026-12-22 | Reviews and captions show whole in speech bubbles, never cut off. |
+| 2026-12-22 | The day ends at 4 am local time, for today's feed, today's menu and the 3-a-day limit. |
+| 2026-12-22 | Hats, tables and stickers still cost nothing, but the app never says "free". |
+| 2026-12-22 | On your own dish the bottom bar is Recipe card and Play all reviews. "See your restaurant" is gone because the You tab already does that. |
+| 2026-12-22 | Chomp: one tap and your head bites the dish, and the bite mark stays. One bite each. It never counts as a review, earns XP, keeps a streak or sends a notification. |
+| 2026-12-22 | Talking heads react: gibberish follows CAPS, ?, ... and !; "spicy", "10/10", "burnt" and "chef's kiss" set off a reaction; louder means a wider mouth and more tilt; tapping a head pokes it. Names and rows open things, heads don't. |
+| 2026-12-22 | With 3 or more reviews, the reviewers' heads crowd around the plate. |
+| 2026-12-22 | The feed is today, a "caught up" line, then leftovers from the last 3 days. Older dishes live only on each restaurant. |
+| 2026-12-22 | Streaks have a 48-hour window instead of one day, and everyone holds a free streak freeze from day one. |
+| 2026-12-22 | Only 3 notifications: someone reviewed you, a friend posted (2 a day at most), and a gentle streak nudge. |
+| 2026-12-22 | The cook can answer a review with a reaction or a thank-you of up to 5 seconds. |
+| 2026-12-22 | A review can be shared outside the app as a vertical video, by the cook or the reviewer. Anyone can opt out in settings, and then their head, voice and dishes can't be shared. |
+| 2026-12-22 | The plating score is cut everywhere. This changes the 2026-12-16 styling call. |
+| 2026-12-22 | Levels, XP and unlocks are held until after launch, not deleted (`?levels` shows them). Launch has 6 free hats, every table and sticker free, and simple counts. This pauses the 2026-12-10 levels call and the level-locked sticker packs. |
+| 2026-12-22 | Launch has one widget, "Fresh from the kitchen". "Your turn" is cut, which changes the 2026-12-09 widget call. |
+| 2026-12-22 | Considered and skipped: banging on the table, friends' heads as stickers, 3 sounds instead of 8, takeout posts, and cutting dish views. |
+| 2026-12-22 | Onboarding takes under 60 seconds and ends with your own head talking: restaurant name, face, 8 sounds. Friend invites and the widget prompt come after and can be skipped. No first dish needed. |
+| 2026-12-22 | A new person's feed starts with one welcome dish from the founders, ready to review. |
+| 2026-12-22 | Faces come only from the live camera, in onboarding and in settings. There is no photo upload, so nobody can add someone else's face. |
+| 2026-12-16 | Chefs talk in personal gibberish (Animal Crossing style): in onboarding you record 8 short sounds, and your chef strings them into your own gibberish. It replaces Apple's speech voices, the 6 presets and the quality, tone and intonation sliders; only pitch and speed stay. This reverses the 2026-12-09 voice call. |
+| 2026-12-16 | Reviews can be a voice note or typed. A typed review plays back in the reviewer's gibberish. Same rules and XP as voice: one per person per dish, the newer one replaces the older. This changes the 2026-12-10 voice-only call. |
+| 2026-12-16 | A post's caption can be typed (played in the owner's gibberish) or a voice note (up to 15 seconds). |
+| 2026-12-16 | Posts are styled before posting: a view (plate, square plate, sticker cut-out, or the whole photo), a background (the tables), and up to 5 stickers. Sticker packs unlock by level. Plating still comes only from the photo. |
 | 2026-12-15 | Design first: the HTML prototype and specs are finished before any Swift is written. The Swift port is done by prompting Claude Code from this repo. Supabase comes last. |
 | 2026-12-15 | Shared repo `menyou-design`, one folder per feature, branch per change, PRs reviewed by the folder owner. |
 | 2026-12-11 | Visual style is HEYTEA-like: lots of white, thin ink lines, crayon scribbles, black pill buttons, dishes labelled with leader lines, stick-figure chefs. The warm gingham look is retired. |

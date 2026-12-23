@@ -1,0 +1,13 @@
+<div class="dish" id="{{ d.id }}">
+  <div class="who"><chef-head of="{{ d.head }}" size="40"></chef-head><span><b>{{ d.name }}</b><span class="quiet">{{ d.ago }}</span></span><span class="{{ d.sourceCls }}">{{ d.source }}</span><button class="icon" aria-label="{{ d.moreLabel }}" onClick="{{ d.more }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.6"></path></svg></button></div>
+  <div class="plate" style="{{ d.size }}">
+    <img crossorigin="anonymous" src="{{ d.photo }}" alt="{{ d.called }}" style="{{ d.mask }}">
+    <sc-if value="{{ d.bitten }}"><img src="{{ d.ink }}" alt=""></sc-if>
+    <sc-if value="{{ d.chomping }}"><span class="chomper" style="{{ d.chompCss }}"><chef-head of="{{ d.chompHead }}" size="92"></chef-head></span><sc-if value="{{ d.crumbsOn }}"><sc-for list="{{ d.crumbs }}" as="cr"><span class="crumb" style="{{ cr.css }}"></span></sc-for></sc-if></sc-if>
+    <sc-if value="{{ d.playing }}"><span class="talker"><span class="headin"><chef-head of="{{ d.talker }}" size="120"></chef-head></span></span><sc-if value="{{ d.hasWords }}"><span class="popsay"><span class="bub">{{ d.said }}</span></span></sc-if></sc-if>
+  </div>
+  <div class="called">{{ d.called }}</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-top:4px"><span class="quiet">{{ d.tally }}</span><sc-if value="{{ d.several }}"><button class="obtn" onClick="{{ d.playAll }}">{{ d.playLabel }}</button></sc-if></div>
+  <sc-if value="{{ d.hasReviews }}"><div class="heads"><sc-for list="{{ d.heads }}" as="r"><button aria-label="Play {{ r.name }}'s review" onClick="{{ r.play }}"><chef-head of="{{ r.head }}" size="46"></chef-head><span>{{ r.name }}</span></button></sc-for></div></sc-if>
+  <sc-if value="{{ d.theirs }}"><div class="acts"><button class="btn chomp" onClick="{{ d.chomp }}">{{ d.chompLabel }}</button><button class="btn hold" onPointerDown="{{ d.hold }}">{{ d.holdLabel }}</button><button class="typebtn" aria-label="Type a review" onClick="{{ d.type }}">Aa</button></div></sc-if>
+</div>

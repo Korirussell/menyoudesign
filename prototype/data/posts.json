@@ -3,11 +3,33 @@
     "id": "p1",
     "author": "adil",
     "dish": "Caramel Banana Croffle",
-    "caption": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
+    "food": "croffles",
+    "source": "cooked",
+    "caption": {
+      "kind": "voice",
+      "text": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
+      "duration": "0:07"
+    },
     "image": "photo:croffle_cutout",
     "isPhoto": true,
     "blob": "mango",
-    "plating": 3,
+    "view": "plate",
+    "table": "plain",
+    "originalPhoto": "photo:croffle_photo",
+    "stickers": [
+      {
+        "id": "sparkle",
+        "x": 28,
+        "y": 24,
+        "rotation": -12
+      },
+      {
+        "id": "star",
+        "x": 300,
+        "y": 214,
+        "rotation": 10
+      }
+    ],
     "ago": "12 min",
     "minutesAgo": 12,
     "labels": [
@@ -44,24 +66,50 @@
       {
         "author": "jennah",
         "transcript": "ok the char on these?? chef's kiss",
-        "duration": "0:04"
+        "duration": "0:04",
+        "kind": "voice",
+        "reply": {
+          "reaction": "heart",
+          "thanks": {
+            "transcript": "thank youuu, come over next time",
+            "duration": "0:03"
+          }
+        }
       },
       {
         "author": "mahdy",
         "transcript": "bro made a croffle at 1am, respect",
-        "duration": "0:04"
+        "duration": "0:04",
+        "kind": "voice"
       }
+    ],
+    "bites": [
+      "mahdy"
     ]
   },
   {
     "id": "p2",
     "author": "jennah",
     "dish": "Strawberry Shortcake",
-    "caption": "Sponge from scratch, way too much cream, zero regrets.",
+    "food": "cake",
+    "source": "cooked",
+    "caption": {
+      "kind": "typed",
+      "text": "Sponge from scratch, way too much cream, zero regrets."
+    },
     "image": "dish:shortcake",
     "isPhoto": false,
     "blob": "pink",
-    "plating": 2,
+    "view": "sticker",
+    "table": "check",
+    "stickers": [
+      {
+        "id": "heart",
+        "x": 286,
+        "y": 30,
+        "rotation": 12
+      }
+    ],
     "ago": "1 hr",
     "minutesAgo": 60,
     "labels": [
@@ -91,19 +139,86 @@
       {
         "author": "adil",
         "transcript": "this looks like a cloud fr",
-        "duration": "0:03"
+        "duration": "0:03",
+        "kind": "voice",
+        "reply": {
+          "reaction": "yum"
+        }
+      },
+      {
+        "author": "me",
+        "kind": "typed",
+        "transcript": "the cream to cake ratio is PERFECT"
       }
+    ],
+    "bites": [
+      "adil",
+      "mahdy"
+    ]
+  },
+  {
+    "id": "p8",
+    "author": "jennah",
+    "dish": "Microwave Mug Pasta",
+    "food": "pasta",
+    "source": "dorm",
+    "caption": {
+      "kind": "voice",
+      "text": "Pasta, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
+      "duration": "0:08"
+    },
+    "image": "dish:pasta",
+    "isPhoto": false,
+    "blob": "peach",
+    "view": "plate",
+    "table": "butcher",
+    "stickers": [],
+    "ago": "2 hr",
+    "minutesAgo": 120,
+    "labels": [
+      {
+        "text": "Cheese",
+        "sub": "goes last",
+        "slot": 0,
+        "pointX": 210,
+        "pointY": 110
+      },
+      {
+        "text": "Penne",
+        "sub": "one handful",
+        "slot": 2,
+        "pointX": 128,
+        "pointY": 140
+      }
+    ],
+    "reviews": [
+      {
+        "author": "mahdy",
+        "transcript": "the mug?? you are unwell and I respect it",
+        "kind": "voice",
+        "duration": "0:04"
+      }
+    ],
+    "bites": [
+      "mahdy"
     ]
   },
   {
     "id": "p3",
     "author": "mahdy",
     "dish": "Spicy Garlic Ramen",
-    "caption": "Chili oil I made last week finally earned its place.",
+    "food": "ramen",
+    "source": "cooked",
+    "caption": {
+      "kind": "typed",
+      "text": "Chili oil I made last week finally earned its place."
+    },
     "image": "dish:ramen",
     "isPhoto": false,
     "blob": "peach",
-    "plating": 3,
+    "view": "square",
+    "table": "marble",
+    "stickers": [],
     "ago": "3 hr",
     "minutesAgo": 180,
     "labels": [
@@ -136,17 +251,32 @@
         "pointY": 162
       }
     ],
-    "reviews": []
+    "reviews": [],
+    "bites": []
   },
   {
     "id": "p4",
     "author": "adil",
     "dish": "Midnight Smash Burger",
-    "caption": "Double smash, crispy edges.",
+    "food": "burgers",
+    "source": "cooked",
+    "caption": {
+      "kind": "typed",
+      "text": "Double smash, crispy edges."
+    },
     "image": "dish:burger",
     "isPhoto": false,
     "blob": "mango",
-    "plating": 2,
+    "view": "sticker",
+    "table": "plain",
+    "stickers": [
+      {
+        "id": "moon",
+        "x": 24,
+        "y": 200,
+        "rotation": -8
+      }
+    ],
     "ago": "5 hr",
     "minutesAgo": 300,
     "labels": [
@@ -169,13 +299,178 @@
       {
         "author": "mahdy",
         "transcript": "edges look crazy crispy",
-        "duration": "0:03"
+        "duration": "0:03",
+        "kind": "voice"
       },
       {
         "author": "jennah",
         "transcript": "ok i need one of these",
-        "duration": "0:03"
+        "kind": "typed"
       }
+    ],
+    "bites": [
+      "jennah"
     ]
+  },
+  {
+    "id": "p5",
+    "author": "me",
+    "dish": "Hot Honey Pancakes",
+    "food": "pancakes",
+    "source": "cooked",
+    "caption": {
+      "kind": "typed",
+      "text": "they said it couldn't be brunch at 9pm..."
+    },
+    "image": "dish:pancakes",
+    "isPhoto": false,
+    "blob": "mango",
+    "view": "plate",
+    "table": "picnic",
+    "stickers": [],
+    "ago": "3 days",
+    "minutesAgo": 4400,
+    "labels": [
+      {
+        "text": "Hot honey",
+        "sub": "",
+        "slot": 0,
+        "pointX": 196,
+        "pointY": 122
+      },
+      {
+        "text": "Butter",
+        "sub": "salted",
+        "slot": 2,
+        "pointX": 176,
+        "pointY": 116
+      }
+    ],
+    "reviews": [
+      {
+        "author": "mahdy",
+        "transcript": "10/10 I would EAT the plate!!",
+        "kind": "typed"
+      },
+      {
+        "author": "jennah",
+        "transcript": "wait is that SPICY honey??",
+        "kind": "typed"
+      },
+      {
+        "author": "adil",
+        "transcript": "edges look a lil burnt... still want it",
+        "kind": "typed"
+      }
+    ],
+    "bites": [
+      "mahdy",
+      "jennah"
+    ]
+  },
+  {
+    "id": "p9",
+    "author": "mahdy",
+    "dish": "Taco Truck Al Pastor",
+    "food": "tacos",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": "Three for nine bucks from the truck by the library. Get the green sauce."
+    },
+    "image": "dish:tacos",
+    "isPhoto": false,
+    "blob": "mango",
+    "view": "plate",
+    "table": "check",
+    "stickers": [],
+    "ago": "yesterday",
+    "minutesAgo": 1380,
+    "labels": [
+      {
+        "text": "Pineapple",
+        "sub": "grilled",
+        "slot": 0,
+        "pointX": 222,
+        "pointY": 130
+      },
+      {
+        "text": "Green sauce",
+        "sub": "get extra",
+        "slot": 2,
+        "pointX": 122,
+        "pointY": 140
+      }
+    ],
+    "reviews": [
+      {
+        "author": "adil",
+        "transcript": "you went without me??",
+        "kind": "typed"
+      }
+    ],
+    "bites": [
+      "adil",
+      "jennah"
+    ]
+  },
+  {
+    "id": "p6",
+    "author": "mahdy",
+    "dish": "Midnight Dumplings",
+    "food": "dumplings",
+    "source": "cooked",
+    "caption": {
+      "kind": "typed",
+      "text": "folded every single one myself. never again."
+    },
+    "image": "dish:dumplings",
+    "isPhoto": false,
+    "blob": "sky",
+    "view": "sticker",
+    "table": "tatami",
+    "stickers": [],
+    "ago": "2 days",
+    "minutesAgo": 3000,
+    "labels": [],
+    "reviews": [
+      {
+        "author": "jennah",
+        "transcript": "the folds?? chef's kiss",
+        "duration": "0:03",
+        "kind": "voice"
+      }
+    ],
+    "bites": [
+      "adil"
+    ]
+  },
+  {
+    "id": "p7",
+    "author": "jennah",
+    "dish": "Dining Hall Salad Bar",
+    "food": "salad",
+    "source": "takeout",
+    "caption": {
+      "kind": "typed",
+      "text": "I am a rabbit now"
+    },
+    "image": "dish:salad",
+    "isPhoto": false,
+    "blob": "matcha",
+    "view": "sticker",
+    "table": "plain",
+    "stickers": [],
+    "ago": "5 days",
+    "minutesAgo": 7300,
+    "labels": [],
+    "reviews": [
+      {
+        "author": "adil",
+        "transcript": "who let the garden in",
+        "kind": "typed"
+      }
+    ],
+    "bites": []
   }
 ]

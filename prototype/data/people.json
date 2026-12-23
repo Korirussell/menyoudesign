@@ -17,10 +17,10 @@
       "level": null,
       "hat": null,
       "voice": {
-        "pitch": 1,
-        "rate": 1.05
+        "pitch": 4,
+        "speed": 5
       },
-      "menuBook": null
+      "videoAsks": "ask"
     },
     {
       "id": "adil",
@@ -33,16 +33,10 @@
       "level": 7,
       "hat": "#5A5A5A",
       "voice": {
-        "pitch": 0.8,
-        "rate": 1
+        "pitch": 2,
+        "speed": 4
       },
-      "menuBook": [
-        "burger",
-        "tacos",
-        "pasta",
-        "dumplings",
-        "ramen"
-      ]
+      "videoAsks": "ask"
     },
     {
       "id": "jennah",
@@ -55,16 +49,10 @@
       "level": 9,
       "hat": "#EFA3BD",
       "voice": {
-        "pitch": 1.35,
-        "rate": 1.08
+        "pitch": 7,
+        "speed": 6
       },
-      "menuBook": [
-        "pancakes",
-        "shortcake",
-        "salad",
-        "pancakes",
-        "shortcake"
-      ]
+      "videoAsks": "ask"
     },
     {
       "id": "mahdy",
@@ -77,22 +65,134 @@
       "level": 5,
       "hat": "#86B3DE",
       "voice": {
-        "pitch": 0.9,
-        "rate": 1.12
+        "pitch": 3,
+        "speed": 7
       },
-      "menuBook": [
-        "ramen",
-        "dumplings",
-        "ramen",
-        "tacos",
-        "salad"
+      "videoAsks": "never"
+    },
+    {
+      "id": "founders",
+      "name": "kori & adil",
+      "face": "kori",
+      "handle": "@menyou",
+      "restaurant": "The MenYou kitchen",
+      "awning": "mango",
+      "kitchen": "made MenYou",
+      "level": 20,
+      "hat": "#F7DA92",
+      "voice": {
+        "pitch": 4,
+        "speed": 5
+      },
+      "videoAsks": "ask"
+    },
+    {
+      "id": "tre",
+      "name": "tre",
+      "face": "drawn",
+      "handle": "@trestacos",
+      "restaurant": "Tre's Taco Stand",
+      "awning": "mango",
+      "kitchen": "mango kitchen",
+      "level": 1,
+      "hat": "#F7DA92",
+      "voice": {
+        "pitch": 2,
+        "speed": 6
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "adil",
+        "mahdy"
       ]
+    },
+    {
+      "id": "noor",
+      "name": "noor",
+      "face": "drawn",
+      "handle": "@noorsnook",
+      "restaurant": "Noor's Nook",
+      "awning": "matcha",
+      "kitchen": "matcha kitchen",
+      "level": 1,
+      "hat": "#C6E0BE",
+      "voice": {
+        "pitch": 6,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "jennah"
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "sam",
+      "face": "drawn",
+      "handle": "@samortiz",
+      "restaurant": "Sam's Snack Bar",
+      "awning": "coral",
+      "kitchen": "tomato kitchen",
+      "level": 1,
+      "hat": "#E8837A",
+      "voice": {
+        "pitch": 3,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "adil"
+      ]
+    },
+    {
+      "id": "lena",
+      "name": "lena",
+      "face": "drawn",
+      "handle": "@lenabakes",
+      "restaurant": "Lena's Corner Table",
+      "awning": "pink",
+      "kitchen": "mochi kitchen",
+      "level": 1,
+      "hat": "#EFA3BD",
+      "voice": {
+        "pitch": 7,
+        "speed": 4
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "jennah",
+        "mahdy"
+      ]
+    },
+    {
+      "id": "guest",
+      "name": "guest",
+      "face": "drawn",
+      "handle": "from your link",
+      "restaurant": "",
+      "awning": "sky",
+      "kitchen": "",
+      "level": 1,
+      "hat": "#FFFFFF",
+      "voice": {
+        "pitch": 5,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": []
     }
   ],
   "invited": [
     {
+      "id": "tre",
       "name": "tre",
-      "status": "invited \u00b7 hasn't joined yet"
+      "status": "invited · hasn't joined yet"
+    }
+  ],
+  "friendRequests": [
+    {
+      "from": "noor",
+      "ago": "2 hr"
     }
   ]
 }

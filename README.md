@@ -13,7 +13,7 @@ npm start
 
 Open http://localhost:3000. The page needs a local server, so double-clicking `index.html` won't work.
 
-On a phone: every push to `main` publishes the prototype to GitHub Pages (Settings → Pages → Source: GitHub Actions, once).
+The prototype isn't published anywhere. GitHub Pages holds only the friend test (see `friend-test/README.md`), because the prototype has real people's faces in it.
 
 Screenshots of every screen and state are in `screenshots/`. To refresh them after a change:
 
@@ -42,6 +42,7 @@ prototype/
   data/               mock data as JSON (the first draft of the data model)
   runtime/            the small template renderer and the mouth-flap timing
   assets/             faces, dishes, art
+friend-test/          the temporary shared web app for the 30-day friend test
 screenshots/          every screen, generated
 tools/                the screenshot script
 .claude/commands/     /new-screen, /check-spec, /port-feature
@@ -59,4 +60,4 @@ Design is done when every `SPEC.md` says **ready**. Use `/check-spec <feature>` 
 
 ## Demo controls
 
-Settings has a Demo group: show the empty feed, and reset everything. In the browser console, `menyou` is the running app (for example `menyou.go({ s: "level" })`).
+Add `?levels` to the address to see the held levels design. Settings has a Demo group: show the empty feed, start as a new person (onboarding), and reset everything. In the browser console, `menyou` is the running app (for example `menyou.go({ s: "level" })`).

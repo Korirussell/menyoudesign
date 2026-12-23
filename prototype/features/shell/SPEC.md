@@ -21,9 +21,9 @@ The frame every screen sits in: status bar, tab bar, navigation, sheets backdrop
 - Black pill at the top, white text, centred. Stays 2.6 seconds. A new toast replaces the old one.
 - Used for every small confirmation and every rule the user bumps into ("Hold a little longer · at least 2 seconds").
 
-## XP
+## XP (held)
 
-`gainXp(amount, reason)` adds XP, shows "+N xp · reason", and opens the level-up screen if a new level was reached.
+`gainXp(amount, reason)` only shows the reason as a toast while levels are held. With `?levels` in the address it adds XP, shows "+N xp · reason" and opens the level-up screen.
 
 ## Data
 

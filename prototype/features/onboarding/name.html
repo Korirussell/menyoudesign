@@ -1,0 +1,16 @@
+<sc-if value="{{ onbName }}">
+<div class="screen"><div class="topbar"><button onClick="{{ onbBack }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">Name your restaurant</span><span style="font-size:12px;color:#9A9A9A;padding-right:8px">{{ onbNameCount }}</span></div>
+  <div style="position:absolute;left:0;right:0;top:112px"><div style="position:relative;height:236px;overflow:hidden">
+    <img src="{{ onbAwning }}" alt="" style="position:absolute;left:31px;top:71px;width:328px;height:34px">
+    <img src="{{ onbWindow }}" alt="" style="position:absolute;left:66px;top:124px;width:146px;height:100px">
+    <svg width="390" height="236" viewBox="0 0 390 236" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" style="position:absolute;inset:0"><path d="M40 236 V96 H350 V236"></path><path d="M30 70 H360 L350 96 H40 Z"></path><path d="M40 96 q13 16 26 0"></path><path d="M66 96 q13 16 26 0"></path><path d="M92 96 q13 16 26 0"></path><path d="M118 96 q13 16 26 0"></path><path d="M144 96 q13 16 26 0"></path><path d="M170 96 q13 16 26 0"></path><path d="M196 96 q13 16 26 0"></path><path d="M222 96 q13 16 26 0"></path><path d="M248 96 q13 16 26 0"></path><path d="M274 96 q13 16 26 0"></path><path d="M300 96 q13 16 26 0"></path><path d="M326 96 q13 16 26 0"></path><rect x="64" y="122" width="150" height="104" rx="2"></rect><path d="M64 174 H214 M139 122 V226" stroke-width="1"></path><rect x="250" y="118" width="74" height="118" fill="#FFF"></rect><circle cx="313" cy="182" r="2.6" fill="#1A1A1A"></circle><path d="M0 236 H390" stroke-width="1.2"></path></svg>
+    <span class="hand" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:32px;line-height:1;white-space:nowrap">{{ onbSign }}</span>
+  </div></div>
+  <div style="position:absolute;left:18px;right:18px;top:376px">
+    <input value="{{ onbRest }}" onInput="{{ onbType }}" placeholder="Your restaurant" aria-label="Restaurant name" maxlength="{{ onbRestMax }}" class="field" style="height:50px;font-size:17px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><sc-for list="{{ onbIdeas }}" as="oi"><button onClick="{{ oi.pick }}" class="chip" style="background:{{ oi.bg }};color:{{ oi.fg }};border-color:#1A1A1A">{{ oi.t }}</button></sc-for></div>
+    <div style="font-size:12.5px;color:#8A8A8A;margin-top:16px;line-height:1.5">This is your profile. Friends see it over your door. Change it anytime.</div>
+  </div>
+  <div class="bottombar"><button onClick="{{ onbNamed }}" class="btn" style="width:100%">{{ onbNamedLabel }}</button></div>
+</div>
+</sc-if>

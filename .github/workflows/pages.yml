@@ -1,7 +1,8 @@
-name: Publish prototype
+name: Publish friend test
 on:
   push:
     branches: [main]
+    paths: ["friend-test/app/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +22,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: prototype
+          path: friend-test/app
       - id: deployment
         uses: actions/deploy-pages@v4

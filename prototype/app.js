@@ -1,4 +1,7 @@
 import { Component } from "./runtime/component.js";
+import { definePart } from "./runtime/template.js";
+import { chefHead } from "./shared/chef-head.js";
+import { sourceTag } from "./shared/source-tag.js";
 import { startState } from "./shared/state.js";
 import { context } from "./shared/context.js";
 
@@ -15,14 +18,29 @@ import moderation from "./features/moderation/moderation.js";
 import settings from "./features/settings/settings.js";
 import voice from "./features/voice/voice.js";
 import widgets from "./features/widgets/widgets.js";
+import chomp from "./features/chomp/chomp.js";
+import reply from "./features/reply/reply.js";
+import share from "./features/share/share.js";
+import menuBook from "./features/menu-book/menu-book.js";
+import weblink from "./features/weblink/weblink.js";
+import onboarding from "./features/onboarding/onboarding.js";
 
-const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets];
+const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, chomp, reply, share, menuBook, weblink, onboarding];
 
 const LAYERS = [
-  "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "levels/level", "notifications/notifications",
-  "settings/settings", "moderation/blocked", "voice/voice", "widgets/widgets", "camera/camera", "shell/tabs",
-  "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "review/recording", "levels/level-up", "settings/deleted", "shell/toast"
+  "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "menu-book/menu-book", "menu-book/recipe-card", "levels/level", "notifications/notifications",
+  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "friends/code", "weblink/web-page", "share/share", "camera/camera", "shell/tabs",
+  "shell/scrim", "friends/friends-sheet", "friends/add-friends-sheet", "friends/find-sheet", "moderation/more-sheet", "moderation/report-sheet",
+  "settings/delete-sheet", "notifications/ask-sheet", "weblink/link-sheet", "review/type-sheet", "reply/reply-sheet", "review/recording", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
+];
+
+const PARTS = [
+  ["chef-head", "shared/chef-head", chefHead],
+  ["source-tag", "shared/source-tag", sourceTag],
+  ["birthday-fields", "shared/birthday-fields", ({ of }) => ({ fields: of })],
+  ["dish-card", "shared/dish-card", ({ of }) => ({ c: of })],
+  ["post-card", "features/feed/post-card", ({ of }) => ({ p: of })],
+  ["review-bar", "features/review/review-bar", ({ of }) => ({ p: of })]
 ];
 
 class App extends Component {
@@ -33,6 +51,7 @@ class App extends Component {
 }
 for (const f of FEATURES) Object.assign(App.prototype, f.methods);
 
+await Promise.all(PARTS.map(async ([tag, file, vals]) => definePart(tag, await fetch(`${file}.html`).then((r) => r.text()), vals)));
 const html = await Promise.all(LAYERS.map((l) => fetch(`features/${l}.html`).then((r) => r.text())));
 const app = new App(document.getElementById("phone"), `<div class="app">${html.join("\n")}</div>`);
 app.state = startState();

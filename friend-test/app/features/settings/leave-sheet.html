@@ -1,0 +1,5 @@
+<sc-if value="{{ onLeaveSheet }}">
+<div class="scrim" onClick="{{ closeSheet }}"></div>
+<div class="sheet"><div class="grab"></div><div class="big" style="margin-top:8px">Leave the test?</div><div class="quiet" style="margin-bottom:18px">This deletes your face, dishes, reviews and history right away. It can't be undone.</div>
+<button class="btn" disabled="{{ busy }}" onClick="{{ leaveTest }}">Delete everything</button><button class="btn ghost" onClick="{{ closeSheet }}">Stay</button></div>
+</sc-if>

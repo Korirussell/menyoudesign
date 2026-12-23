@@ -1,7 +1,7 @@
 import { startState } from "../../shared/state.js";
 
-const ROWS = [["voice", "Your chef's voice", () => "line cook"], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
-const TOGGLES = [["reviews", "New reviews on your dishes"], ["streaks", "Streak reminders at 8 pm"], ["dishes", "Friends' new dishes"]];
+const ROWS = [["voice", "Your chef's voice", (s) => (s.voice.sounds ? "your gibberish" : "house gibberish")], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
+const TOGGLES = [["reviews", "New reviews on your dishes"], ["dishes", "Friends' new dishes · 2 a day at most"], ["streaks", "Gentle streak nudges"]];
 
 export default {
   vals({ s, self }) {
@@ -12,8 +12,11 @@ export default {
         const on = s.notifOn[id];
         return { label, bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setState({ notifOn: { ...s.notifOn, [id]: !on } }) };
       }),
+      videoBg: s.videoAsks === "ask" ? "#1A1A1A" : "#DADADA", videoKx: s.videoAsks === "ask" ? 20 : 2, flipVideos: () => self.setState({ videoAsks: s.videoAsks === "ask" ? "never" : "ask" }),
+      notifsOn: s.notifPermission === "on", notifsOff: s.notifPermission !== "on",
       emptyBg: s.emptyDemo ? "#1A1A1A" : "#DADADA", emptyKx: s.emptyDemo ? 20 : 2,
       flipEmpty: () => self.setState({ emptyDemo: !s.emptyDemo }),
+      rename: () => self.go({ s: "onb-name" }), myRest: s.me.rest, retakeFace: () => self.openFace(), startNew: () => self.startNewcomer(),
       resetDemo: () => { self.reset(); self.toast("Demo reset"); },
       sheetDelete: s.sheet === "delete",
       askDelete: () => self.setState({ sheet: "delete" }),

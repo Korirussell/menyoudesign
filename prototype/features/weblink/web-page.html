@@ -1,0 +1,32 @@
+<sc-if value="{{ scrWeb }}">
+<div class="screen">
+  <div style="position:absolute;left:0;right:0;top:47px;height:50px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #F0F0F0"><span style="flex:1;min-width:0;height:34px;box-sizing:border-box;border-radius:10px;background:#F2F2F2;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#555;padding:0 12px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ webAddress }}</span></span><button onClick="{{ webClose }}" style="font-size:12px;color:#8A8A8A;padding:8px 2px">End demo</button></div>
+  <div class="scroll" style="top:98px;bottom:0;padding:0 16px 170px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;padding:12px 2px 10px"><span class="hand" style="font-size:34px;line-height:1">MenYou</span><span style="font-size:12.5px;color:#8A8A8A">{{ webCook }} sent you a dish</span></div>
+    <sc-if value="{{ webDish }}">
+    <dish-card of="{{ web }}"></dish-card>
+    <div style="font-size:18px;font-weight:500;margin-top:12px">{{ web.dish }}</div>
+    <div style="font-size:12px;color:#8A8A8A;margin:2px 0 14px">{{ web.rest }}</div>
+    <sc-if value="{{ webListen }}">
+      <sc-if value="{{ web.hasCap }}"><button onClick="{{ web.playCap }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 0 10px;border-bottom:1px solid #F0F0F0"><chef-head of="{{ web.head }}" size="32" still></chef-head><span style="flex:1;font-size:13px;line-height:1.4">{{ web.cap }}</span><span class="link"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M8 5.5v13l10.5-6.5z"></path></svg></span></button></sc-if>
+      <sc-for list="{{ webHeads }}" as="wh"><button onClick="{{ wh.tap }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0 10px;border-bottom:1px solid #F0F0F0"><chef-head of="{{ wh.head }}" size="32" still></chef-head><span style="flex:1;font-size:13px;line-height:1.4"><b style="font-weight:500">{{ wh.name }}</b><br>{{ wh.text }}</span><span class="dur" style="background:{{ wh.bg }};color:{{ wh.fg }}">{{ wh.dur }}</span></button></sc-for>
+      <sc-if value="{{ webMore }}"><div style="font-size:12px;color:#8A8A8A;padding:12px 2px">{{ webMoreLine }}</div></sc-if>
+    </sc-if>
+    </sc-if>
+    <sc-if value="{{ webWho }}"><div style="font-size:22px;font-weight:500;margin-top:34px">Before you talk</div>
+      <div style="font-size:13px;margin-top:22px">What does {{ webCook }} call you?</div><input value="{{ webName }}" onInput="{{ onWebName }}" maxlength="{{ webNameMax }}" class="field" placeholder="Your name" aria-label="Your name" style="height:50px;font-size:17px;margin-top:8px">
+      <div style="font-size:13px;margin:22px 0 8px">When's your birthday?</div><birthday-fields of="{{ webBirthday }}"></birthday-fields>
+      <div style="font-size:12px;color:#8A8A8A;line-height:1.5;margin-top:16px">{{ webCook }} and their friends hear your review and see your name. We don't keep the date.</div></sc-if>
+    <sc-if value="{{ webYoung }}"><div style="font-size:22px;font-weight:500;margin-top:60px;text-align:center">You can't leave a review right now</div><div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:10px 24px 0;text-align:center">You can still look and listen. We didn't keep your name or birthday.</div></sc-if>
+    <sc-if value="{{ webDone }}"><div style="font-size:20px;font-weight:500;margin-top:20px">You just popped out of {{ webCook }}'s plate</div><div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin-top:6px">Get the app to swap in your own face and hear what {{ webCook }} says back. This review comes with you.</div></sc-if>
+  </div>
+  <div class="bottombar">
+    <sc-if value="{{ webListen }}"><button onClick="{{ webStart }}" class="btn" style="width:100%">Leave a review</button><div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:9px">No app needed · one review per dish</div></sc-if>
+    <sc-if value="{{ webWho }}"><button onClick="{{ webCheck }}" class="btn" style="width:100%">Next</button></sc-if>
+    <sc-if value="{{ webYoung }}"><button onClick="{{ webBackToDish }}" class="btn ghost" style="width:100%">Back to the dish</button></sc-if>
+    <sc-if value="{{ webReview }}"><sc-if value="{{ webTalking }}"><div style="display:flex;gap:8px"><button onPointerDown="{{ webHold }}" class="btn" style="flex:1;touch-action:none;user-select:none;-webkit-user-select:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg>Hold to review</button><button onClick="{{ webAa }}" class="typebtn" aria-label="Type a review">Aa</button></div><div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:9px">2 to 20 seconds · slide away to cancel</div></sc-if>
+      <sc-if value="{{ webTyping }}"><input value="{{ webText }}" onInput="{{ onWebText }}" maxlength="{{ webTextMax }}" class="field" placeholder="what did you think?" aria-label="Your review" style="margin:0 0 10px"><div style="display:flex;gap:8px"><button onClick="{{ webAa }}" class="btn ghost" style="flex:1;height:50px">Talk instead</button><button onClick="{{ webPost }}" class="btn" style="flex:2">Post review</button></div></sc-if></sc-if>
+    <sc-if value="{{ webDone }}"><button onClick="{{ webGet }}" class="btn" style="width:100%">Get MenYou</button><button onClick="{{ webReplay }}" class="btn ghost" style="width:100%;margin-top:10px">{{ webReplayLabel }}</button></sc-if>
+  </div>
+</div>
+</sc-if>

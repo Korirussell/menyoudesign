@@ -5,50 +5,77 @@
   "banner": "striped",
   "streaks": {
     "adil": {
-      "days": 12,
+      "weeks": 6,
       "turn": "yours"
     },
     "jennah": {
-      "days": 5,
+      "weeks": 3,
       "turn": "theirs"
     },
     "mahdy": {
-      "days": 0,
+      "weeks": 0,
       "turn": "none"
     }
   },
   "notifications": [
     {
       "id": "n1",
-      "icon": "mic",
-      "from": "adil",
-      "text": "adil reviewed your Iced Latte Toast",
-      "sub": "+15 xp · yesterday",
-      "opens": "rest:adil"
-    },
-    {
-      "id": "n2",
+      "kind": "streak",
       "icon": "flame",
       "from": "adil",
-      "text": "Your turn with adil · 12 days",
-      "sub": "keep the streak alive today",
+      "text": "adil cooked this week · keep your 6 weeks going",
+      "sub": "no rush, 4 days left",
       "opens": "dish:p1"
     },
     {
-      "id": "n3",
+      "id": "n2",
+      "kind": "post",
       "icon": "cam",
       "from": "mahdy",
       "text": "mahdy posted Spicy Garlic Ramen",
       "sub": "3 hr",
       "opens": "dish:p3"
+    },
+    {
+      "id": "n3",
+      "kind": "post",
+      "icon": "cam",
+      "from": "adil",
+      "text": "adil posted Midnight Smash Burger",
+      "sub": "5 hr",
+      "opens": "dish:p4"
+    },
+    {
+      "id": "n4",
+      "kind": "review",
+      "icon": "mic",
+      "from": "mahdy",
+      "text": "mahdy reviewed your Hot Honey Pancakes",
+      "sub": "yesterday",
+      "opens": "dish:p5"
     }
   ],
   "voice": {
-    "preset": "m1",
-    "pitch": 3,
+    "pitch": 4,
     "speed": 5,
-    "quality": 7,
-    "tone": 5,
-    "inton": 4
-  }
+    "sounds": 8
+  },
+  "streakFreezes": 1,
+  "streakWeekDaysLeft": 4,
+  "clipAsks": [
+    {
+      "dish": "p5",
+      "reviewer": "jennah",
+      "from": "me",
+      "to": "jennah",
+      "answer": "yes"
+    },
+    {
+      "dish": "p2",
+      "reviewer": "me",
+      "from": "jennah",
+      "to": "me",
+      "answer": "waiting"
+    }
+  ]
 }

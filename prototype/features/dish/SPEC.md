@@ -7,16 +7,19 @@ One dish in full, with every review.
 ## Layout
 
 - Top bar: back, dish name, **⋯** (More sheet).
-- "From <restaurant> ›" (tap → their restaurant), dish name, caption.
-- Tags: Plating with dots, time ago.
+- "From <restaurant> ›" (tap → their restaurant), dish name, caption (full text, tap to hear it, same as the feed).
+- **Recipe card** (Order card for takeout) opens its card in the menu book.
+- Tags: Cooked, Takeout or Dorm hack, time ago, reviews and bites.
 - The dish card, same as the feed. Playing a review pops the reviewer's head out of the plate here too.
-- **Voice reviews** list with count. Each row: head, name, level, transcript, duration pill. Tap the row to play just that review; the pill turns black with ■ while playing.
-- No reviews: "No reviews yet. Be the first, it pays you both."
+- **Reviews** list with count. Each row: head (tap to poke), name, transcript, duration pill ("typed" for a typed review, which plays in the reviewer's gibberish). Tap the row to play just that review; the pill turns black with ■ while playing. If the cook replied, their reaction sits on the reviewer's head and their thank-you is a small pill under the row.
+- On your own dish each friend's review has **Reply** (see `reply/SPEC.md`). **Share** shows on reviews you can turn into a video (see `share/SPEC.md`).
+- No reviews: "No reviews yet. Be the first to say something."
 
 ## Bottom bar
 
-- Friend's dish: "+10/15/20 xp to <friend> · +5 to you", the streak flame, and **Hold to review**.
-- Your dish: "Your dish · friends review it from their feed and widgets" and **See your restaurant**.
+- Friend's dish: "adil cooked this week · 4 days left to keep your 6 weeks" when it's your turn, then **Chomp**, **Hold to review** and **Aa**.
+- Your dish: **Text this dish to a friend** (see `weblink/SPEC.md`), then **Recipe card** and **Play all reviews** (only **Recipe card** with no reviews).
+- A review left from your link shows a drawn head and a name, with **Remove**.
 
 ## States
 

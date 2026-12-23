@@ -1,0 +1,11 @@
+<sc-if value="{{ sheetFind }}">
+<div class="sheet" style="top:220px">
+  <div class="grab"></div>
+  <div style="display:flex;align-items:center"><button onClick="{{ backToAdd }}" class="iconbtn" aria-label="Back" style="margin-left:-12px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:20px;font-weight:500">Search username</span><button onClick="{{ closeSheet }}" class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  <input value="{{ findText }}" onInput="{{ onFind }}" class="field" placeholder="@lenabakes" aria-label="Username" autocapitalize="none" style="margin-top:12px;height:50px;font-size:17px">
+  <sc-if value="{{ findIdle }}"><div style="font-size:12.5px;color:#8A8A8A;line-height:1.5;padding:14px 4px">Type a friend's whole username. Guesses don't show anyone, so ask them for it.</div></sc-if>
+  <sc-if value="{{ findMiss }}"><div style="font-size:12.5px;color:#8A8A8A;line-height:1.5;padding:14px 4px">Nobody with that exact username yet.</div></sc-if>
+  <sc-if value="{{ findHit }}"><div style="display:flex;align-items:center;gap:14px;padding:34px 0 14px;border-bottom:1px solid #F0F0F0"><chef-head of="{{ hitHead }}" size="52"></chef-head><span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><span style="font-size:16px;font-weight:500">{{ hitName }}</span><span style="font-size:12px;color:#8A8A8A">{{ hitRest }}</span><span style="font-size:12px;color:#8A8A8A">{{ hitMutual }}</span></span><button onClick="{{ hitTap }}" class="obtn" style="background:{{ hitBg }};color:{{ hitFg }};border-color:#1A1A1A">{{ hitLabel }}</button></div>
+  <div style="font-size:11.5px;color:#9A9A9A;padding-top:12px;line-height:1.5">You see each other's dishes once they accept.</div></sc-if>
+</div>
+</sc-if>

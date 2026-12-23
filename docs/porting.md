@@ -11,7 +11,7 @@ Start this only when every `SPEC.md` is marked **ready**. It's done on a Mac wit
 
 ## Prompt per feature
 
-Port one feature per branch (`port/<feature>`), in this order: shell, feed, dish, review, camera, restaurant, levels, friends, notifications, settings, voice, moderation, widgets.
+Port one feature per branch (`port/<feature>`), in this order: shell, feed, dish, review, camera, restaurant, levels, friends, notifications, settings, voice, moderation, widgets, chomp, reply, share. Skip the held parts of levels.
 
 > Read CLAUDE.md, DECISIONS.md, docs/style.md and docs/data-model.md. Port `prototype/features/<feature>` to SwiftUI in `ios/Packages/Features/<Feature>`. Match the HTML screens pixel for pixel at 390×844 and match every behaviour in its SPEC.md, including every state. Use the mock backend. Follow the code rules in CLAUDE.md. When done, list anything in the spec you couldn't match.
 

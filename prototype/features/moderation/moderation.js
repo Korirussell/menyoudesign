@@ -3,7 +3,7 @@ import { PEOPLE } from "../../shared/data.js";
 const REASONS = ["Harassment", "Hate", "Sexual content", "Spam", "Something else"];
 
 export default {
-  vals({ s, self, t }) {
+  vals({ s, self, t, headOf }) {
     const blocked = Object.keys(s.blocked).filter((b) => s.blocked[b]);
     return {
       sheetMore: s.sheet === "more", sheetReport: s.sheet === "report",
@@ -23,7 +23,7 @@ export default {
         }
       })),
       blockedList: blocked.map((b) => ({
-        name: b, face: PEOPLE[b].c, hat: PEOPLE[b].hat,
+        name: b, head: headOf(b),
         unblock: () => {
           const o = { ...s.blocked };
           delete o[b];
