@@ -1,0 +1,5 @@
+<sc-if value="{{ onName }}">
+<div class="top"><button class="icon" aria-label="Back" onClick="{{ backToAgree }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">What do friends call you?</span></div>
+<input class="field" aria-label="Your name" autocomplete="given-name" value="{{ myName }}" onInput="{{ typeName }}">
+<button class="btn" disabled="{{ noName }}" onClick="{{ toFace }}">Next: your face</button>
+</sc-if>

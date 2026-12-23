@@ -1,0 +1,11 @@
+<sc-if value="{{ onAgree }}">
+<div class="big" style="margin-top:36px">You're joining {{ room }}</div>
+<div class="quiet">Read this first. It's what you're saying yes to.</div>
+<div class="promise">
+  <p>This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews, and when you use the app.</p>
+  <p>Your group can see what you post. Kori can see everything, to fix bugs and learn from the test. Nothing gets posted anywhere else.</p>
+  <p>You can stop and delete it all at any time in settings, or by texting Kori. Everything is deleted by April 1, 2027.</p>
+</div>
+<label class="agree"><input type="checkbox" checked="{{ agreed }}" onChange="{{ tickAgree }}"><span>I'm 18 or older and I agree</span></label>
+<button class="btn" disabled="{{ notAgreed }}" onClick="{{ toName }}">Next: your name</button>
+</sc-if>

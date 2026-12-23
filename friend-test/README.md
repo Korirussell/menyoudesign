@@ -1,0 +1,70 @@
+# Friend test
+
+A small shared web app for the 30-day friend-group test, before any Swift. Friends open it from an icon on their iPhone. It's temporary: the app and its backend are deleted after the test, so the real Supabase work still comes last.
+
+It has sign-up with a live face, one-tap posting, today plus 3 days of leftovers, chomp, voice and typed reviews with talking heads, and two notifications. It leaves out cut-outs, stickers, streaks, the menu book, restaurants, video sharing and the widget.
+
+## What's where
+
+```
+app/                   the web app, no build step
+  config.js            the address of the backend
+  kitchen/             pieces copied from the prototype, frozen so the test doesn't change halfway
+  features/, shared/   the screens and their logic
+supabase/
+  migrations/          tables, rules and the result views
+  functions/api/       the only door to the data
+tools/
+  check-kitchen.mjs    checks the backend's rules
+  try-with-friends.mjs plays several friends in a real browser
+```
+
+## Set it up once
+
+1. Make a free project on supabase.com in the region closest to the testers.
+2. Apply the migration, then deploy the `api` function with JWT checking off (`supabase/config.toml` already says so). The function makes its own notification keys the first time someone opens the feed.
+3. Put `https://<project>.supabase.co/functions/v1/api` in `LIVE` in `app/config.js`.
+4. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` puts the app at `/friends/` next to the prototype.
+
+## Run the test
+
+In the Supabase SQL editor:
+
+```sql
+select add_group('Maple Street', 'cooking');
+select add_group('Oak House', 'anything');
+select add_group('Our friends', 'anything', practice => true);
+```
+
+Each one returns a group code. The invite is `https://<site>/friends/?g=<code>`. The time zone is New York unless you add `time_zone => 'America/Los_Angeles'`.
+
+The start date and the day everyone can post anything are in `settings`:
+
+```sql
+update settings set starts_on = '2027-02-01', any_food_from = '2027-02-15';
+```
+
+| Question | Look at |
+|---|---|
+| Is a group still going in week four? | `select * from week_four` |
+| Do talking heads stay fun? | `select * from by_week` |
+| Do dishes get an answer? | `select * from dishes_answered` |
+| Did cooking groups post more after the switch? | `select * from food_switch` |
+| Did someone report a dish? | `select * from activity where kind = 'reported'` |
+
+Someone lost the app: `select name, chef_key from members`. They enter the key under "Already joined?".
+
+Someone wants out: they use Leave and delete everything in settings. It removes their photos and recordings too. Deleting the row in SQL leaves the files behind.
+
+By April 1, 2027, delete the whole Supabase project.
+
+## Run it on a computer
+
+With Docker and the Supabase CLI, from this folder:
+
+```
+supabase start
+node tools/check-kitchen.mjs
+```
+
+`try-with-friends.mjs` needs `APP` (the app's address, with the backend on the same address), and `PHOTO` (any food photo).

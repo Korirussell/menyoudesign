@@ -1,0 +1,21 @@
+<sc-if value="{{ onFace }}">
+<div class="top"><button class="icon" aria-label="Back" onClick="{{ leaveFace }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="title">Snap your face</span></div>
+<sc-if value="{{ faceLive }}">
+  <div class="lens"><video id="selfie" autoplay="true" muted="true" playsinline="true"></video>
+  <svg viewBox="0 0 358 440" fill="none"><path fill-rule="evenodd" fill="rgba(255,255,255,.62)" d="M0 0H358V440H0Z M179 86 a100 128 0 1 0 .01 0Z"></path><ellipse cx="179" cy="214" rx="100" ry="128" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="{{ faceDash }}"></ellipse></svg>
+  <span class="bub">{{ faceCue }}</span></div>
+  <div class="quiet" style="text-align:center;margin-bottom:16px">Two quick snaps: mouth closed, then open.</div>
+  <button class="btn" disabled="{{ snapping }}" onClick="{{ snapFace }}">Snap</button>
+</sc-if>
+<sc-if value="{{ faceOff }}">
+  <div class="big">The camera didn't open</div>
+  <div class="quiet">Allow the camera when your phone asks, then try again. If it never asks, close MenYou fully and open it once more.</div>
+  <button class="btn" style="margin-top:20px" onClick="{{ faceAgain }}">Try again</button>
+</sc-if>
+<sc-if value="{{ faceGot }}">
+  <div class="mirror"><span class="headin"><chef-head of="{{ myHead }}" size="150"></chef-head></span></div>
+  <div class="hats"><sc-for list="{{ hats }}" as="h"><button class="htile" style="border-color:{{ h.bd }};padding:18px 0 8px" aria-label="{{ h.id }} hat" onClick="{{ h.pick }}"><chef-head of="{{ h.head }}" size="34"></chef-head></button></sc-for></div>
+  <button class="btn" disabled="{{ busy }}" onClick="{{ keepFace }}">That's my chef</button>
+  <button class="btn ghost" onClick="{{ faceAgain }}">Snap it again</button>
+</sc-if>
+</sc-if>

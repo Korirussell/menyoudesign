@@ -42,6 +42,7 @@ prototype/
   data/               mock data as JSON (the first draft of the data model)
   runtime/            the small template renderer and the mouth-flap timing
   assets/             faces, dishes, art
+friend-test/          the temporary shared web app for the 30-day friend test
 screenshots/          every screen, generated
 tools/                the screenshot script
 .claude/commands/     /new-screen, /check-spec, /port-feature

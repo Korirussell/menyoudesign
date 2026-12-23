@@ -1,0 +1,5 @@
+<sc-if value="{{ onPushSheet }}">
+<div class="scrim" onClick="{{ closeSheet }}"></div>
+<div class="sheet"><div class="grab"></div><div class="big" style="margin-top:8px">Want to know when friends answer?</div><div class="quiet" style="margin-bottom:18px">You'll hear when someone reviews your dish, and when a friend posts, two a day at most.</div>
+<button class="btn" disabled="{{ busy }}" onClick="{{ pushOn }}">Turn on notifications</button><button class="btn ghost" onClick="{{ closeSheet }}">Not now</button></div>
+</sc-if>
