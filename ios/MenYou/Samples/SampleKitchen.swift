@@ -67,7 +67,7 @@ final class SampleKitchen: Kitchen {
 
     func file(_ link: String) async throws -> Data {
         if let face = faces[link] { return face }
-        if link.hasPrefix("faces/"), let face = UIImage(named: "sample-" + link.dropFirst(6))?.pngData() { return face }
+        if link.hasPrefix("faces/"), let face = Bundle.main.url(forResource: "sample-" + link.dropFirst(6), withExtension: "png").flatMap({ try? Data(contentsOf: $0) }) { return face }
         if link.hasPrefix("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
         return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!
     }
