@@ -1,0 +1,19 @@
+<sc-if value="{{ tellShow }}">
+<div class="sheet" style="padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">{{ tellTitle }}</div>
+  <div style="font-size:12.5px;color:#8A8A8A;margin-top:3px">{{ tellSub }}</div>
+  <sc-if value="{{ tellOrder }}">
+    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:16px">The place<input value="{{ tellPlace }}" onInput="{{ onTellPlace }}" class="field" placeholder="The truck by the library"></label>
+    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:12px">Your order<input value="{{ tellText }}" onInput="{{ onTellText }}" class="field" placeholder="Three al pastor, extra green sauce"></label>
+  </sc-if>
+  <sc-if value="{{ tellHow }}">
+    <div style="display:flex;gap:6px;margin:16px 0 10px"><sc-for list="{{ tellKinds }}" as="tk"><button onClick="{{ tk.pick }}" class="chip" style="background:{{ tk.bg }};color:{{ tk.fg }};border-color:#1A1A1A">{{ tk.name }}</button></sc-for></div>
+    <sc-if value="{{ tellTyping }}"><input value="{{ tellText }}" onInput="{{ onTellText }}" class="field" style="margin-top:0" placeholder="Low heat, and salt it twice" aria-label="How you made it"></sc-if>
+    <sc-if value="{{ tellEmpty }}"><button onPointerDown="{{ tellHold }}" class="btn ghost holdbtn">Hold to say it · up to 15 sec</button></sc-if>
+    <sc-if value="{{ tellRecording }}"><button class="btn holdbtn">Recording {{ capRecSec }} · release to keep</button></sc-if>
+    <sc-if value="{{ tellHas }}"><div style="display:flex;align-items:center;gap:8px;height:44px;border:1.2px solid #DADADA;border-radius:10px;padding:0 6px 0 12px"><span style="flex:1;font-size:13px">Your recipe</span><button onClick="{{ tellHear }}" class="dur">▶ {{ tellSec }}</button><button onClick="{{ tellClear }}" class="iconbtn" aria-label="Remove recording" style="width:32px;height:32px;color:#8A8A8A">✕</button></div></sc-if>
+  </sc-if>
+  <button onClick="{{ tellSave }}" class="btn" style="width:100%;margin-top:18px">Save it</button>
+</div>
+</sc-if>

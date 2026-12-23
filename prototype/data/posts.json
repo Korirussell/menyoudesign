@@ -10,6 +10,11 @@
       "text": "Butter croffle pressed at 1am, caramelized banana and house caramel, sesame crumble on the side.",
       "duration": "0:07"
     },
+    "recipe": {
+      "kind": "voice",
+      "text": "Croissant dough in the waffle iron, five minutes. Slice the banana thick and let it sit in the caramel until it goes dark.",
+      "duration": "0:09"
+    },
     "image": "photo:croffle_cutout",
     "isPhoto": true,
     "blob": "mango",
@@ -62,6 +67,25 @@
         "pointY": 205
       }
     ],
+    "ingredients": [
+      {
+        "text": "Caramel",
+        "sub": "house-made"
+      },
+      {
+        "text": "Banana",
+        "sub": "caramelized"
+      },
+      {
+        "text": "Croffle",
+        "sub": "butter dough"
+      },
+      {
+        "text": "Sesame",
+        "sub": "crumble"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -96,6 +120,11 @@
     "caption": {
       "kind": "typed",
       "text": "Sponge from scratch, way too much cream, zero regrets."
+    },
+    "recipe": {
+      "kind": "voice",
+      "text": "Cold bowl for the cream, and sugar the strawberries an hour before so they go syrupy.",
+      "duration": "0:06"
     },
     "image": "dish:shortcake",
     "isPhoto": false,
@@ -135,6 +164,21 @@
         "pointY": 170
       }
     ],
+    "ingredients": [
+      {
+        "text": "Strawberry",
+        "sub": "fresh"
+      },
+      {
+        "text": "Cream",
+        "sub": "whipped"
+      },
+      {
+        "text": "Sponge",
+        "sub": "vanilla"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -163,6 +207,10 @@
     "food": "pasta",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": "dinner in four minutes, do not judge the mug"
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Pasta, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
       "duration": "0:08"
@@ -191,6 +239,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cheese",
+        "sub": "goes last"
+      },
+      {
+        "text": "Penne",
+        "sub": "one handful"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -213,6 +272,7 @@
       "kind": "typed",
       "text": "Chili oil I made last week finally earned its place."
     },
+    "recipe": null,
     "image": "dish:ramen",
     "isPhoto": false,
     "blob": "peach",
@@ -251,6 +311,25 @@
         "pointY": 162
       }
     ],
+    "ingredients": [
+      {
+        "text": "Soft egg",
+        "sub": "jammy"
+      },
+      {
+        "text": "Chili oil",
+        "sub": "homemade"
+      },
+      {
+        "text": "Noodles",
+        "sub": "fresh"
+      },
+      {
+        "text": "Scallion",
+        "sub": ""
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -263,6 +342,11 @@
     "caption": {
       "kind": "typed",
       "text": "Double smash, crispy edges."
+    },
+    "recipe": {
+      "kind": "voice",
+      "text": "Loose balls of beef, screaming hot pan, smash once and never touch it again.",
+      "duration": "0:05"
     },
     "image": "dish:burger",
     "isPhoto": false,
@@ -295,6 +379,17 @@
         "pointY": 160
       }
     ],
+    "ingredients": [
+      {
+        "text": "Bun",
+        "sub": "brioche"
+      },
+      {
+        "text": "Cheese",
+        "sub": "american"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -322,6 +417,7 @@
       "kind": "typed",
       "text": "they said it couldn't be brunch at 9pm..."
     },
+    "recipe": null,
     "image": "dish:pancakes",
     "isPhoto": false,
     "blob": "mango",
@@ -346,6 +442,17 @@
         "pointY": 116
       }
     ],
+    "ingredients": [
+      {
+        "text": "Hot honey",
+        "sub": ""
+      },
+      {
+        "text": "Butter",
+        "sub": "salted"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -376,7 +483,12 @@
     "source": "takeout",
     "caption": {
       "kind": "typed",
-      "text": "Three for nine bucks from the truck by the library. Get the green sauce."
+      "text": "worth the line, twice"
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Three al pastor, extra green sauce",
+      "place": "The truck by the library"
     },
     "image": "dish:tacos",
     "isPhoto": false,
@@ -402,6 +514,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pineapple",
+        "sub": "grilled"
+      },
+      {
+        "text": "Green sauce",
+        "sub": "get extra"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -424,6 +547,10 @@
       "kind": "typed",
       "text": "folded every single one myself. never again."
     },
+    "recipe": {
+      "kind": "typed",
+      "text": "Fold them wet, steam eight minutes, then crisp the bottoms in the same pan."
+    },
     "image": "dish:dumplings",
     "isPhoto": false,
     "blob": "sky",
@@ -433,6 +560,17 @@
     "ago": "2 days",
     "minutesAgo": 3000,
     "labels": [],
+    "ingredients": [
+      {
+        "text": "Dumplings",
+        "sub": ""
+      },
+      {
+        "text": "Chili oil",
+        "sub": ""
+      }
+    ],
+    "ingredientsChecked": false,
     "reviews": [
       {
         "author": "jennah",
@@ -455,6 +593,11 @@
       "kind": "typed",
       "text": "I am a rabbit now"
     },
+    "recipe": {
+      "kind": "typed",
+      "text": "Kale, chickpeas, way too much ranch",
+      "place": "North dining hall"
+    },
     "image": "dish:salad",
     "isPhoto": false,
     "blob": "matcha",
@@ -464,6 +607,21 @@
     "ago": "5 days",
     "minutesAgo": 7300,
     "labels": [],
+    "ingredients": [
+      {
+        "text": "Lettuce",
+        "sub": ""
+      },
+      {
+        "text": "Tomato",
+        "sub": ""
+      },
+      {
+        "text": "Cucumber",
+        "sub": ""
+      }
+    ],
+    "ingredientsChecked": false,
     "reviews": [
       {
         "author": "adil",

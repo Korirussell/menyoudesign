@@ -8,7 +8,8 @@ One dish in full, with every review.
 
 - Top bar: back, dish name, **⋯** (More sheet).
 - "From <restaurant> ›" (tap → their restaurant), dish name, caption (full text, tap to hear it, same as the feed).
-- **Recipe card** (Order card for takeout) opens its card in the menu book.
+- On a friend's dish, a line to its card: "Review it and adil tells you how ›", "How adil made it ›", "Where mahdy got it ›" or "Recipe card ›".
+- On your own dish with a review and no recipe, the box that asks for it (see `menu-book/SPEC.md`).
 - Tags: Cooked, Takeout or Dorm hack, time ago, reviews and bites.
 - The dish card, same as the feed. Playing a review pops the reviewer's head out of the plate here too.
 - **Reviews** list with count. Each row: head (tap to poke), name, transcript, duration pill ("typed" for a typed review, which plays in the reviewer's gibberish). Tap the row to play just that review; the pill turns black with ■ while playing. If the cook replied, their reaction sits on the reviewer's head and their thank-you is a small pill under the row.

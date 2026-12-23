@@ -8,6 +8,11 @@
     "kind": "typed",
     "text": "We made you breakfast. Tell us how it is."
   },
+  "recipe": {
+    "kind": "voice",
+    "text": "Rest the batter ten minutes, medium low heat, flip when the bubbles stay open.",
+    "duration": "0:06"
+  },
   "image": "dish:pancakes",
   "isPhoto": false,
   "blob": "mango",
@@ -39,6 +44,17 @@
       "pointY": 150
     }
   ],
+  "ingredients": [
+    {
+      "text": "Butter",
+      "sub": "extra"
+    },
+    {
+      "text": "Pancakes",
+      "sub": "fluffy"
+    }
+  ],
+  "ingredientsChecked": true,
   "reviews": [
     {
       "author": "adil",

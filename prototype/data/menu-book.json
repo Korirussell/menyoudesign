@@ -6,6 +6,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Let the butter go nutty, then sage, then a big splash of pasta water.",
       "duration": "0:06"
@@ -34,6 +38,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Sage",
+        "sub": "crisped"
+      },
+      {
+        "text": "Butter",
+        "sub": "browned"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -52,6 +67,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Toast the pepper first. Pecorino off the heat with pasta water, or it clumps.",
       "duration": "0:08"
@@ -80,6 +99,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pecorino",
+        "sub": "off the heat"
+      },
+      {
+        "text": "Pepper",
+        "sub": "toasted"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -104,6 +134,10 @@
     "food": "ramen",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Instant noodles, one egg, peanut butter in the broth. Trust me.",
       "duration": "0:05"
@@ -132,6 +166,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Peanut butter",
+        "sub": "one spoon"
+      },
+      {
+        "text": "Egg",
+        "sub": "soft"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -150,7 +195,12 @@
     "source": "takeout",
     "caption": {
       "kind": "typed",
-      "text": "The place on 4th. Ask for the chili crisp on the side."
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Pork dumplings, chili crisp on the side",
+      "place": "Lotus Thai on 4th"
     },
     "image": "dish:dumplings",
     "isPhoto": false,
@@ -169,6 +219,13 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chili crisp",
+        "sub": "on the side"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "adil"
@@ -181,6 +238,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Cook the tomato paste until it turns brick red, then vodka, then cream.",
       "duration": "0:07"
@@ -209,6 +270,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tomato paste",
+        "sub": "brick red"
+      },
+      {
+        "text": "Cream",
+        "sub": "last"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -228,6 +300,10 @@
     "food": "pancakes",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Rest the batter ten minutes. Medium low, flip when the bubbles stay open.",
       "duration": "0:07"
@@ -256,6 +332,17 @@
         "pointY": 150
       }
     ],
+    "ingredients": [
+      {
+        "text": "Butter",
+        "sub": "salted"
+      },
+      {
+        "text": "Batter",
+        "sub": "rested"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -274,6 +361,10 @@
     "food": "croffles",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Press them longer than you think, five full minutes, sugar on both sides.",
       "duration": "0:06"
@@ -302,6 +393,17 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Caramel",
+        "sub": "house-made"
+      },
+      {
+        "text": "Croffle",
+        "sub": "butter dough"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -321,6 +423,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Garlic in cold oil, bring it up slow, lemon zest at the end.",
       "duration": "0:05"
@@ -349,6 +455,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Lemon",
+        "sub": "zest only"
+      },
+      {
+        "text": "Garlic",
+        "sub": "slow"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "mahdy"
@@ -361,6 +478,10 @@
     "food": "salad",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "typed",
       "text": "Last night’s tacos, no shells, bag of lettuce, crushed chips on top."
     },
@@ -381,6 +502,13 @@
         "pointY": 120
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chips",
+        "sub": "crushed"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -398,6 +526,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Ice cube in the blender keeps the pesto green.",
       "duration": "0:04"
@@ -426,6 +558,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pesto",
+        "sub": "kept cold"
+      },
+      {
+        "text": "Walnuts",
+        "sub": "instead of pine nuts"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": [
       "jennah"
@@ -438,6 +581,10 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Loose balls, screaming hot pan, smash once and leave it alone.",
       "duration": "0:06"
@@ -466,6 +613,17 @@
         "pointY": 160
       }
     ],
+    "ingredients": [
+      {
+        "text": "Beef",
+        "sub": "loose balls"
+      },
+      {
+        "text": "Onion",
+        "sub": "smashed in"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -491,6 +649,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Whole block of feta, cherry tomatoes, forty minutes at four hundred.",
       "duration": "0:06"
@@ -519,6 +681,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Feta",
+        "sub": "whole block"
+      },
+      {
+        "text": "Tomatoes",
+        "sub": "cherry"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -529,6 +702,10 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Hot oil over raw garlic and chili flakes, then soy, then noodles.",
       "duration": "0:06"
@@ -557,6 +734,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Chili flakes",
+        "sub": "hot oil"
+      },
+      {
+        "text": "Garlic",
+        "sub": "raw"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "mahdy",
@@ -575,6 +763,10 @@
     "food": "pasta",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Rice cooker pasta. Same water, no draining, butter at the end.",
       "duration": "0:05"
@@ -596,6 +788,13 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Butter",
+        "sub": "too much"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -606,6 +805,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Pan off the heat before the eggs go in. Third try and no scramble.",
       "duration": "0:06"
@@ -634,6 +837,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Egg yolk",
+        "sub": "off the heat"
+      },
+      {
+        "text": "Bacon",
+        "sub": "crispy"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -652,6 +866,10 @@
     "food": "cake",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Cold bowl for the cream. Slice the berries early with sugar.",
       "duration": "0:05"
@@ -680,6 +898,17 @@
         "pointY": 170
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cream",
+        "sub": "cold bowl"
+      },
+      {
+        "text": "Strawberry",
+        "sub": "sugared"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -701,6 +930,10 @@
     "source": "cooked",
     "caption": {
       "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
       "text": "Undercook the pasta by three minutes, the oven finishes it."
     },
     "image": "dish:pasta",
@@ -720,6 +953,13 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tuna",
+        "sub": "canned"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -730,6 +970,10 @@
     "food": "tacos",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Char the tortillas right on the burner, ten seconds a side.",
       "duration": "0:05"
@@ -758,6 +1002,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tortilla",
+        "sub": "charred"
+      },
+      {
+        "text": "Lime",
+        "sub": "lots"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -776,6 +1031,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Take the sausage out of the skin and let it get properly brown.",
       "duration": "0:05"
@@ -804,6 +1063,17 @@
         "pointY": 140
       }
     ],
+    "ingredients": [
+      {
+        "text": "Sausage",
+        "sub": "no skin"
+      },
+      {
+        "text": "Fennel",
+        "sub": "seeds"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -814,6 +1084,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "typed",
       "text": "Everything in one pot, stir a lot, the starch makes the sauce."
     },
@@ -834,6 +1108,13 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Basil",
+        "sub": "end"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -844,6 +1125,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "typed",
       "text": "Jar sauce. We all start somewhere."
     },
@@ -864,6 +1149,13 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Sauce",
+        "sub": "from a jar"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "adil",
@@ -880,6 +1172,10 @@
     "food": "croffles",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Croissant dough from the tube works fine. Do not open the iron early.",
       "duration": "0:05"
@@ -908,6 +1204,17 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Caramel",
+        "sub": "house-made"
+      },
+      {
+        "text": "Croffle",
+        "sub": "butter dough"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [
       {
         "author": "jennah",
@@ -927,6 +1234,10 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Mustard on the raw side before the flip.",
       "duration": "0:04"
@@ -948,7 +1259,20 @@
         "pointY": 108
       }
     ],
-    "reviews": [],
+    "ingredients": [
+      {
+        "text": "Mustard",
+        "sub": "before the flip"
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "the mustard thing is real",
+        "kind": "typed"
+      }
+    ],
     "bites": []
   },
   {
@@ -958,6 +1282,10 @@
     "food": "tacos",
     "source": "dorm",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Two tortillas and an iron. Do not tell housing.",
       "duration": "0:04"
@@ -979,6 +1307,13 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cheese",
+        "sub": "melted by iron"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -989,6 +1324,10 @@
     "food": "pasta",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "typed",
       "text": "Whatever was in the fridge, plus cream."
     },
@@ -1009,6 +1348,13 @@
         "pointY": 110
       }
     ],
+    "ingredients": [
+      {
+        "text": "Cream",
+        "sub": "yes"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1019,6 +1365,10 @@
     "food": "burgers",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Charcoal, not gas. Salt right before.",
       "duration": "0:05"
@@ -1040,6 +1390,13 @@
         "pointY": 108
       }
     ],
+    "ingredients": [
+      {
+        "text": "Salt",
+        "sub": "right before"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1050,6 +1407,10 @@
     "food": "pancakes",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Sift the matcha or you get lumps.",
       "duration": "0:04"
@@ -1071,6 +1432,13 @@
         "pointY": 122
       }
     ],
+    "ingredients": [
+      {
+        "text": "Matcha",
+        "sub": "sifted"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1081,6 +1449,10 @@
     "food": "cake",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Rub the zest into the sugar with your fingers first.",
       "duration": "0:05"
@@ -1102,7 +1474,20 @@
         "pointY": 92
       }
     ],
-    "reviews": [],
+    "ingredients": [
+      {
+        "text": "Lemon",
+        "sub": "zest in sugar"
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "rubbing the zest in changed my life",
+        "kind": "typed"
+      }
+    ],
     "bites": []
   },
   {
@@ -1112,6 +1497,10 @@
     "food": "salad",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "typed",
       "text": "Salt the tomatoes ten minutes early."
     },
@@ -1132,6 +1521,13 @@
         "pointY": 120
       }
     ],
+    "ingredients": [
+      {
+        "text": "Tomato",
+        "sub": "salted"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1142,6 +1538,10 @@
     "food": "cake",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Room temperature eggs. That is the whole secret.",
       "duration": "0:05"
@@ -1163,6 +1563,13 @@
         "pointY": 92
       }
     ],
+    "ingredients": [
+      {
+        "text": "Eggs",
+        "sub": "room temp"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1173,9 +1580,13 @@
     "food": "ramen",
     "source": "takeout",
     "caption": {
-      "kind": "voice",
-      "text": "Counter seat, extra noodles, always.",
-      "duration": "0:04"
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
+      "kind": "typed",
+      "text": "Tonkotsu, extra noodles, always",
+      "place": "The Spot, counter seat"
     },
     "image": "dish:ramen",
     "isPhoto": false,
@@ -1194,6 +1605,13 @@
         "pointY": 124
       }
     ],
+    "ingredients": [
+      {
+        "text": "Broth",
+        "sub": "don’t share"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1204,6 +1622,10 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Fry the kimchi first until it goes dark.",
       "duration": "0:04"
@@ -1225,7 +1647,20 @@
         "pointY": 124
       }
     ],
-    "reviews": [],
+    "ingredients": [
+      {
+        "text": "Kimchi",
+        "sub": "fried"
+      }
+    ],
+    "ingredientsChecked": true,
+    "reviews": [
+      {
+        "author": "me",
+        "transcript": "trying this tonight",
+        "kind": "typed"
+      }
+    ],
     "bites": []
   },
   {
@@ -1235,6 +1670,10 @@
     "food": "dumplings",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Water in the pan, lid on, then let it fry dry.",
       "duration": "0:06"
@@ -1256,6 +1695,13 @@
         "pointY": 130
       }
     ],
+    "ingredients": [
+      {
+        "text": "Pork",
+        "sub": "with ginger"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   },
@@ -1266,6 +1712,10 @@
     "food": "ramen",
     "source": "cooked",
     "caption": {
+      "kind": "typed",
+      "text": ""
+    },
+    "recipe": {
       "kind": "voice",
       "text": "Miso goes in off the heat.",
       "duration": "0:03"
@@ -1287,6 +1737,13 @@
         "pointY": 124
       }
     ],
+    "ingredients": [
+      {
+        "text": "Miso",
+        "sub": "off the heat"
+      }
+    ],
+    "ingredientsChecked": true,
     "reviews": [],
     "bites": []
   }

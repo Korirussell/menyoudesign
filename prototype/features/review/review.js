@@ -1,5 +1,6 @@
 import { SAY, XP, PEOPLE } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
+import { lockedRecipe } from "../../shared/recipe.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
 import { stopGibberish, startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
 
@@ -52,13 +53,14 @@ export default {
       if (by === "guest") return this.postGuestReview(postId, review);
       const before = this.state.posts.find((p) => p.id === postId);
       const already = before.reviews.some((x) => x.who === "me");
-      const mine = { who: "me", ...review };
+      const mine = { who: "me", ...review }, wasLocked = lockedRecipe(before);
       const posts = this.state.posts.map((p) => (p.id !== postId ? p : { ...p, reviews: p.reviews.filter((x) => x.who !== "me").concat([mine]) }));
       this.setState({ posts, clipAsks: this.state.clipAsks.filter((a) => a.post !== postId || a.who !== "me") });
       const kept = this.keepStreaks(before.who);
-      const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · streak kept with " + before.who : "";
+      const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = wasLocked ? " · " + PEOPLE[before.who].name + "'s recipe is open" : kept ? " · streak kept with " + before.who : "";
       if (gain) this.gainXp(gain, "review posted" + extra);
       else this.toast("Review replaced");
+      this.recipeOpened(postId, wasLocked);
     },
     openType(postId) {
       this.stopPlay();

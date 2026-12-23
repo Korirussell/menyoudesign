@@ -23,6 +23,7 @@ export default {
     const restWho = t.s === "rest" ? t.who : "me", RP = PEOPLE[restWho], me = restWho === "me";
     const restPosts = visible.filter((p) => p.who === restWho && p.days === 0).map(decorate);
     const all = visible.filter((p) => p.who === restWho).sort((a, b) => a.mins - b.mins), past = all.filter((p) => p.days > 0);
+    const saved = me ? visible.filter((p) => s.saved.includes(p.id)) : [];
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
     const k = s.streaks[restWho];
@@ -43,10 +44,10 @@ export default {
       streakTitle: !k || k.st === "none" ? "Start a streak" : k.weeks + "-week streak",
       streakLeft: k && (k.st === "yours" || k.st === "theirs") ? plural(s.weekLeft, "day", "days") + " left" : "", freezeLine: s.freezes + " streak freeze ready · saves you once if you miss a week",
       streakSub: !k ? "" : k.st === "yours" ? RP.name + " cooked this week · post, review or reply to keep it" : k.st === "theirs" ? "you're in this week · waiting on " + RP.name : k.st === "both" ? "you're both in this week · kept ✓" : "review each other in the same week to start one",
-      bookOn: all.length > 0, bookNew: all.length === 0, bookCount: plural(all.length, "dish", "dishes"),
+      bookOn: all.length + saved.length > 0, bookNew: all.length + saved.length === 0, bookCount: plural(all.length, "dish", "dishes") + (saved.length ? " · " + saved.length + " saved" : ""),
       bookPrompt: me ? "How did I make that?" : "What does " + RP.name + " make?", openBook: () => self.openBook(restWho),
       bookFoods: foodCounts(all).filter(([, n]) => n > 1).slice(0, BOOK_FOODS).map(([food, n]) => ({ label: food + " × " + n, pick: () => self.openBook(restWho, food) })),
-      bookTiles: (past.length ? past : all).slice(0, BOOK_TILES).map((p) => bookTile(self, p)),
+      bookTiles: (past.length ? past : all.length ? all : saved).slice(0, BOOK_TILES).map((p) => bookTile(self, p)),
       statDishes: mineAll.length,
       statReviews: mineAll.reduce((a, p) => a + p.reviews.length, 0),
       restMore: () => self.setState({ sheet: "more", sheetPost: null, sheetWho: restWho })

@@ -4,6 +4,8 @@
 
 Leaving a review (voice note or typed), and playing reviews back.
 
+A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`).
+
 ## Recording (hold to review)
 
 - Press and hold the Hold to review button. A full-screen overlay opens: "Reviewing <name>'s dish", the dish, your chef head with a flapping mouth, a live waveform, your words appearing as a transcript, and a timer.

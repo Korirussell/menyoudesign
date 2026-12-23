@@ -20,6 +20,7 @@ The home tab. Today's dishes, newest first, then leftovers from the last 3 days.
 - Caption, always whole. A mic icon and duration pill for a voice caption, a speech-bubble icon for a typed one. Tap it: the owner's head pops out of the plate and says it (voice note, or typed text in their gibberish).
 - Reviewer heads (up to 4), "N reviews · N bites", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
 - **Chomp** (outline pill), **Hold to review** (black pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Bitten" once you've chomped. See `chomp/SPEC.md` and `review/SPEC.md`.
+- Your own dish with a review and no recipe asks "How did you make it?" (see `menu-book/SPEC.md`).
 - Your own dish with no reviews shows a dashed box: "Your dish is on friends' home screens · waiting for the first bite".
 - With 3 or more reviews, up to 4 reviewers' heads peek out from around the plate and jostle, faster while a review plays. The one talking leaves the rim and pops out of the plate. In photo view they peek up from the bottom edge.
 
