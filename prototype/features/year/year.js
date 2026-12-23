@@ -68,8 +68,9 @@ export default {
       if (this.top().s !== "year") return;
       this.setState({ yearSaving: false });
       if (!file) return this.toast("This browser can't make videos");
-      this.askForFaces(PLACE, this._year().map((x) => x.who));
-      await this.handOver(file, { text: "my " + THIS_YEAR.name + " in food", done: "Video saved" });
+      const doodles = [...new Set(this._year().map((x) => x.who))].filter((who) => this.clipFace(PLACE, who) === "doodle");
+      this.askForFaces(PLACE, doodles);
+      await this.handOver(file, { text: "my " + THIS_YEAR.name + " in food", done: "Video saved" + (doodles.length ? " · " + doodles.join(" and ") + " got a buzz to okay their real face" : "") });
     }
   },
 

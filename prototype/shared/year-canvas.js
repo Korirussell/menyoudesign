@@ -3,7 +3,7 @@ import { captionAt } from "./captions.js";
 
 const INK = "#1A1A1A", GREY = "#8A8A8A", POP_MS = 380, STAGGER_MS = 110;
 const SPOTS = [[105, 360], [275, 340], [445, 340], [615, 360], [95, 545], [625, 545], [100, 720], [620, 720]];
-const SMALL = { x: 200, y: 760, size: 320 };
+const BIG = { x: 165, y: 650, size: 390 }, SMALL = { x: 200, y: 760, size: 320 };
 
 const landed = (elapsed, i) => (elapsed == null ? 1 : bounce(Math.max(0, Math.min(1, (elapsed - i * STAGGER_MS) / POP_MS))));
 
@@ -54,7 +54,7 @@ export function drawYear(canvas, { scene, head, elapsed, ms }) {
   g.fillStyle = "#FFF";
   g.fillRect(0, 0, W, H);
   PICTURES[scene.picture](g, scene, elapsed, ms);
-  drawHead(g, head, landed(elapsed, 0), scene.picture === "dish" ? undefined : SMALL);
+  drawHead(g, head, { ...(scene.picture === "dish" ? BIG : SMALL), scale: landed(elapsed, 0) });
   g.textAlign = "center";
   g.font = "68px 'Nanum Pen Script', cursive";
   outlined(g, "MenYou", W / 2, 128);
