@@ -29,7 +29,10 @@ struct MenYouApp: App {
             ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
             UserDefaults.standard.removeObject(forKey: AppState.asked)
             UserDefaults.standard.set(wishes.contains("-joined") && !wishes.contains("-alone"), forKey: AppState.offeredWidget)
-            return SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-slow") ? .slow : .good)
+            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-slow") ? .slow : .good)
+            sample.hasCamera = !wishes.contains("-nocamera")
+            if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
+            return sample
         }
         #endif
         return LiveKitchen()

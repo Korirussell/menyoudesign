@@ -10,7 +10,9 @@ final class SampleKitchen: Kitchen {
         dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben", "cam"], reviews: []),
         dish("d4", "dee", "Almost gone pancakes", .cooked, days: 1, bites: ["ben", "cam", "eli"], reviews: [])
     ]
-    private var faces: [String: Data] = [:]
+    var faces: [String: Data] = [:]
+    var hasCamera = true
+    private var newFace = ""
 
     static let key = "SAMPLEKEY123"
     enum Signal { case good, slow, drops, none }
@@ -45,8 +47,12 @@ final class SampleKitchen: Kitchen {
         case "join":
             for file in files { faces["faces/me-" + file.name] = file.data }
             return Data(#"{"key":"\#(Self.key)"}"#.utf8)
+        case "face":
+            newFace = "-" + UUID().uuidString
+            for file in files { faces["faces/me-" + file.name + newFace] = file.data }
+            people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
-            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
+            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
             let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
             return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
         case "post":

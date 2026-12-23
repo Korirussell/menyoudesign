@@ -132,13 +132,48 @@ final class Awkward: Diner {
         open(joined: true)
         press("Review")
         hold("Hold to talk", for: 2)
-        let no = home.alerts.buttons["Don\u{2019}t Allow"]
-        if no.waitForExistence(timeout: 5) { no.tap() }
+        refuseIfAsked()
         hold("Hold to talk", for: 2)
         shoot("1-refused")
         type("typed instead", into: "Your review")
         press("Post review")
         gone("Need a line?")
         see("Redo review")
+    }
+
+    func testTheCameraIsRefused() {
+        open(joined: true, with: ["-nocamera"])
+        press("Post a dish")
+        refuseIfAsked()
+        see("The camera is off")
+        shoot("1-dish")
+        app.buttons["Back"].firstMatch.tap()
+        press("You")
+        press("Snap your face again")
+        see("The camera is off")
+        shoot("2-face")
+        press("Use a drawn face for now")
+        press("Keep this face")
+        see("Snap your face again")
+        shoot("3-drawn")
+    }
+
+    func testOldRoundFacesNextToCutOuts() {
+        for dark in [false, true] {
+            let light = dark ? "dark" : "light"
+            open(joined: true, dark: dark, with: ["-oldfaces"])
+            shoot("1-feed \(light)")
+            press("Play all")
+            sleep(6)
+            shoot("2-talking \(light)")
+            press("Stop")
+            scroll(to: app.staticTexts["Last night's croffle"].firstMatch)
+            shoot("3-munching \(light)")
+        }
+    }
+
+    private func refuseIfAsked() {
+        let no = home.alerts.buttons["Don\u{2019}t Allow"]
+        if no.waitForExistence(timeout: 5) { no.tap() }
     }
 }

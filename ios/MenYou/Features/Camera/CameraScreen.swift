@@ -145,7 +145,7 @@ struct CameraScreen: View {
     private func open() async {
         step = .snap
         #if DEBUG
-        if app.kitchen is SampleKitchen { return }
+        if let sample = app.kitchen as? SampleKitchen, sample.hasCamera { return }
         #endif
         if await !camera.start() { step = .off }
     }
