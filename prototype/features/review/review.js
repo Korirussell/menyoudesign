@@ -49,9 +49,8 @@ export default {
       const ms = this.say(p.cap, p.who, p.capKind);
       this._next = setTimeout(() => this.setState(HUSH), Math.max(1800, ms + 500));
     },
-    postReview(postId, review, by = "me") {
+    postReview(postId, review) {
       if (postId === SOLO) return this.sayRoast(review);
-      if (by === "guest") return this.postGuestReview(postId, review);
       const before = this.state.posts.find((p) => p.id === postId);
       const { groups } = this.state;
       const already = before.reviews.some((x) => x.who === "me");
@@ -130,13 +129,13 @@ export default {
       stopFlap(this, "v");
       this.setState({ rec: { ...r, live: true, levels: [] } });
     },
-    startRec(postId, e, by = "me") {
+    startRec(postId, e) {
       if (this.state.rec) return;
       const x0 = (e && e.clientX) || 0;
       this.stopPlay();
       const solo = postId === SOLO, post = this.state.posts.find((x) => x.id === postId);
       const said = solo ? SAY.roasts : SAY.me, line = said[this.state.sayIdx % said.length];
-      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "me", by }, sayIdx: this.state.sayIdx + 1 });
+      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "me" }, sayIdx: this.state.sayIdx + 1 });
       this.listen();
       this._recT = setInterval(() => {
         const r = this.state.rec;
@@ -173,7 +172,7 @@ export default {
       if (r.dx < CANCEL_DX) { this.toast("Review cancelled"); return; }
       if (r.ms < MIN_MS) { this.toast("Hold a little longer · at least 2 seconds"); return; }
       const recording = buffer && r.levels.length ? { buffer, levels: r.levels, stepMs: STEP_MS } : null;
-      this.postReview(r.post, { kind: "voice", recording, text: r.line, dur: "0:" + ("0" + Math.min(20, Math.round(r.ms / 1000))).slice(-2) }, r.by);
+      this.postReview(r.post, { kind: "voice", recording, text: r.line, dur: "0:" + ("0" + Math.min(20, Math.round(r.ms / 1000))).slice(-2) });
     }
   },
 
@@ -193,10 +192,10 @@ export default {
       recImg: rec ? (rec.post === SOLO ? s.solo.photo : (s.posts.find((p) => p.id === rec.post) || {}).img) : "",
       recSec: rec ? "0:" + ("0" + Math.floor(rec.ms / 1000)).slice(-2) : "",
       recLine: rec ? rec.line.slice(0, Math.max(1, Math.floor(rec.line.length * Math.min(1, rec.ms / 2600)))) + (rec.ms < 2600 ? "—" : "") : "",
-      recHead: headOf((rec && rec.by) || "me", !!rec),
+      recHead: headOf("me", !!rec),
       recHint: rec && rec.dx < CANCEL_DX ? "Release to cancel" : rec && rec.ms < MIN_MS ? "Keep holding · min 2 sec" : "Release to post · slide ← to cancel",
       recShift: rec ? Math.max(-120, rec.dx) : 0,
-      recWho: rec ? (rec.who === "me" && rec.by !== "guest" ? "your" : PEOPLE[rec.who].name + "'s") : "",
+      recWho: rec ? (rec.who === "me" ? "your" : PEOPLE[rec.who].name + "'s") : "",
       recBars: Array.from({ length: 19 }, (_, i) => ({
         h: rec ? 4 + Math.abs(Math.sin(i * 1.7 + rec.ms / 90)) * (V.open ? 6 + V.loud * 32 : 6) : 6
       })),

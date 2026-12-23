@@ -1,15 +1,16 @@
-import { PEOPLE } from "../../shared/data.js";
-import { ART } from "../../shared/assets.js";
-import { ageBlocks, blockAge, clearAgeBlocks } from "../../shared/age-block.js";
-import { startSelfie, stopSelfie, nextSnap, selfieView, shotLine } from "../../shared/selfie.js";
+import { PEOPLE, ITEMS, SAY, isGuest } from "../../shared/data.js";
 import { copy } from "../friends/friends.js";
 import { newCode } from "../../shared/link-code.js";
-import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
+import { CLIP, preloadClip } from "../../shared/clip-canvas.js";
+import { drawRoastCard } from "../../shared/roast-card.js";
+import { plural } from "../../shared/context.js";
 
 const NAME_MAX = 20, TYPED_MIN = 3, TYPED_MAX = 80, POP_WAIT_MS = 500, SHORTEST_MS = 1800, REST_MS = 500;
-const DOODLE_NAME = PEOPLE.guest.name;
-const drawnFace = (open) => (open ? ART.chef_open : ART.chef_closed);
-const addressOf = (link) => "menyou.app/d/" + (link ? link.code : "");
+const FIRST_ROAST_MS = 5000, NEXT_ROAST_MS = 1800;
+const visitorId = (n) => "guest-" + n;
+const visitor = (n, name) => ({ name: name || PEOPLE.guest.name, hat: ITEMS.hats[n % ITEMS.hats.length][3] });
+const addressOf = (link) => "menyou.app/roast/" + (link ? link.code : "");
+const FACES = { real: "real face okayed ✓", doodle: "a doodle until they okay their face", out: "said no · left out" };
 
 export default {
   methods: {
@@ -22,146 +23,149 @@ export default {
       this.setState({ sheet: "link", sheetPost: postId });
     },
     sendLink(post, how) {
-      copy(addressOf(this.state.links[post.id]));
-      this.setState({ links: { ...this.state.links, [post.id]: { ...this.state.links[post.id], sent: true } } });
-      this.toast(how);
+      const link = this.state.links[post.id];
+      copy("https://" + addressOf(link));
+      this.setState({ links: { ...this.state.links, [post.id]: { ...link, sent: true } } });
+      if (how) this.toast(how);
+      this.askForFaces(post, post.reviews.filter((r) => r.who !== "me").map((r) => r.who));
+      if (!link.sent) this.roastsArrive(post.id, SAY.linkRoasts, FIRST_ROAST_MS);
+    },
+    async sendStory(post) {
+      const picture = await new Promise((done) => this._roastCard.toBlob(done, "image/png"));
+      this.sendLink(post);
+      await this.handOver(new File([picture], "menyou-roast-my-plate.png", { type: "image/png" }), { done: "Picture saved, link copied · add it with the link sticker" });
     },
     closeLink(postId) {
+      clearTimeout(this._roastT);
       this.setState({ links: { ...this.state.links, [postId]: null }, sheet: null });
       this.toast("Link turned off · the next one gets a new code");
     },
+    mountRoastCard(canvas) {
+      cancelAnimationFrame(this._roastFrame);
+      this._roastCard = canvas;
+      if (!canvas) return;
+      const frame = () => {
+        if (this._roastView) drawRoastCard(canvas, this._roastView);
+        this._roastFrame = requestAnimationFrame(frame);
+      };
+      frame();
+    },
+    roastsArrive(postId, [next, ...rest], wait) {
+      clearTimeout(this._roastT);
+      if (!next) return;
+      this._roastT = setTimeout(() => {
+        if (!this.state.links[postId]) return;
+        this.addRoast(postId, this.newVisitor(next.name), next.text);
+        this.toast(next.name + " roasted your plate");
+        this.roastsArrive(postId, rest, NEXT_ROAST_MS);
+      }, wait);
+    },
+    newVisitor(name) {
+      const { guests } = this.state, n = Object.keys(guests).length + 1;
+      this.setState({ guests: { ...guests, [visitorId(n)]: visitor(n, name) } });
+      return visitorId(n);
+    },
+    addRoast(postId, who, text) {
+      this.setState({ roasts: this.state.roasts.concat([{ post: postId, review: { who, kind: "typed", text, dur: "" } }]) });
+    },
+    roastOf(postId, who) {
+      const waiting = this.state.roasts.find((r) => r.post === postId && r.review.who === who);
+      return waiting ? waiting.review : this.state.posts.find((p) => p.id === postId).reviews.find((r) => r.who === who);
+    },
     openWebPage(postId) {
-      const done = !!this.guestReviewOf(postId);
+      const who = (this.state.weblink && this.state.weblink.who) || this.newVisitor();
       this.makeLink(postId);
       this.go({ s: "web", id: postId });
-      this.setState({ weblink: { step: done ? "done" : "listen", name: "", birthday: EMPTY_BIRTHDAY, typing: false, text: "", selfie: { step: "ready" } } });
+      this.setState({ weblink: { who, step: this.roastOf(postId, who) ? "done" : "roast", name: "", text: "" } });
     },
-    guestReviewOf(postId) {
-      const { guestWaiting, posts } = this.state;
-      return guestWaiting && guestWaiting.post === postId ? guestWaiting.review : posts.find((p) => p.id === postId).reviews.find((r) => r.who === "guest");
-    },
-    leaveWebPage() {
-      stopSelfie();
-      this.back();
+    nextVisitor() {
+      this.stopPlay();
+      this.setState({ weblink: { who: this.newVisitor(), step: "roast", name: "", text: "" } });
     },
     setWeblink(patch) { this.setState({ weblink: { ...this.state.weblink, ...patch } }); },
-    askGuestAge() {
-      const { name, birthday } = this.state.weblink;
-      if (!name.trim()) return this.toast("Add your name first");
-      if (ageFrom(birthday) === null) return this.toast("Check that date");
-      this.setWeblink({ step: "check" });
-    },
-    checkGuest() {
-      const { name, birthday } = this.state.weblink, age = ageFrom(birthday);
-      if (age === null) return this.toast("Check that date");
-      if (age < MIN_AGE) {
-        blockAge("web");
-        this.setState({ ageBlock: ageBlocks() });
-        return this.setWeblink({ name: "", birthday: EMPTY_BIRTHDAY, step: "young" });
-      }
-      this.setState({ guest: { name: name.trim() } });
-      this.setWeblink({ birthday: EMPTY_BIRTHDAY });
-      this.startGuestFace();
-    },
-    unblockWebAge() {
-      clearAgeBlocks();
-      this.setState({ ageBlock: ageBlocks() });
-      this.setWeblink({ step: "listen" });
-    },
-    startGuestFace() {
-      this.setWeblink({ step: "face", selfie: { step: "ready" } });
-      startSelfie("guestcam", () => this.top().s === "web" && this.state.weblink.step === "face");
-    },
-    snapGuest() { this.setWeblink({ selfie: nextSnap(this.state.weblink.selfie, "guestcam", drawnFace) }); },
-    drawGuest() {
-      stopSelfie();
-      this.setWeblink({ selfie: { step: "got", c: drawnFace(false), o: drawnFace(true) } });
-    },
-    keepGuestFace() {
-      const { c, o } = this.state.weblink.selfie;
-      this.setState({ guest: { ...this.state.guest, c, o, real: true } });
-      this.setWeblink({ step: "review" });
-    },
-    postTypedGuest() {
-      const text = this.state.weblink.text.trim();
-      if (text.length < TYPED_MIN) return this.toast("Type a little more · at least 3 letters");
-      this.setState({ guest: { c: drawnFace(false), o: drawnFace(true), ...this.state.guest, name: this.state.weblink.name.trim() || DOODLE_NAME } });
-      this.postGuestReview(this.top().id, { kind: "typed", text, dur: "" });
-    },
-    postGuestReview(postId, review) {
-      this.setState({ guestWaiting: { post: postId, review: { who: "guest", ...review } } });
+    postWebRoast() {
+      const { who, name, text } = this.state.weblink, postId = this.top().id, said = text.trim();
+      if (said.length < TYPED_MIN) return this.toast("Roast it a little more · at least 3 letters");
+      this.setState({ guests: { ...this.state.guests, [who]: { ...this.state.guests[who], name: name.trim() || PEOPLE.guest.name } } });
+      this.addRoast(postId, who, said);
       this.setWeblink({ step: "done" });
       clearTimeout(this._next);
-      this._next = setTimeout(() => { if (this.top().s === "web") this.playGuest(postId); }, POP_WAIT_MS);
+      this._next = setTimeout(() => { if (this.top().s === "web") this.playRoast(postId, who); }, POP_WAIT_MS);
     },
-    playGuest(postId) {
-      const r = this.guestReviewOf(postId);
+    playRoast(postId, who) {
+      const r = this.roastOf(postId, who);
       if (!r) return;
       this.stopPlay();
-      this.setState({ play: { post: postId, review: "guest", who: "guest", text: r.text } });
-      const ms = this.say(r.text, "guest", r.kind, r.recording);
+      this.setState({ play: { post: postId, review: who, who, text: r.text } });
+      const ms = this.say(r.text, who, r.kind);
       this._next = setTimeout(() => this.stopPlay(), Math.max(SHORTEST_MS, ms + REST_MS));
     },
-    hearGuest(postId) {
-      this.go({ s: "dish", id: postId });
-      this.playGuest(postId);
-    },
-    okayGuest() {
-      const { post, review } = this.state.guestWaiting;
-      this.setState({
-        guestWaiting: null, drop: { post, who: "guest" },
-        posts: this.state.posts.map((p) => (p.id === post ? { ...p, reviews: p.reviews.filter((r) => r.who !== "guest").concat([review]) } : p))
-      });
-      this.playGuest(post);
-      this.toast(this.state.guest.name + "'s on the plate · friends can hear it now");
-    },
-    removeGuest(postId) {
+    playOnWeb(post, line) {
       this.stopPlay();
-      const { guestWaiting, posts } = this.state;
+      this.setState({ play: { post: post.id, webRoast: line.who, who: line.who, text: line.text } });
+      const ms = this.clipSay(post, line.who, line);
+      this._next = setTimeout(() => this.stopPlay(), Math.max(SHORTEST_MS, ms + REST_MS));
+    },
+    openRoasts(postId) {
+      this.go({ s: "dish", id: postId });
+      this.playRoast(postId, this.state.roasts.find((r) => r.post === postId).review.who);
+    },
+    okayRoast({ post, review }) {
       this.setState({
-        guestWaiting: guestWaiting && guestWaiting.post === postId ? null : guestWaiting, drop: null,
-        posts: posts.map((p) => (p.id === postId ? { ...p, reviews: p.reviews.filter((r) => r.who !== "guest") } : p))
+        roasts: this.state.roasts.filter((r) => r.review !== review), drop: { post, who: review.who },
+        posts: this.state.posts.map((p) => (p.id === post ? { ...p, reviews: p.reviews.concat([review]) } : p))
       });
-      this.toast("Review removed");
+      this.playRoast(post, review.who);
+      this.toast(PEOPLE[review.who].name + "'s on the plate · friends can hear it now");
+    },
+    turnDownRoast({ review }) {
+      this.stopPlay();
+      this.setState({ roasts: this.state.roasts.filter((r) => r.review !== review) });
+      this.toast("Gone · they aren't told");
+    },
+    removeGuest(postId, who) {
+      this.stopPlay();
+      this.setState({ drop: null, posts: this.state.posts.map((p) => (p.id === postId ? { ...p, reviews: p.reviews.filter((r) => r.who !== who) } : p)) });
+      this.toast("Roast removed");
     }
   },
 
   vals({ s, self, t, play, decorate, headOf }) {
-    const linked = s.sheet === "link" ? s.posts.find((p) => p.id === s.sheetPost) : null;
+    const linked = s.sheet === "link" ? s.posts.find((p) => p.id === s.sheetPost) : null, link = linked && s.links[linked.id];
     const shown = t.s === "web" ? s.posts.find((p) => p.id === t.id) : null, w = s.weblink || {};
-    const canLeave = (post, r) => r.who === "guest" || self.clipFace(post, r.who) !== "out";
-    const open = shown ? shown.reviews.filter((r) => canLeave(shown, r)) : [], kept = shown ? shown.reviews.length - open.length : 0;
-    const page = shown ? decorate({ ...shown, reviews: open }) : null;
-    const waiting = t.s === "dish" && s.guestWaiting && s.guestWaiting.post === t.id ? s.guestWaiting : null, hearing = !!(play && play.who === "guest");
-    const selfie = w.selfie || { step: "ready" }, step = shown ? w.step : "", approved = !!shown && shown.reviews.some((r) => r.who === "guest");
+    const open = shown ? shown.reviews.filter((r) => self.clipFace(shown, r.who) !== "out") : [], page = shown ? decorate({ ...shown, reviews: open, outside: true }) : null;
+    const waiting = t.s === "dish" ? s.roasts.filter((r) => r.post === t.id) : [];
+    const bitten = !!shown && shown.bites.includes(w.who), step = shown ? w.step : "", approved = !!shown && shown.reviews.some((r) => r.who === w.who), typing = !!(w.text || "").trim();
+    self._roastView = linked ? { look: decorate(linked), head: headOf("me"), dish: linked.dish } : null;
+    if (self._roastView) preloadClip(self._roastView.look, self._roastView.head);
     return {
-      guestAsks: !!waiting, guestHead: waiting ? headOf("guest") : null, guestName: waiting ? PEOPLE.guest.name : "", guestText: waiting ? waiting.review.text : "",
-      guestHear: () => (hearing ? self.stopPlay() : self.playGuest(waiting.post)), guestHearLabel: hearing ? "■ Stop" : "▶ " + (waiting && waiting.review.dur ? waiting.review.dur : "typed"),
-      guestOkay: () => self.okayGuest(), guestRemove: () => self.removeGuest(waiting.post),
+      hasRoasts: waiting.length > 0, roastsTitle: plural(waiting.length, "roast") + " from your link",
+      roastsWaiting: waiting.map((r) => {
+        const who = r.review.who, on = !!play && play.review === who;
+        return { head: headOf(who), name: PEOPLE[who].name, text: r.review.text, label: on ? "■ Stop" : "▶", hear: () => (on ? self.stopPlay() : self.playRoast(r.post, who)), okay: () => self.okayRoast(r), no: () => self.turnDownRoast(r) };
+      }),
 
-      sheetLink: !!linked, linkAddress: linked ? addressOf(s.links[linked.id]) : "", linkImg: linked ? linked.img : "", linkDish: linked ? linked.dish : "", linkOn: !!(linked && s.links[linked.id] && s.links[linked.id].sent),
-      linkPeople: linked ? linked.reviews.filter((r) => r.who !== "guest").map((r) => ({ head: headOf(r.who), name: r.who, status: self.clipFace(linked, r.who) !== "out" ? "on the page ✓" : "said no to clips · left out" })) : [],
-      linkHasPeople: !!linked && linked.reviews.some((r) => r.who !== "guest"),
-      linkText: () => self.sendLink(linked, "Demo · Messages opens with your link"), linkCopy: () => self.sendLink(linked, "Link copied"), linkOff: () => self.closeLink(linked.id),
+      sheetLink: !!linked, linkAddress: linked ? addressOf(link) : "", linkOn: !!link && link.sent, linkCard: (self._roastRef ||= (el) => self.mountRoastCard(el)), linkCardW: CLIP.w, linkCardH: CLIP.h,
+      linkPeople: linked ? linked.reviews.filter((r) => !isGuest(r.who)).map((r) => ({ head: self.clipHead(linked, r.who), name: r.who, status: FACES[self.clipFace(linked, r.who)] })) : [],
+      linkHasPeople: !!linked && linked.reviews.some((r) => !isGuest(r.who)),
+      linkStory: () => self.sendStory(linked), linkText: () => self.sendLink(linked, "Demo · Messages opens with your link"), linkCopy: () => self.sendLink(linked, "Link copied"), linkOff: () => self.closeLink(linked.id),
       linkPeek: () => self.openWebPage(linked.id), openLink: () => self.openLink(t.id),
 
       scrWeb: !!shown, webAddress: shown ? addressOf(s.links[shown.id]) : "", web: page || {}, webCook: PEOPLE.me.name,
-      webHeads: page ? page.reviews.filter((r, i) => open[i].who !== "guest") : [], webHasHeads: open.some((r) => r.who !== "guest"),
-      webMore: kept > 0, webMoreLine: kept + (kept === 1 ? " more friend" : " more friends") + " talking in the app",
-      webListen: step === "listen", webWho: step === "who", webCheck: step === "check", webFace: step === "face", webYoung: step === "young", webReview: step === "review", webDone: step === "done", webDish: ["listen", "review", "done"].includes(step),
-      webMayTalk: !s.ageBlock.web, webBar: step === "listen" && !w.typing, webType: step === "listen" && !!w.typing,
-      webChomp: () => self.chomp(shown.id, "guest"), webChompText: shown && shown.bites.includes("guest") ? "Bitten" : "Chomp", webChompCss: shown && shown.bites.includes("guest") ? "color:#9A9A9A;border-color:#E4E4E4" : "", webBlocked: s.ageBlock.web, webUnblock: () => self.unblockWebAge(),
-      webCam: selfieView("guestcam", selfie, drawnFace), webShot: shotLine(selfie), webSnapping: selfie.step !== "got", webSnapped: selfie.step === "got", webMine: selfie.c ? { ...headOf("guest"), face: selfie.c, openFace: selfie.o } : null,
-      webSnap: () => self.snapGuest(), webDrawn: () => self.drawGuest(), webFaceAgain: () => self.startGuestFace(), webFaceKeep: () => self.keepGuestFace(),
-      webDoneTitle: approved ? "You popped out of " + PEOPLE.me.name + "'s plate" : "Sent to " + PEOPLE.me.name,
-      webDoneText: approved ? "Their friends can hear you now. Get the app to hear what " + PEOPLE.me.name + " says back." : "Friends hear it once " + PEOPLE.me.name + " okays it. Get the app to ask to join their group and hear what they say back.",
-      webStart: () => self.setWeblink({ step: s.guest && s.guest.real ? "review" : "who" }), webBackToDish: () => self.setWeblink({ step: "listen" }),
+      webHeads: page ? page.reviews.map((r, i) => {
+        const { who, kind, text, recording } = open[i], on = !!play && play.webRoast === who;
+        return { head: self.clipHead(shown, who), name: self.clipName(shown, who), text, dur: r.dur, bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A", tap: () => (on ? self.stopPlay() : self.playOnWeb(shown, { who, kind, text, recording })) };
+      }) : [],
+      webRoast: step === "roast", webTalk: step === "app", webDone: step === "done", webTitle: step === "done" ? "" : "Roast " + PEOPLE.me.name + "'s plate",
+      webChomp: () => self.chomp(shown.id, w.who), webChompText: bitten ? "Bitten" : "Chomp", webChompCss: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "",
+      webStarters: typing ? [] : SAY.webStarters.map((line) => ({ line, use: () => self.setWeblink({ text: line }) })),
+      webTyping: typing, webText: w.text || "", webTextMax: TYPED_MAX, onWebText: (e) => self.setWeblink({ text: e.target.value.slice(0, TYPED_MAX) }), webPost: () => self.postWebRoast(),
       webName: w.name || "", webNameMax: NAME_MAX, onWebName: (e) => self.setWeblink({ name: e.target.value.slice(0, NAME_MAX) }),
-      webBirthday: birthdayFields(w.birthday || EMPTY_BIRTHDAY, (birthday) => self.setWeblink({ birthday })), webAge: birthdayCheck(w.birthday || EMPTY_BIRTHDAY), webNext: () => self.askGuestAge(), webSure: () => self.checkGuest(), webFix: () => self.setWeblink({ step: "who" }),
-      webHold: (e) => self.startRec(shown.id, e, "guest"),
-      webAa: () => self.setWeblink({ typing: !w.typing }), webText: w.text || "", webTextMax: TYPED_MAX, onWebText: (e) => self.setWeblink({ text: e.target.value.slice(0, TYPED_MAX) }), webPost: () => self.postTypedGuest(),
-      webReplay: () => (play ? self.stopPlay() : self.playGuest(shown.id)), webReplayLabel: play ? "Stop" : "Hear it again",
-      webGet: () => self.toast("Demo · the App Store opens here"), webClose: () => self.leaveWebPage()
+      webAloud: () => self.setWeblink({ step: "app" }), webBackToDish: () => self.setWeblink({ step: "roast" }),
+      webDoneTitle: approved ? "You popped out of " + PEOPLE.me.name + "'s plate" : "Sent to " + PEOPLE.me.name,
+      webDoneText: approved ? "Their friends can hear you now." : "It goes on the plate once " + PEOPLE.me.name + " okays it.",
+      webReplay: () => (play ? self.stopPlay() : self.playRoast(shown.id, w.who)), webReplayLabel: play ? "Stop" : "Hear it again", webNext: () => self.nextVisitor(),
+      webGet: () => self.toast("Demo · the App Store opens here"), webClose: () => self.back()
     };
   }
 };

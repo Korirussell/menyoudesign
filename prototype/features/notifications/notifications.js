@@ -18,9 +18,9 @@ export default {
   },
 
   vals({ s, self, headOf }) {
-    const guest = s.guestWaiting, hear = () => self.hearGuest(guest.post);
+    const roasted = s.posts.map((p) => ({ post: p, by: s.roasts.filter((r) => r.post === p.id).map((r) => r.review.who) })).filter((x) => x.by.length);
     const waiting = [
-      ...(guest ? [{ text: PEOPLE.guest.name + " reviewed your dish", sub: s.posts.find((p) => p.id === guest.post).dish + " · okay it before friends hear it", head: headOf("guest"), label: "Listen", tap: hear, open: hear }] : []),
+      ...roasted.map(({ post, by }) => ({ text: PEOPLE[by[0]].name + (by.length > 1 ? " and " + (by.length - 1) + " more" : "") + " roasted your " + post.dish, sub: "from your link · okay them before friends see", head: headOf(by[0]), label: "Look", tap: () => self.openRoasts(post.id), open: () => self.openRoasts(post.id) })),
       ...s.friendRequests.map((r) => ({ text: r.who + " wants to be friends", sub: PEOPLE[r.who].rest, head: headOf(r.who), label: "Accept", tap: () => self.acceptFriend(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
       ...s.groupWaiting.map((r) => ({ text: r.who + " wants to join " + s.groups.find((g) => g.id === r.group).name, sub: "from the group link", head: headOf(r.who), label: "Let in", tap: () => self.okayGroup(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
       ...s.clipsOfMe.filter((c) => !c.seen && s.clipsOn).map((c) => ({ text: c.from + " shared a clip with you in it", sub: "you're a doodle until you okay your face", head: headOf(c.from), label: "Look", tap: () => self.openClipOkay(c.id), open: () => self.openClipOkay(c.id) })),

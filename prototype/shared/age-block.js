@@ -1,4 +1,4 @@
-const KEY = "menyou-age-block-", PLACES = ["signup", "web"];
+const KEY = "menyou-age-block-", PLACES = ["signup"];
 const kept = {};
 
 const read = (place) => { try { return !!localStorage.getItem(KEY + place); } catch (e) { return false; } };

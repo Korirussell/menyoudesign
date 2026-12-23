@@ -142,5 +142,24 @@
       "Boil the noodles for 3 minutes",
       "Boil the egg for 6 and a half"
     ]
-  }
+  },
+  "linkRoasts": [
+    {
+      "name": "priya",
+      "text": "gordon would cry, and not in a good way"
+    },
+    {
+      "name": "dev",
+      "text": "who hurt you and why was it brunch"
+    },
+    {
+      "name": "sofia",
+      "text": "this plate has seen things"
+    }
+  ],
+  "webRoastStarters": [
+    "gordon would cry",
+    "who hurt you",
+    "that plate has seen things"
+  ]
 }

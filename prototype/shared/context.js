@@ -26,7 +26,7 @@ export function headFor(self, who, talking) {
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
   Object.assign(PEOPLE.me, s.me);
-  Object.assign(PEOPLE.guest, s.guest);
+  for (const id of Object.keys(s.guests)) PEOPLE[id] = { ...PEOPLE.guest, id, ...s.guests[id] };
   const lvl = lvlOf(s.xp), need = xpFor(lvl + 1), have = xpFor(lvl);
   const hatFill = hatOfMe(s);
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);
@@ -39,7 +39,7 @@ export function context(self) {
   const headOf = (who, talking) => headFor(self, who, talking);
 
   const decorate = (p) => {
-    const P = PEOPLE[p.who], playing = !!(play && play.post === p.id && !play.clip), mine = p.who === "me";
+    const P = PEOPLE[p.who], shown = p.outside ? (who, talking) => self.clipHead(p.id, who, talking) : headOf, playing = !!(play && play.post === p.id && !play.clip), mine = p.who === "me";
     const reviews = p.reviews.filter((r) => !s.blocked[r.who]), bites = p.bites.filter((b) => !s.blocked[b]);
     const reviewed = reviews.some((r) => r.who === "me"), bitten = bites.includes("me");
     const capPlaying = playing && !!play.cap, talker = playing ? play.who : null, said = playing ? play.text : "";
@@ -54,7 +54,7 @@ export function context(self) {
       tell: () => self.openTell(p.id), dontTell: () => self.setState({ notAsked: { ...self.state.notAsked, [p.id]: askers.length } }),
       name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,
       tileW: p.photo ? 78 : 92, imgW: p.photo ? 196 : 236, imgL: p.photo ? 81 : 61, rot: p.photo ? (p.rot ?? -6) : 0, ...view,
-      ...crowdView(reviews.map((r) => r.who), talker, playing, view.view, (who) => headOf(who)),
+      ...crowdView(reviews.map((r) => r.who), talker, playing, view.view, (who) => shown(who)),
       ...chompView(s.chomp && s.chomp.post === p.id ? s.chomp : null, view.biteAt, (who, open) => ({ ...headOf(who), open, face: open ? PEOPLE[who].o : PEOPLE[who].c, loud: open ? 1 : 0 })),
       hasCap: !!p.cap, capVoice: p.capKind === "voice", capTyped: p.capKind !== "voice", capDur: p.capKind === "voice" ? p.capDur : "",
       capOn: capPlaying, playCap: () => (capPlaying ? self.stopPlay() : self.playCaption(p.id)),
@@ -64,7 +64,7 @@ export function context(self) {
       stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
       labels: (p.labels || []).map(labelView),
       streak: !!open, streakLine: open ? "🔥 " + open.name + " · " + weekLine(open, s.weekLeft) : "",
-      playing, popHead: talker ? headOf(talker, true) : null, popText: said, popTop: headTopUnder(said),
+      playing, popHead: talker ? shown(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
       waiting: mine && reviews.length === 0 && bites.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for the first bite" : "On your menu · invite friends so they can take a bite",
@@ -92,7 +92,7 @@ export function context(self) {
           canComeBack, comebackLabel: lastMine ? "Change comeback" : "Comeback", openComeback: () => self.openComeback(p.id, r.who),
           canShare, share: () => self.openShare(p.id, r.who),
           reacted: !!r.reaction, reactionImg: r.reaction ? stickerImg(r.reaction) : "",
-          canRemove: mine && isGuest(r.who), remove: () => self.removeGuest(p.id),
+          canRemove: mine && isGuest(r.who), remove: () => self.removeGuest(p.id, r.who),
           extras: canComeBack || canShare
         };
       }),
