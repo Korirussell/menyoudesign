@@ -23,7 +23,7 @@ tools/
 
 1. Done: the free Supabase project is `menyou-friend-test`, in Ohio, with the migration applied and the `api` function deployed with JWT checking off. The function makes its own notification keys the first time someone opens the feed.
 2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
-3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` puts the app at `/friends/` next to the prototype.
+3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` that changes `app/` publishes it at https://korirussell.github.io/menyoudesign/. Only the app is published, not the prototype.
 
 ## Run the test
 
@@ -37,7 +37,7 @@ select add_group('Oak House', 'anything');
 select add_group('Our friends', 'anything', practice => true);
 ```
 
-Each one returns a group code. The invite is `https://<site>/friends/?g=<code>`. The time zone is Chicago unless you add `time_zone => 'America/New_York'`.
+Each one returns a group code. The invite is `https://korirussell.github.io/menyoudesign/?g=<code>`. The time zone is Chicago unless you add `time_zone => 'America/New_York'`.
 
 The start date and the day everyone can post anything are in `settings`:
 
