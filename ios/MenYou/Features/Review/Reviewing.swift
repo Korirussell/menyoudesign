@@ -32,6 +32,7 @@ extension AppState {
 
     func openReview(_ dish: Dish, with words: String = "") {
         hush()
+        mouthFull = nil
         sheet = .review(dish, words)
     }
 

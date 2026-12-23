@@ -16,9 +16,9 @@ struct Bite {
 
     private static let photoEdge = [(1, 0.22), (0, 0.34), (1, 0.8), (0, 0.86), (0.3, 0), (0.68, 1), (0.7, 0), (0.32, 1)]
 
-    static func photo(_ slot: Int, in size: CGSize) -> Bite {
+    static func photo(_ slot: Int, in size: CGSize, scale: Double) -> Bite {
         let (x, y) = photoEdge[slot % photoEdge.count]
-        return Bite(spot: CGPoint(x: x * size.width, y: y * size.height), side: x < 0.5 ? -1 : 1, along: x == 0 || x == 1 ? .pi / 2 : 0, radius: 24)
+        return Bite(spot: CGPoint(x: x * size.width, y: y * size.height), side: x < 0.5 ? -1 : 1, along: x == 0 || x == 1 ? .pi / 2 : 0, radius: 24 * scale)
     }
 }
 
@@ -45,8 +45,8 @@ struct FoodOutline {
         }
     }
 
-    func bite(_ slot: Int, size: Double) -> Bite {
+    func bite(_ slot: Int, size: Double, scale: Double) -> Bite {
         let i = slot % edges.count, angle = Self.angles[i]
-        return Bite(spot: CGPoint(x: edges[i].x * size, y: edges[i].y * size), side: cos(angle) < 0 ? -1 : 1, along: angle + .pi / 2, radius: 16)
+        return Bite(spot: CGPoint(x: edges[i].x * size, y: edges[i].y * size), side: cos(angle) < 0 ? -1 : 1, along: angle + .pi / 2, radius: 16 * scale)
     }
 }

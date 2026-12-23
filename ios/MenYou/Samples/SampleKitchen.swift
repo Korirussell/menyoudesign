@@ -7,7 +7,8 @@ final class SampleKitchen: Kitchen {
     private var dishes: [Dish] = [
         dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10"), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")]),
         dish("d2", "cam", "Croffle, the photo", .dorm, days: 0, bites: [], reviews: []),
-        dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben"], reviews: [])
+        dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben", "cam"], reviews: []),
+        dish("d4", "dee", "Almost gone pancakes", .cooked, days: 1, bites: ["ben", "cam", "eli"], reviews: [])
     ]
     private var faces: [String: Data] = [:]
 
@@ -36,13 +37,21 @@ final class SampleKitchen: Kitchen {
             dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending), at: 0)
         case "review":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
-            let old = dishes[i], review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)
-            dishes[i] = Dish(id: old.id, who: old.who, name: old.name, photo: old.photo, at: old.at, source: old.source, daysAgo: old.daysAgo, bites: old.bites, reviews: old.reviews.filter { $0.who != "me" } + [review])
+            let review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)
+            dishes[i].reviews = dishes[i].reviews.filter { $0.who != "me" } + [review]
         case "bite":
-            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { dishes[i].bites.append("me") }
+            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { add(body["size"] as? String, to: i) }
+        case "swat":
+            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let who = body["who"] as? String { dishes[i].swatted?.append(who) }
         default: break
         }
         return Data("{}".utf8)
+    }
+
+    private func add(_ size: String?, to i: Int) {
+        guard !dishes[i].bites.contains("me") else { return }
+        dishes[i].bites.append("me")
+        dishes[i].biteSizes?["me"] = size.flatMap(BiteSize.init)
     }
 
     func file(_ link: String) async throws -> Data {
@@ -55,7 +64,7 @@ final class SampleKitchen: Kitchen {
     private static func typed(_ who: String, _ words: String) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil) }
 
     private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil) -> Dish {
-        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, reviews: reviews)
+        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], swatted: [], reviews: reviews)
     }
 }
 #endif

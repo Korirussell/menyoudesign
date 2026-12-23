@@ -52,12 +52,35 @@ struct Review: Codable {
     let levels: [Double]?
 }
 
+enum BiteSize: String, Codable, CaseIterable {
+    case nibble, chomp, devour
+
+    var name: String { rawValue.capitalized }
+
+    var scale: Double {
+        switch self {
+        case .nibble: 0.6
+        case .chomp: 1
+        case .devour: 1.45
+        }
+    }
+
+    init(from decoder: any Decoder) throws {
+        self = BiteSize(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .chomp
+    }
+}
+
 struct Dish: Codable, Identifiable {
     let id, who, name, photo, at: String
     let source: FoodSource
     let daysAgo: Int
     var bites: [String]
-    let reviews: [Review]
+    var biteSizes: [String: BiteSize]?
+    var swatted: [String]?
+    var reviews: [Review]
+
+    func bite(by who: String) -> BiteSize { biteSizes?[who] ?? .chomp }
+    var munching: [String] { swatted.map { swatted in bites.filter { !swatted.contains($0) } } ?? [] }
 
     var isCutout: Bool { photo.hasSuffix(".png") }
 
@@ -80,6 +103,11 @@ struct Feed: Codable {
     let links: [String: String]
 
     var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) }
+
+    func isClean(_ dish: Dish) -> Bool {
+        let friends = members.map(\.id).filter { $0 != dish.who }
+        return !friends.isEmpty && friends.allSatisfy(dish.bites.contains)
+    }
 
     var ruleWords: String {
         guard let anyFoodFrom, let day = try? Date(anyFoodFrom, strategy: .iso8601.year().month().day()) else { return "Home cooking only for now." }

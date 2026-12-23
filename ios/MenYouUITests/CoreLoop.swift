@@ -55,6 +55,42 @@ final class CoreLoop: XCTestCase {
         see("Redo review")
     }
 
+    func testAFriendDevoursAndTalksWithTheirMouthFull() {
+        open(joined: true)
+        app.buttons["Chomp"].firstMatch.press(forDuration: 0.8)
+        see("Nibble")
+        shoot("1-sizes")
+        press("Devour")
+        see("talk with your mouth full")
+        shoot("2-mouth-full")
+        hold("Hold to talk", for: 1)
+        allowIfAsked()
+        gone("talk with your mouth full")
+        scroll(to: app.buttons["Chomp"].firstMatch)
+        app.buttons["Chomp"].firstMatch.doubleTap()
+        see("talk with your mouth full")
+        hold("Hold to talk", for: 4, shooting: "3-recording")
+        see("Your head's on their plate")
+    }
+
+    func testTheCookSwatsAndThePlateGetsCleaned() {
+        open(joined: true)
+        let swat = app.buttons["Swat Ben off your plate"]
+        scroll(to: swat)
+        shoot("1-munching")
+        swat.tap()
+        usleep(250_000)
+        shoot("2-swat")
+        gone("Swat Ben off your plate")
+        see("Swat Cam off your plate")
+        scroll(to: app.staticTexts["Almost gone pancakes"])
+        app.swipeUp(velocity: 300)
+        app.buttons.matching(identifier: "Chomp").allElementsBoundByIndex.last!.tap()
+        see("Clean plate · everyone chomped")
+        sleep(3)
+        shoot("3-clean")
+    }
+
     func testAFriendPosts() {
         open(joined: true)
         press("Post a dish")
@@ -116,6 +152,16 @@ final class CoreLoop: XCTestCase {
 
     private func see(_ words: String) {
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch.waitForExistence(timeout: 20), "never saw \(words)")
+    }
+
+    private func gone(_ words: String) {
+        let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        XCTAssertTrue(found.waitForNonExistence(timeout: 20), "still there: \(words)")
+    }
+
+    private func scroll(to thing: XCUIElement) {
+        for _ in 0..<8 where !(thing.exists && thing.isHittable) { app.swipeUp(velocity: 500) }
+        XCTAssertTrue(thing.exists && thing.isHittable, "never reached \(thing)")
     }
 
     private func shoot(_ name: String) {

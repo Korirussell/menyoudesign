@@ -46,6 +46,7 @@ struct PostCard: View {
 
     private var tally: String {
         let reviews = dish.reviews.count, bites = dish.bites.count
+        if app.feed?.isClean(dish) == true { return "Clean plate · everyone chomped" }
         let parts = [bites > 0 ? "\(bites) chomp\(bites == 1 ? "" : "s")" : nil, reviews > 0 ? "\(reviews) review\(reviews == 1 ? "" : "s")" : nil].compactMap { $0 }
         return parts.isEmpty ? mine ? "No reviews yet" : "Be the first to chomp" : parts.joined(separator: " · ")
     }
@@ -81,6 +82,8 @@ struct DishStage: View {
 
     private var playing: Playing? { app.playing?.dish == dish.id ? app.playing : nil }
     private var chomping: Chomping? { app.chomping?.dish == dish.id ? app.chomping : nil }
+    private var mine: Bool { dish.who == app.feed?.me }
+    private var clean: Bool { chomping == nil && app.feed?.isClean(dish) == true }
 
     var body: some View {
         Color.clear.aspectRatio(DishPicture.size.width / DishPicture.size.height, contentMode: .fit)
@@ -90,11 +93,14 @@ struct DishStage: View {
                 }
             }
             .clipShape(.rect(cornerRadius: 4))
+            .contentShape(.rect)
+            .onTapGesture(count: 2) { if !mine { app.chomp(dish) } }
     }
 
     private var stage: some View {
         ZStack(alignment: .topLeading) {
-            DishPicture(image: app.pantry.images[dish.photo], cutout: dish.isCutout, bites: dish.bites.indices.map(biteOnFood), peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
+            DishPicture(image: app.pantry.images[dish.photo], cutout: dish.isCutout, bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
+            if mine, !clean { Munchers(dish: dish) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
             if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
             if let playing {
                 ChefHead(face: app.face(playing.who), size: 90, mouth: app.mouth)
@@ -112,7 +118,8 @@ struct DishStage: View {
     private var outline: FoodOutline { app.pantry.outlines[dish.photo] ?? .rough }
 
     private func biteOnFood(_ slot: Int) -> Bite {
-        dish.isCutout ? outline.bite(slot, size: DishPicture.foodSize) : .photo(slot, in: DishPicture.size)
+        let scale = (dish.bites.indices.contains(slot) ? dish.bite(by: dish.bites[slot]) : chomping?.size ?? .chomp).scale
+        return dish.isCutout ? outline.bite(slot, size: DishPicture.foodSize, scale: scale) : .photo(slot, in: DishPicture.size, scale: scale)
     }
 
     private func biteOnCard(_ slot: Int) -> Bite {
@@ -132,12 +139,13 @@ private struct Crowd: View {
     private static let photoSeats = [(40.0, 246.0, -6.0), (150, 250, 4), (252, 246, 8), (98, 252, -4)]
 
     var body: some View {
-        if dish.reviews.count >= Self.from {
+        let guests = dish.reviews.filter { dish.who != app.feed?.me || !dish.munching.contains($0.who) }
+        if guests.count >= Self.from {
             let seats = dish.isCutout ? Self.plateSeats : Self.photoSeats
             TimelineView(.animation) { clock in
                 let now = clock.date.timeIntervalSinceReferenceDate
                 ZStack(alignment: .topLeading) {
-                    ForEach(Array(dish.reviews.prefix(4).enumerated()), id: \.element.who) { i, review in
+                    ForEach(Array(guests.prefix(4).enumerated()), id: \.element.who) { i, review in
                         let (x, y, lean) = seats[i], sway = sin((now + Double(i) * 0.7) * 2 * .pi / (talker == nil ? 2.8 : 0.7))
                         ChefHead(face: app.face(review.who), size: 58)
                             .rotationEffect(.degrees(lean + sway * 3)).scaleEffect(review.who == talker ? 0.01 : 1)

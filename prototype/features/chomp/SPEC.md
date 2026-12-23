@@ -37,3 +37,11 @@ The food's edge is a rough oval per picture. The real app uses the cut-out's own
 ## Decide on device
 
 The haptic on the bite, the crunch volume, where exactly in the scroll they get caught, and whether it's still funny on the fortieth dish.
+
+## On iPhone
+
+- **Bite sizes:** hold Chomp for 0.4 seconds and Nibble, Chomp and Devour appear above it. The bite mark and your head are smaller or bigger to match. A tap or a double-tap on the dish is a plain chomp.
+- **Mouth full:** right after your chomp, "talk with your mouth full" shows for 3 seconds with one starter line, **Hold to talk** and **Aa**. It stays while you're recording, and is skipped if you already reviewed.
+- **Swat:** on your own dish, up to 4 friends keep munching at their bite marks. Tap one and they fly off for good. Once per friend per dish, and the chomp still counts.
+- **Clean plate:** when everyone in the group except the cook has chomped, the food is gone and the plate shines. The app works this out from the chomps.
+- Not built yet: friends munching on other people's dishes, crumbs under the dish, and the silent count 30 minutes after posting.

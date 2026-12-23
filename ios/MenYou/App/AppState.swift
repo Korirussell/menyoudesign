@@ -33,6 +33,9 @@ final class AppState {
     var playing: Playing?
     var chomping: Chomping?
     var recording: Recording?
+    var sizing: String?
+    var mouthFull: String?
+    var swats = 0
     var unsent: ReviewDraft?
     var scrollTo: String?
 
