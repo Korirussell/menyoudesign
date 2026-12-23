@@ -137,7 +137,7 @@ export default {
     const waiting = t.s === "dish" ? s.roasts.filter((r) => r.post === t.id) : [];
     const bitten = !!shown && shown.bites.includes(w.who), step = shown ? w.step : "", approved = !!shown && shown.reviews.some((r) => r.who === w.who), typing = !!(w.text || "").trim();
     self._roastView = linked ? { look: decorate(linked), head: headOf("me"), dish: linked.dish } : null;
-    if (self._roastView) preloadClip(self._roastView.look, self._roastView.head);
+    if (self._roastView) preloadClip(self._roastView.look, [self._roastView.head]);
     return {
       hasRoasts: waiting.length > 0, roastsTitle: plural(waiting.length, "roast") + " from your link",
       roastsWaiting: waiting.map((r) => {

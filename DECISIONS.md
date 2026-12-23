@@ -4,6 +4,11 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Your own dish has a "Roast my plate" link, for an Instagram story or a group chat. Anyone who taps it can bite or type a roast, and the cook okays each roast before friends see it. |
+| 2026-12-23 | Talking with your real face needs the app. On the web you chomp or type, with a doodle head and no birthday. This replaces voice reviews on the web. |
+| 2026-12-23 | Nobody is asked about clips up front. In a clip or on a roast link, a friend is a doodle with the house voice until they okay their real face for that dish, and sharing buzzes them to ask. Anyone who says no is left out. This replaces asking once when you add each other. |
+| 2026-12-23 | You can be in several groups, and two people is enough for one. Each has its own name, link and streak. This replaces one group per person. |
+| 2026-12-23 | Any two people doing something in a week keep a group's streak. This replaces needing more than half. |
 | 2026-12-23 | MenYou is mainly about roasting your friends' food. The menu book is a quiet extra. |
 | 2026-12-23 | Clips are roast battles: two heads going back and forth, made from a review and its comebacks. This replaces the one-head clip. |
 | 2026-12-23 | You can make a clip alone, with a food photo from the camera roll. The house chef answers back. Faces still come only from the live camera, and dishes you post are still snapped live. |

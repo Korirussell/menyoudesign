@@ -5,30 +5,31 @@
 Opened from the bell on the feed.
 
 - Top bar with back and "Notifications".
-- One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`), a recipe card (`recipe:<id>`), a restaurant (`rest:<who>`) or a clip a friend shared of you (`clip:<dish>/<who>`).
+- One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`), a recipe card (`recipe:<id>`), a restaurant (`rest:<who>`) or a group (`group:<id>`).
 - Footer: what buzzes and what stays silent.
 
-## The 5 notifications
+## The 6 notifications
 
 Each has its own switch in settings.
 
 | Kind | When | Example |
 |---|---|---|
-| Review or comeback | A friend reviews your dish or answers you in a thread, or a web guest's review waits for your okay | "mahdy reviewed your Hot Honey Pancakes" |
-| Someone wants in | A friend request, or someone using your group link. Once per person | "noor wants to be friends", "lena wants to join your group" |
+| Review or comeback | A friend reviews your dish or answers you in a thread, or roasts from your link wait for your okay (one buzz per dish) | "mahdy reviewed your Hot Honey Pancakes" |
+| Someone wants in | A friend request, or someone using a group link. Once per person | "noor wants to be friends", "lena wants to join croffle crew" |
+| Clip of you | A friend shared a clip or roast link with you in it, or okayed their face in yours. Once per dish | "jennah shared a clip with you in it" |
 | Recipe ask | A friend taps "Ask how they made it". Once per dish, however many ask | "adil wants to know how you made your Hot Honey Pancakes" |
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
-| Streak nudge | Once a week at most, midweek or later, never at night | "adil and jennah are in this week · one more keeps your 6 weeks", "no rush, 4 days left" |
+| Streak nudge | Once a week at most, midweek or later, never at night | "jennah cooked this week · one more keeps sunday brunch going", "no rush, 4 days left" |
 
 ## The bite note
 
 30 minutes after you post, one silent note if friends bit that dish: "3 friends bit your Banana Croffle". One per dish. No sound, no vibration, no bell dot, and nothing if nobody bit. Its switch is "Bites, 30 minutes after you post · silent". Bites land on your widget as they happen, and the notifications screen shows the count so far.
 
-Single bites, used freezes and clips a friend shared of you never send one. You see them in the app.
+Single bites and used freezes never send one. You see them in the app.
 
 ## Waiting on you
 
-Above the rest: a web guest's review to okay (**Listen**, see `weblink/SPEC.md`), friend requests (**Accept**), people at the group link (**Let in**) and, if you're still a doodle, a nudge to snap your face. They keep the bell dot on.
+Above the rest: roasts from your link (**Look**, see `weblink/SPEC.md`), friend requests (**Accept**), people at a group link (**Let in**), clips with you in them (**Look**, see `clip-okay/SPEC.md`) and, if you're still a doodle, a nudge to snap your face. They keep the bell dot on.
 
 ## Asking for permission
 

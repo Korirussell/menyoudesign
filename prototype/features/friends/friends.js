@@ -47,7 +47,11 @@ export default {
       if (first && !another && !first.members.length) this.patchGroup(first.id, () => ({ members: [who] }));
     },
     addToGroup(who, id) {
-      this.patchGroup(id, (g) => ({ members: g.members.filter((m) => m !== who).concat([who]) }));
+      const active = this.state.groups.some((g) => g.in.includes(who));
+      this.patchGroup(id, (g) => {
+        const grown = { ...g, members: g.members.filter((m) => m !== who).concat([who]) };
+        return active ? withIn(grown, who) : grown;
+      });
       this.setState({ groupWaiting: this.state.groupWaiting.filter((r) => r.who !== who) });
       this.toast(who + "'s in " + this.state.groups.find((g) => g.id === id).name);
     },

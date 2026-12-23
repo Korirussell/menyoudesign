@@ -48,14 +48,14 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 - "open for business", confetti, your storefront, and your head pops up and says "welcome to <restaurant>! pull up a chair." in the house voice by itself. **Say it again** replays it.
 - "Open in 31 seconds. This is the house voice for now." The time shows if it took 60 seconds or less.
 - **Send it to the group chat:** the video is made while your head talks, so one tap opens the share sheet with the clip, "come eat with me on MenYou" and your group link. It looks like the review clips (`share/SPEC.md`), with your restaurant on the sign.
-- **Next: snap what you're eating** goes straight to the camera. After posting, **Send it to the group chat** texts the dish's web link, where friends can bite it without the app.
+- **Next: snap what you're eating** goes straight to the camera. After posting, **Send it to the group chat** texts the dish's Roast my plate link, where friends can bite it or roast it without the app.
 - **Not eating? Roast an old photo** opens a clip you make alone (`solo-roast/SPEC.md`). **Skip** goes to Bring your friends.
 
 ## Coming from a group link
 
 - The welcome screen adds "jennah sent you a group link". Sign-up is the same.
 - Then the feed says "Waiting at the door · Someone in jennah's group lets you in." The pancake is there to review meanwhile.
-- Once someone okays you, everyone's dishes and the group streak appear, and one sheet asks about clips for the whole group (`share/SPEC.md`).
+- Once someone okays you, everyone's dishes and the group streak appear.
 
 ## After
 

@@ -16,7 +16,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
 5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". Every friend can hear it on the recipe card. Takeout cards say "order again" or "skip", and add up to a list of spots ranked by the group.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
-7. **One group streak** keeps it going, slowly: it counts weeks, and a post, review or comeback puts you in.
+7. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
 
 ## First minute
 
@@ -28,7 +28,7 @@ Watch a head pop out of a plate and talk. Then give your birthday, name your res
 - **Camera** (the middle button): the posting flow.
 - **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, last month summed up by your chef, your year as a video to share, takeout ranked by your group, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
 
-A friend's restaurant looks the same, plus the group streak and a greeting their chef speaks.
+A friend's restaurant looks the same, plus the streak you share and a greeting their chef speaks.
 
 ## Levels (held until after launch)
 
@@ -47,9 +47,9 @@ Total XP to reach level L is `25 × L × (L − 1)`. Titles: dishwasher (1–2),
 
 There are no coins, no shop, and nothing to buy.
 
-## The group streak
+## Groups and streaks
 
-Your friend group shares one streak that counts weeks, Monday to Sunday. A post, a review or a comeback puts you in for the week, and the streak is kept once more than half of the group is in. The group holds one freeze that's used by itself on a missed week, and a new one arrives on the 1st.
+You can be in several groups, and two people is enough for one. Each has its own link and a streak that counts weeks, Monday to Sunday. A post, a roast or a comeback puts you in for the week, and any two people keep the streak. Each group holds one freeze that's used by itself on a missed week, and a new one arrives on the 1st.
 
 ## Voices
 
@@ -61,11 +61,11 @@ Every chef talks in their owner's own gibberish, like Animal Crossing. It starts
 
 ## Safety
 
-Nobody under 16 can join or leave a voice review on the web (the exact rules need a legal check before launch). Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
+Nobody under 16 can join (the exact rules need a legal check before launch). Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
 
 ## Sharing
 
-A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or on a web link you text to a friend, who can listen, bite, type or say something before installing (`features/weblink/SPEC.md`). Friends say once whether they can be in clips. Anyone who said no is left out, and everyone sees which clips of them were shared.
+A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Roast my plate" link for your story or a group chat, where anyone can bite or type a roast and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
 
 ## Adding friends
 

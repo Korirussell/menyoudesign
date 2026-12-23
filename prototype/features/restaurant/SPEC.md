@@ -10,7 +10,7 @@ Your restaurant is your profile (the You tab). A friend's restaurant opens from 
 - **Greeting** button: the chef says their greeting in their own gibberish with a bubble ("welcome to jennah's little oven"). Becomes **Stop**.
 - Name, handle · kitchen name.
 - **Yours only:** settings gear, simple counts: Dishes, Reviews, Weeks in a row, Closet (tap → closet).
-- **Friend's only:** back, **⋯** (More sheet: report / block), and, if they're in your group, the streak card: "6 weeks with the group", whether they're in this week, and how many more keep it.
+- **Friend's only:** back, **⋯** (More sheet: report / block), and, if you share a group, the streak card: "6 weeks with croffle crew" and the week line.
 - **Today's menu** (how many dishes, no maximum): today's dishes as tiles, 3 to a row (tap → dish). Yours ends with "+ Snap" (opens the camera). A friend with none says "Nothing from jennah yet today". It starts over at 4 am.
 - **Your November, by your chef** (yours only): plays last month's recap. See `recap/SPEC.md`.
 - **Your 2026, roasted** and **Takeout, ranked by your group** (yours only): see `year/SPEC.md` and `spots/SPEC.md`.
