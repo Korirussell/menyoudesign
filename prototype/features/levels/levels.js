@@ -57,7 +57,7 @@ export default {
         };
       }),
       nextUnlock: (() => { for (let L = lvl + 1; L < 30; L++) if (UNLOCK[L]) return "Next at Lv " + L + ": " + UNLOCK[L].join(", "); return ""; })(),
-      freezes: s.freezes + " held · 1 more on Monday",
+      freezes: s.freezes + " held · a new one on the 1st",
 
       levelUpShow: LEVELS && !!lu, luNum: lu || 0, luTitle: lu ? levelUpTitle(lu) : "",
       luUnlocks: (UNLOCK[lu] || []).join(" + "), confetti: ART.confetti,

@@ -17,5 +17,9 @@
   "photoGuess": {
     "dish": "Banana Croffle",
     "food": "croffles"
+  },
+  "autoBite": {
+    "author": "mahdy",
+    "afterSeconds": 3
   }
 }

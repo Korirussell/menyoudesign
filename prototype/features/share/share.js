@@ -4,12 +4,46 @@ import { tapAudio } from "../../shared/gibberish.js";
 
 const TAIL_MS = 700, FPS = 30;
 const FORMATS = [["video/mp4", "mp4"], ["video/webm", "webm"]];
-const shown = (post, review) => [post.who, review.who].filter((who) => who !== "me");
-const hidden = (post, review) => shown(post, review).find((who) => !PEOPLE[who].inVideos);
+const ANSWER_MS = 4000, NOMINAL_MS = 3000;
+const others = (post, review) => [post.who, review.who].filter((who) => who !== "me");
+const never = (post, review) => others(post, review).find((who) => PEOPLE[who].videoAsks === "never");
+const SAVE_LABELS = { free: "Save video", yes: "Save video", waiting: "Waiting for a yes", no: "Not this one", never: "Stays in MenYou" };
 
 export default {
   methods: {
-    canShare(post, review) { return (post.who === "me" || review.who === "me") && !hidden(post, review); },
+    canShare(post, review) { return (post.who === "me" || review.who === "me") && review.who !== "guest" && !post.demo && !never(post, review); },
+    clipAnswer(post, review) {
+      if (!others(post, review).length) return "free";
+      if (never(post, review)) return "never";
+      const ask = this.state.clipAsks.find((a) => a.from === "me" && a.post === post.id && a.who === review.who);
+      return ask ? ask.answer : "unasked";
+    },
+    askForClip(postId, who) {
+      const post = this.state.posts.find((p) => p.id === postId), to = others(post, { who })[0];
+      this.setState({ clipAsks: this.state.clipAsks.concat([{ post: postId, who, from: "me", to, answer: "waiting" }]) });
+      this.toast("Asked " + to + " · it saves once they say yes");
+      setTimeout(() => {
+        const asked = (a) => a.from === "me" && a.post === postId && a.who === who && a.answer === "waiting";
+        if (!this.state.clipAsks.some(asked)) return;
+        this.setState({ clipAsks: this.state.clipAsks.map((a) => (asked(a) ? { ...a, answer: "yes" } : a)) });
+        this.toast(to + " said yes to this clip");
+      }, ANSWER_MS);
+    },
+    answerClip(ask, answer) {
+      this.setState({ clipAsks: this.state.clipAsks.map((a) => (a === ask ? { ...a, answer } : a)) });
+      this.back();
+      this.toast(answer === "yes" ? ask.from + " can share this clip" : "Not shared · " + ask.from + " just sees a no");
+    },
+    stopClipAsks() {
+      this.setState({ videoAsks: "never", clipAsks: this.state.clipAsks.map((a) => (a.to === "me" && a.answer === "waiting" ? { ...a, answer: "no" } : a)) });
+      this.back();
+      this.toast("Nobody can ask now · change it in settings");
+    },
+    openClipAsk(ask) {
+      this.go({ s: "share", id: ask.post, ask: true });
+      this.setState({ share: { who: ask.who, saving: false } });
+      this.playClipOf(ask.post, ask.who);
+    },
     openShare(postId, who) {
       this.go({ s: "share", id: postId });
       this.setState({ share: { who, saving: false } });
@@ -20,6 +54,7 @@ export default {
       this.stopPlay();
       this.setState({ play: { clip: true, post: postId, who, text: r.text } });
       const ms = this.say(r.text, who, "typed", r.recording);
+      this.setState({ play: { ...this.state.play, ms, startedAt: Date.now() } });
       return new Promise((done) => {
         clearTimeout(this._next);
         this._next = setTimeout(() => { this.stopPlay(); done(); }, ms + TAIL_MS);
@@ -30,7 +65,7 @@ export default {
       this._clip = canvas;
       if (!canvas) return;
       const frame = () => {
-        if (this._clipView) drawClip(canvas, this._clipView);
+        if (this._clipView) drawClip(canvas, { ...this._clipView, elapsed: this._clipView.startedAt ? Date.now() - this._clipView.startedAt : null });
         this._clipFrame = requestAnimationFrame(frame);
       };
       frame();
@@ -40,7 +75,7 @@ export default {
       if (!format) return this.toast("This browser can't make videos");
       this.setState({ share: { who, saving: true } });
       const sound = tapAudio(), picture = this._clip.captureStream(FPS), parts = [];
-      const rec = new MediaRecorder(new MediaStream([...picture.getVideoTracks(), ...sound.stream.getAudioTracks()]), { mimeType: format[0], videoBitsPerSecond: 5e6 });
+      const rec = new MediaRecorder(new MediaStream([...picture.getVideoTracks(), ...sound.stream.getAudioTracks()]), { mimeType: format[0], videoBitsPerSecond: 8e6 });
       rec.ondataavailable = (e) => parts.push(e.data);
       const ended = new Promise((done) => { rec.onstop = done; });
       rec.start();
@@ -70,16 +105,26 @@ export default {
     const post = t.s === "share" && s.share ? s.posts.find((p) => p.id === t.id) : null, { who, saving } = s.share || {};
     const review = post && post.reviews.find((r) => r.who === who), playing = !!(play && play.clip);
     self._clipView = review ? {
-      look: decorate(post), head: headOf(who, playing), dish: post.dish, by: PEOPLE[post.who].rest, text: review.text
+      look: decorate(post), head: headOf(who, playing), dish: post.dish, by: PEOPLE[post.who].rest, text: review.text,
+      ms: (playing && play.ms) || NOMINAL_MS, startedAt: playing ? play.startedAt : null
     } : null;
     if (self._clipView) preloadClip(self._clipView.look, self._clipView.head);
-    const others = review ? shown(post, review) : [];
+    const asked = !!(review && t.ask), ask = asked && s.clipAsks.find((a) => a.to === "me" && a.post === post.id && a.who === who);
+    const answer = review && !asked ? self.clipAnswer(post, review) : "", other = review ? others(post, review)[0] : "";
+    const notes = {
+      free: "Only you are in this one, so it's yours to share.",
+      unasked: "Off until " + other + " says yes to this exact clip.",
+      waiting: other + " sees this same clip and picks yes or no.",
+      yes: other + " said yes to this clip. New clips need a new yes.",
+      no: other + " said no to this one. It stays in MenYou.",
+      never: other + " keeps out of videos."
+    };
     return {
       scrShare: !!review, clipRef: (self._clipRef ||= (el) => self.mountClip(el)), clipW: CLIP.w, clipH: CLIP.h,
-      sharePicks: review && post.who === "me" ? post.reviews.map((r) => {
-        const off = !!hidden(post, r), on = r.who === who;
+      sharePicks: review && !asked && post.who === "me" ? post.reviews.filter((r) => r.who !== "guest").map((r) => {
+        const off = !!never(post, r), on = r.who === who;
         return {
-          head: headOf(r.who), name: r.who, op: off ? 0.35 : 1, line: on ? "1.5px solid #1A1A1A" : "1.5px solid transparent",
+          head: headOf(r.who), name: r.who, op: off ? 0.4 : 1, bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A",
           pick: () => {
             if (saving) return;
             if (off) return self.toast(r.who + " keeps out of videos");
@@ -88,9 +133,18 @@ export default {
           }
         };
       }) : [],
-      shareNote: others.length ? "This leaves MenYou. " + others.join(" and ") + " said friends can share them, and can turn it off anytime." : "This leaves MenYou. It's only you in this one.",
+      shareMine: !!review && !asked, shareAsked: asked,
+      shareNote: notes[answer] || "",
       shareReplay: () => !saving && (playing ? self.stopPlay() : self.playClipOf(post.id, who)), shareReplayLabel: playing ? "Stop" : "Play it",
-      shareSave: () => !saving && self.saveClip(post.id, who), shareSaveLabel: saving ? "Making your video…" : "Save video"
+      shareSaveOp: ["waiting", "no", "never"].includes(answer) ? 0.35 : 1,
+      shareSave: () => {
+        if (saving) return;
+        if (answer === "unasked") return self.askForClip(post.id, who);
+        if (answer === "free" || answer === "yes") self.saveClip(post.id, who);
+      },
+      shareSaveLabel: saving ? "Making your video…" : answer === "unasked" ? "Ask " + other : SAVE_LABELS[answer],
+      askTitle: asked ? other + " wants to share this" : "", askNote: "It leaves MenYou, like on TikTok or in a text. Yes covers this clip only.",
+      askYes: () => self.answerClip(ask, "yes"), askNo: () => self.answerClip(ask, "no"), askNever: () => self.stopClipAsks()
     };
   }
 };

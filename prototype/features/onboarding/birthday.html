@@ -1,0 +1,9 @@
+<sc-if value="{{ onbBirthday }}">
+<div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">When's your birthday?</span></div>
+  <div style="position:absolute;left:18px;right:18px;top:236px"><birthday-fields of="{{ birthdayFields }}"></birthday-fields>
+    <div style="font-size:13px;color:#8A8A8A;line-height:1.5;text-align:center;margin:22px 24px 0">We check it once and don't keep the date. Friends never see it.</div></div>
+  <div class="bottombar" style="border:none"><button onClick="{{ onbSignIn }}" class="btn" style="width:100%">Continue with Apple</button>
+    <div style="font-size:11px;color:#9A9A9A;text-align:center;margin-top:10px;line-height:1.5">By continuing you agree to the <button onClick="{{ rules }}" style="text-decoration:underline">community rules</button> and <button onClick="{{ privacy }}" style="text-decoration:underline">privacy</button>.</div>
+  </div>
+</div>
+</sc-if>

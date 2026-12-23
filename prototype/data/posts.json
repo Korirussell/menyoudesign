@@ -144,6 +144,11 @@
         "reply": {
           "reaction": "yum"
         }
+      },
+      {
+        "author": "me",
+        "kind": "typed",
+        "transcript": "the cream to cake ratio is PERFECT"
       }
     ],
     "bites": [
@@ -323,8 +328,8 @@
     "view": "plate",
     "table": "picnic",
     "stickers": [],
-    "ago": "yesterday",
-    "minutesAgo": 1500,
+    "ago": "3 days",
+    "minutesAgo": 4400,
     "labels": [
       {
         "text": "Hot honey",

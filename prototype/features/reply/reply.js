@@ -1,4 +1,4 @@
-import { SAY } from "../../shared/data.js";
+import { SAY, PEOPLE } from "../../shared/data.js";
 import { stickerImg } from "../../shared/assets.js";
 import { startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
@@ -20,6 +20,7 @@ export default {
           ...p, reviews: p.reviews.map((r) => (r.who === who ? { ...r, reply: { ...r.reply, ...patch } } : r))
         }))
       });
+      if (patch.reaction || patch.thanks) this.keepStreaks(who);
     },
     async thanksDown() {
       const open = this.state.reply;
@@ -56,7 +57,7 @@ export default {
       if (!this.state.reply) return;
       this.setReply({ thanks: { text: SAY.thanks, dur: clock(hold.ms), recording: buffer && hold.levels.length ? { buffer, levels: hold.levels, stepMs: STEP_MS } : null } });
       this.setState({ sheet: null });
-      this.toast("Thanks sent to " + reply.who);
+      this.toast("Thanks sent to " + PEOPLE[reply.who].name);
     }
   },
 
@@ -64,7 +65,7 @@ export default {
     const post = s.sheet === "reply" && s.reply ? s.posts.find((p) => p.id === s.sheetPost) : null;
     const review = post && post.reviews.find((r) => r.who === s.reply.who), hold = post && s.reply.hold, given = (review && review.reply) || {};
     return {
-      replyShow: !!review, replyWho: review ? review.who : "", replyText: review ? review.text : "",
+      replyShow: !!review, replyWho: review ? PEOPLE[review.who].name : "", replyText: review ? review.text : "",
       replyTheirHead: review ? headOf(review.who) : null, replyMyHead: headOf("me", !!hold),
       replyReactions: REACTIONS.map((id) => ({
         src: stickerImg(id), label: id, bd: given.reaction === id ? "1.6px solid #1A1A1A" : "1.2px solid #EBEBEB",

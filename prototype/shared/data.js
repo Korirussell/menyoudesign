@@ -1,4 +1,4 @@
-import { faceImg, imageOf } from "./assets.js";
+import { ART, faceImg, imageOf } from "./assets.js";
 import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
@@ -9,8 +9,8 @@ const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots,
 export const PEOPLE = Object.fromEntries(
   people.people.map((p) => [p.id, {
     id: p.id, name: p.name, handle: p.handle, rest: p.restaurant, aw: p.awning, kit: p.kitchen,
-    c: faceImg(p.face, false), o: faceImg(p.face, true),
-    lvl: p.level, hat: p.hat, inVideos: p.inVideos, voice: { pitch: p.voice.pitch, speed: p.voice.speed }
+    c: p.face === "drawn" ? ART.chef_closed : faceImg(p.face, false), o: p.face === "drawn" ? ART.chef_open : faceImg(p.face, true),
+    lvl: p.level, hat: p.hat, videoAsks: p.videoAsks, mutuals: p.mutualFriends || [], voice: { pitch: p.voice.pitch, speed: p.voice.speed }
   }])
 );
 export const FRIENDS = people.friends;
@@ -36,7 +36,7 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, thanks: lines.myThanks, recipe: lines.myVoiceRecipe, guess: lines.photoGuess };
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, thanks: lines.myThanks, recipe: lines.myVoiceRecipe, guess: lines.photoGuess };
 export const STICKER_PACKS = stickers;
 export const SOURCES = sources;
 
@@ -50,21 +50,23 @@ const toPost = (p) => ({
 export const startPosts = () => [...posts, ...menuBook].map(toPost);
 export const welcomePost = () => ({ ...toPost(welcome), demo: true });
 
+const clipAsks = () => seed.clipAsks.map((a) => ({ post: a.dish, who: a.reviewer, from: a.from, to: a.to, answer: a.answer }));
+
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], streaks: {}, notifs: [], xp: 0, hat: "classic",
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, xp: 0, hat: "classic",
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS],
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true,
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
-    streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { days: v.days, st: v.turn, left: v.hoursLeft }])),
-    freezes: seed.streakFreezes,
+    streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { weeks: v.weeks, st: v.turn }])),
+    weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,
     notifs: seed.notifications.map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
     voice: { ...seed.voice }
   };

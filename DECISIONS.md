@@ -4,6 +4,15 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |
+| 2026-12-22 | An age check comes before Apple sign-in. Under 13 can't join, no account is made, and the phone doesn't offer a second try. The web review asks too. We keep the answer, not the date. The legal rules still need a proper check before launch. |
+| 2026-12-22 | The app asks for notifications after your first post, never during sign-up. Our own sheet comes first, then the iPhone's. |
+| 2026-12-22 | A chomp on your dish quietly updates your widget with the bite mark and who took it. Still no notification. |
+| 2026-12-22 | Streaks count weeks, Monday to Sunday. Any post keeps all of yours, and a review or reply keeps the one with that friend. One freeze saves a missed week, with a new one on the 1st. This replaces the 48-hour window. |
+| 2026-12-22 | Friends are added by scanning a code at the table (both in at once), by link, by contacts or by exact username. Everything except the code needs the other person to accept. A request shows in the app and never buzzes, and turning one down is silent. |
+| 2026-12-22 | A dish can be texted as a link. A friend without the app listens and leaves one review in the browser, as a drawn head with their name. The link works for 7 days, and the cook can turn it off or remove the review. |
+| 2026-12-22 | Nothing with a friend in it leaves MenYou until they say yes to that exact clip. The same yes covers the video and the web link. A setting stops friends from asking at all. This replaces the opt-out. |
+| 2026-12-22 | The share video is a full-screen 1080×1920 clip: the head pops out of a huge plate and every word is captioned as it's said. |
 | 2026-12-22 | All food counts: home cooking, takeout, snacks and dining hall. Every dish carries a tag, Cooked, Takeout or Dorm hack, and Cooked gets the chef's hat badge. This reverses the same day's takeout skip. |
 | 2026-12-22 | Posting is snap, see it plated, post. The name is guessed from the photo and the tag starts on whatever you posted last. Views, backgrounds, stickers and labels sit behind a Style button. This replaces the 4 numbered steps. |
 | 2026-12-22 | The menu book is a searchable set of recipe cards. A dish's caption is its recipe, ingredients come from its labels, and each card counts how often you've made that food ("12th time making pasta"). You can say the recipe later. Friends can open and search each other's book. |

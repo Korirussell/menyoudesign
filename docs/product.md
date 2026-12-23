@@ -15,11 +15,11 @@ Friends who eat together, or wish they did: college friends and roommates first.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
 5. **The cook answers** with a reaction or a 5-second thank-you.
-6. **Streaks** keep it going, slowly: you have 48 hours to review each other.
+6. **Streaks** keep it going, slowly: they count weeks, and any post, review or reply keeps them.
 
 ## First minute
 
-Name your restaurant, snap your face with the live camera, record 8 sounds, and your own head talks. That takes under 60 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review.
+Give your birthday, name your restaurant, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review. You record your own 8 sounds the first time you type a review, and the app asks for notifications after your first post.
 
 ## The three tabs
 
@@ -39,8 +39,8 @@ XP comes only from real friends:
 |---|---|
 | A friend reviews your dish (voice or typed) | +15 |
 | You review a friend | +5 |
-| A streak day with a friend | +2 |
-| A streak reaches 7 or 30 days | +25 to both |
+| A streak week with a friend | +10 |
+| A streak reaches 4 or 26 weeks | +25 to both |
 
 Total XP to reach level L is `25 × L × (L − 1)`. Titles: dishwasher (1–2), prep cook (3–4), line cook (5–6), sous chef (7–9), head chef (10–14), executive chef (15–19), legend (20+). Unlocks per level are in `prototype/data/levels.json`.
 
@@ -48,23 +48,27 @@ There are no coins, no shop, and nothing to buy.
 
 ## Review streaks
 
-A streak with a friend stays alive as long as you review each other at least every 48 hours. The number is how many days it has been alive. Each friend shows one of four states: **your turn** (they reviewed you, with the hours left), **their turn** (you reviewed them), **both ✓** (kept), or **none**. Everyone holds one free streak freeze from day one. It's used by itself when a streak runs out of time, and a new one arrives each Monday.
+A streak with a friend counts weeks, Monday to Sunday. It stays alive when you both do something that week: any post, or a review or reply to each other. Each friend shows one of four states: **your turn** (they're in this week, with the days left), **their turn**, **both ✓** (kept), or **none**. Everyone holds one streak freeze that's used by itself on a missed week, and a new one arrives on the 1st.
 
 ## Voices
 
-Every chef talks in their owner's own gibberish, like Animal Crossing. During onboarding you record 8 short sounds (ba, ki, mo, pe, nu, ta, ri, so), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
+Every chef talks in their owner's own gibberish, like Animal Crossing. It starts with the house voice, and the first time you type a review you record 8 short sounds (ba, ki, mo, pe, nu, ta, ri, so), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
 
 ## Widgets
 
-- **Fresh from the kitchen:** a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript.
+- **Fresh from the kitchen:** a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark.
 
 ## Safety
 
-Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
+Nobody under 13 can join or leave a web review (the exact rules need a legal check before launch). Every post and restaurant has More → Report or Block. Reports hide the post at once and are reviewed within 24 hours. Blocking works both ways. Account deletion removes everything. Faces and voices are never sold or used for training.
 
 ## Sharing
 
-A review can leave the app as a short vertical video of the talking head. Anyone can opt out in settings. See `features/share/SPEC.md`.
+A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or on a web link you text to a friend, who can listen and leave one review before installing (`features/weblink/SPEC.md`). Nobody's face or voice leaves until they say yes to that clip.
+
+## Adding friends
+
+Scan a friend's code at the table and you're both in. Links, contacts and exact usernames send a request they accept. See `features/friends/SPEC.md`.
 
 ## Not in v1
 

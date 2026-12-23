@@ -6,9 +6,10 @@
   <button onClick="{{ retakeFace }}" class="srow"><span>Your face</span><span style="color:#9A9A9A">live camera only ›</span></button>
   <sc-for list="{{ sRows }}" as="r"><button onClick="{{ r.open }}" class="srow"><span>{{ r.label }}</span><span style="color:#9A9A9A">{{ r.val }} ›</span></button></sc-for>
   <div class="sgroup">Notifications</div>
-  <sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for>
+  <sc-if value="{{ notifsOff }}"><button onClick="{{ turnOnNotifs }}" class="srow"><span>Notifications are off</span><span style="font-weight:500">Turn on ›</span></button></sc-if>
+  <sc-if value="{{ notifsOn }}"><sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for></sc-if>
   <div class="sgroup">Sharing</div>
-  <div class="srow"><span style="display:flex;flex-direction:column;padding:8px 0;line-height:1.35"><span>Friends can share me in videos</span><span style="font-size:11.5px;color:#9A9A9A">Your head, voice and dishes, outside MenYou</span></span><button onClick="{{ flipVideos }}" class="tgl" style="background:{{ videoBg }}" aria-label="Friends can share me in videos"><span style="left:{{ videoKx }}px"></span></button></div>
+  <div class="srow"><span style="display:flex;flex-direction:column;padding:8px 0;line-height:1.35"><span>Friends can ask to share me</span><span style="font-size:11.5px;color:#9A9A9A">Nothing leaves MenYou until you say yes to that clip</span></span><button onClick="{{ flipVideos }}" class="tgl" style="background:{{ videoBg }}" aria-label="Friends can ask to share me"><span style="left:{{ videoKx }}px"></span></button></div>
   <div class="sgroup">About</div>
   <button onClick="{{ privacy }}" class="srow"><span>Privacy</span><span style="color:#9A9A9A">›</span></button>
   <button onClick="{{ rules }}" class="srow"><span>Community rules</span><span style="color:#9A9A9A">›</span></button>

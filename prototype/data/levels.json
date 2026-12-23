@@ -33,11 +33,11 @@
   "xp": {
     "reviewReceived": 15,
     "reviewGiven": 5,
-    "streakDay": 2,
+    "streakWeek": 10,
     "streakMilestone": {
-      "days": [
-        7,
-        30
+      "weeks": [
+        4,
+        26
       ],
       "xp": 25
     },
@@ -210,7 +210,8 @@
     ]
   },
   "streak": {
-    "windowHours": 48,
-    "freeFreezes": 1
+    "weekStarts": "monday",
+    "freezes": 1,
+    "freezeRefill": "monthly"
   }
 }

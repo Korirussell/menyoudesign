@@ -5,19 +5,16 @@
   "banner": "striped",
   "streaks": {
     "adil": {
-      "days": 12,
-      "turn": "yours",
-      "hoursLeft": 31
+      "weeks": 6,
+      "turn": "yours"
     },
     "jennah": {
-      "days": 5,
-      "turn": "theirs",
-      "hoursLeft": 40
+      "weeks": 3,
+      "turn": "theirs"
     },
     "mahdy": {
-      "days": 0,
-      "turn": "none",
-      "hoursLeft": null
+      "weeks": 0,
+      "turn": "none"
     }
   },
   "notifications": [
@@ -26,8 +23,8 @@
       "kind": "streak",
       "icon": "flame",
       "from": "adil",
-      "text": "adil's still waiting on you · 12 days",
-      "sub": "no rush, 31 hours left",
+      "text": "adil cooked this week · keep your 6 weeks going",
+      "sub": "no rush, 4 days left",
       "opens": "dish:p1"
     },
     {
@@ -63,5 +60,22 @@
     "speed": 5,
     "sounds": 8
   },
-  "streakFreezes": 1
+  "streakFreezes": 1,
+  "streakWeekDaysLeft": 4,
+  "clipAsks": [
+    {
+      "dish": "p5",
+      "reviewer": "jennah",
+      "from": "me",
+      "to": "jennah",
+      "answer": "yes"
+    },
+    {
+      "dish": "p2",
+      "reviewer": "me",
+      "from": "jennah",
+      "to": "me",
+      "answer": "waiting"
+    }
+  ]
 }

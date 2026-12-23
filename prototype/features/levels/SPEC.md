@@ -23,7 +23,7 @@ Everything below still works. Open the prototype with `?levels` at the end of th
 - Tabs:
   - **Closet:** chips Hats / Tables / Stickers / Banners and a grid of items. Owned items can be equipped ("Wearing"); locked ones are faded with "🔒 Lv N" and toast "Unlocks at Lv N". Equipping a hat changes your head everywhere; a table becomes your default; a banner goes on your storefront.
   - **How to earn:** the XP table and the rules (one review per friend per day counts; old dishes and friendships under 24 hours don't earn; reviews need 2 seconds).
-  - **Perks:** streak freeze ("1 held · 1 more on Monday"). "Perks never change how much you earn."
+  - **Perks:** streak freeze ("1 held · a new one on the 1st"). "Perks never change how much you earn."
 
 ## Level up
 

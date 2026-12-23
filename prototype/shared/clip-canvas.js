@@ -1,9 +1,11 @@
 import { HAT, LIP_LINE, jawStretch, headTilt } from "./chef-head.js";
-import { ART } from "./assets.js";
+import { captionAt } from "./captions.js";
 
-export const CLIP = { w: 720, h: 1280 };
-const INK = "#1A1A1A", GREY = "#8A8A8A", SCALE = 2.1, CENTER = { x: 360, y: 545 };
-const HEAD = { x: 330, y: 700, size: 330 };
+export const CLIP = { w: 1080, h: 1920 };
+const W = 720, H = 1280;
+const INK = "#1A1A1A", GREY = "#8A8A8A", SCALE = 3.1, CENTER = { x: 360, y: 500 };
+const HEAD = { x: 165, y: 650, size: 390 }, POP_MS = 420, ZOOM = 0.07;
+const CAPTION = { y: 235, size: 92, small: 54, gap: 34, max: 640 };
 const images = {};
 const hat = { puff: new Path2D(HAT.puff), folds: new Path2D(HAT.folds), band: new Path2D(HAT.band) };
 
@@ -17,9 +19,11 @@ function cover(g, img, x, y, w, h) {
   g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
 }
 
+const plated = { key: "", layer: null };
+
 function bittenDish(d) {
-  const img = image(d.src);
-  if (!img) return null;
+  const img = image(d.src), key = [d.src, d.w, d.lifted, d.holes.length].join();
+  if (!img || plated.key === key) return img && plated.layer;
   const layer = document.createElement("canvas"), g = layer.getContext("2d");
   layer.width = d.w * SCALE;
   layer.height = d.h * SCALE;
@@ -28,17 +32,24 @@ function bittenDish(d) {
   cover(g, img, 0, 0, d.w, d.h);
   g.globalCompositeOperation = "destination-out";
   for (const c of d.holes) { g.beginPath(); g.arc(c.x, c.y, c.r, 0, 7); g.fill(); }
-  return layer;
+  return Object.assign(plated, { key, layer }).layer;
 }
 
-function drawDish(g, look) {
-  const d = look.drawing;
+function drawPhoto(g, d, ink, zoom) {
+  const dish = bittenDish(d), k = Math.max(W / d.w, H / d.h) * zoom;
+  if (!dish) return;
+  for (const layer of [dish, ink]) if (layer) g.drawImage(layer, (W - d.w * k) / 2, (H - d.h * k) / 2, d.w * k, d.h * k);
+}
+
+function drawDish(g, look, zoom) {
+  const d = look.drawing, ink = look.bitten && image(look.ink);
+  if (look.view === "photo") return drawPhoto(g, d, ink, zoom);
   g.save();
   g.translate(CENTER.x, CENTER.y);
-  g.scale(SCALE, SCALE);
+  g.scale(SCALE * zoom, SCALE * zoom);
   g.translate(-179, -146);
   const blob = look.blobOn && image(look.blob);
-  if (blob) { g.globalAlpha = 0.55; g.drawImage(blob, 49, 50, 260, 210); g.globalAlpha = 1; }
+  if (blob) { g.globalAlpha = 0.6; g.drawImage(blob, 9, -30, 340, 350); g.globalAlpha = 1; }
   if (look.plateOn) {
     g.fillStyle = "#FFF";
     for (const [inset, line, color] of [[0, 1.4, INK], [17, 1.2, "#D6D6D6"]]) {
@@ -55,19 +66,20 @@ function drawDish(g, look) {
   if (dish) {
     g.translate(d.x + d.w / 2, d.y + d.h / 2);
     g.rotate((d.rot * Math.PI) / 180);
-    const fit = look.view === "photo" ? 0.88 : 1;
-    const ink = look.bitten && image(look.ink);
-    for (const layer of [dish, ink]) if (layer) g.drawImage(layer, (-d.w * fit) / 2, (-d.h * fit) / 2, d.w * fit, d.h * fit);
+    for (const layer of [dish, ink]) if (layer) g.drawImage(layer, -d.w / 2, -d.h / 2, d.w, d.h);
   }
   g.restore();
 }
 
-function drawHead(g, head) {
+const bounce = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
+
+function drawHead(g, head, popped) {
   const { x, y, size } = HEAD, face = image(head.face), loud = head.open ? head.loud || 0 : 0;
   image(head.openFace);
-  if (!face) return;
+  if (!face || popped <= 0) return;
   g.save();
-  g.translate(x + size / 2, y + size * 0.9);
+  g.translate(x + size / 2, y + size * 0.9 + (1 - popped) * 120);
+  g.scale(popped, popped);
   g.rotate(((6 + headTilt(loud, head.side || 1)) * Math.PI) / 180);
   g.translate(-size / 2, -size * 0.9);
   const nw = face.naturalWidth, nh = face.naturalHeight, lip = LIP_LINE;
@@ -90,49 +102,71 @@ function drawHead(g, head) {
   g.restore();
 }
 
-function linesOf(g, text, max) {
-  const lines = [""];
-  for (const word of text.split(" ")) {
-    const next = (lines[lines.length - 1] + " " + word).trim();
-    if (g.measureText(next).width > max && lines[lines.length - 1]) lines.push(word);
-    else lines[lines.length - 1] = next;
-  }
-  return lines;
+function outlined(g, text, x, y) {
+  g.lineJoin = "round";
+  g.lineWidth = 16;
+  g.strokeStyle = "#FFF";
+  g.strokeText(text, x, y);
+  g.fillStyle = INK;
+  g.fillText(text, x, y);
 }
 
-function drawBubble(g, text) {
-  g.font = "400 34px Inter, sans-serif";
-  const lines = linesOf(g, text, 560), wide = Math.max(...lines.map((l) => g.measureText(l).width)) + 60, tall = lines.length * 44 + 32;
+function drawCaption(g, { words, now }) {
+  if (!words.length) return;
+  const wide = (size) => {
+    g.font = `500 ${size}px Inter, sans-serif`;
+    return words.reduce((sum, w) => sum + g.measureText(w).width, 0) + (words.length - 1) * CAPTION.gap;
+  };
+  const size = Math.max(CAPTION.small, Math.min(CAPTION.size, (CAPTION.size * CAPTION.max) / wide(CAPTION.size)));
+  let x = (W - wide(size)) / 2;
+  g.textAlign = "left";
+  words.forEach((word, i) => {
+    const w = g.measureText(word).width;
+    if (i === now) {
+      g.fillStyle = INK;
+      g.beginPath();
+      g.roundRect(x - 16, CAPTION.y - size * 0.92, w + 32, size * 1.28, 26);
+      g.fill();
+      g.fillStyle = "#FFF";
+      g.fillText(word, x, CAPTION.y);
+    } else outlined(g, word, x, CAPTION.y);
+    x += w + CAPTION.gap;
+  });
+}
+
+function drawSign(g, dish, by) {
+  g.textAlign = "center";
+  g.font = "500 34px Inter, sans-serif";
+  const line = by + " · menyou.app", dishWide = g.measureText(dish).width;
+  g.font = "400 23px Inter, sans-serif";
+  const wide = Math.max(dishWide, g.measureText(line).width) + 84;
   g.beginPath();
-  g.roundRect(360 - wide / 2, 1070, wide, tall, 34);
+  g.roundRect((W - wide) / 2, 1046, wide, 104, 52);
   g.fillStyle = "#FFF";
   g.fill();
   g.lineWidth = 2.6;
   g.strokeStyle = INK;
   g.stroke();
   g.fillStyle = INK;
-  lines.forEach((l, i) => g.fillText(l, 360, 1070 + 50 + i * 44));
+  g.font = "500 34px Inter, sans-serif";
+  g.fillText(dish, W / 2, 1092);
+  g.fillStyle = GREY;
+  g.font = "400 23px Inter, sans-serif";
+  g.fillText(line, W / 2, 1127);
 }
 
-export function drawClip(canvas, { look, head, dish, by, text }) {
-  const g = canvas.getContext("2d");
+export function drawClip(canvas, { look, head, dish, by, text, ms, elapsed }) {
+  const g = canvas.getContext("2d"), playing = elapsed != null, seen = playing ? elapsed : ms;
+  g.setTransform(CLIP.w / W, 0, 0, CLIP.h / H, 0, 0);
   g.fillStyle = "#FFF";
-  g.fillRect(0, 0, CLIP.w, CLIP.h);
+  g.fillRect(0, 0, W, H);
+  drawDish(g, look, 1 + ZOOM * Math.min(1, seen / ms));
+  drawHead(g, head, playing ? bounce(Math.min(1, elapsed / POP_MS)) : 1);
   g.textAlign = "center";
-  g.fillStyle = INK;
-  g.font = "84px 'Nanum Pen Script', cursive";
-  g.fillText("MenYou", 360, 100);
-  g.font = "500 38px Inter, sans-serif";
-  g.fillText(dish, 360, 166);
-  g.fillStyle = GREY;
-  g.font = "300 26px Inter, sans-serif";
-  g.fillText(by, 360, 206);
-  drawDish(g, look);
-  drawHead(g, head);
-  drawBubble(g, text);
-  g.fillStyle = GREY;
-  g.font = "400 24px Inter, sans-serif";
-  g.fillText("menyou.app", 360, 1254);
+  g.font = "68px 'Nanum Pen Script', cursive";
+  outlined(g, "MenYou", W / 2, 128);
+  drawCaption(g, playing ? captionAt(text, ms, elapsed) : { ...captionAt(text, ms, 0), now: -1 });
+  drawSign(g, dish, by);
 }
 
-export const preloadClip = (look, head) => [look.drawing.src, look.blob, head.face, head.openFace].forEach(image);
+export const preloadClip = (look, head) => [look.drawing.src, look.blob, look.ink, head.face, head.openFace].filter(Boolean).forEach(image);

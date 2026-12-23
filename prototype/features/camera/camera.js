@@ -1,4 +1,4 @@
-import { ITEMS, SOURCES, SUGGEST, SAY, STREAK, XP, STICKER_PACKS, lab } from "../../shared/data.js";
+import { ITEMS, SOURCES, SUGGEST, SAY, XP, STICKER_PACKS, lab } from "../../shared/data.js";
 import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { labelView } from "../../shared/context.js";
@@ -81,17 +81,19 @@ export default {
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
+      this.keepStreaks();
       this.setCam({ step: "done", id });
       clearTimeout(this._dropT);
+      clearTimeout(this._biteT);
+      if (this.state.friends.includes(SAY.autoBite.author)) this._biteT = setTimeout(() => this.friendBites(id, SAY.autoBite.author), SAY.autoBite.afterSeconds * 1000);
       if (this.state.friends.includes(SAY.auto.author)) this._dropT = setTimeout(() => this.friendReviews(post), SAY.auto.afterSeconds * 1000);
     },
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
       const posts = s.posts.map((p) => (p.id === post.id ? { ...p, reviews: p.reviews.concat([{ who, kind: "voice", text: SAY.auto.transcript, dur: "0:05" }]), bites: p.bites.includes(who) ? p.bites : p.bites.concat([who]) } : p));
-      const streaks = { ...s.streaks };
-      if (streaks[who] && streaks[who].st === "theirs") streaks[who] = { ...streaks[who], st: "both", left: STREAK.windowHours };
       const notifs = [{ k: "n" + Date.now(), kind: "review", icon: "mic", who, text: who + " reviewed your " + post.dish, sub: "just now", go: "dish:" + post.id }, ...s.notifs];
-      this.setState({ posts, streaks, notifs, drop: { post: post.id, who } });
+      this.setState({ posts, notifs, drop: { post: post.id, who } });
+      this.friendKeeps(who);
       this.gainXp(XP.reviewReceived, who + " reviewed your " + post.dish);
     }
   },
@@ -175,7 +177,7 @@ export default {
       camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Your first dish is up",
       camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "Invite a friend and it lands on their home screen.",
       doneFaces: friendsShown.map((f) => headOf(f)),
-      camFinish: () => self.root("feed")
+      camFinish: () => { self.root("feed"); self.askForNotifs(); }
     };
   }
 };

@@ -1,19 +1,26 @@
 <sc-if value="{{ scrWidgets }}">
 <div class="screen" style="background:#EDEDEB"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Home screen preview</span></div>
 <div class="scroll" style="top:98px;bottom:0;padding:6px 16px 30px">
-  <div style="font-size:12px;color:#8A8A8A;margin-bottom:10px">Live: these update as friends post and review. Tap one.</div>
-  <sc-if value="{{ wDrop }}">
+  <div style="font-size:12px;color:#8A8A8A;margin-bottom:10px">One widget, three moments. It changes by itself, tap a name to see each.</div>
+  <div style="display:flex;gap:8px;margin-bottom:14px"><sc-for list="{{ wStates }}" as="ws"><button onClick="{{ ws.pick }}" class="chip" style="background:{{ ws.bg }};color:{{ ws.fg }};border-color:#1A1A1A">{{ ws.label }}</button></sc-for></div>
+  <sc-if value="{{ wReview }}">
     <button onClick="{{ openDrop }}" class="wd" style="width:358px;height:170px;display:block;text-align:left">
       <span style="position:absolute;left:0;top:0;bottom:0;width:168px;background:#F7F7F7"></span>
-      <img src="{{ croffle }}" alt="" style="position:absolute;left:18px;top:22px;width:128px;transform:rotate(-6deg)">
+      <img src="{{ dropDish.img }}" alt="" style="position:absolute;left:18px;top:22px;width:128px;transform:rotate({{ dropDish.rot }}deg)">
       <span style="position:absolute;left:96px;top:60px;transform:rotate(6deg)"><chef-head of="{{ dropHead }}" size="62" still></chef-head></span>
       <span style="position:absolute;left:182px;top:14px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px">
         <span style="font-size:10.5px;color:#8A8A8A;letter-spacing:.3px">{{ dropWho }} reviewed your dish</span>
         <span class="bub" style="white-space:normal;font-size:12.5px">"{{ dropText }}"</span>
-        <span style="margin-top:auto;display:flex;gap:8px;align-items:center"><span class="dur" style="background:#1A1A1A;color:#FFF">▶ 0:05</span><sc-if value="{{ dropXp }}"><span style="font-size:13px;font-weight:500">+15 xp</span></sc-if></span></span>
+        <span style="margin-top:auto;display:flex;gap:8px;align-items:center"><span class="dur" style="background:#1A1A1A;color:#FFF">▶ {{ dropDur }}</span><sc-if value="{{ dropXp }}"><span style="font-size:13px;font-weight:500">+15 xp</span></sc-if></span></span>
     </button>
   </sc-if>
-  <sc-if value="{{ wNoDrop }}"><sc-if value="{{ hasWPost }}">
+  <sc-if value="{{ wBite }}">
+    <button onClick="{{ openBite }}" class="wd" style="width:358px;height:358px;display:block;text-align:left;{{ biteDish.table }}">
+      <span style="position:absolute;left:0;top:0;width:358px"><dish-card of="{{ biteDish }}"></dish-card></span>
+      <span style="position:absolute;left:12px;right:12px;bottom:12px;background:#FFF;border:1px solid #E4E4E4;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px"><span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-size:14px;font-weight:500">{{ biteName }}</span><span style="font-size:10.5px;color:#8A8A8A">{{ biteLine }}</span></span><span style="display:flex;padding-right:7px"><sc-for list="{{ biteHeads }}" as="bh"><span style="margin-right:-7px"><chef-head of="{{ bh }}" size="26" still></chef-head></span></sc-for></span></span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ wNew }}">
     <button onClick="{{ openWPost }}" class="wd" style="width:358px;height:358px;display:block;text-align:left;{{ wPost.table }}">
       <img src="{{ wPost.blob }}" alt="" style="position:absolute;left:49px;top:60px;width:260px;height:210px;opacity:.9">
       <img src="{{ wPost.img }}" alt="" style="position:absolute;left:{{ wPost.imgL }}px;top:70px;width:{{ wPost.imgW }}px;transform:rotate({{ wPost.rot }}deg)">
@@ -21,7 +28,7 @@
       <span style="position:absolute;right:16px;top:18px;width:9px;height:9px;border-radius:5px;background:#E8837A"></span>
       <span style="position:absolute;left:12px;right:12px;bottom:12px;background:#FFF;border:1px solid #E4E4E4;border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between"><span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">{{ wPost.dish }}</span><span style="font-size:10.5px;color:#8A8A8A">tap to take a bite</span></span></span>
     </button>
-  </sc-if></sc-if>
+  </sc-if>
   <div style="display:flex;gap:18px;margin-top:18px">
     <div style="display:grid;grid-template-columns:repeat(4,64px);gap:20px 30px;justify-content:center;flex:1;align-content:start;padding-top:6px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:60px;height:60px;border-radius:14px;background:#FFF"></span><span style="font-size:10px;color:#555">Photos</span></span><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:60px;height:60px;border-radius:14px;background:#FFF"></span><span style="font-size:10px;color:#555">Music</span></span><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:60px;height:60px;border-radius:14px;background:#1A1A1A"></span><span style="font-size:10px;color:#555">MenYou</span></span><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:60px;height:60px;border-radius:14px;background:#FFF"></span><span style="font-size:10px;color:#555">Notes</span></span></div>
   </div>

@@ -70,7 +70,7 @@ export default {
       pokeSound(this.voiceOf(who));
     },
     stopAll() {
-      for (const k of ["_faceT", "_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_chompT"]) clearTimeout(this[k]);
+      for (const k of ["_faceT", "_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT"]) clearTimeout(this[k]);
       clearInterval(this._recT);
       try { speechSynthesis.cancel(); } catch (e) {}
       stopGibberish(); stopFlap(this, "v"); this.stopReacting();

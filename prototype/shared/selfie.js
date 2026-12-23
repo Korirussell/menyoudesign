@@ -3,10 +3,10 @@ const VIEW = { w: 358, h: 440 }, OVAL = { x: 79, y: 86, w: 200, h: 256 };
 
 let stream = null;
 
-export async function startSelfie(videoId, stillWanted) {
+export async function startSelfie(videoId, stillWanted, facing = "user") {
   stopSelfie();
   try {
-    const live = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    const live = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing } });
     const video = document.getElementById(videoId);
     if (!stillWanted() || !video) return live.getTracks().forEach((t) => t.stop());
     stream = live;

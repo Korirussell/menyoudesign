@@ -2,7 +2,7 @@
 
 **Status:** draft · **Owner:** Adil · **Files:** `voice.html`, `voice.js`
 
-"Your chef's voice", opened from settings. Your chef talks in your own gibberish, built from 8 sounds you record (see `onboarding/SPEC.md`). It says your greeting, your typed reviews and your typed captions. Voice notes are always your real voice.
+"Your chef's voice", opened from settings. Your chef talks in your own gibberish, built from 8 sounds you record the first time you type a review (see `onboarding/SPEC.md`), and in the house voice until then. It says your greeting, your typed reviews and your typed captions. Voice notes are always your real voice.
 
 - Your chef head with a bubble while testing. **Test it** says "welcome in! table for one?" in your gibberish with a flapping mouth (becomes **Stop**). **Random** sets random pitch and speed.
 - **Your sounds:** the 8 sounds (ba, ki, mo, pe, nu, ta, ri, so) as tiles, black when recorded. Tap one to hear it. "8 of 8 sounds in your voice", or "Using the house gibberish" if you skipped.

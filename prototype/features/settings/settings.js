@@ -12,7 +12,8 @@ export default {
         const on = s.notifOn[id];
         return { label, bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setState({ notifOn: { ...s.notifOn, [id]: !on } }) };
       }),
-      videoBg: s.inVideos ? "#1A1A1A" : "#DADADA", videoKx: s.inVideos ? 20 : 2, flipVideos: () => self.setState({ inVideos: !s.inVideos }),
+      videoBg: s.videoAsks === "ask" ? "#1A1A1A" : "#DADADA", videoKx: s.videoAsks === "ask" ? 20 : 2, flipVideos: () => self.setState({ videoAsks: s.videoAsks === "ask" ? "never" : "ask" }),
+      notifsOn: s.notifPermission === "on", notifsOff: s.notifPermission !== "on",
       emptyBg: s.emptyDemo ? "#1A1A1A" : "#DADADA", emptyKx: s.emptyDemo ? 20 : 2,
       flipEmpty: () => self.setState({ emptyDemo: !s.emptyDemo }),
       rename: () => self.go({ s: "onb-name" }), myRest: s.me.rest, retakeFace: () => self.openFace(), startNew: () => self.startNewcomer(),

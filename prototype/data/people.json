@@ -20,7 +20,7 @@
         "pitch": 4,
         "speed": 5
       },
-      "inVideos": true
+      "videoAsks": "ask"
     },
     {
       "id": "adil",
@@ -36,7 +36,7 @@
         "pitch": 2,
         "speed": 4
       },
-      "inVideos": true
+      "videoAsks": "ask"
     },
     {
       "id": "jennah",
@@ -52,7 +52,7 @@
         "pitch": 7,
         "speed": 6
       },
-      "inVideos": true
+      "videoAsks": "ask"
     },
     {
       "id": "mahdy",
@@ -68,7 +68,7 @@
         "pitch": 3,
         "speed": 7
       },
-      "inVideos": false
+      "videoAsks": "never"
     },
     {
       "id": "founders",
@@ -84,13 +84,115 @@
         "pitch": 4,
         "speed": 5
       },
-      "inVideos": true
+      "videoAsks": "ask"
+    },
+    {
+      "id": "tre",
+      "name": "tre",
+      "face": "drawn",
+      "handle": "@trestacos",
+      "restaurant": "Tre's Taco Stand",
+      "awning": "mango",
+      "kitchen": "mango kitchen",
+      "level": 1,
+      "hat": "#F7DA92",
+      "voice": {
+        "pitch": 2,
+        "speed": 6
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "adil",
+        "mahdy"
+      ]
+    },
+    {
+      "id": "noor",
+      "name": "noor",
+      "face": "drawn",
+      "handle": "@noorsnook",
+      "restaurant": "Noor's Nook",
+      "awning": "matcha",
+      "kitchen": "matcha kitchen",
+      "level": 1,
+      "hat": "#C6E0BE",
+      "voice": {
+        "pitch": 6,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "jennah"
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "sam",
+      "face": "drawn",
+      "handle": "@samortiz",
+      "restaurant": "Sam's Snack Bar",
+      "awning": "coral",
+      "kitchen": "tomato kitchen",
+      "level": 1,
+      "hat": "#E8837A",
+      "voice": {
+        "pitch": 3,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "adil"
+      ]
+    },
+    {
+      "id": "lena",
+      "name": "lena",
+      "face": "drawn",
+      "handle": "@lenabakes",
+      "restaurant": "Lena's Corner Table",
+      "awning": "pink",
+      "kitchen": "mochi kitchen",
+      "level": 1,
+      "hat": "#EFA3BD",
+      "voice": {
+        "pitch": 7,
+        "speed": 4
+      },
+      "videoAsks": "ask",
+      "mutualFriends": [
+        "jennah",
+        "mahdy"
+      ]
+    },
+    {
+      "id": "guest",
+      "name": "guest",
+      "face": "drawn",
+      "handle": "from your link",
+      "restaurant": "",
+      "awning": "sky",
+      "kitchen": "",
+      "level": 1,
+      "hat": "#FFFFFF",
+      "voice": {
+        "pitch": 5,
+        "speed": 5
+      },
+      "videoAsks": "ask",
+      "mutualFriends": []
     }
   ],
   "invited": [
     {
+      "id": "tre",
       "name": "tre",
       "status": "invited · hasn't joined yet"
+    }
+  ],
+  "friendRequests": [
+    {
+      "from": "noor",
+      "ago": "2 hr"
     }
   ]
 }

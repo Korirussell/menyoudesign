@@ -1,4 +1,4 @@
-import { SAY, XP, STREAK } from "../../shared/data.js";
+import { SAY, XP, PEOPLE } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
 import { stopGibberish, startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
@@ -48,23 +48,21 @@ export default {
       const ms = this.say(p.cap, p.who, p.capKind);
       this._next = setTimeout(() => this.setState(HUSH), Math.max(1800, ms + 500));
     },
-    postReview(postId, review) {
+    postReview(postId, review, by = "me") {
+      if (by === "guest") return this.postGuestReview(postId, review);
       const before = this.state.posts.find((p) => p.id === postId);
       const already = before.reviews.some((x) => x.who === "me");
       const mine = { who: "me", ...review };
       const posts = this.state.posts.map((p) => (p.id !== postId ? p : { ...p, reviews: p.reviews.filter((x) => x.who !== "me").concat([mine]) }));
-      const streaks = { ...this.state.streaks }, k = streaks[before.who];
-      let gain = already ? 0 : XP.reviewGiven, extra = "";
-      if (!already && k) {
-        if (k.st === "yours") { streaks[before.who] = { days: k.days, st: "both", left: STREAK.windowHours }; gain += XP.streakDay; extra = " · streak kept with " + before.who; }
-        else if (k.st === "none") streaks[before.who] = { days: 0, st: "theirs", left: STREAK.windowHours };
-      }
-      this.setState({ posts, streaks });
+      this.setState({ posts, clipAsks: this.state.clipAsks.filter((a) => a.post !== postId || a.who !== "me") });
+      const kept = this.keepStreaks(before.who);
+      const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · streak kept with " + before.who : "";
       if (gain) this.gainXp(gain, "review posted" + extra);
       else this.toast("Review replaced");
     },
     openType(postId) {
       this.stopPlay();
+      if (!this.state.voice.sounds && !this.state.soundsAsked) return this.openTeach(postId);
       this.setState({ sheet: "type", sheetPost: postId, typed: SAY.typed });
     },
     hearTyped() {
@@ -91,13 +89,13 @@ export default {
       stopFlap(this, "v");
       this.setState({ rec: { ...r, live: true, levels: [] } });
     },
-    startRec(postId, e) {
+    startRec(postId, e, by = "me") {
       if (this.state.rec) return;
       const x0 = (e && e.clientX) || 0;
       this.stopPlay();
       const post = this.state.posts.find((x) => x.id === postId);
       const line = SAY.me[this.state.sayIdx % SAY.me.length];
-      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "" }, sayIdx: this.state.sayIdx + 1 });
+      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "", by }, sayIdx: this.state.sayIdx + 1 });
       this.listen();
       this._recT = setInterval(() => {
         const r = this.state.rec;
@@ -134,7 +132,7 @@ export default {
       if (r.dx < CANCEL_DX) { this.toast("Review cancelled"); return; }
       if (r.ms < MIN_MS) { this.toast("Hold a little longer · at least 2 seconds"); return; }
       const recording = buffer && r.levels.length ? { buffer, levels: r.levels, stepMs: STEP_MS } : null;
-      this.postReview(r.post, { kind: "voice", recording, text: r.line, dur: "0:" + ("0" + Math.min(20, Math.round(r.ms / 1000))).slice(-2) });
+      this.postReview(r.post, { kind: "voice", recording, text: r.line, dur: "0:" + ("0" + Math.min(20, Math.round(r.ms / 1000))).slice(-2) }, r.by);
     }
   },
 
@@ -142,10 +140,10 @@ export default {
     const rec = s.rec, typing = !!(play && play.typing && V.on);
     const tp = s.sheet === "type" ? s.posts.find((p) => p.id === s.sheetPost) : null, typed = s.typed || "";
     return {
-      typeShow: !!tp, typeWho: tp ? (tp.who === "me" ? "your" : tp.who + "'s") : "", typeImg: tp ? tp.img : "",
+      typeShow: !!tp, typeWho: tp ? (tp.who === "me" ? "your" : PEOPLE[tp.who].name + "'s") : "", typeImg: tp ? tp.img : "",
       typeVal: typed, typeCount: typed.length + " / " + TYPED_MAX, typeMax: TYPED_MAX,
       onTyped: (e) => self.setState({ typed: e.target.value.slice(0, TYPED_MAX) }),
-      typeHead: headOf("me", typing),
+      typeHead: headOf("me", typing), typeHouse: !s.voice.sounds, typeMine: !!s.voice.sounds, typeTeach: () => self.openTeach(s.sheetPost),
       typeBubble: typed.trim() || "…", typeTalking: typing, typeScale: typing ? 1.1 : 1,
       hearTyped: () => (play && play.typing ? self.stopPlay() : self.hearTyped()), hearLabel: play && play.typing ? "Stop" : "Hear it",
       postTyped: () => self.postTyped(),
@@ -153,10 +151,10 @@ export default {
       recImg: rec ? (s.posts.find((p) => p.id === rec.post) || {}).img : "",
       recSec: rec ? "0:" + ("0" + Math.floor(rec.ms / 1000)).slice(-2) : "",
       recLine: rec ? rec.line.slice(0, Math.max(1, Math.floor(rec.line.length * Math.min(1, rec.ms / 2600)))) + (rec.ms < 2600 ? "—" : "") : "",
-      recHead: headOf("me", !!rec),
+      recHead: headOf((rec && rec.by) || "me", !!rec),
       recHint: rec && rec.dx < CANCEL_DX ? "Release to cancel" : rec && rec.ms < MIN_MS ? "Keep holding · min 2 sec" : "Release to post · slide ← to cancel",
       recShift: rec ? Math.max(-120, rec.dx) : 0,
-      recWho: rec ? (rec.who === "me" ? "your" : rec.who + "'s") : "",
+      recWho: rec ? (rec.who === "me" && rec.by !== "guest" ? "your" : PEOPLE[rec.who].name + "'s") : "",
       recBars: Array.from({ length: 19 }, (_, i) => ({
         h: rec ? 4 + Math.abs(Math.sin(i * 1.7 + rec.ms / 90)) * (V.open ? 6 + V.loud * 32 : 6) : 6
       })),

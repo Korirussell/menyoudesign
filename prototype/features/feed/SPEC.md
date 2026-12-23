@@ -8,12 +8,12 @@ The home tab. Today's dishes, newest first, then leftovers from the last 3 days.
 
 - **MenYou** logo in handwriting, left.
 - **Friends pill:** up to 3 friends' heads plus a flame and the number of friends where it's your turn. Opens the friends sheet.
-- **Bell** with a coral dot. Opens notifications.
+- **Bell**, with a coral dot when something is new or waiting on you. Opens notifications.
 
 ## Dish card (one per post)
 
 - Row: author head, name ("you" for your own), restaurant · time ago. Tap the name → their restaurant (yours → You tab). Tap the head → it gets poked (see `review/SPEC.md`).
-- Flame and streak days if it's your turn with this friend.
+- Flame and streak weeks if it's your turn with this friend.
 - **⋯** opens the More sheet (report / block).
 - The dish as the owner styled it (view, background, stickers; see `camera/SPEC.md`), with up to 4 ingredient labels. Tap → dish screen.
 - Dish name (tap → dish screen), with its tag on the right: **Cooked** is a yellow badge with a chef's hat, **Takeout** and **Dorm hack** are plain outlines.

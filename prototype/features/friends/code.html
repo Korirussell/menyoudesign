@@ -1,0 +1,21 @@
+<sc-if value="{{ scrCode }}">
+<div class="screen"><div class="topbar"><button onClick="{{ leaveCode }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">Add a friend here</span></div>
+  <div style="position:absolute;left:0;right:0;top:114px;display:flex;justify-content:center;gap:8px"><sc-for list="{{ codeTabs }}" as="ct"><button onClick="{{ ct.pick }}" class="chip" style="background:{{ ct.bg }};color:{{ ct.fg }};border-color:#1A1A1A">{{ ct.label }}</button></sc-for></div>
+  <sc-if value="{{ codeMine }}">
+    <div style="position:absolute;left:55px;top:186px;width:280px;height:280px"><img src="{{ codeArt }}" alt="Your code" style="width:280px;height:280px"><span style="position:absolute;left:113px;top:118px"><chef-head of="{{ codeHead }}" size="54"></chef-head></span></div>
+    <div style="position:absolute;left:24px;right:24px;top:500px;text-align:center"><div class="hand" style="font-size:32px;line-height:1.1">{{ codeRest }}</div><div style="font-size:13px;color:#8A8A8A;margin-top:6px">{{ codeHandle }}</div><div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:22px 14px 0">Hold it up for a friend. The code is new every time and stops working after 10 minutes, so a screenshot can't be passed around.</div></div>
+    <div class="bottombar"><button onClick="{{ copyLink }}" class="btn ghost" style="width:100%">Not together? Copy my link</button></div>
+  </sc-if>
+  <sc-if value="{{ codeScan }}">
+    <div style="position:absolute;left:16px;right:16px;top:166px;height:440px;border-radius:4px;overflow:hidden;background:#E9E7E2">
+      <sc-if value="{{ codeLooking }}"><video id="scanner" autoplay="true" muted="true" playsinline="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><span style="position:absolute;left:59px;top:80px;width:240px;height:240px;overflow:hidden"><span class="scan" style="animation-iteration-count:infinite;animation-direction:alternate"></span></span></sc-if>
+      <svg viewBox="0 0 240 240" width="240" height="240" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:59px;top:80px"><path d="M2 42V20A18 18 0 0 1 20 2H42M198 2H220A18 18 0 0 1 238 20V42M238 198V220A18 18 0 0 1 220 238H198M42 238H20A18 18 0 0 1 2 220V198"></path></svg>
+      <sc-if value="{{ codeLooking }}"><span class="bub" style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%)">point at your friend's code</span></sc-if>
+      <sc-if value="{{ codeFound }}"><span class="headin" style="position:absolute;left:114px;top:146px"><chef-head of="{{ foundHead }}" size="130"></chef-head></span><span class="bub" style="position:absolute;left:50%;bottom:36px;transform:translateX(-50%);font-size:15px;padding:8px 16px">it's me!</span></sc-if>
+    </div>
+    <sc-if value="{{ codeLooking }}"><div style="position:absolute;left:30px;right:30px;top:628px;text-align:center;font-size:13px;color:#8A8A8A;line-height:1.5">On their phone: + Add, then Show my code.</div></sc-if>
+    <sc-if value="{{ codeFound }}"><div style="position:absolute;left:24px;right:24px;top:618px;text-align:center"><div style="font-size:20px;font-weight:500">{{ foundName }}</div><div style="font-size:13px;color:#8A8A8A;margin-top:3px">{{ foundRest }}</div></div>
+    <div class="bottombar"><button onClick="{{ foundAdd }}" class="btn" style="width:100%">Add {{ foundName }}</button><button onClick="{{ scanAgain }}" class="btn ghost" style="width:100%;margin-top:10px">Scan someone else</button></div></sc-if>
+  </sc-if>
+</div>
+</sc-if>

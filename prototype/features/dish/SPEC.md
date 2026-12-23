@@ -17,8 +17,9 @@ One dish in full, with every review.
 
 ## Bottom bar
 
-- Friend's dish: "adil reviewed you · 31 hours to review back" when it's your turn, then **Chomp**, **Hold to review** and **Aa**.
-- Your dish: "Your dish · tap Reply to thank a friend", **Recipe card** and **Play all reviews**. With no reviews: "Your dish · waiting for the first review" and only **Recipe card**.
+- Friend's dish: "adil cooked this week · 4 days left to keep your 6 weeks" when it's your turn, then **Chomp**, **Hold to review** and **Aa**.
+- Your dish: **Text this dish to a friend** (see `weblink/SPEC.md`), then **Recipe card** and **Play all reviews** (only **Recipe card** with no reviews).
+- A review left from your link shows a drawn head and a name, with **Remove**.
 
 ## States
 

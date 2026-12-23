@@ -17,8 +17,12 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Onboarding | Whether real people finish in under 60 seconds. Time it with friends. |
 | Camera | Lifting the food off its own plate for the Plate and Square views; sticker drag and pinch feel. |
 | Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at small size. |
-| Notifications | Wording of the gentle streak nudge, and how many hours before the end it should come. |
+| Notifications | Wording of the gentle streak nudge, and which day of the week it should come. |
 | Performance | Feed scrolling with many photo cut-outs and heads. |
 | Chomp | The haptic and crunch on the bite, and finding the edge of real food for the bite mark. |
 | Poke | Telling a poke from a tap on the row when heads are small. |
 | Share | Making the video on the phone: length, speed, and the share sheet. |
+| Friends | How fast the code scans across a table in dim light, and whether both phones update at once. |
+| Share | Whether the captions line up with a real voice, and what TikTok, Reels and Stories cover up. |
+| Web link | Hold to record in mobile Safari and Chrome: mic permission, and whether holding selects text or opens a menu. |
+| Widgets | Whether a bite mark shows up soon enough without a notification. |

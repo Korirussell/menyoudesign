@@ -1,4 +1,4 @@
-import { PEOPLE, ITEMS, STREAK, LEFTOVER_DAYS, XP, lvlOf, xpFor } from "./data.js";
+import { PEOPLE, ITEMS, LEFTOVER_DAYS, XP, lvlOf, xpFor } from "./data.js";
 import { dishView } from "./dish-view.js";
 import { crowdView } from "./crowd.js";
 import { chompView } from "./chomp-view.js";
@@ -6,7 +6,7 @@ import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { sourceView, cardName } from "./food.js";
 
-const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
 const BUBBLE_LINE = 42, LINES_OVER_HEAD = 3, HEAD_TOP = 112;
 const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length / BUBBLE_LINE) - LINES_OVER_HEAD);
@@ -14,6 +14,7 @@ const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
   Object.assign(PEOPLE.me, s.me);
+  if (s.guest) PEOPLE.guest.name = s.guest.name;
   const lvl = lvlOf(s.xp), need = xpFor(lvl + 1), have = xpFor(lvl);
   const hatFill = ITEMS.hats.find((h) => h[0] === s.hat)[3];
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);
@@ -46,7 +47,7 @@ export function context(self) {
       hasRev: reviews.length > 0, noRev: reviews.length === 0,
       stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
       labels: (p.labels || []).map(labelView),
-      streak: !mine && !!k && k.st === "yours", streakN: k ? k.days : 0, streakLine: k ? P.name + " reviewed you · " + k.left + " hours to review back" : "",
+      streak: !mine && !!k && k.st === "yours", streakN: k ? k.weeks : 0, streakLine: k ? P.name + " cooked this week · " + plural(s.weekLeft, "day") + " left to keep your " + plural(k.weeks, "week") : "",
       playing, popHead: talker ? headOf(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
@@ -62,7 +63,7 @@ export function context(self) {
         const on = !!(playing && play.review === r.who && !play.thanks), thanking = !!(playing && play.review === r.who && play.thanks);
         const reply = r.reply || {}, canReply = mine && r.who !== "me", canShare = self.canShare(p, r);
         return {
-          name: r.who === "me" ? "you" : r.who, lvl: lvlFor(r.who), text: r.text, dur: (on ? "■ " : "▶ ") + (r.kind === "typed" ? "typed" : r.dur),
+          name: r.who === "me" ? "you" : PEOPLE[r.who].name, lvl: lvlFor(r.who), text: r.text, dur: (on ? "■ " : "▶ ") + (r.kind === "typed" ? "typed" : r.dur),
           head: headOf(r.who), bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A", last: i === reviews.length - 1 ? "none" : "1px solid #E6E6E6",
           tap: () => (on ? self.stopPlay() : self.playReview(p.id, r.who, false)),
           canReply, replyLabel: r.reply ? "Edit reply" : "Reply", openReply: () => self.openReply(p.id, r.who),
@@ -70,6 +71,7 @@ export function context(self) {
           reacted: !!reply.reaction, reactionImg: reply.reaction ? stickerImg(reply.reaction) : "", cookHead: headOf(p.who),
           thanked: !!reply.thanks, thanksDur: (thanking ? "■ " : "▶ ") + (reply.thanks ? reply.thanks.dur : ""), thanksBg: thanking ? "#1A1A1A" : "#FFF", thanksFg: thanking ? "#FFF" : "#1A1A1A",
           tapThanks: () => (thanking ? self.stopPlay() : self.playThanks(p.id, r.who, false)),
+          canRemove: mine && r.who === "guest", remove: () => self.removeGuest(p.id),
           extras: canReply || canShare || !!r.reply
         };
       }),
@@ -80,7 +82,7 @@ export function context(self) {
   const feed = visible.filter((p) => p.days <= LEFTOVER_DAYS).sort((a, b) => a.mins - b.mins).map(decorate);
   const yourTurnWith = friendsShown.filter((f) => s.streaks[f] && s.streaks[f].st === "yours");
 
-  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, headOf, visible, friendsShown, newOf, decorate, feed, yourTurnWith, STREAK, LEVELS };
+  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, headOf, visible, friendsShown, newOf, decorate, feed, yourTurnWith, LEVELS };
 }
 
 export function labelView(l) {
