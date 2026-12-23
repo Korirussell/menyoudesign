@@ -71,14 +71,16 @@ export function stopGibberish() {
   while (live.length) try { live.pop().stop(); } catch (e) {}
 }
 
+const MAX_FADE_S = 0.2;
+
 function playClip(buf, at, rate, maxS, gainV, bend = 1) {
   const a = audio(), src = a.createBufferSource(), g = a.createGain();
   src.buffer = buf;
   src.playbackRate.setValueAtTime(rate, at);
   if (bend !== 1) src.playbackRate.linearRampToValueAtTime(rate * bend, at + maxS);
-  const dur = Math.min(buf.duration / rate, maxS);
+  const dur = Math.min(buf.duration / rate, maxS), fade = Math.min(dur * 0.3, MAX_FADE_S);
   g.gain.setValueAtTime(gainV, at);
-  g.gain.setValueAtTime(gainV, at + dur * 0.7);
+  g.gain.setValueAtTime(gainV, at + dur - fade);
   g.gain.linearRampToValueAtTime(0, at + dur);
   src.connect(g).connect(out);
   src.start(at);
