@@ -121,7 +121,7 @@ export default {
       camCutFine: !cam.noCut, camCanTurn: !look.photoOn, camFramed: cam.noCut && !cam.cutFailed, camCutFailed: !!cam.cutFailed,
       useFrame: () => self.setCam({ noCut: true, view: "frame" }), useCut: () => self.setCam({ noCut: false, view: "plate" }),
       camSources: SOURCES.map((x) => ({ name: x.name, bg: cam.source === x.id ? "#1A1A1A" : "#FFF", fg: cam.source === x.id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ source: x.id }) })),
-      camSourceHint: SOURCES.find((x) => x.id === cam.source).hint + (cam.source === "cooked" ? " · gets the chef's hat badge" : ""),
+      camSourceHint: LATER && SOURCES.find((x) => x.id === cam.source).hint + (cam.source === "cooked" ? " · gets the chef's hat badge" : ""),
       camTimes: timesLine(posted ? timesMade(s.posts, posted) : timesMade([draft, ...s.posts], draft), draft),
       camChips: ingredientChips(self, cam.ingredients, (ingredients) => self.setCam({ ingredients, checked: true })), camGuessed: cam.checked ? "tap one to remove it" : "guessed from the photo, tap one if it's wrong",
       camPanels: PANELS.map(([id, label]) => ({ label, bg: cam.panel === id ? "#1A1A1A" : "#FFF", fg: cam.panel === id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ panel: id }) })),

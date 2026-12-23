@@ -46,8 +46,8 @@ export default {
       }
       return "";
     },
-    knownSpots(typed) {
-      const places = new Map(this.groupsNow().flatMap((g) => this.spotsOf(g)).map((spot) => [spot.key, spot.place])), q = spotKey(typed);
+    knownSpots(typed, source) {
+      const places = new Map(this.groupsNow().flatMap((g) => this.spotsOf(g)).filter((spot) => spot.source === source).map((spot) => [spot.key, spot.place])), q = spotKey(typed);
       return [...places].filter(([key, place]) => place !== typed.trim() && key.includes(q)).slice(0, SUGGESTED).map(([, place]) => place);
     }
   },
