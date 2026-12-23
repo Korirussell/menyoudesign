@@ -23,8 +23,9 @@ struct PostCard: View {
                 if dish.stickers != nil, app.feed?.isClean(dish) != true { Button(dish.stickers?.isEmpty == false ? "Change stickers" : "Add stickers") { app.sheet = .stickers(dish) }.buttonStyle(.quiet).padding(.top, 8) }
                 if dish.reviews.isEmpty { Text("Your dish is on friends' feeds · waiting for the first review").font(.inter(12.5)).foregroundStyle(Color.quiet).dashedBox() }
             } else {
-                ReviewBar(dish: dish).padding(.top, 14)
+                ReviewBar(dish: dish).padding(.top, 8)
             }
+            Threads(dish: dish).padding(.top, 4)
         }
         .confirmationDialog(mine ? "Delete this dish and its reviews?" : "Report this dish? It's hidden for you, and Kori will see it.", isPresented: $asking, titleVisibility: .visible) {
             Button(mine ? "Delete this dish" : "Report this dish", role: .destructive) { app.remove(dish) }
@@ -54,12 +55,6 @@ struct PostCard: View {
 
     private var reviews: some View {
         HStack(spacing: 10) {
-            HStack(spacing: 4) {
-                ForEach(dish.reviews, id: \.who) { review in
-                    Button { app.play(dish, from: review.who) } label: { ChefHead(face: app.face(review.who), size: 28).frame(minHeight: 44).contentShape(.rect) }
-                        .accessibilityLabel("Play \(app.name(of: review.who))'s review")
-                }
-            }
             Text(tally).font(.inter(12.5)).foregroundStyle(Color(hex: 0x555555))
             Spacer()
             if !dish.reviews.isEmpty {
@@ -73,7 +68,7 @@ struct PostCard: View {
                 }
             }
         }
-        .padding(.top, 6)
+        .frame(minHeight: 36).padding(.top, 2)
     }
 }
 

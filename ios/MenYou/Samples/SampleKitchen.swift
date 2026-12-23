@@ -5,7 +5,7 @@ final class SampleKitchen: Kitchen {
     static let photo = picture("sample-photo")
     static let cutout = picture("sample-cutout")
     private var dishes: [Dish] = [
-        dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10"), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")], plate: "diner", stickers: [Sticker(id: "sparkle", x: 290, y: 226, turn: 12)]),
+        dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10", [Comeback(id: "c1", who: "ben", kind: .typed, words: "you asked for it", recording: nil, levels: nil)]), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")], plate: "diner", stickers: [Sticker(id: "sparkle", x: 290, y: 226, turn: 12)]),
         dish("d2", "cam", "Croffle, the photo", .dorm, days: 0, bites: [], reviews: []),
         dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben", "cam"], reviews: []),
         dish("d4", "dee", "Almost gone pancakes", .cooked, days: 1, bites: ["ben", "cam", "eli"], reviews: [])
@@ -40,8 +40,14 @@ final class SampleKitchen: Kitchen {
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
         case "review":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
-            let review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)
+            let review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil, comebacks: [])
             dishes[i].reviews = dishes[i].reviews.filter { $0.who != "me" } + [review]
+        case "comeback":
+            guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let r = dishes[i].reviews.firstIndex(where: { $0.who == body["review"] as? String }) else { break }
+            let old = dishes[i].reviews[r].comebacks ?? []
+            dishes[i].reviews[r].comebacks = (old.last?.who == "me" ? old.dropLast() : old) + [Comeback(id: UUID().uuidString, who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)]
+        case "uncomeback":
+            for i in dishes.indices { for r in dishes[i].reviews.indices { dishes[i].reviews[r].comebacks?.removeAll { $0.id == body["comeback"] as? String } } }
         case "bite":
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { add(body["size"] as? String, to: i) }
         case "swat":
@@ -64,7 +70,7 @@ final class SampleKitchen: Kitchen {
     }
 
     private static func picture(_ name: String) -> UIImage { UIImage(contentsOfFile: Bundle.main.path(forResource: name, ofType: "webp")!)! }
-    private static func typed(_ who: String, _ words: String) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil) }
+    private static func typed(_ who: String, _ words: String, _ comebacks: [Comeback] = []) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil, comebacks: comebacks) }
 
     private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil, plate: String? = nil, stickers: [Sticker] = []) -> Dish {
         Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], swatted: [], plate: plate, stickers: stickers, reviews: reviews)

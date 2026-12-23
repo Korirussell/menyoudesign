@@ -91,6 +91,34 @@ final class CoreLoop: XCTestCase {
         shoot("3-clean")
     }
 
+    func testFriendsGoBackAndForth() {
+        open(joined: true)
+        see("you asked for it")
+        shoot("1-thread")
+        let answer = app.buttons["comeback cam"].firstMatch
+        scroll(to: answer)
+        answer.tap()
+        see("Comeback to Ben")
+        shoot("2-sheet")
+        type("no regrets", into: "Your comeback")
+        press("Send")
+        see("no regrets")
+        see("Change comeback")
+        shoot("3-sent")
+        answer.tap()
+        see("You said: no regrets")
+        hold("Hold to talk · 5 sec", for: 1.5, shooting: "4-talking")
+        allowIfAsked()
+        gone("no regrets")
+        see("Change comeback")
+        answer.tap()
+        press("Remove")
+        gone("Change comeback")
+        press("Play all")
+        shoot("5-playing")
+        press("Stop")
+    }
+
     func testAFriendPosts() {
         open(joined: true)
         press("Post a dish")

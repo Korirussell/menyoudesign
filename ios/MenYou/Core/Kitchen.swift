@@ -10,7 +10,7 @@ struct Refused: LocalizedError {
     static let words = [
         "unknown_group": "That code doesn't match a group", "group_full": "That group is full", "unknown_chef": "That chef key doesn't match anyone",
         "unknown_dish": "That dish is gone", "three_a_day": "3 dishes a day max · the day ends at 4 am", "cooking_only": "Your group is home cooking only for now",
-        "too_short": "Type a little more · at least 3 letters", "bad_file": "That didn't save right. Try again"
+        "too_short": "Type a little more", "unknown_review": "That review is gone", "your_turn_is_over": "Wait for someone to answer you first", "bad_file": "That didn't save right. Try again"
     ]
     var errorDescription: String? { Self.words[reason] }
 }

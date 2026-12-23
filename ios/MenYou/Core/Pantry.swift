@@ -12,7 +12,7 @@ final class Pantry {
         links = feed.links
         let wanted = feed.files
         images = images.filter { wanted.contains($0.key) }
-        throwOut(keeping: Set(wanted + feed.dishes.flatMap { $0.reviews.compactMap(\.recording) }))
+        throwOut(keeping: Set(wanted + feed.dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }))
         for path in wanted where images[path] == nil && loading.insert(path).inserted {
             Task {
                 defer { loading.remove(path) }

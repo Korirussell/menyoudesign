@@ -6,22 +6,25 @@ struct Playing: Equatable {
 
 struct Recording {
     static let cancelsAt = -90.0
-    enum Purpose { case review }
+    enum Purpose { case review, comeback(to: String) }
     let dish: Dish
     let purpose: Purpose
     var ms = 0.0, slide = 0.0
     var levels: [Double] = []
     var cancelling: Bool { slide < Self.cancelsAt }
-    var shortest: Double { 2000 }
-    var longest: Double { 20000 }
+    var isComeback: Bool { if case .comeback = purpose { true } else { false } }
+    var shortest: Double { isComeback ? 500 : 2000 }
+    var longest: Double { isComeback ? 5000 : 20000 }
 
     var hint: String {
         if cancelling { return "Release to cancel" }
+        if isComeback { return "Release to send · slide ← to cancel" }
         return ms < shortest ? "Keep holding · min \(Int(shortest / 1000)) sec" : "Release to post · slide ← to cancel"
     }
 }
 
 struct ReviewDraft {
+    var ask = "review", sent = "Your head's on their plate"
     let body: [String: Any]
     let files: [Upload]
 }
@@ -38,20 +41,18 @@ extension AppState {
 
     func playAll(_ dish: Dish) {
         note("played", dish: dish.id, detail: "all")
-        play(dish, dish.reviews)
+        play(dish, dish.reviews.flatMap(\.thread))
     }
 
-    func play(_ dish: Dish, from who: String) {
-        if playing?.dish == dish.id, playing?.who == who { return hush() }
-        guard let review = dish.reviews.first(where: { $0.who == who }) else { return }
+    func play(_ dish: Dish, _ review: Review, from line: Int = 0) {
         note("played", dish: dish.id, detail: review.kind.rawValue)
-        play(dish, [review])
+        play(dish, Array(review.thread.dropFirst(line)))
     }
 
-    private func play(_ dish: Dish, _ reviews: [Review]) {
+    private func play(_ dish: Dish, _ lines: [any Line]) {
         hush()
         playTask = Task {
-            for review in reviews {
+            for review in lines {
                 playing = Playing(dish: dish.id, who: review.who, words: review.words ?? "")
                 do {
                     let ms = try await perform(review)
@@ -66,7 +67,7 @@ extension AppState {
         }
     }
 
-    private func perform(_ review: Review) async throws -> Double {
+    private func perform(_ review: any Line) async throws -> Double {
         guard review.kind == .voice, let path = review.recording else { return speak(review.words ?? "", as: review.who) }
         let file = try await pantry.file(path, from: kitchen)
         try Task.checkCancellation()
@@ -125,10 +126,14 @@ extension AppState {
         mouth.shut()
         let sound = recorder.stop()
         if held.cancelling { return say("Review cancelled") }
-        if held.ms < held.shortest { return say("Hold a little longer · at least 2 seconds") }
+        if held.ms < held.shortest { return say(held.isComeback ? "Hold it while you talk" : "Hold a little longer · at least 2 seconds") }
         guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
         sheet = nil
-        send(ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: [Upload(name: "recording", type: "audio/mp4", data: sound)]))
+        let files = [Upload(name: "recording", type: "audio/mp4", data: sound)]
+        switch held.purpose {
+        case .review: send(ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: files))
+        case .comeback(let who): send(comeback(to: who, on: held.dish, ["kind": "voice", "levels": held.levels], files))
+        }
     }
 
     func sendTyped(_ words: String, about dish: Dish) {
@@ -141,15 +146,15 @@ extension AppState {
 
     func send(_ draft: ReviewDraft) {
         unsent = nil
-        say("Sending your review…")
+        say("Sending…")
         Task {
-            do { try await kitchen.ask("review", draft.body, files: draft.files) } catch {
+            do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
                 if !(error is Refused) { unsent = draft }
                 return say(error.localizedDescription)
             }
             await refreshQuietly()
-            say("Your head's on their plate")
-            offerPush()
+            say(draft.sent)
+            if draft.ask == "review" { offerPush() }
         }
     }
 }

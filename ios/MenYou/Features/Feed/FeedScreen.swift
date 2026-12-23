@@ -81,7 +81,7 @@ private struct Unsent: View {
 
     var body: some View {
         HStack {
-            Text("Your review didn't send.").font(.inter(13))
+            Text("That didn't send.").font(.inter(13))
             Spacer()
             Button("Try again") { app.send(draft) }.font(.inter(13, .medium)).underline()
         }

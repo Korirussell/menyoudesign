@@ -24,3 +24,9 @@ Without a mic yours is a demo line. The friend you answered comes back once, 4.5
 
 - Can the cook remove someone else's comeback on their dish?
 - Should several comebacks in a minute buzz once?
+
+## On iPhone
+
+- Reviews show as lines under a dish's two buttons, the first two and then "All N reviews", each with its comebacks tucked under it. Tap a line to play from there.
+- The sheet has the text field and **Hold to talk · 5 sec** together, so there's no Aa switch.
+- Not built yet: the cook's reactions.

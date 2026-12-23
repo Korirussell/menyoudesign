@@ -44,12 +44,35 @@ enum FoodSource: String, Codable, CaseIterable {
     }
 }
 
-struct Review: Codable {
-    enum Kind: String, Codable { case voice, typed }
-    let who: String
-    let kind: Kind
+enum LineKind: String, Codable { case voice, typed }
+
+protocol Line {
+    var who: String { get }
+    var kind: LineKind { get }
+    var words: String? { get }
+    var recording: String? { get }
+    var levels: [Double]? { get }
+}
+
+extension Line {
+    var said: String { words ?? "said it out loud · 0:" + String(format: "%02d", max(1, (levels?.count ?? 0) / 10)) }
+}
+
+struct Comeback: Codable, Identifiable, Line {
+    let id, who: String
+    let kind: LineKind
     let words, recording: String?
     let levels: [Double]?
+}
+
+struct Review: Codable, Line {
+    let who: String
+    let kind: LineKind
+    let words, recording: String?
+    let levels: [Double]?
+    var comebacks: [Comeback]?
+
+    var thread: [any Line] { [self] + (comebacks ?? []) }
 }
 
 enum BiteSize: String, Codable, CaseIterable {

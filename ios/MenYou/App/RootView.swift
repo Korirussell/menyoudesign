@@ -26,6 +26,7 @@ struct RootView: View {
                 switch sheet {
                 case .review(let dish, let words): ReviewSheet(dish: dish, words: words)
                 case .stickers(let dish): StickerSheet(dish: dish)
+                case .comeback(let dish, let who): ComebackSheet(dish: dish, who: who)
                 case .push: PushSheet()
                 case .leave: LeaveSheet()
                 }
