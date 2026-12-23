@@ -49,3 +49,9 @@ Above the rest: reviews from your link (**Look**, see `weblink/SPEC.md`), friend
 ## Empty
 
 "Nothing yet. When a friend reviews your dish, it shows up here." The bell on the feed has no dot.
+
+## On iPhone
+
+- The app saves its address as `apns:sandbox:<token>` in builds from Xcode and `apns:live:<token>` in TestFlight builds, because Apple sends to them through different servers.
+- Tapping a notification opens the dish named in its `dish` field.
+- Review, comeback and new dish are the only ones for now, under one switch. There's no notifications screen yet.
