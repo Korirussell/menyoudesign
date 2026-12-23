@@ -2,7 +2,7 @@ import { HAT, LIP_LINE, jawStretch, headTilt } from "./chef-head.js";
 import { captionAt } from "./captions.js";
 
 export const CLIP = { w: 1080, h: 1920 };
-const W = 720, H = 1280;
+export const W = 720, H = 1280;
 const INK = "#1A1A1A", GREY = "#8A8A8A", SCALE = 3.1, CENTER = { x: 360, y: 500 };
 const ALONE = [{ x: 165, y: 650, size: 390 }], BATTLE = [{ x: 26, y: 690, size: 300 }, { x: 318, y: 690, size: 300 }];
 const POP_MS = 420, ZOOM = 0.07, SWAP_MS = 220, LEAD = 1.14, QUIET = 0.84, FLINCH = 9, FACE_SCALE = 4;
@@ -84,7 +84,7 @@ export function drawDish(g, look, zoom) {
   g.restore();
 }
 
-const bounce = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
+export const bounce = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 
 export function drawHead(g, head, { x, y, size, scale: popped = 1, tilt = 6 }) {
   const face = faceImage(head.face), loud = head.open ? head.loud || 0 : 0;
@@ -124,7 +124,7 @@ export function outlined(g, text, x, y) {
   g.fillText(text, x, y);
 }
 
-function drawCaption(g, { words, now }) {
+export function drawCaption(g, { words, now }) {
   if (!words.length) return;
   const wide = (size) => {
     g.font = `500 ${size}px Inter, sans-serif`;
@@ -147,7 +147,7 @@ function drawCaption(g, { words, now }) {
   });
 }
 
-function drawSign(g, dish, by) {
+export function drawSign(g, dish, by) {
   g.textAlign = "center";
   g.font = "500 34px Inter, sans-serif";
   const line = by + " · menyou.app", dishWide = g.measureText(dish).width;

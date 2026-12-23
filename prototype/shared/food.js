@@ -35,3 +35,5 @@ export const verdictName = (id) => (VERDICTS.find((v) => v[0] === id) || [null, 
 export const cardName = (source) => (source === "takeout" ? "Order card" : "Recipe card");
 
 export const agoText = (ago) => (["now", "yesterday", "just for you"].includes(ago) ? ago : ago + " ago");
+
+export const spotKey = (place) => place.trim().toLowerCase().replace(/^the /, "").replace(/\s+/g, " ");

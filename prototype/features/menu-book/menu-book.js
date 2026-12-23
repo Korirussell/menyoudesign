@@ -1,4 +1,5 @@
 import { PEOPLE, SOURCES, SAY, toParts } from "../../shared/data.js";
+import { AI_RECIPES } from "../../shared/flags.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { recipeText, stepsFrom, mergeParts, written, shoppingList } from "../../shared/recipe.js";
 import { recipeQuestion, VERDICTS, verdictName, sourceView, timesMade, timesLine, foodCounts, agoText } from "../../shared/food.js";
@@ -14,7 +15,7 @@ const clock = (ms) => "0:" + ("0" + Math.round(ms / 1000)).slice(-2);
 
 export const bookTile = (self, p) => ({ dish: p.dish, img: p.img, table: TABLE_BG[p.table] || TABLE_BG.plain, miniW: p.photo ? 46 : 56, open: () => self.openRecipe(p.id) });
 
-const words = (p) => [p.dish, p.food, p.cap, recipeText(p.recipe), ...(p.recipe ? p.recipe.steps : []), sourceView(p.source).name, verdictName(p.verdict), ...p.ingredients.flatMap((l) => [l.t, l.sub])].join(" ").toLowerCase();
+const words = (p) => [p.dish, p.food, p.cap, recipeText(p.recipe), ...(AI_RECIPES && p.recipe ? p.recipe.steps : []), sourceView(p.source).name, verdictName(p.verdict), ...p.ingredients.flatMap((l) => [l.t, l.sub])].join(" ").toLowerCase();
 const finds = (p, q) => q.toLowerCase().split(/\s+/).every((word) => words(p).includes(word));
 
 const said = (p) => ({ says: p.recipe ? recipeText(p.recipe) : p.cap, voiced: !!p.recipe && p.recipe.kind === "voice" });
@@ -51,9 +52,10 @@ export default {
       this.stopPlay();
       this.setState({ sheet: null, tell: null });
       if (!order && recipe && recipe.text === (voice ? tell.said : text)) return;
-      if (!order) return this.writeRecipe(id, voice ? { kind: "voice", text: tell.said, dur: tell.dur, place: "" } : { kind: "typed", text, dur: "", place: "" });
-      this.changePost(id, { recipe: { kind: "typed", text, dur: "", place, steps: [] }, verdict: tell.verdict });
-      this.toast("Saved to your menu book");
+      const told = voice && !order ? { kind: "voice", text: tell.said, dur: tell.dur, place: "", steps: [] } : { kind: "typed", text, dur: "", place, steps: [] };
+      if (!order && AI_RECIPES) return this.writeRecipe(id, told);
+      this.changePost(id, { recipe: told, verdict: tell.verdict });
+      this.toast(order && place && this.groupsNow().length ? "Saved · it's on the group's takeout list" : "Saved to your menu book");
     },
     writeRecipe(id, recipe) {
       const post = this.state.posts.find((p) => p.id === id), heard = recipe.kind === "voice" ? myRecipe(post.food) : { steps: stepsFrom(recipe.text), ingredients: [] };
@@ -69,14 +71,14 @@ export default {
     askRecipe(id) {
       const post = this.state.posts.find((p) => p.id === id), answer = SAY.answer;
       this.changePost(id, { askedBy: post.askedBy.concat(["me"]) });
-      this.toast(PEOPLE[post.who].name + " sees it under the dish");
+      this.toast(PEOPLE[post.who].name + (post.askedBy.length ? " sees it under the dish" : " gets one buzz about it"));
       if (answer.dish === id) setTimeout(() => this.friendTells(id), answer.afterSeconds * 1000);
     },
     friendTells(id) {
       const post = this.state.posts.find((p) => p.id === id), a = SAY.answer;
       if (!post || post.recipe || !post.askedBy.includes("me") || this.state.blocked[post.who]) return;
       const name = PEOPLE[post.who].name;
-      this.changePost(id, { recipe: { kind: "voice", text: a.text, dur: a.duration, place: "", steps: a.steps }, ingredients: mergeParts(post.ingredients, toParts(a.ingredients)) });
+      this.changePost(id, { recipe: { kind: "voice", text: a.text, dur: a.duration, place: "", steps: AI_RECIPES ? a.steps : [] }, ingredients: AI_RECIPES ? mergeParts(post.ingredients, toParts(a.ingredients)) : post.ingredients });
       this.setState({ notifs: [{ k: "n" + Date.now(), kind: "recipe", icon: "mic", who: post.who, text: name + " told you how they made it", sub: post.dish + " · just now", go: "recipe:" + id }, ...this.state.notifs] });
       this.toast(name + " told you how they made it");
     },
@@ -132,7 +134,7 @@ export default {
     const others = post ? visible.filter((p) => p.who === post.who && p.food === post.food && p.id !== post.id).sort((a, b) => a.mins - b.mins) : [];
     const kind = CARD[post ? post.source : "cooked"];
     const recipe = post && post.recipe, name = post ? PEOPLE[post.who].name : "", telling = !!(play && play.recipe), fixing = !!post && card.mine && s.fixing === post.id, writing = !!post && s.writing === post.id;
-    const parts = post ? written(post.ingredients) : [], ordered = !!post && post.source === "takeout", steps = recipe ? recipe.steps : [], wrote = steps.length > 0;
+    const parts = post ? written(post.ingredients) : [], ordered = !!post && post.source === "takeout", steps = AI_RECIPES && recipe ? recipe.steps : [], wrote = steps.length > 0;
     const setParts = (ingredients) => self.changePost(post.id, { ingredients, checked: true }), setSteps = (next) => self.changePost(post.id, { recipe: { ...recipe, steps: next }, checked: true });
     const buying = s.sheet === "shopping" ? visible.find((p) => p.id === s.sheetPost) : null, listOf = (p) => shoppingList(p.ingredients, s.shopping[p.id]), shop = buying ? listOf(buying) : [], got = post ? listOf(post).filter((x) => x.got).length : 0;
     const telled = s.sheet === "tell" && s.tell ? s.posts.find((p) => p.id === s.sheetPost) : null, tell = s.tell || {}, order = !!telled && telled.source === "takeout";
@@ -152,23 +154,24 @@ export default {
       rcTold: !!recipe, rcTell: () => self.openTell(post.id), rcTellLabel: post ? recipeQuestion(post.source) : "", rcNeeds: !!post && !recipe && card.mine, rcRedo: !!recipe && card.mine && !writing, rcRedoLabel: ordered ? "Change" : "Say it again",
       rcQuiet: !!post && !recipe && !card.mine, rcQuietLine: card.asked ? "Asked ✓ · " + name + " sees it under the dish" : name + " hasn't said yet.",
       rcTheirs: !!post && !card.mine, rcSave: () => self.toggleSaved(post.id), rcSaveLabel: post && s.saved.includes(post.id) ? "Saved ✓" : "Save",
-      rcMine: !!post && card.mine && !writing, rcFixing: fixing, rcListing: !fixing, rcFixLabel: fixing ? "Done" : "Edit", rcFix: () => self.fixRecipe(post.id),
-      rcWriting: writing, rcNotWriting: !writing, rcParts: parts.map((x) => ({ t: x.t, side: x.amount || x.sub })), rcHasParts: !writing && (parts.length > 0 || fixing),
-      rcSteps: steps.map((t, i) => ({ n: i + 1, t })), rcHasSteps: !writing && !ordered && (wrote || (fixing && !!recipe)),
+      rcMine: !!post && card.mine && !writing, rcAmounts: AI_RECIPES, rcFixing: fixing, rcListing: !fixing, rcFixLabel: fixing ? "Done" : "Edit", rcFix: () => self.fixRecipe(post.id),
+      rcWriting: writing, rcNotWriting: !writing, rcParts: parts.map((x) => ({ t: x.t, side: (AI_RECIPES && x.amount) || x.sub })), rcHasParts: !writing && (parts.length > 0 || fixing),
+      rcSteps: steps.map((t, i) => ({ n: i + 1, t })), rcHasSteps: !writing && !ordered && (wrote || (AI_RECIPES && fixing && !!recipe)),
       rcPartRows: fixing ? post.ingredients.map((x, i) => ({ t: x.t, amount: x.amount, name: (e) => setParts(swap(post.ingredients, i, { ...x, t: e.target.value })), much: (e) => setParts(swap(post.ingredients, i, { ...x, amount: e.target.value })), remove: () => setParts(without(post.ingredients, i)) })) : [],
       rcStepRows: fixing ? steps.map((t, i) => ({ n: i + 1, t, set: (e) => setSteps(swap(steps, i, e.target.value)), remove: () => setSteps(without(steps, i)) })) : [],
       rcAddPart: () => setParts(post.ingredients.concat([{ t: "", sub: "", amount: "" }])), rcAddStep: () => setSteps(steps.concat([""])),
       rcUnchecked: !!post && !post.checked && !fixing && !writing && (parts.length > 0 || wrote), rcGuessLine: (wrote ? "Written up from " + (card.mine ? "what you said" : "what " + name + " said") : "Guessed from the photo") + (card.mine ? "" : " · " + name + " hasn't checked"), rcRight: () => self.changePost(post.id, { checked: true }),
-      rcShop: !!post && !ordered && !fixing && !writing && parts.length > 0, rcShopLabel: got ? "Shopping list · got " + got + " of " + listOf(post).length : "Shopping list", rcOpenShop: () => self.openShopping(post.id),
+      rcShop: AI_RECIPES && !!post && !ordered && !fixing && !writing && parts.length > 0, rcShopLabel: got ? "Shopping list · got " + got + " of " + listOf(post).length : "Shopping list", rcOpenShop: () => self.openShopping(post.id),
       rcVerdictMine: ordered && card.mine, rcVerdicts: post ? VERDICTS.map(([id, label]) => ({ label, ...chip(post.verdict === id), pick: () => self.setVerdict(post.id, id) })) : [],
+      rcRank: ordered && recipe && recipe.place ? self.rankLine(post) : "", rcRanked: ordered && !!recipe && !!recipe.place && !!self.rankLine(post), rcOpenSpots: () => self.openSpots(),
       rcVerdictTheirs: ordered && !card.mine && !!post.verdict, rcVerdictLine: post && post.verdict === "skip" ? name + " says skip it" : name + " would order it again",
 
       shopShow: !!buying, shopFor: buying ? "for " + buying.dish + " · only you see this" : "", shopNone: shop.length === 0, shopSome: shop.length > 0,
       shopRows: shop.map((x) => ({ ...x, mark: x.got ? "✓" : "", bg: x.got ? "#1A1A1A" : "#FFF", fg: x.got ? "#9A9A9A" : "#1A1A1A", line: x.got ? "line-through" : "none", tick: () => self.setShopping(buying.id, (l) => ({ ticked: toggle(l.ticked, x.t) })), remove: () => self.setShopping(buying.id, (l) => ({ removed: l.removed.concat([x.t]), added: l.added.filter((y) => y.t !== x.t), ticked: l.ticked.filter((y) => y !== x.t) })) })),
       shopVal: s.adding || "", shopType: (e) => self.setState({ adding: e.target.value }), shopKey: (e) => { if (e.key === "Enter") self.addShopping(buying.id); }, shopAdd: () => self.addShopping(buying.id), shopCopy: () => self.copyShopping(shop.filter((x) => !x.got)),
 
-      tellShow: !!telled, tellTitle: telled ? recipeQuestion(telled.source) : "", tellSub: order ? "It goes on the order card in your menu book." : "We write it up as ingredients and steps.",
-      tellOrder: order, tellHow: !!telled && !order, tellPlace: tell.place, tellText: tell.text,
+      tellShow: !!telled, tellTitle: telled ? recipeQuestion(telled.source) : "", tellSub: order ? "It goes on the order card in your menu book." : AI_RECIPES ? "We write it up as ingredients and steps." : "Kept in your menu book. Friends can hear it.",
+      tellOrder: order, tellHow: !!telled && !order, tellPlace: tell.place, tellKnown: order ? self.knownSpots(tell.place).map((place) => ({ place, pick: () => setTell({ place }) })) : [], tellText: tell.text,
       onTellPlace: (e) => setTell({ place: e.target.value }), onTellText: (e) => setTell({ text: e.target.value }),
       tellKinds: KINDS.map(([id, name]) => ({ name, ...chip(tell.kind === id), pick: () => setTell({ kind: id }) })), tellTyping: tell.kind === "typed",
       tellEmpty: tell.kind === "voice" && !tell.dur && !s.capRec, tellRecording: tell.kind === "voice" && !!s.capRec, tellHas: tell.kind === "voice" && !!tell.dur && !s.capRec, tellSec: tell.dur,

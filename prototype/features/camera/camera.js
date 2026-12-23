@@ -9,7 +9,9 @@ import { dishView, VIEWS, MAX_STICKERS, STICKER_SIZE } from "../../shared/dish-v
 const STEPS = ["snap", "cut", "ready", "style"];
 const MAX_LABELS = 4, CAP_MIN_MS = 1000, CAP_MAX_MS = 15000, CARD_W = 358, CARD_H = 292;
 const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ["labels", "Labels"]];
-const camPost = (c) => ({ photo: true, img: CROFFLE, full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
+const PHOTO_VIEWS = ["frame", "photo"];
+const cutOf = (c) => (c.noCut ? PHOTO : CROFFLE);
+const camPost = (c) => ({ photo: true, img: cutOf(c), full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
 const camCaption = (c) => (c.capKind === "voice" && c.capVoice
   ? { cap: SAY.caption, capKind: "voice", capDur: "0:" + ("0" + Math.round(c.capVoice.ms / 1000)).slice(-2) }
   : { cap: (c.cap || "").trim(), capKind: "typed", capDur: "" });
@@ -21,7 +23,7 @@ export default {
     openCam() {
       const last = this.state.posts.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins)[0];
       this.go({ s: "cam" });
-      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "", amount: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
+      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "", amount: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", noCut: false, cutFailed: false, stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
     },
     setCam(patch) { this.setState({ cam: { ...this.state.cam, ...patch } }); },
     addSticker(id) {
@@ -73,8 +75,8 @@ export default {
       const dish = (c.name || "").trim() || SAY.guess.dish;
       const id = "m" + Date.now();
       const post = {
-        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
-        ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: cutOf(c), full: PHOTO, blob: "mango",
+        ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.noCut ? 0 : c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
       this.keepStreaks();
@@ -99,25 +101,27 @@ export default {
     const food = foodNamed(cam.name || "", s.posts, SAY.guess.food), posted = s.posts.find((p) => p.id === cam.id), draft = { who: "me", mins: 0, food, source: cam.source };
     const dressing = cam.step === "style", look = dishView(camPost(cam));
     const cc = {
-      ...look, img: CROFFLE,
+      ...look, img: cutOf(cam),
       stickers: look.stickers.map((k, i) => (dressing ? { ...k, cls: "stk", grab: (e) => self.grabSticker(i, e) } : { ...k, css: k.css + ";pointer-events:none" })),
       labels: cam.labels.map((l, i) => ({ ...labelView(l), remove: () => dressing && self.setCam({ labels: relabel(cam.labels.filter((_, j) => j !== i)) }) }))
     };
     return {
       cc, openCam: () => self.openCam(),
       camSnap: cam.step === "snap", camCut: cam.step === "cut", camReady: cam.step === "ready", camStyle: cam.step === "style", camDone: cam.step === "done",
-      photo: PHOTO, croffle: CROFFLE,
+      photo: PHOTO, croffle: CROFFLE, camThumb: cutOf(cam),
+      camCutFine: !cam.noCut, camCanTurn: !look.photoOn, camFramed: cam.noCut && !cam.cutFailed, camCutFailed: !!cam.cutFailed,
+      useFrame: () => self.setCam({ noCut: true, view: "frame" }), useCut: () => self.setCam({ noCut: false, view: "plate" }),
       camSources: SOURCES.map((x) => ({ name: x.name, bg: cam.source === x.id ? "#1A1A1A" : "#FFF", fg: cam.source === x.id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ source: x.id }) })),
       camSourceHint: SOURCES.find((x) => x.id === cam.source).hint + (cam.source === "cooked" ? " · gets the chef's hat badge" : ""),
       camTimes: timesLine(posted ? timesMade(s.posts, posted) : timesMade([draft, ...s.posts], draft), draft),
       camChips: ingredientChips(self, cam.ingredients, (ingredients) => self.setCam({ ingredients, checked: true })), camGuessed: cam.checked ? "tap one to remove it" : "guessed from the photo, tap one if it's wrong",
       camPanels: PANELS.map(([id, label]) => ({ label, bg: cam.panel === id ? "#1A1A1A" : "#FFF", fg: cam.panel === id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ panel: id }) })),
       panelView: cam.panel === "view", panelTable: cam.panel === "table", panelStickers: cam.panel === "stickers", panelLabels: cam.panel === "labels",
-      camViews: VIEWS.map(([id, label]) => ({
+      camViews: VIEWS.filter(([id]) => (cam.noCut ? PHOTO_VIEWS.includes(id) : id !== "frame")).map(([id, label]) => ({
         label, bd: cam.view === id ? "#1A1A1A" : "#E4E4E4", pick: () => self.setCam({ view: id }),
-        src: id === "photo" ? PHOTO : CROFFLE,
-        frame: { plate: "border-radius:50%;border:1.2px solid #1A1A1A;background:#FFF", square: "border-radius:9px;border:1.2px solid #1A1A1A;background:#FFF", sticker: "", photo: "" }[id],
-        imgCss: id === "photo" ? "width:100%;height:100%;object-fit:cover;border-radius:4px" : "width:34px;" + (id === "sticker" ? "filter:drop-shadow(1.5px 0 0 #FFF) drop-shadow(-1.5px 0 0 #FFF) drop-shadow(0 1.5px 0 #FFF) drop-shadow(0 -1.5px 0 #FFF) drop-shadow(0 1px 2px rgba(0,0,0,.3))" : "")
+        src: PHOTO_VIEWS.includes(id) ? PHOTO : CROFFLE,
+        frame: { plate: "border-radius:50%;border:1.2px solid #1A1A1A;background:#FFF", square: "border-radius:9px;border:1.2px solid #1A1A1A;background:#FFF", sticker: "", photo: "", frame: "border:1.2px solid #1A1A1A;background:#FFF;padding:5px" }[id],
+        imgCss: PHOTO_VIEWS.includes(id) ? "width:100%;height:100%;object-fit:cover;border-radius:4px" : "width:34px;" + (id === "sticker" ? "filter:drop-shadow(1.5px 0 0 #FFF) drop-shadow(-1.5px 0 0 #FFF) drop-shadow(0 1.5px 0 #FFF) drop-shadow(0 -1.5px 0 #FFF) drop-shadow(0 1px 2px rgba(0,0,0,.3))" : "")
       })),
       stickerCount: (cam.stickers || []).length + " of " + MAX_STICKERS,
       stickerTiles: STICKER_PACKS.flatMap((pk) => pk.stickers.map((id) => {
@@ -127,7 +131,7 @@ export default {
       shutter: () => {
         self.setCam({ step: "cut" });
         clearTimeout(self._camT);
-        self._camT = setTimeout(() => self.setCam({ step: "ready" }), 1700);
+        self._camT = setTimeout(() => self.setCam({ step: "ready", ...(self.state.badCut ? { noCut: true, cutFailed: true, view: "frame" } : {}) }), 1700);
       },
       camTables: ITEMS.tables.slice(0, LEVELS ? 6 : 8).map((it) => {
         const own = !LEVELS || lvl >= it[2], on = cam.table === it[0];
