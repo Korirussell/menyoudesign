@@ -111,6 +111,7 @@ struct ToastView: View {
             Spacer()
         }
         .padding(.horizontal, 20).padding(.top, 58)
+        .animation(.easeOut(duration: 0.25), value: text)
         .allowsHitTesting(false)
     }
 }

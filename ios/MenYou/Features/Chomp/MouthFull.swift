@@ -10,11 +10,11 @@ extension AppState {
 
     func askWithMouthFull(_ dish: Dish) {
         guard let me = feed?.me, !dish.reviews.contains(where: { $0.who == me }) else { return }
-        withAnimation(.spring(duration: 0.35, bounce: 0.3)) { mouthFull = dish.id }
+        mouthFull = dish.id
         Task {
             try? await Task.sleep(for: .seconds(mouthFullFor))
             while recording != nil || busy { try? await Task.sleep(for: .milliseconds(200)) }
-            if mouthFull == dish.id { withAnimation { mouthFull = nil } }
+            if mouthFull == dish.id { mouthFull = nil }
         }
     }
 }

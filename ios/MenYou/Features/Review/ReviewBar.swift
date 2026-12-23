@@ -13,5 +13,6 @@ struct ReviewBar: View {
             }
             if app.mouthFull == dish.id { MouthFull(dish: dish) }
         }
+        .animation(.spring(duration: 0.35, bounce: 0.3), value: app.mouthFull == dish.id)
     }
 }

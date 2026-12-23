@@ -66,10 +66,10 @@ final class AppState {
 
     func say(_ words: String) {
         toastTask?.cancel()
-        withAnimation(.easeOut(duration: 0.25)) { toast = words }
+        toast = words
         toastTask = Task {
             try? await Task.sleep(for: .seconds(3))
-            if !Task.isCancelled { withAnimation { toast = "" } }
+            if !Task.isCancelled { toast = "" }
         }
     }
 
