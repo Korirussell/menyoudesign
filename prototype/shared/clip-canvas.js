@@ -4,12 +4,13 @@ import { captionAt } from "./captions.js";
 export const CLIP = { w: 1080, h: 1920 };
 const W = 720, H = 1280;
 const INK = "#1A1A1A", GREY = "#8A8A8A", SCALE = 3.1, CENTER = { x: 360, y: 500 };
-const HEAD = { x: 165, y: 650, size: 390 }, POP_MS = 420, ZOOM = 0.07, FACE_SCALE = 4;
-const CAPTION = { y: 235, size: 92, small: 54, gap: 34, max: 640 };
+const ALONE = [{ x: 165, y: 650, size: 390 }], BATTLE = [{ x: 26, y: 690, size: 300 }, { x: 318, y: 690, size: 300 }];
+const POP_MS = 420, ZOOM = 0.07, SWAP_MS = 220, LEAD = 1.14, QUIET = 0.84, FLINCH = 9, FACE_SCALE = 4;
+const CAPTION = { y: 262, size: 92, small: 54, gap: 34, max: 640 };
 const images = {}, faces = {};
 const hat = { puff: new Path2D(HAT.puff), folds: new Path2D(HAT.folds), band: new Path2D(HAT.band) };
 
-function image(src) {
+export function image(src) {
   if (!images[src]) { images[src] = new Image(); images[src].src = src; }
   return images[src].complete && images[src].naturalWidth ? images[src] : null;
 }
@@ -47,14 +48,15 @@ function bittenDish(d) {
 }
 
 function drawPhoto(g, d, ink, zoom) {
-  const dish = bittenDish(d), k = Math.max(W / d.w, H / d.h) * zoom;
-  if (!dish) return;
+  const photo = image(d.src), dish = d.holes.length && bittenDish(d), k = Math.max(W / d.w, H / d.h) * zoom;
+  if (!photo) return;
+  if (!dish) return cover(g, photo, (W - W * zoom) / 2, (H - H * zoom) / 2, W * zoom, H * zoom);
   for (const layer of [dish, ink]) if (layer) g.drawImage(layer, (W - d.w * k) / 2, (H - d.h * k) / 2, d.w * k, d.h * k);
 }
 
-function drawDish(g, look, zoom) {
+export function drawDish(g, look, zoom) {
   const d = look.drawing, ink = look.bitten && image(look.ink);
-  if (look.view === "photo") return drawPhoto(g, d, ink, zoom);
+  if (look.photoOn) return drawPhoto(g, d, ink, zoom);
   g.save();
   g.translate(CENTER.x, CENTER.y);
   g.scale(SCALE * zoom, SCALE * zoom);
@@ -84,14 +86,14 @@ function drawDish(g, look, zoom) {
 
 const bounce = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 
-function drawHead(g, head, popped) {
-  const { x, y, size } = HEAD, face = faceImage(head.face), loud = head.open ? head.loud || 0 : 0;
+export function drawHead(g, head, { x, y, size, scale: popped = 1, tilt = 6 }) {
+  const face = faceImage(head.face), loud = head.open ? head.loud || 0 : 0;
   image(head.openFace);
   if (!face || popped <= 0) return;
   g.save();
   g.translate(x + size / 2, y + size * 0.9 + (1 - popped) * 120);
   g.scale(popped, popped);
-  g.rotate(((6 + headTilt(loud, head.side || 1)) * Math.PI) / 180);
+  g.rotate(((tilt + headTilt(loud, head.side || 1)) * Math.PI) / 180);
   g.translate(-size / 2, -size * 0.9);
   const nw = face.naturalWidth, nh = face.naturalHeight, lip = LIP_LINE;
   if (head.open) {
@@ -113,7 +115,7 @@ function drawHead(g, head, popped) {
   g.restore();
 }
 
-function outlined(g, text, x, y) {
+export function outlined(g, text, x, y) {
   g.lineJoin = "round";
   g.lineWidth = 16;
   g.strokeStyle = "#FFF";
@@ -166,13 +168,23 @@ function drawSign(g, dish, by) {
   g.fillText(line, W / 2, 1127);
 }
 
-export function drawClip(canvas, { look, head, dish, by, text, ms, elapsed }) {
-  const g = canvas.getContext("2d"), playing = elapsed != null, seen = playing ? elapsed : ms;
+function drawHeads(g, heads, { turn, before, spoken, popped }) {
+  const spots = heads.length > 1 ? BATTLE : ALONE, swapped = Math.min(1, spoken / SWAP_MS);
+  const lead = (i) => (heads.length < 2 ? 1 : i === turn ? (before === turn ? 1 : swapped) : before === i ? 1 - swapped : 0);
+  heads.map((head, i) => [head, i]).sort(([, a], [, b]) => lead(a) - lead(b)).forEach(([head, i]) => {
+    const on = lead(i), away = i ? 1 : -1;
+    if (heads.length < 2) return drawHead(g, head, { ...spots[0], scale: popped });
+    drawHead(g, head, { ...spots[i], scale: popped * (QUIET + (LEAD - QUIET) * on), tilt: away * (-6 * on + FLINCH * (1 - on)) });
+  });
+}
+
+export function drawClip(canvas, { look, heads, turn = 0, before = turn, dish, by, text, ms, elapsed, since = elapsed, long = ms }) {
+  const g = canvas.getContext("2d"), playing = elapsed != null, seen = since ?? long;
   g.setTransform(CLIP.w / W, 0, 0, CLIP.h / H, 0, 0);
   g.fillStyle = "#FFF";
   g.fillRect(0, 0, W, H);
-  drawDish(g, look, 1 + ZOOM * Math.min(1, seen / ms));
-  drawHead(g, head, playing ? bounce(Math.min(1, elapsed / POP_MS)) : 1);
+  drawDish(g, look, 1 + ZOOM * Math.min(1, seen / long));
+  drawHeads(g, heads, { turn, before, spoken: playing ? elapsed : SWAP_MS, popped: since == null ? 1 : bounce(Math.min(1, since / POP_MS)) });
   g.textAlign = "center";
   g.font = "68px 'Nanum Pen Script', cursive";
   outlined(g, "MenYou", W / 2, 128);
@@ -180,4 +192,4 @@ export function drawClip(canvas, { look, head, dish, by, text, ms, elapsed }) {
   drawSign(g, dish, by);
 }
 
-export const preloadClip = (look, head) => [look.drawing.src, look.blob, look.ink, head.face, head.openFace].filter(Boolean).forEach(image);
+export const preloadClip = (look, heads) => [look.drawing.src, look.blob, look.ink, ...heads.flatMap((h) => [h.face, h.openFace])].filter(Boolean).forEach(image);

@@ -17,6 +17,13 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
   - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
 - A review puts you in for the group's week ("Review posted"). See `friends/SPEC.md`.
 
+## Undo
+
+- After a voice review, a bar says "Your review goes out in a sec" for 5 seconds, with **Hear it** and **Undo**. Friends get nothing until it closes. A line runs down as the time goes.
+- **Hear it** plays it on the dish and holds the bar until 3 seconds after it ends.
+- **Undo** puts back what was there before, your older review included, and takes the week's credit back. "Taken back · nobody heard it".
+- A typed review has **Hear it** before posting, so it has no undo. Comebacks have **Remove**.
+
 ## Typed review (Aa)
 
 - Typing never stops you to record sounds. While you use the house voice, the sheet says so and offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).

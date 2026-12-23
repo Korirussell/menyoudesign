@@ -10,7 +10,7 @@ The smallest way to react: one tap and your head takes a bite.
 - One bite per person per dish. The button then says "Bitten", and tapping it says "One bite each · leave some for the others".
 - Bites are counted next to reviews: "2 reviews · 1 bite".
 - A bite is not a review: no streak, no XP, and no notification of its own.
-- The cook finds out quietly: their home screen widget shows the dish with the new bite mark and who took it. See `widgets/SPEC.md`. Once a day they get one silent count (see `notifications/SPEC.md`).
+- The cook finds out quietly: their home screen widget shows the dish with the new bite mark and who took it. See `widgets/SPEC.md`. 30 minutes after posting they get one silent count (see `notifications/SPEC.md`).
 
 ## Stand-in
 

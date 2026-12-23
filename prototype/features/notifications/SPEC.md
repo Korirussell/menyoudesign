@@ -19,9 +19,9 @@ Each has its own switch in settings.
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
 | Streak nudge | Once a week at most, midweek or later, never at night | "adil and jennah are in this week · one more keeps your 6 weeks", "no rush, 4 days left" |
 
-## The daily bite count
+## The bite note
 
-At 8 pm, one silent note if friends bit today's dishes: "3 friends bit your Banana Croffle", or "3 friends bit 2 of your dishes". No sound, no vibration, no bell dot, and nothing on a day without bites. Its switch is "Daily bite count · silent". Until 8 pm the notifications screen shows the count "so far today".
+30 minutes after you post, one silent note if friends bit that dish: "3 friends bit your Banana Croffle". One per dish. No sound, no vibration, no bell dot, and nothing if nobody bit. Its switch is "Bites, 30 minutes after you post · silent". Bites land on your widget as they happen, and the notifications screen shows the count so far.
 
 Single bites, used freezes and clips a friend shared of you never send one. You see them in the app.
 

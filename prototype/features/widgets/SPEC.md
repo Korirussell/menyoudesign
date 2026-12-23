@@ -15,7 +15,7 @@
 It changes by itself and keeps the size you picked. The newest moment on your own dish wins for a few hours, then it goes back to friends' dishes.
 
 - **New dish:** a friend's newest dish on their table, their head, name, "tap to take a bite". Tap → that dish.
-- **Bite** (after someone chomps your dish): your dish with the bite marks on it, "mahdy and jennah took a bite" and their heads. It's quiet: no notification, no sound, no badge. Tap → your dish.
+- **Bite** (after someone chomps your dish): your dish with the bite marks on it, "mahdy and jennah just took a bite" and their heads. It updates live, bite by bite, and stays quiet: no notification, no sound, no badge. Tap → your dish.
 - **Review drop** (after someone reviews your dish): their head pops out of your plate, "<name> reviewed your dish", the whole review in a bubble, a play pill. Tap → the dish, playing the review. A review beats a bite.
 
 In the demo, mahdy bites 3 seconds after you post and jennah reviews after 6.

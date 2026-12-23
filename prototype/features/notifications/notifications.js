@@ -1,14 +1,9 @@
 import { PEOPLE } from "../../shared/data.js";
 import { plural } from "../../shared/context.js";
 
-const BITES_AT = "8 pm";
+const BITE_NOTE_MINS = 30;
 
-function bitesToday(posts, blocked) {
-  const bitten = posts.filter((p) => p.who === "me" && p.days === 0).map((p) => ({ ...p, bites: p.bites.filter((b) => !blocked[b]) })).filter((p) => p.bites.length);
-  const biters = [...new Set(bitten.flatMap((p) => p.bites))];
-  if (!biters.length) return null;
-  return { who: biters[0], text: plural(biters.length, "friend") + " bit " + (bitten.length === 1 ? "your " + bitten[0].dish : bitten.length + " of your dishes"), post: bitten[0].id };
-}
+const bitesToday = (posts, blocked) => posts.filter((p) => p.who === "me" && p.days === 0).map((p) => ({ ...p, bites: p.bites.filter((b) => !blocked[b]) })).filter((p) => p.bites.length);
 
 export default {
   methods: {
@@ -31,9 +26,11 @@ export default {
       ...s.clipsOfMe.filter((c) => !c.seen && s.clipsOn).map((c) => ({ text: c.from + " shared a clip with you in it", sub: "you're a doodle until you okay your face", head: headOf(c.from), label: "Look", tap: () => self.openClipOkay(c.id), open: () => self.openClipOkay(c.id) })),
       ...(s.me.doodle ? [{ text: "Your chef is still a doodle", sub: "snap your face when nobody's looking", head: headOf("me"), label: "Snap it", tap: () => self.openFace(), open: () => self.openFace() }] : [])
     ];
-    const bites = bitesToday(s.posts, s.blocked);
     const earlier = [
-      ...(bites ? [{ text: bites.text, sub: "so far today · one quiet note at " + BITES_AT, head: headOf(bites.who), open: () => self.go({ s: "dish", id: bites.post }) }] : []),
+      ...bitesToday(s.posts, s.blocked).map((p) => ({
+        text: plural(p.bites.length, "friend") + " bit your " + p.dish, sub: p.mins < BITE_NOTE_MINS ? "live on your widget · one quiet note " + BITE_NOTE_MINS + " min after you posted" : p.ago,
+        head: headOf(p.bites[p.bites.length - 1]), open: () => self.go({ s: "dish", id: p.id })
+      })),
       ...s.notifs.map((n) => ({ text: n.text, sub: n.sub, head: headOf(n.who), open: () => self.openGo(n.go) }))
     ];
     return {

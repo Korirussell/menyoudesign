@@ -1,16 +1,30 @@
 {
+  "roastStarters": [
+    "who hurt this food",
+    "this plate needs a lawyer",
+    "the smoke alarm was right",
+    "I've seen happier airplane food"
+  ],
+  "houseComebacks": [
+    "and yet you ate ALL of it",
+    "bold words from the person who made it",
+    "say that again... to its face",
+    "the microwave did its best, ok?",
+    "I've seen your fridge. this is a WIN",
+    "you licked the plate. I was there"
+  ],
   "myReviews": [
-    "the banana caramel ratio is crazy",
-    "ok this is actually so good",
-    "need this recipe asap",
+    "this croffle has commitment issues",
+    "annoyingly good. I'm mad about it",
+    "who taught you this and are they ok",
     "this is spicy in the best way, ten out of ten"
   ],
   "autoReview": {
     "author": "jennah",
-    "transcript": "wait this looks so good, the crunch?? save me one",
+    "transcript": "I can hear that crunch from HERE. save me one",
     "afterSeconds": 6
   },
-  "myTypedReview": "ok the caramel drip is unreal",
+  "myTypedReview": "that's not a drizzle, that's a FLOOD",
   "myVoiceCaption": "first try at croffles, the caramel almost burned but we move",
   "myComeback": "say that again when you've tasted it",
   "friendComebacks": {

@@ -12,7 +12,7 @@ const MAX_HOLD_MS = 1500;
 const SAMPLE = "hi! welcome to my kitchen, you have to try the croffle";
 const REST_MAX = 24, FREE_HATS = 6;
 const HELLO_TAIL_MS = 700, HELLO_MS = 3000, JOIN_MS = 5000;
-const HELLO = { who: "jennah", text: "ok wait, the crunch on this?? 10/10!" }, HELLO_WAIT_MS = 600, HELLO_REST_MS = 900;
+const HELLO = { who: "jennah", text: "ok who hurt these pancakes?? 10/10!" }, HELLO_WAIT_MS = 600, HELLO_REST_MS = 900;
 const SOUNDS_WAIT_MS = 1600, ASK_SOUNDS_ON = ["feed", "dish"];
 const myFace = (open) => faceImg("kori", open);
 const WIDGET_STEPS = ["Hold an empty spot on your home screen", "Tap Edit, then Add Widget", "Search MenYou and start with the small one"];
@@ -186,6 +186,10 @@ export default {
       this.finishOnboarding();
       this.openCam();
     },
+    roastFirst() {
+      this.finishOnboarding();
+      this.openSolo();
+    },
     finishOnboarding() {
       this.root("feed");
       if (this.state.joining) {
@@ -203,12 +207,12 @@ export default {
     const helloing = !!(play && play.greet === "hello"), met = s.hello === "done", myHat = ITEMS.hats.find((h) => h[0] === s.hat);
     const me = s.me, demo = s.posts.find((p) => p.demo);
     self._helloView = at.s === "onb-open" && demo ? {
-      look: decorate(demo), head: headOf("me", talking), dish: me.rest, by: "come eat with me", text: welcomeLine(me.rest), ms: (talking && play.ms) || HELLO_MS, startedAt: talking ? play.startedAt : null
+      look: decorate(demo), heads: [headOf("me", talking)], dish: me.rest, by: "come eat with me", text: welcomeLine(me.rest), ms: (talking && play.ms) || HELLO_MS, startedAt: talking ? play.startedAt : null
     } : null;
-    if (self._helloView) preloadClip(self._helloView.look, self._helloView.head);
+    if (self._helloView) preloadClip(self._helloView.look, self._helloView.heads);
     return {
       onbSend: () => self.sendHello(), onbSendLabel: s.onb && s.onb.sending ? "One second…" : s.onb && s.onb.sent ? "Send it again" : "Send it to the group chat", onbSendCls: s.onb && s.onb.sent ? "btn ghost" : "btn", onbNextCls: s.onb && s.onb.sent ? "btn" : "btn ghost",
-      onbSnap: () => self.snapFirst(), onbJoining: !!s.joining, onbJoinLine: JOIN_DEMO + " sent you a group link",
+      onbSnap: () => self.snapFirst(), onbRoast: () => self.roastFirst(), onbJoining: !!s.joining, onbJoinLine: JOIN_DEMO + " sent you a group link",
       onbWelcome: at.s === "onb-welcome", onbBirthday: at.s === "onb-birthday", onbTooYoung: at.s === "too-young", onbDrawnHead: { face: ART.chef_closed, openFace: ART.chef_open, hat: hatFill },
       ageAsking: !s.birthdaySure, ageChecking: s.birthdaySure, ageTitle: s.birthdaySure ? "Did we get that right?" : "When's your birthday?", ageCheck: birthdayCheck(s.birthday || EMPTY_BIRTHDAY),
       ageNext: () => self.checkBirthday(), ageFix: () => self.setState({ birthdaySure: false }), ageBack: () => (s.birthdaySure ? self.setState({ birthdaySure: false }) : self.back()),

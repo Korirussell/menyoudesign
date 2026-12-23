@@ -14,7 +14,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 
 ## Welcome
 
-- Just MenYou in handwriting and a plate. A head pops out of it and says "ok wait, the crunch on this?? 10/10!" with its hat flying off. About 3 seconds, by itself, with nothing to tap yet. The words are in a bubble too, for phones on silent.
+- Just MenYou in handwriting and a plate. A head pops out of it and says "ok who hurt these pancakes?? 10/10!" with its hat flying off. About 3 seconds, by itself, with nothing to tap yet. The words are in a bubble too, for phones on silent.
 - Then two more heads pop up, with "Post what you eat. Friends pop out of the plate." **Get started** starts the clock.
 - Tapping the plate skips the demo, and plays it again once it's over.
 
@@ -49,7 +49,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 - "Open in 31 seconds. This is the house voice for now." The time shows if it took 60 seconds or less.
 - **Send it to the group chat:** the video is made while your head talks, so one tap opens the share sheet with the clip, "come eat with me on MenYou" and your group link. It looks like the review clips (`share/SPEC.md`), with your restaurant on the sign.
 - **Next: snap what you're eating** goes straight to the camera. After posting, **Send it to the group chat** texts the dish's web link, where friends can bite it without the app.
-- **Not eating right now** goes to Bring your friends.
+- **Not eating? Roast an old photo** opens a clip you make alone (`solo-roast/SPEC.md`). **Skip** goes to Bring your friends.
 
 ## Coming from a group link
 

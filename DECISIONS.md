@@ -4,6 +4,13 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | MenYou is mainly about roasting your friends' food. The menu book is a quiet extra. |
+| 2026-12-23 | Clips are roast battles: two heads going back and forth, made from a review and its comebacks. This replaces the one-head clip. |
+| 2026-12-23 | You can make a clip alone, with a food photo from the camera roll. The house chef answers back. Faces still come only from the live camera, and dishes you post are still snapped live. |
+| 2026-12-23 | Bites show live on the cook's widget, plus one silent note 30 minutes after posting. This replaces the 8 pm daily count. |
+| 2026-12-23 | A voice review waits 5 seconds before it goes out, with Hear it and Undo. |
+| 2026-12-23 | iPhone only. No Android is planned. |
+| 2026-12-23 | The first iPhone version is the core: faces, posting, chomps, roasts, comebacks, clips, the roast link and the widget. Styling, the closet and recaps come later. It starts once a grade is good enough. |
 | 2026-12-23 | You have to be 16 to join or to leave a voice review on the web. This raises the 13 of 2026-12-22. |
 | 2026-12-23 | Everyone sees the age we worked out ("21 years old") and says yes or fixes it before moving on. The block only starts after that yes, so a typo can't lock anyone out. |
 | 2026-12-23 | The face pictures are asked for as "normal face", then "yell at the food!", with Keep it or Retake. "I'm in public" gives you a doodle chef for now, and the app reminds you quietly in the notifications screen. |

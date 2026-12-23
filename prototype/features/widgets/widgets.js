@@ -26,7 +26,7 @@ export default {
     const bitten = (s.bite && mine.find((p) => p.id === s.bite.post)) || mine.find((p) => p.bites.length), biters = bitten ? bitten.bites.filter((b) => !s.blocked[b]) : [];
     const moments = {
       new: friendDish && { post: friendDish, head: headOf(friendDish.who), who: PEOPLE[friendDish.who].name, line: "tap to take a bite", fresh: true, open: () => self.go({ s: "dish", id: friendDish.id }) },
-      bite: bitten && { post: bitten, heads: biters.slice(0, 3).map((b) => headOf(b)), who: plural(biters.length, "bite"), line: namesOf(biters.map((b) => PEOPLE[b].name)) + " took a bite", open: () => self.go({ s: "dish", id: bitten.id }) },
+      bite: bitten && { post: bitten, heads: biters.slice(0, 3).map((b) => headOf(b)), who: plural(biters.length, "bite"), line: namesOf(biters.map((b) => PEOPLE[b].name)) + (s.bite ? " just took a bite" : " took a bite"), open: () => self.go({ s: "dish", id: bitten.id }) },
       review: review && {
         post: reviewed, pop: headOf(review.who), said: review.text, who: PEOPLE[review.who].name, line: PEOPLE[review.who].name + " reviewed your dish", dur: "▶ " + (review.dur || "typed"),
         open: () => { self.go({ s: "dish", id: reviewed.id }); self.playReview(reviewed.id, review.who, false); }

@@ -37,7 +37,7 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess };
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess, roasts: lines.roastStarters, house: lines.houseComebacks };
 export const STICKER_PACKS = stickers;
 export const SOURCES = sources;
 

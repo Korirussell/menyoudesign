@@ -1,9 +1,12 @@
 import { SAY, XP, PEOPLE } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
+import { SOLO } from "../solo-roast/solo-roast.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
 import { stopGibberish, startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
 
 const MIN_MS = 2000, MAX_MS = 20000, CANCEL_DX = -90, TYPED_MIN = 3, TYPED_MAX = 80, STEP_MS = 100;
+const UNDO_MS = 5000, UNDO_AFTER_HEARING_MS = 3000;
+const DISH_BAR = 154, TAB_BAR = 96;
 const HUSH = { play: null, v: { on: false, open: false } };
 
 export default {
@@ -47,17 +50,57 @@ export default {
       this._next = setTimeout(() => this.setState(HUSH), Math.max(1800, ms + 500));
     },
     postReview(postId, review, by = "me") {
+      if (postId === SOLO) return this.sayRoast(review);
       if (by === "guest") return this.postGuestReview(postId, review);
       const before = this.state.posts.find((p) => p.id === postId);
+      const { groups } = this.state;
       const already = before.reviews.some((x) => x.who === "me");
       const mine = { who: "me", ...review };
       const posts = this.state.posts.map((p) => (p.id !== postId ? p : { ...p, reviews: p.reviews.filter((x) => x.who !== "me").concat([mine]) }));
       this.setState({ posts });
       const kept = this.keepStreaks(before.who);
       const gain = already ? 0 : XP.reviewGiven + kept * XP.streakWeek, extra = kept ? " · streak kept ✓" : "";
-      if (gain) this.gainXp(gain, "review posted" + extra);
-      else this.toast("Review replaced");
-      if (review.kind === "voice") this.askForSounds();
+      const thanks = () => (gain ? this.gainXp(gain, "review posted" + extra) : this.toast("Review replaced"));
+      if (review.kind === "typed") return thanks();
+      this.offerUndo({ text: already ? "New review goes out" : "Your review goes out", revert: () => this.takeBack(before, groups), hear: () => this.playReview(postId, "me", false), then: () => { thanks(); this.askForSounds(); } });
+    },
+    takeBack(before, groups) {
+      this.setState({ groups, posts: this.state.posts.map((p) => (p.id === before.id ? { ...p, reviews: before.reviews } : p)) });
+    },
+    offerUndo(undo) {
+      this.closeUndo();
+      this.setState({ undo });
+      this._undoT = setTimeout(() => this.closeUndo(), UNDO_MS);
+    },
+    closeUndo() {
+      const { undo } = this.state;
+      clearTimeout(this._undoT);
+      if (!undo) return;
+      this.setState({ undo: null });
+      if (undo.then) undo.then();
+    },
+    undoIt() {
+      const { undo } = this.state;
+      clearTimeout(this._undoT);
+      this.stopPlay();
+      this.setState({ undo: null });
+      undo.revert();
+      this.toast("Taken back · nobody heard it");
+    },
+    hearUndo() {
+      const { undo } = this.state;
+      this.stopPlay();
+      undo.hear();
+      clearTimeout(this._undoT);
+      this.setState({ undo: { ...undo, held: true } });
+      const wait = () => {
+        const { play, undo: now } = this.state;
+        if (!now) return;
+        if (play) return void (this._undoT = setTimeout(wait, 200));
+        this.setState({ undo: { ...now, held: false, ms: UNDO_AFTER_HEARING_MS } });
+        this._undoT = setTimeout(() => this.closeUndo(), UNDO_AFTER_HEARING_MS);
+      };
+      this._undoT = setTimeout(wait, 200);
     },
     openType(postId) {
       this.stopPlay();
@@ -91,9 +134,9 @@ export default {
       if (this.state.rec) return;
       const x0 = (e && e.clientX) || 0;
       this.stopPlay();
-      const post = this.state.posts.find((x) => x.id === postId);
-      const line = SAY.me[this.state.sayIdx % SAY.me.length];
-      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "", by }, sayIdx: this.state.sayIdx + 1 });
+      const solo = postId === SOLO, post = this.state.posts.find((x) => x.id === postId);
+      const said = solo ? SAY.roasts : SAY.me, line = said[this.state.sayIdx % said.length];
+      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "me", by }, sayIdx: this.state.sayIdx + 1 });
       this.listen();
       this._recT = setInterval(() => {
         const r = this.state.rec;
@@ -134,10 +177,11 @@ export default {
     }
   },
 
-  vals({ s, self, V, play, headOf }) {
+  vals({ s, self, t, V, play, headOf }) {
     const rec = s.rec, typing = !!(play && play.typing && V.on);
     const tp = s.sheet === "type" ? s.posts.find((p) => p.id === s.sheetPost) : null, typed = s.typed || "";
     return {
+      undoShow: !!s.undo, undoUp: t.s === "dish" ? DISH_BAR : TAB_BAR, undoText: s.undo ? s.undo.text : "", undoBar: s.undo && !s.undo.held ? `animation:drain ${s.undo.ms || UNDO_MS}ms linear both` : "", undoIt: () => self.undoIt(), undoHear: () => self.hearUndo(),
       typeShow: !!tp, typeWho: tp ? (tp.who === "me" ? "your" : PEOPLE[tp.who].name + "'s") : "", typeImg: tp ? tp.img : "",
       typeVal: typed, typeCount: typed.length + " / " + TYPED_MAX, typeMax: TYPED_MAX,
       onTyped: (e) => self.setState({ typed: e.target.value.slice(0, TYPED_MAX) }),
@@ -146,7 +190,7 @@ export default {
       hearTyped: () => (play && play.typing ? self.stopPlay() : self.hearTyped()), hearLabel: play && play.typing ? "Stop" : "Hear it",
       postTyped: () => self.postTyped(),
       recShow: !!rec,
-      recImg: rec ? (s.posts.find((p) => p.id === rec.post) || {}).img : "",
+      recImg: rec ? (rec.post === SOLO ? s.solo.photo : (s.posts.find((p) => p.id === rec.post) || {}).img) : "",
       recSec: rec ? "0:" + ("0" + Math.floor(rec.ms / 1000)).slice(-2) : "",
       recLine: rec ? rec.line.slice(0, Math.max(1, Math.floor(rec.line.length * Math.min(1, rec.ms / 2600)))) + (rec.ms < 2600 ? "—" : "") : "",
       recHead: headOf((rec && rec.by) || "me", !!rec),

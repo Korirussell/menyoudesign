@@ -99,7 +99,7 @@
     "reviews": [
       {
         "author": "jennah",
-        "transcript": "ok the char on these?? chef's kiss",
+        "transcript": "did the smoke alarm help you plate this??",
         "duration": "0:04",
         "kind": "voice",
         "reaction": "heart",
@@ -107,19 +107,19 @@
           {
             "author": "adil",
             "kind": "voice",
-            "transcript": "thank youuu, come over next time",
+            "transcript": "it's called CARAMELIZED",
             "duration": "0:03"
           },
           {
             "author": "jennah",
             "kind": "typed",
-            "transcript": "say less, I'm outside"
+            "transcript": "it's called evidence"
           }
         ]
       },
       {
         "author": "mahdy",
-        "transcript": "bro made a croffle at 1am, respect",
+        "transcript": "bro made a croffle at 1am, seek help",
         "duration": "0:04",
         "kind": "voice"
       }
@@ -213,7 +213,7 @@
     "reviews": [
       {
         "author": "adil",
-        "transcript": "this looks like a cloud fr",
+        "transcript": "this looks like a cloud that gave up",
         "duration": "0:03",
         "kind": "voice",
         "reaction": "yum"
@@ -221,7 +221,7 @@
       {
         "author": "me",
         "kind": "typed",
-        "transcript": "the cream to cake ratio is PERFECT"
+        "transcript": "the cream is doing ALL the work here"
       }
     ],
     "bites": [
@@ -448,21 +448,21 @@
     "reviews": [
       {
         "author": "mahdy",
-        "transcript": "edges look crazy crispy",
+        "transcript": "that burger has seen things",
         "duration": "0:03",
         "kind": "voice",
         "comebacks": [
           {
             "author": "adil",
             "kind": "voice",
-            "transcript": "I heard them from across the kitchen",
+            "transcript": "it's seen you eat three",
             "duration": "0:03"
           }
         ]
       },
       {
         "author": "jennah",
-        "transcript": "ok i need one of these",
+        "transcript": "the bun is fighting for its LIFE",
         "kind": "typed"
       }
     ],
@@ -522,7 +522,7 @@
     "reviews": [
       {
         "author": "mahdy",
-        "transcript": "10/10 I would EAT the plate!!",
+        "transcript": "10/10... for the PLATE!!",
         "kind": "typed",
         "comebacks": [
           {
@@ -533,19 +533,31 @@
           {
             "author": "mahdy",
             "kind": "typed",
-            "transcript": "put it on my tab"
+            "transcript": "then I'll take the plate"
           }
         ]
       },
       {
         "author": "jennah",
-        "transcript": "wait is that SPICY honey??",
+        "transcript": "SPICY honey?? to hide WHAT",
         "kind": "typed"
       },
       {
         "author": "adil",
-        "transcript": "edges look a lil burnt... still want it",
-        "kind": "typed"
+        "transcript": "a lil burnt... like your group projects",
+        "kind": "typed",
+        "comebacks": [
+          {
+            "author": "me",
+            "kind": "typed",
+            "transcript": "you ate FOUR of them"
+          },
+          {
+            "author": "adil",
+            "kind": "typed",
+            "transcript": "under PROTEST!"
+          }
+        ]
       }
     ],
     "bites": [
@@ -611,7 +623,7 @@
     "reviews": [
       {
         "author": "adil",
-        "transcript": "you went without me??",
+        "transcript": "you went without me?? and it SHOWS",
         "kind": "typed"
       }
     ],
