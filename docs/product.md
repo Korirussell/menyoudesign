@@ -14,7 +14,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
-5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". A voice note becomes a recipe card with ingredients, steps and a shopping list. Every friend can open it. Takeout cards say "order again" or "skip".
+5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". Every friend can hear it on the recipe card. Takeout cards say "order again" or "skip", and add up to a list of spots ranked by the group.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **One group streak** keeps it going, slowly: it counts weeks, and a post, review or comeback puts you in.
 
@@ -26,7 +26,7 @@ Watch a head pop out of a plate and talk. Then give your birthday, name your res
 
 - **Feed:** today's dishes, a caught up line, then leftovers, which is everything before today. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
 - **Camera** (the middle button): the posting flow.
-- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, last month summed up by your chef, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
+- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, last month summed up by your chef, your year as a video to share, takeout ranked by your group, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
 
 A friend's restaurant looks the same, plus the group streak and a greeting their chef speaks.
 

@@ -5,10 +5,10 @@
 Opened from the bell on the feed.
 
 - Top bar with back and "Notifications".
-- One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`), a restaurant (`rest:<who>`) or a clip a friend shared of you (`clip:<dish>/<who>`).
+- One row per notification: head, text, sub line (time, or a hint), › . Tap opens what it's about: a dish (`dish:<id>`), a recipe card (`recipe:<id>`), a restaurant (`rest:<who>`) or a clip a friend shared of you (`clip:<dish>/<who>`).
 - Footer: what buzzes and what stays silent.
 
-## The 4 notifications
+## The 5 notifications
 
 Each has its own switch in settings.
 
@@ -16,6 +16,7 @@ Each has its own switch in settings.
 |---|---|---|
 | Review or comeback | A friend reviews your dish or answers you in a thread, or a web guest's review waits for your okay | "mahdy reviewed your Hot Honey Pancakes" |
 | Someone wants in | A friend request, or someone using your group link. Once per person | "noor wants to be friends", "lena wants to join your group" |
+| Recipe ask | A friend taps "Ask how they made it". Once per dish, however many ask | "adil wants to know how you made your Hot Honey Pancakes" |
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
 | Streak nudge | Once a week at most, midweek or later, never at night | "adil and jennah are in this week · one more keeps your 6 weeks", "no rush, 4 days left" |
 

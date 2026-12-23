@@ -10,7 +10,10 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Camera | Cut-out quality on real food photos, and what happens when it fails. |
 | Camera | How good the dish name guess is, and what to show when it has no idea. |
 | Menu book | How often the ingredient guess is right on messy real food (dark rooms, sauces, mixed plates, takeout boxes), and whether a bad guess is worse than a blank card. |
-| Menu book | How well the AI turns a real 15-second voice note into ingredients and steps (noise, slang, two languages), how long it takes, what each one costs, and whether it ever makes up an amount. |
+| Camera | When a cut-out counts as bad enough to frame the photo by itself, and how often people switch by hand. |
+| Takeout spots | Whether typed place names match well enough, or it needs a map search. |
+| Year | How long the video takes to make and how big the file is. |
+| Menu book | If the AI card comes back: how well the AI turns a real 15-second voice note into ingredients and steps (noise, slang, two languages), how long it takes, what each one costs, and whether it ever makes up an amount. |
 | Menu book | Whether 15 seconds is long enough to say a recipe. |
 | Menu book | How well real voice captions transcribe in a noisy kitchen, since search depends on it. |
 | Camera | Shutter feel, flash, front/back camera. |

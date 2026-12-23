@@ -19,8 +19,7 @@ Your head sits at the bottom of every page and says its line in your gibberish. 
 
 - Arrives on the 1st and stays until the next one. Needs 3 dishes in the month, otherwise the row doesn't show.
 - Only your own dishes. Blocked people and web guests are left out.
-- No notification, and nobody else can see it. It has no share button yet, because page 4 has a friend in it and would need their yes.
-- Monthly only. There is no yearly recap.
+- No notification, and nobody else can see it. It has no share button. The one to share is the yearly video (see `year/SPEC.md`).
 
 ## Simulated here
 

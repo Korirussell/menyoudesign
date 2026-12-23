@@ -11,6 +11,11 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-23 | A voice review waits 5 seconds before it goes out, with Hear it and Undo. |
 | 2026-12-23 | iPhone only. No Android is planned. |
 | 2026-12-23 | The first iPhone version is the core: faces, posting, chomps, roasts, comebacks, clips, the roast link and the widget. Styling, the closet and recaps come later. It starts once a grade is good enough. |
+| 2026-12-23 | "Ask how they made it" buzzes the cook, once per dish at most. This changes the same day's call that it never buzzes. |
+| 2026-12-23 | Recipe cards are a simple voice or typed note in the first version. The AI write-up and the shopping list are parked behind `?ai`, and come back if people ask. |
+| 2026-12-23 | Takeout spots become a list ranked by each group, from the "Order again" and "Skip" people already tap. |
+| 2026-12-23 | A yearly recap: a funny video to share, with friends in it only as the clip rule allows. This reverses the 2026-12-22 skip. |
+| 2026-12-23 | A bad cut-out becomes a plain framed photo, by itself or with one tap. |
 | 2026-12-23 | You have to be 16 to join or to leave a voice review on the web. This raises the 13 of 2026-12-22. |
 | 2026-12-23 | Everyone sees the age we worked out ("21 years old") and says yes or fixes it before moving on. The block only starts after that yes, so a typo can't lock anyone out. |
 | 2026-12-23 | The face pictures are asked for as "normal face", then "yell at the food!", with Keep it or Retake. "I'm in public" gives you a doodle chef for now, and the app reminds you quietly in the notifications screen. |
