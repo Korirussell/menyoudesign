@@ -105,7 +105,7 @@ const SHOTS = [
   ["onboarding-2-face-say-ahh", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
   ["onboarding-2-face-camera-off", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'off' } })"]],
   ["onboarding-2-face-hat", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'got' } })"], 700],
-  ["onboarding-head-talks", [...NEWCOMER, "menyou.setState({ onb: { startedAt: Date.now() - 41000 } })", "menyou.openShop()"], 1500],
+  ["onboarding-head-talks", [...NEWCOMER, "menyou.openShop()"], 1500],
   ["onboarding-invite", [...NEWCOMER, "menyou.go({ s: 'onb-invite' })", "menyou.setState({ onb: { contacts: true } })"]],
   ["onboarding-widget", [...NEWCOMER, "menyou.go({ s: 'onb-widget' })"]],
   ["feed-new-person", [...NEWCOMER, "menyou.finishOnboarding()"]],
