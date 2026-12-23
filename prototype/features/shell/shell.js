@@ -70,7 +70,7 @@ export default {
       pokeSound(this.voiceOf(who));
     },
     stopAll() {
-      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT", "_munchT", "_tapT", "_soundsT", "_joinT", "_comebackT", "_okayT", "_undoT", "_roastT"]) clearTimeout(this[k]);
+      for (const k of ["_ftv", "_ctv", "_next", "_toastT", "_camT", "_dropT", "_biteT", "_scanT", "_chompT", "_munchT", "_tapT", "_soundsT", "_joinT", "_comebackT", "_okayT", "_undoT", "_answerT", "_roastT"]) clearTimeout(this[k]);
       clearInterval(this._recT); clearInterval(this._holdT);
       try { speechSynthesis.cancel(); } catch (e) {}
       stopGibberish(); stopFlap(this, "v"); this.stopReacting();
@@ -87,6 +87,7 @@ export default {
       if (kind === "rest") this.go({ s: "rest", who: id });
       else if (kind === "group") this.openGroup(id);
       else if (kind === "recipe") this.openRecipe(id);
+      else if (kind === "clip") this.openShare(id, this.state.clips[id].who);
       else if (kind === "you") this.root("you");
       else this.go({ s: "dish", id });
     }

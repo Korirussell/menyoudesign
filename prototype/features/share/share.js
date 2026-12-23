@@ -2,7 +2,6 @@ import { PEOPLE } from "../../shared/data.js";
 import { CLIP, drawClip, preloadClip } from "../../shared/clip-canvas.js";
 import { dishView } from "../../shared/dish-view.js";
 import { tapAudio } from "../../shared/gibberish.js";
-import { SOLO } from "../solo-roast/solo-roast.js";
 
 const REST_MS = 350, ENDING = "your plate's next", ENDING_MS = 1300, FPS = 30, NOMINAL_MS = 3000, MAX_LINES = 5;
 const FORMATS = [["video/mp4", "mp4"], ["video/webm", "webm"]];
@@ -11,7 +10,7 @@ const verb = (list, one, many) => namesOf(list) + " " + (list.length > 1 ? many 
 
 export default {
   methods: {
-    clipPost(id) { return id === SOLO ? this.state.solo && this.state.solo.post : this.state.posts.find((p) => p.id === id); },
+    clipPost(id) { return this.state.clips[id] || this.state.posts.find((p) => p.id === id); },
     clipLines(post, review) {
       const said = [review, ...this.comebacksOf(post, review)].filter((line) => this.clipFace(post, line.who) !== "out");
       const rival = said.find((line) => line.who !== review.who);
@@ -97,22 +96,22 @@ export default {
 
   vals({ s, self, t, play, decorate }) {
     const post = t.s === "share" && s.share ? self.clipPost(t.id) : null, { who, saving } = s.share || {};
-    const review = post && post.reviews.find((r) => r.who === who), now = play && play.clip ? play : null, solo = !!post && post.id === SOLO;
+    const review = post && post.reviews.find((r) => r.who === who), now = play && play.clip ? play : null, started = !!post && !!s.clips[post.id];
     const lines = review ? self.clipLines(post, review) : [], cast = review ? self.clipCast(post, review) : [];
     const turn = now ? cast.indexOf(now.who) : 0, last = now && lines[now.line - 1], ending = !!(now && now.ending);
     self._clipView = review ? {
-      look: solo ? dishView(post) : decorate(post), heads: cast.map((name) => self.clipHead(post, name, !ending && !!now && now.who === name)),
+      look: started ? dishView(post) : decorate(post), heads: cast.map((name) => self.clipHead(post, name, !ending && !!now && now.who === name)),
       turn, before: last ? cast.indexOf(last.who) : turn, dish: post.dish, by: self.clipFace(post, post.who) === "doodle" ? "A friend's kitchen" : PEOPLE[post.who].rest,
       text: ending ? ENDING : now ? now.text : lines[0].text, ms: (now && now.ms) || NOMINAL_MS, long: lines.length * NOMINAL_MS,
       startedAt: now && !ending ? now.startedAt : null, began: now ? now.began : null
     } : null;
     if (self._clipView) preloadClip(self._clipView.look, self._clipView.heads);
-    const everyone = review && !solo ? [...new Set([review, ...self.comebacksOf(post, review)].map((line) => line.who))] : [];
+    const everyone = review && !started ? [...new Set([review, ...self.comebacksOf(post, review)].map((line) => line.who))] : [];
     const doodles = cast.filter((name) => self.clipFace(post, name) === "doodle"), out = everyone.filter((name) => self.clipFace(post, name) === "out");
     const battle = cast.length > 1, rival = review && self.toAnswer(post, review);
     return {
       scrShare: !!review, clipRef: (self._clipRef ||= (el) => self.mountClip(el)), clipW: CLIP.w, clipH: CLIP.h,
-      sharePicks: review && !solo && post.who === "me" ? post.reviews.filter((r) => self.canShare(post, r)).map((r) => {
+      sharePicks: review && !started && post.who === "me" ? post.reviews.filter((r) => self.canShare(post, r)).map((r) => {
         const on = r.who === who;
         return {
           head: self.clipHead(post, r.who, false), name: self.clipName(post, r.who), bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A",
@@ -123,13 +122,13 @@ export default {
           }
         };
       }) : [],
-      shareSolo: solo, shareFriends: !!review && !solo,
+      shareFriends: !!review && !started,
       shareNote: [
         doodles.length ? verb(doodles, "is a doodle until they okay their real face.", "are doodles until they okay their real faces.") : "",
         out.length ? verb(out, "said no, so they're left out.", "said no, so they're left out.") : "",
         !doodles.length && !out.length ? (cast.some((name) => name !== "me") ? "Everyone in it okayed their real face." : "Only you are in this one.") : ""
       ].filter(Boolean).join(" "),
-      shareNudge: !!review && !solo && !battle && !!rival, shareAnswer: () => !saving && self.openComeback(post.id, who),
+      shareNudge: !!review && !started && !battle && !!rival, shareAnswer: () => !saving && self.openComeback(post.id, who),
       shareReplay: () => !saving && (now ? self.stopPlay() : self.playClipOf(post.id, who)), shareReplayLabel: now ? "Stop" : "Play it",
       shareSave: () => !saving && self.saveClip(post.id, who), shareSaveLabel: saving ? "Making your video…" : "Share it"
     };

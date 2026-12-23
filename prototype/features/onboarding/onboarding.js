@@ -188,7 +188,7 @@ export default {
     },
     roastFirst() {
       this.finishOnboarding();
-      this.openSolo();
+      this.openStartClip();
     },
     finishOnboarding() {
       this.root("feed");

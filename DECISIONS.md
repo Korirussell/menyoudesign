@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | You review your own food photo, send it to a friend, and their comeback finishes the clip. Answering is the okay for their face in that clip. This replaces the drawn house chef, who is gone. |
+| 2026-12-23 | The app helps you add the widget right after your first dish or your first group, whichever comes first, once. The notification ask comes after it. |
 | 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |
 | 2026-12-23 | Every dish offers three starter lines: hype, roast and just say it. They tease the food, never the person. |
 | 2026-12-23 | The demo dishes are real, messy snapshots instead of drawings, still cut out onto plates. Of 36 test photos, 29 cut out cleanly. The rest show why the framed photo stays as a fallback. |

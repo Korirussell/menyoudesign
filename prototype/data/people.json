@@ -180,23 +180,6 @@
       },
       "mutualFriends": [],
       "inClips": true
-    },
-    {
-      "id": "house",
-      "name": "the house chef",
-      "face": "drawn",
-      "handle": "@menyou",
-      "restaurant": "The MenYou kitchen",
-      "awning": "mango",
-      "kitchen": "made MenYou",
-      "level": 20,
-      "hat": "#F7DA92",
-      "voice": {
-        "pitch": 2,
-        "speed": 6
-      },
-      "mutualFriends": [],
-      "inClips": true
     }
   ],
   "invited": [

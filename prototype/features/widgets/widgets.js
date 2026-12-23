@@ -4,6 +4,7 @@ import { plural } from "../../shared/context.js";
 const MOMENTS = [["new", "New dish"], ["bite", "Chomp"], ["review", "Review"]];
 const SIZES = [["small", "Small"], ["medium", "Medium"], ["large", "Large"]];
 const DISH_W = 358, DISH_SHOWN = { small: 170, medium: 200, large: DISH_W };
+const ADD_STEPS = ["Hold an empty spot until the apps wiggle", "Tap Edit, then Add Widget", "Search MenYou and tap Add"], STEP_S = 3;
 const APPS = ["Photos", "Music", "MenYou", "Notes"];
 const bare = (d) => ({ ...d, labels: [], crowdBehind: false, crowdFront: false, playing: false, chomping: false, munching: false });
 const namesOf = (list) => (list.length > 2 ? list.slice(0, -1).join(", ") + " and " + list[list.length - 1] : list.join(" and "));
@@ -11,6 +12,21 @@ const chip = (on) => ({ bg: on ? "#1A1A1A" : "#FFF", fg: on ? "#FFF" : "#1A1A1A"
 
 export default {
   methods: {
+    offerWidget() {
+      if (this.state.widgetOffered) return false;
+      this.setState({ sheet: "add-widget", widgetOffered: true });
+      return true;
+    },
+    showWidgetSteps() { this.setState({ sheet: "add-widget" }); },
+    leaveWidgetOffer(added) {
+      this.setState({ sheet: null });
+      if (added) this.toast("Demo · your iPhone's home screen opens here");
+      if (this.state.posts.some((p) => p.who === "me")) this.askForNotifs();
+    },
+    afterPosting() {
+      this.root("feed");
+      if (!this.offerWidget()) this.askForNotifs();
+    },
     friendBites(postId, who) {
       const post = this.state.posts.find((p) => p.id === postId);
       if (!post || post.bites.includes(who)) return;
@@ -34,7 +50,11 @@ export default {
     };
     const live = s.drop ? "review" : s.bite ? "bite" : "new", moment = s.widgetShown || live, size = s.widgetSize, shown = moments[moment];
     const w = shown && { ...shown, post: null, dish: bare(decorate(shown.post)), name: shown.post.dish, talks: !!shown.pop, bitten: !!shown.heads, scale: DISH_SHOWN[size] / DISH_W };
+    const offered = friendDish || mine[0] || visible[0];
     return {
+      sheetAddWidget: s.sheet === "add-widget" && !!offered, addTitle: friendDish || !mine[0] ? "Friends' food, right on your home screen" : "See who chomps it, right on your home screen",
+      addDish: offered && bare(decorate(offered)), addHead: headOf(friendDish ? friendDish.who : "me"), addName: friendDish ? PEOPLE[friendDish.who].name : "waiting for a chomp", addScale: DISH_SHOWN.small / DISH_W * 0.86,
+      addSteps: ADD_STEPS.map((text, i) => ({ n: i + 1, text, css: "animation-delay:" + (i - ADD_STEPS.length) * STEP_S + "s" })), addNow: () => self.leaveWidgetOffer(true), addLater: () => self.leaveWidgetOffer(false), addHow: () => self.showWidgetSteps(),
       w: w || {}, wSmall: !!w && size === "small", wMedium: !!w && size === "medium", wLarge: !!w && size === "large", wWide: size !== "small",
       wMoments: MOMENTS.filter(([id]) => moments[id]).map(([id, label]) => ({ label, ...chip(moment === id), pick: () => self.setState({ widgetShown: id }) })),
       wSizes: SIZES.map(([id, label]) => ({ label, ...chip(size === id), pick: () => self.setState({ widgetSize: id }) })),

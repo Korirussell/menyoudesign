@@ -25,6 +25,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Widgets | How fast updates actually arrive (WidgetKit budgets), and how the review drop looks at the small default size. |
 | Notifications | Wording of the gentle streak nudge, and which day of the week it should come. |
 | Performance | Feed scrolling with many photo cut-outs and heads. |
+| Chomp | Whether munching heads stay smooth on an older iPhone while scrolling, and how fast is too fast to catch them. |
 | Chomp | The haptic and crunch on the bite, and finding the edge of real food for the bite mark. |
 | Poke | Telling a poke from a tap on the row when heads are small. |
 | Share | Making the video on the phone: length, speed, and the share sheet. |

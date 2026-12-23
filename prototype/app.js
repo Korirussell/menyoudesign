@@ -22,7 +22,7 @@ import chomp from "./features/chomp/chomp.js";
 import comeback from "./features/comeback/comeback.js";
 import clipOkay from "./features/clip-okay/clip-okay.js";
 import share from "./features/share/share.js";
-import soloRoast from "./features/solo-roast/solo-roast.js";
+import startClip from "./features/start-clip/start-clip.js";
 import menuBook from "./features/menu-book/menu-book.js";
 import recap from "./features/recap/recap.js";
 import year from "./features/year/year.js";
@@ -30,13 +30,13 @@ import spots from "./features/spots/spots.js";
 import weblink from "./features/weblink/weblink.js";
 import onboarding from "./features/onboarding/onboarding.js";
 
-const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, chomp, comeback, clipOkay, share, soloRoast, menuBook, recap, year, spots, weblink, onboarding];
+const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, chomp, comeback, clipOkay, share, startClip, menuBook, recap, year, spots, weblink, onboarding];
 
 const LAYERS = [
   "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "menu-book/menu-book", "menu-book/recipe-card", "recap/recap", "year/year", "spots/spots", "levels/level", "notifications/notifications",
-  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "friends/code", "weblink/web-page", "solo-roast/solo-roast", "share/share", "camera/camera", "shell/tabs",
+  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "friends/code", "weblink/web-page", "start-clip/start-clip", "start-clip/finish-clip", "share/share", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/group-sheet", "friends/add-friends-sheet", "friends/find-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "clip-okay/clip-okay", "clip-okay/clips-sheet", "onboarding/sounds-sheet", "notifications/ask-sheet", "weblink/link-sheet", "menu-book/tell-sheet", "menu-book/shopping-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "review/undo-bar", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
+  "settings/delete-sheet", "clip-okay/clip-okay", "clip-okay/clips-sheet", "onboarding/sounds-sheet", "widgets/add-widget", "notifications/ask-sheet", "weblink/link-sheet", "menu-book/tell-sheet", "menu-book/shopping-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "review/undo-bar", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
 ];
 
 const PARTS = [

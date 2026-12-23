@@ -104,6 +104,16 @@
   "clipOkays": {
     "p5/adil": "yes"
   },
+  "clipsToFinish": [
+    {
+      "id": "clip-jennah",
+      "from": "jennah",
+      "dish": "midnight croffle",
+      "food": "croffles",
+      "photo": "photo:croffle_photo",
+      "line": "tell me this isn't ART"
+    }
+  ],
   "clipsOfMe": [
     {
       "id": "c1",

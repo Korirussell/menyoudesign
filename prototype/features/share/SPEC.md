@@ -15,7 +15,7 @@ Turns a review and its comebacks into a full-screen vertical back and forth betw
 - **Share** shows under a review on the dish screen if you cooked it or you're in that thread. The clip plays by itself. Tap it, or **Play it**, to replay.
 - On your own dish, pick which review to share from the heads on the right.
 - **Share it** records it as it plays ("Making your video…"), then opens the phone's share sheet, or downloads the file.
-- No friends yet? See `solo-roast/SPEC.md`.
+- No friends yet? See `start-clip/SPEC.md`.
 
 ## Who shows up
 

@@ -177,9 +177,9 @@ export default {
       camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Now show the group chat",
       camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first chomp." : "They can chomp it or review it without the app.",
       doneFaces: friendsShown.map((f) => headOf(f)),
-      camAlone: friendsShown.length === 0, camTogether: friendsShown.length > 0, camSend: () => { self.makeLink(cam.id); self.sendLink(posted, "Demo · Messages opens with your dish"); self.root("feed"); self.askForNotifs(); },
+      camAlone: friendsShown.length === 0, camTogether: friendsShown.length > 0, camSend: () => { self.makeLink(cam.id); self.sendLink(posted, "Demo · Messages opens with your dish"); self.afterPosting(); },
       camRoast: () => { self.root("feed"); self.openLink(cam.id); },
-      camFinish: () => { self.root("feed"); self.askForNotifs(); }
+      camFinish: () => self.afterPosting()
     };
   }
 };

@@ -1,7 +1,6 @@
 import { SAY, XP, PEOPLE } from "../../shared/data.js";
 import { startersFor } from "../../shared/starter-lines.js";
 import { ART } from "../../shared/assets.js";
-import { SOLO } from "../solo-roast/solo-roast.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
 import { stopGibberish, startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
 
@@ -51,7 +50,8 @@ export default {
       this._next = setTimeout(() => this.setState(HUSH), Math.max(1800, ms + 500));
     },
     postReview(postId, review) {
-      if (postId === SOLO) return this.sayRoast(review);
+      const clip = this.clipTalk(postId);
+      if (clip) return clip.say(review);
       const before = this.state.posts.find((p) => p.id === postId);
       const { groups } = this.state;
       const already = before.reviews.some((x) => x.who === "me");
@@ -134,9 +134,9 @@ export default {
       if (this.state.rec) return;
       const x0 = (e && e.clientX) || 0;
       this.stopPlay();
-      const solo = postId === SOLO, post = this.state.posts.find((x) => x.id === postId);
-      const said = solo ? SAY.roasts : SAY.me, line = said[this.state.sayIdx % said.length];
-      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: post ? post.who : "me" }, sayIdx: this.state.sayIdx + 1 });
+      const clip = this.clipTalk(postId), post = this.state.posts.find((x) => x.id === postId);
+      const said = clip ? clip.lines : SAY.me, line = said[this.state.sayIdx % said.length];
+      this.setState({ rec: { post: postId, ms: 0, dx: 0, line, who: clip ? clip.who : post.who }, sayIdx: this.state.sayIdx + 1 });
       this.listen();
       this._recT = setInterval(() => {
         const r = this.state.rec;
@@ -178,7 +178,7 @@ export default {
   },
 
   vals({ s, self, t, V, play, headOf }) {
-    const rec = s.rec, typing = !!(play && play.typing && V.on);
+    const rec = s.rec, recClip = rec && self.clipTalk(rec.post), typing = !!(play && play.typing && V.on);
     const tp = s.sheet === "type" ? s.posts.find((p) => p.id === s.sheetPost) : null, typed = s.typed || "";
     return {
       undoShow: !!s.undo, undoUp: t.s === "dish" ? DISH_BAR : TAB_BAR, undoText: s.undo ? s.undo.text : "", undoBar: s.undo && !s.undo.held ? `animation:drain ${s.undo.ms || UNDO_MS}ms linear both` : "", undoIt: () => self.undoIt(), undoHear: () => self.hearUndo(),
@@ -190,9 +190,9 @@ export default {
       hearTyped: () => (play && play.typing ? self.stopPlay() : self.hearTyped()), hearLabel: play && play.typing ? "Stop" : "Hear it",
       postTyped: () => self.postTyped(),
       typeStarters: tp ? startersFor(tp, s.moreLines).map(({ label, text }) => ({ label, text, on: text === typed ? "#1A1A1A" : "#E2E2E2", pick: () => self.setState({ typed: text }) })) : [], typeMore: () => self.setState({ moreLines: s.moreLines + 1 }),
-      recStarters: rec && rec.post !== SOLO && s.posts.some((p) => p.id === rec.post) ? startersFor(s.posts.find((p) => p.id === rec.post)) : [],
+      recStarters: rec && !recClip ? startersFor(s.posts.find((p) => p.id === rec.post)) : [],
       recShow: !!rec,
-      recImg: rec ? (rec.post === SOLO ? s.solo.photo : (s.posts.find((p) => p.id === rec.post) || {}).img) : "",
+      recImg: rec ? (recClip ? recClip.img : (s.posts.find((p) => p.id === rec.post) || {}).img) : "",
       recSec: rec ? "0:" + ("0" + Math.floor(rec.ms / 1000)).slice(-2) : "",
       recLine: rec ? rec.line.slice(0, Math.max(1, Math.floor(rec.line.length * Math.min(1, rec.ms / 2600)))) + (rec.ms < 2600 ? "—" : "") : "",
       recHead: headOf("me", !!rec),

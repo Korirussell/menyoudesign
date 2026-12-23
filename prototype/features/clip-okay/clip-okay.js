@@ -2,7 +2,7 @@ import { PEOPLE, isGuest } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { headFor } from "../../shared/context.js";
 
-const HOUSE_VOICE = "guest", ALWAYS_REAL = ["me", "founders", "house"], DOODLE_HAT = "#E9E7E2", ANSWER_MS = 5000;
+const HOUSE_VOICE = "guest", ALWAYS_REAL = ["founders"], DOODLE_HAT = "#E9E7E2", ANSWER_MS = 5000;
 const STATES = { real: "your real face", doodle: "a doodle for now", out: "left out" };
 const placeId = (place) => (typeof place === "string" ? place : place.id);
 const doodle = (open) => (open ? ART.chef_open : ART.chef_closed);
@@ -12,7 +12,7 @@ export default {
     clipFace(place, who) {
       if (ALWAYS_REAL.includes(who) || isGuest(who)) return "real";
       if (this.state.blocked[who] || PEOPLE[who].inClips === false) return "out";
-      const okay = this.state.clipOkays[placeId(place) + "/" + who];
+      const okay = who === "me" ? this.state.clipOkays[placeId(place) + "/me"] || "yes" : this.state.clipOkays[placeId(place) + "/" + who];
       return okay === "yes" ? "real" : okay === "no" ? "out" : "doodle";
     },
     clipHead(place, who, talking) {

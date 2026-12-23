@@ -10,7 +10,7 @@ export const groupLink = (group) => "menyou.app/g/" + group.code;
 export const copy = (text) => { try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {} };
 const LET_IN_AGAIN_MS = 2000, NAME_MAX = 18, ROW_HEADS = 4;
 const SCAN_DEMO = "tre", SCAN_MS = 2600;
-const HIDDEN_FROM_SEARCH = ["me", "founders", "guest", "house"];
+const HIDDEN_FROM_SEARCH = ["me", "founders", "guest"];
 const mutualLine = (who, friends) => {
   const both = PEOPLE[who].mutuals.filter((m) => friends.includes(m));
   return both.length ? "friends with " + both.join(" and ") : PEOPLE[who].handle;

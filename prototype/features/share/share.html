@@ -6,7 +6,7 @@
   <sc-if value="{{ shareNudge }}"><button onClick="{{ shareAnswer }}" class="obtn" style="position:absolute;left:50%;top:646px;transform:translateX(-50%);background:#FFF;border-color:#1A1A1A">Answer back to make it a battle</button></sc-if>
   <div class="bottombar" style="top:693px;padding:12px 18px 0">
     <sc-if value="{{ shareFriends }}"><div style="font-size:12.5px;color:#555;text-align:center;line-height:1.4;padding-bottom:12px">{{ shareNote }}</div></sc-if>
-    <sc-if value="{{ shareSolo }}"><div style="display:flex;justify-content:center;gap:18px;padding-bottom:12px"><button onClick="{{ soloShuffle }}" class="mlink">Another comeback</button><button onClick="{{ soloLastWord }}" class="mlink">{{ soloLastLabel }}</button><button onClick="{{ soloFix }}" class="mlink">Fix the words</button></div></sc-if>
+    <sc-if value="{{ clipIsMine }}"><div style="display:flex;justify-content:center;gap:22px;padding-bottom:12px"><button onClick="{{ clipLastWord }}" class="mlink">{{ clipLastLabel }}</button><button onClick="{{ clipFix }}" class="mlink">Fix the words</button></div></sc-if>
     <div style="display:flex;gap:8px"><button onClick="{{ shareReplay }}" class="btn ghost" style="flex:1;height:50px">{{ shareReplayLabel }}</button><button onClick="{{ shareSave }}" class="btn" style="flex:2">{{ shareSaveLabel }}</button></div></div>
 </div>
 </sc-if>
