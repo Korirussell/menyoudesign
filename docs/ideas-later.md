@@ -19,11 +19,12 @@ Saved for updates after launch. Not in v1. ⭐ marks the ones to do first.
 
 ## Growth
 
-- **Menu Wrapped:** a yearly recap. The monthly one is in v1 (`features/recap`).
+- **Monthly recap:** built, behind `?later` (`features/recap`).
 
 ## Useful extras
 
-- **Close-friends-only dishes.**
+- **Menu book and recipes:** searchable cards of everything you made, how you made it, asking a friend, saving theirs. Built, behind `?later` (`features/menu-book`).
+- **Dish styling:** views, backgrounds, stickers, labels and captions. Built, behind `?later` (`features/camera`).
 
 ## Shelved
 

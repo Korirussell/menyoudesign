@@ -1,35 +1,39 @@
-# Takeout spots
+# Where to eat
 
 **Status:** draft · **Owner:** Kori · **Files:** `spots.html`, `spots.js`
 
-"Takeout, ranked": where your group orders from, best first. One list per group, made from the order cards people already fill in. Nobody maintains it.
+"Where to eat, ranked": the takeout spots and dining halls your group goes to, best first. One list per group, made from dishes people already posted. Nobody maintains it.
+
+## Getting on the list
+
+Posting never asks. **Ate out? Rank it** sits on the last camera step and on your own dish. It opens one sheet: **Takeout** or **Dining hall**, the place (the group's known places show as chips), what to get (optional), and **Order again** or **Skip** (**Get it again** for a dining hall). The dish then gets a Takeout or Dining hall tag and a small card with the same facts.
 
 ## Opening it
 
-- "Takeout, ranked by your group" (or "your groups") on the You tab, with who is winning.
-- "Takeout, ranked" on a group's sheet, with that group's winner.
-- "No. 1 on the croffle crew takeout list" on an order card, for the first group that has it.
-- In several groups, chips at the top switch between them.
+- "Where to eat, ranked by your group" (or "your groups") on the You tab, with who is winning.
+- "Where to eat, ranked" on a group's sheet, with that group's winner.
+- "No. 1 on the croffle crew list" on a dish's card, for the first group that has it.
+- In several groups, chips at the top switch between them. Under them, **All · Takeout · Dining halls**.
 
 ## A row
 
 - Its place in handwriting, the spot, and what to get: the newest order someone would get again.
-- One quote, the newest caption from there: mahdy: "worth the line, twice".
-- Heads of everyone who said, faded if they said skip, then "2 would order again · 1 says skip" or "nobody's said yet", and "2 orders · last one yesterday".
-- Tap → that order card.
+- Heads of everyone who said, faded if they said skip, then "2 would go again · 1 says skip" or "nobody's said yet".
+- "Dining hall · 2 visits · last one 4 days ago".
+- Tap → that dish's card.
 
 ## Ranking
 
-- Each person counts once per spot, by their newest **Order again** or **Skip**. Again is +1, skip is −1.
-- Ties: more people who'd order again, then more orders, then the newest.
+- Each person counts once per spot, by their newest answer. Again is +1, skip is −1.
+- Ties: more people who'd go again, then more visits, then the newest.
 - Below zero goes under "Don't", at the bottom.
-- Only takeout with a place counts, from you and the people in that group. Someone who leaves takes their orders with them. Blocked people and reported dishes never count.
-- Spots match by name, ignoring capitals and a "The" in front. The order sheet offers the group's spots to tap, so one place doesn't end up twice.
+- Only dishes with a place count, from you and the people in that group. Someone who leaves takes theirs with them. Blocked people and reported dishes never count.
+- Spots match by name, ignoring capitals and a "The" in front.
 
 ## Empty
 
-"Nothing here yet. Tag a dish Takeout and say where it's from." With nothing to rank, the You tab row doesn't show.
+"Nothing here yet. On a dish you ate out, tap "Ate out? Rank it"." With nothing to rank, the You tab row doesn't show.
 
 ## Data
 
-Nothing new. It's worked out from takeout dishes: `recipe.place`, `recipe.text`, `caption` and `verdict`.
+Nothing new. It's worked out from dishes: `source`, `recipe.place`, `recipe.text` and `verdict`.

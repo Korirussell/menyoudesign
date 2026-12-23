@@ -4,6 +4,11 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Posting is four things: the photo, its name, who sees it (all friends or one group) and Post it. The app picks the plate and background. Style, tags, ingredients and captions are parked behind `?later`. |
+| 2026-12-23 | The menu book, recipes and the monthly recap are off the screens and parked behind `?later`. The You tab shows your older dishes as plain tiles instead. |
+| 2026-12-23 | A dish can go to one group instead of all friends. |
+| 2026-12-23 | The ranked list covers dining halls too, as "Where to eat". You add a place after posting with "Ate out? Rank it". |
+| 2026-12-23 | The Sunday Roast: a weekly awards clip for each group, out at noon on Sunday. Your own chef hosts it, and friends follow the clip rule. The jokes are about the food, never the person. |
 | 2026-12-23 | You review your own food photo, send it to a friend, and their comeback finishes the clip. Answering is the okay for their face in that clip. This replaces the drawn house chef, who is gone. |
 | 2026-12-23 | The app helps you add the widget right after your first dish or your first group, whichever comes first, once. The notification ask comes after it. |
 | 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |

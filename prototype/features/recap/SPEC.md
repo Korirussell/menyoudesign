@@ -1,5 +1,7 @@
 # Recap
 
+> **Parked behind `?later`** since 2026-12-23. Built and working, but on no screen in the first version.
+
 **Status:** draft · **Owner:** Kori · **Files:** `recap.html`, `recap.js`
 
 Your chef sums up last month in food. Opened from "Your November, by your chef" on the You tab.

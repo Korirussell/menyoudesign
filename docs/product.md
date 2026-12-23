@@ -2,7 +2,7 @@
 
 ## The hook
 
-Your friend is eating something. You take a chomp out of it, or hold a button and say something, and your talking chef head pops out of their plate. That's the app. A review can hype it, roast it or just say something. The menu book, a searchable record of what you ate, is a quiet extra.
+Your friend is eating something. You take a chomp out of it, or hold a button and say something, and your talking chef head pops out of their plate. That's the app. A review can hype it, roast it or just say something. 
 
 ## Who it's for
 
@@ -10,11 +10,11 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 ## The core loop
 
-1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Post as many as you like. The day ends at 4 am.
+1. **Post a dish.** Snap it, see it cut out and plated, pick all friends or one group, post it. The app picks the plate and background. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. It's the app's like. The bite stays, so popular dishes get eaten, and friends who chomped a dish are caught munching on it as you scroll to it, with more crumbs for more chomps.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
-5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". Every friend can hear it on the recipe card. Takeout cards say "order again" or "skip", and add up to a list of spots ranked by the group.
+5. **The Sunday Roast.** Every Sunday at noon the group's week becomes a short awards clip: most chomped, roast of the week, crime of the week, loudest chef.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
 
@@ -24,9 +24,9 @@ Watch a head pop out of a plate and talk. Then give your birthday, name your res
 
 ## The three tabs
 
-- **Feed:** today's dishes, a caught up line, then leftovers, which is everything before today. Each card shows the plated dish with ingredient labels, the reviewers' heads, Play all, Chomp and Hold to review.
+- **Feed:** today's dishes, a caught up line, then leftovers, which is everything before today. Each card shows the plated dish, the reviewers' heads, Play all, Chomp and Hold to review.
 - **Camera** (the middle button): the posting flow.
-- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, last month summed up by your chef, your year as a video to share, takeout ranked by your group, your menu book of searchable recipe cards (yours and the ones you saved), simple counts, your closet, and settings.
+- **You:** your restaurant, which is your profile. A drawn storefront with your awning and your chef in the window, today's menu, your year as a video to share, where to eat ranked by your group (takeout and dining halls), your older dishes, simple counts, your closet, and settings.
 
 A friend's restaurant looks the same, plus the streak you share and a greeting their chef speaks.
 
@@ -75,4 +75,4 @@ One group link brings the whole chat in, and someone in the group okays each per
 
 ## Not in v1
 
-Levels, XP and unlocks (held), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.
+Levels, XP and unlocks (held), recipes, the menu book, the monthly recap, and styling a dish (all parked behind `?later`), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.

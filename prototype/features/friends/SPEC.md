@@ -19,7 +19,7 @@ Opens from the friends pill on the feed or Invite friends.
 ## Groups
 
 - You can be in several, and two people is enough: a partner, roommates, friends back home. Each has a name, its own link and its own streak.
-- **The group sheet:** rename it by typing, everyone's head (faded until they're in this week), the week line, **+ mahdy** chips to add friends, **Text the group link**, **New link** (the old one stops working) and **Leave group**. You stay friends when you leave.
+- **The group sheet:** rename it by typing, everyone's head (faded until they're in this week), the week line, **+ mahdy** chips to add friends, **The Sunday Roast** (last week's awards), **Where to eat, ranked**, **Text the group link**, **New link** (the old one stops working) and **Leave group**. You stay friends when you leave.
 - The link is menyou.app/g/ and 12 random letters and numbers. Using it only puts you in line: someone in the group has to let you in. Then you're friends with everyone in it.
 - A new person starts with an empty "my group". The first friend they add goes in it by themselves, so the streak can start with two.
 - All your friends see all your dishes. A group is for the link and the streak, not for who sees what.

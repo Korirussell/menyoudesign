@@ -2,15 +2,13 @@ import { PEOPLE } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { THIS_YEAR } from "../../shared/cook-day.js";
 import { foodCounts } from "../../shared/food.js";
-import { CLIP } from "../../shared/clip-canvas.js";
-import { drawYear, preloadYear } from "../../shared/year-canvas.js";
+import { heatOf } from "../../shared/heat.js";
 import { plural } from "../../shared/context.js";
 
-const MIN_DISHES = 5, BEST = 3, TILES = 8, FAN = 5, GAP_MS = 350, NOMINAL_MS = 2500, PLACE = "year-" + THIS_YEAR.name;
-const heat = (r) => r.comebacks.length * 100 + (r.reaction ? 50 : 0) + r.text.length;
+const MIN_DISHES = 5, BEST = 3, TILES = 8, FAN = 5, PLACE = "year-" + THIS_YEAR.name;
 
 function bestOf(dishes, looks) {
-  const all = dishes.flatMap((p) => p.reviews.map((r) => ({ post: p, r }))).filter(({ r }) => r.who !== "me" && r.who !== "guest" && looks(r.who) !== "out").sort((a, b) => heat(b.r) - heat(a.r));
+  const all = dishes.flatMap((p) => p.reviews.map((r) => ({ post: p, r }))).filter(({ r }) => r.who !== "me" && r.who !== "guest" && looks(r.who) !== "out").sort((a, b) => heatOf(b.r) - heatOf(a.r));
   const picked = [];
   for (const x of all) if (picked.length < BEST && !picked.some((y) => y.post === x.post) && picked.filter((y) => y.r.who === x.r.who).length < 2) picked.push(x);
   return picked;
@@ -32,62 +30,16 @@ export default {
         { who: "me", picture: "end", text: "same time next year. bring napkins." }
       ].filter(Boolean);
     },
-    openYear() {
-      this.go({ s: "year" });
-      this.setState({ yearSaving: false });
-      this.playYear();
-    },
-    playYear(at = 0) {
-      const scenes = this._year;
-      this.stopPlay();
-      return new Promise((done) => {
-        const next = (i) => {
-          if (i >= scenes().length || this.top().s !== "year") { this.stopPlay(); return done(); }
-          const { who, text } = scenes()[i];
-          this.setState({ play: { year: true, at: i, who, text } });
-          const ms = this.clipSay(PLACE, who, { text, kind: "typed" });
-          this.setState({ play: { ...this.state.play, ms, startedAt: Date.now() } });
-          this._next = setTimeout(() => next(i + 1), ms + GAP_MS);
-        };
-        next(at);
-      });
-    },
-    mountYear(canvas) {
-      cancelAnimationFrame(this._yearFrame);
-      this._yearCanvas = canvas;
-      if (!canvas) return;
-      const frame = () => {
-        if (this._yearView) drawYear(canvas, { ...this._yearView, elapsed: this._yearView.startedAt ? Date.now() - this._yearView.startedAt : null });
-        this._yearFrame = requestAnimationFrame(frame);
+    yearShow(_, decorate) {
+      return {
+        place: PLACE, file: THIS_YEAR.name, text: "my " + THIS_YEAR.name + " in food", scenes: () => this.yearScenes(decorate),
+        people: [...new Set(this.yearDishes().flatMap((p) => p.reviews.map((r) => r.who)))].filter((who) => this.state.friends.includes(who))
       };
-      frame();
     },
-    async saveYear() {
-      this.setState({ yearSaving: true });
-      const file = await this.recordClip(this._yearCanvas, THIS_YEAR.name, () => this.playYear());
-      if (this.top().s !== "year") return;
-      this.setState({ yearSaving: false });
-      if (!file) return this.toast("This browser can't make videos");
-      const doodles = [...new Set(this._year().map((x) => x.who))].filter((who) => this.clipFace(PLACE, who) === "doodle");
-      this.askForFaces(PLACE, doodles);
-      await this.handOver(file, { text: "my " + THIS_YEAR.name + " in food", done: "Video saved" + (doodles.length ? " · " + doodles.join(" and ") + " got a buzz to okay their real face" : "") });
-    }
+    openYear() { this.openShow({ show: "year" }); }
   },
 
-  vals({ s, self, t, play, decorate }) {
-    const on = t.s === "year", base = { yearReady: t.s === "you" && !s.newHere && self.yearDishes().length >= MIN_DISHES, yearName: THIS_YEAR.name, openYear: () => self.openYear(), scrYear: on };
-    self._year = () => self.yearScenes(decorate);
-    if (!on) { self._yearView = null; return base; }
-    const scenes = self.yearScenes(decorate), playing = !!(play && play.year), scene = scenes[playing ? play.at : 0], face = self.clipHead(PLACE, scene.who, playing);
-    self._yearView = { scene, head: face, ms: (playing && play.ms) || NOMINAL_MS, startedAt: playing ? play.startedAt : null };
-    preloadYear(scenes);
-    const shown = [...new Set(scenes.map((x) => x.who))], talkers = [...new Set(self.yearDishes().flatMap((p) => p.reviews.map((r) => r.who)))].filter((who) => s.friends.includes(who) && !s.blocked[who]);
-    const doodles = shown.filter((who) => self.clipFace(PLACE, who) === "doodle").join(" and "), out = talkers.filter((who) => self.clipFace(PLACE, who) === "out").join(" and ");
-    return {
-      ...base, yearRef: (self._yearRef ||= (el) => self.mountYear(el)), yearW: CLIP.w, yearH: CLIP.h,
-      yearNote: [doodles && doodles + ": a doodle until they okay their face.", out && out + ": left out, like they asked."].filter(Boolean).join(" ") || "Everyone in it okayed their real face.",
-      yearReplay: () => !s.yearSaving && (playing ? self.stopPlay() : self.playYear()), yearReplayLabel: playing ? "Stop" : "Play it",
-      yearSave: () => !s.yearSaving && self.saveYear(), yearSaveLabel: s.yearSaving ? "Making your video…" : "Share it"
-    };
+  vals({ s, self, t }) {
+    return { yearReady: t.s === "you" && !s.newHere && self.yearDishes().length >= MIN_DISHES, yearName: THIS_YEAR.name, openYear: () => self.openYear() };
   }
 };

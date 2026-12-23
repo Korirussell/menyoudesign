@@ -17,7 +17,7 @@ Each has its own switch in settings.
 | Review or comeback | A friend reviews your dish or answers you in a thread, or reviews from your link wait for your okay (one buzz per dish) | "mahdy reviewed your Hot Honey Pancakes" |
 | Someone wants in | A friend request, or someone using a group link. Once per person | "noor wants to be friends", "lena wants to join croffle crew" |
 | Clip of you | A friend shared a clip or review link with you in it, or okayed their face in yours. Once per dish | "jennah shared a clip with you in it" |
-| Recipe ask | A friend taps "Ask how they made it". Once per dish, however many ask | "adil wants to know how you made your Hot Honey Pancakes" |
+| Sunday Roast | Noon on Sunday, once per group with 3 dishes that week | "The Sunday Roast is in" |
 | New dish | A friend posts. At most 2 a day in total; later ones only show in the feed | "mahdy posted Spicy Garlic Ramen" |
 | Streak nudge | Once a week at most, midweek or later, never at night | "jennah cooked this week · one more keeps sunday brunch going", "no rush, 4 days left" |
 

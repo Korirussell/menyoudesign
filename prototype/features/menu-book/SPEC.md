@@ -1,5 +1,7 @@
 # Menu book
 
+> **Parked behind `?later`** since 2026-12-23: the book, recipes, saving, asking and the recipe box. Still on: the Takeout and Dining hall card and its sheet, which feed the list in `spots/SPEC.md`. Any other link to a card opens the dish.
+
 **Status:** draft · **Owner:** Kori · **Files:** `menu-book.html`, `recipe-card.html`, `recipe-ask.html`, `tell-sheet.html`, `shopping-sheet.html` (parked), `menu-book.js`, `shared/recipe.js`
 
 Every dish someone has posted, kept as searchable recipe cards. It's the part of MenYou that's useful with no friends around: "how did I make that?"

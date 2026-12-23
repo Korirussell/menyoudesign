@@ -10,7 +10,7 @@ import { wantsRecipe } from "./recipe.js";
 import { ateOut, hasCard, sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
 import { weekLine, groupsWith, keptThisWeek } from "./group.js";
 
-export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+export const plural = (n, word, many = word + "s") => n + " " + (n === 1 ? word : many);
 
 const BUBBLE_LINE = 42, LINES_OVER_HEAD = 3, HEAD_TOP = 112;
 const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length / BUBBLE_LINE) - LINES_OVER_HEAD);
