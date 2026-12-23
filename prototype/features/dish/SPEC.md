@@ -9,7 +9,7 @@ One dish in full, with every review.
 - Top bar: back, dish name, **⋯** (More sheet).
 - "From <restaurant> ›" (tap → their restaurant), dish name.
 - On a friend's takeout or dining hall dish, a line to its card: "Where mahdy got it · order again ›" (see `spots/SPEC.md`).
-- Tags: Takeout or Dining hall, time ago and the group if it's only for one, reviews and bites.
+- Tags: Takeout or Dining hall, time ago and the group if it's only for one, chomps and reviews.
 - The dish card, same as the feed. Playing a review pops the reviewer's head out of the plate here too.
 - **Reviews** list with count. Each row: head (tap to poke), name, transcript, duration pill ("typed" for a typed review, which plays in the reviewer's gibberish). Tap the row to play just that review; the pill turns black with ■ while playing. The cook's reaction sits on the reviewer's head. Comebacks sit under the review, each with a small head and its own pill.
 - **Comeback** adds a line to that review's thread (see `comeback/SPEC.md`). **Share** shows on reviews you can turn into a video (see `share/SPEC.md`).
