@@ -170,9 +170,10 @@ export default {
         else self.setCam({ step: STEPS[i === 2 ? 0 : i - 1] });
       },
       post: () => self.postDish(),
-      camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Your first dish is up",
-      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "Invite a friend and it lands on their home screen.",
+      camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Now show the group chat",
+      camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first bite." : "They can bite it or type back without the app.",
       doneFaces: friendsShown.map((f) => headOf(f)),
+      camAlone: friendsShown.length === 0, camTogether: friendsShown.length > 0, camSend: () => { self.makeLink(cam.id); self.sendLink(posted, "Demo · Messages opens with your dish"); self.root("feed"); self.askForNotifs(); },
       camFinish: () => { self.root("feed"); self.askForNotifs(); }
     };
   }

@@ -1,4 +1,5 @@
 import { ART, faceImg, imageOf } from "./assets.js";
+import { newCode } from "./link-code.js";
 import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
@@ -10,7 +11,7 @@ export const PEOPLE = Object.fromEntries(
   people.people.map((p) => [p.id, {
     id: p.id, name: p.name, handle: p.handle, rest: p.restaurant, aw: p.awning, kit: p.kitchen,
     c: p.face === "drawn" ? ART.chef_closed : faceImg(p.face, false), o: p.face === "drawn" ? ART.chef_open : faceImg(p.face, true),
-    lvl: p.level, hat: p.hat, videoAsks: p.videoAsks, mutuals: p.mutualFriends || [], voice: { pitch: p.voice.pitch, speed: p.voice.speed }
+    lvl: p.level, hat: p.hat, inClips: p.inClips, mutuals: p.mutualFriends || [], voice: { pitch: p.voice.pitch, speed: p.voice.speed }
   }])
 );
 export const FRIENDS = people.friends;
@@ -52,26 +53,26 @@ const toPost = (p) => ({
 export const startPosts = () => [...posts, ...menuBook].map(toPost);
 export const welcomePost = () => ({ ...toPost(welcome), demo: true });
 
-const clipAsks = () => seed.clipAsks.map((a) => ({ post: a.dish, who: a.reviewer, from: a.from, to: a.to, answer: a.answer }));
-
 const yesTo = (names) => Object.fromEntries(names.map((who) => [who, true]));
 
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, alwaysYes: { given: {}, got: {} }, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], group: { code: newCode(), members: [], in: [], weeks: 0 }, groupWaiting: [], notifs: [], notifPermission: "unasked", soundsAsked: false, clipYes: { given: {}, got: {} }, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true, alwaysYes: { given: yesTo(seed.alwaysYes.given), got: yesTo(seed.alwaysYes.got) },
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], notifPermission: "on", soundsAsked: true, clipYes: { given: yesTo(seed.clipYes.given), got: yesTo(seed.clipYes.got) },
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
-    streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { weeks: v.weeks, st: v.turn }])),
+    group: { ...seed.group, code: newCode() }, groupWaiting: seed.groupWaiting.map((r) => ({ who: r.from, ago: r.ago })),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,
     notifs: seed.notifications.map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
     voice: { ...seed.voice }
   };
 }
+
+export const groupSeed = () => ({ group: { ...seed.group, code: newCode() }, friends: [...FRIENDS], clipYes: { given: {}, got: yesTo(seed.clipYes.got) } });

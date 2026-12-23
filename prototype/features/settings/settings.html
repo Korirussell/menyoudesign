@@ -9,14 +9,14 @@
   <sc-if value="{{ notifsOff }}"><button onClick="{{ turnOnNotifs }}" class="srow"><span>Notifications are off</span><span style="font-weight:500">Turn on ›</span></button></sc-if>
   <sc-if value="{{ notifsOn }}"><sc-for list="{{ toggles }}" as="tg"><div class="srow"><span>{{ tg.label }}</span><button onClick="{{ tg.flip }}" class="tgl" style="background:{{ tg.bg }}"><span style="left:{{ tg.kx }}px"></span></button></div></sc-for></sc-if>
   <div class="sgroup">Sharing</div>
-  <div class="srow"><span style="display:flex;flex-direction:column;padding:8px 0;line-height:1.35"><span>Friends can ask to share me</span><span style="font-size:11.5px;color:#9A9A9A">Nothing leaves MenYou until you say yes</span></span><button onClick="{{ flipVideos }}" class="tgl" style="background:{{ videoBg }}" aria-label="Friends can ask to share me"><span style="left:{{ videoKx }}px"></span></button></div>
-  <sc-if value="{{ videosOn }}"><button onClick="{{ openAlways }}" class="srow"><span>Always yes</span><span style="color:#9A9A9A">{{ alwaysNames }} ›</span></button></sc-if>
+  <button onClick="{{ openClips }}" class="srow"><span>Clips with you in them</span><span style="color:#9A9A9A">{{ clipNames }} ›</span></button>
   <div class="sgroup">About</div>
   <button onClick="{{ privacy }}" class="srow"><span>Privacy</span><span style="color:#9A9A9A">›</span></button>
   <button onClick="{{ rules }}" class="srow"><span>Community rules</span><span style="color:#9A9A9A">›</span></button>
   <div class="sgroup">Demo</div>
   <div class="srow"><span>Show the empty feed</span><button onClick="{{ flipEmpty }}" class="tgl" style="background:{{ emptyBg }}"><span style="left:{{ emptyKx }}px"></span></button></div>
   <button onClick="{{ startNew }}" class="srow"><span>Start as a new person</span><span style="color:#9A9A9A">›</span></button>
+  <button onClick="{{ startJoining }}" class="srow"><span>Start from a group link</span><span style="color:#9A9A9A">›</span></button>
   <button onClick="{{ resetDemo }}" class="srow"><span>Reset the demo</span><span style="color:#9A9A9A">↺</span></button>
   <div class="sgroup">Account</div>
   <button onClick="{{ askDelete }}" class="srow" style="color:#D0453A"><span>Delete account</span><span></span></button>

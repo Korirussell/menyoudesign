@@ -3,29 +3,42 @@
   "hat": "midnight",
   "table": "plain",
   "banner": "striped",
-  "streaks": {
-    "adil": {
-      "weeks": 6,
-      "turn": "yours"
-    },
-    "jennah": {
-      "weeks": 3,
-      "turn": "theirs"
-    },
-    "mahdy": {
-      "weeks": 0,
-      "turn": "none"
-    }
+  "group": {
+    "members": [
+      "adil",
+      "jennah",
+      "mahdy"
+    ],
+    "in": [
+      "adil",
+      "jennah"
+    ],
+    "weeks": 6
   },
+  "groupWaiting": [
+    {
+      "from": "lena",
+      "ago": "20 min"
+    }
+  ],
   "notifications": [
     {
       "id": "n1",
       "kind": "streak",
       "icon": "flame",
       "from": "adil",
-      "text": "adil cooked this week · keep your 6 weeks going",
+      "text": "adil and jennah are in this week · one more keeps your 6 weeks",
       "sub": "no rush, 4 days left",
       "opens": "dish:p1"
+    },
+    {
+      "id": "n5",
+      "kind": "shared",
+      "icon": "mic",
+      "from": "jennah",
+      "text": "jennah shared a clip of you",
+      "sub": "2 hr · Strawberry Shortcake",
+      "opens": "clip:p2/me"
     },
     {
       "id": "n2",
@@ -71,21 +84,16 @@
   },
   "streakFreezes": 1,
   "streakWeekDaysLeft": 4,
-  "alwaysYes": {
-    "given": [],
+  "clipYes": {
+    "given": [
+      "adil",
+      "jennah"
+    ],
     "got": [
+      "adil",
       "jennah"
     ]
   },
-  "clipAsks": [
-    {
-      "dish": "p2",
-      "reviewer": "me",
-      "from": "jennah",
-      "to": "me",
-      "answer": "waiting"
-    }
-  ],
   "savedDishes": [
     "jennah-b2",
     "mahdy-b1"

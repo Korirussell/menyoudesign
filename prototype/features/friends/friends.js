@@ -1,10 +1,14 @@
-import { PEOPLE, CONTACTS, INVITED } from "../../shared/data.js";
-
+import { PEOPLE, CONTACTS, INVITED, startPosts, groupSeed } from "../../shared/data.js";
+import { newCode } from "../../shared/link-code.js";
+import { withIn, keptThisWeek, weekLine, sizeOf } from "../../shared/group.js";
 import { plural } from "../../shared/context.js";
 import { ART } from "../../shared/assets.js";
 import { startSelfie, stopSelfie } from "../../shared/selfie.js";
 
-const INVITE_LINK = "menyou.app/kori";
+export const JOIN_DEMO = "jennah";
+export const groupLink = (group) => "menyou.app/g/" + group.code;
+export const copy = (text) => { try { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {} };
+const LET_IN_AGAIN_MS = 2000;
 const SCAN_DEMO = "tre", SCAN_MS = 2600;
 const HIDDEN_FROM_SEARCH = ["me", "founders", "guest"];
 const mutualLine = (who, friends) => {
@@ -12,43 +16,56 @@ const mutualLine = (who, friends) => {
   return both.length ? "friends with " + both.join(" and ") : PEOPLE[who].handle;
 };
 
-function streakText(k, left) {
-  if (!k) return "";
-  const weeks = plural(k.weeks, "week");
-  if (k.st === "yours") return "🔥 " + weeks + " · your turn · " + plural(left, "day") + " left";
-  if (k.st === "theirs") return "🔥 " + weeks + " · their turn";
-  if (k.st === "both") return "🔥 " + weeks + " · both ✓";
-  return "Start a streak";
-}
-
 export default {
   methods: {
-    keepStreaks(onlyWith) {
-      const streaks = { ...this.state.streaks };
-      let kept = 0;
-      for (const [who, k] of Object.entries(streaks)) {
-        if (onlyWith && who !== onlyWith) continue;
-        if (k.st === "yours") { streaks[who] = { weeks: k.weeks + 1, st: "both" }; kept++; }
-        else if (k.st === "none" && onlyWith) streaks[who] = { weeks: 0, st: "theirs" };
-      }
-      this.setState({ streaks });
-      return kept;
-    },
-    friendKeeps(who) {
-      const k = this.state.streaks[who];
-      if (k && k.st === "theirs") this.setState({ streaks: { ...this.state.streaks, [who]: { weeks: k.weeks + 1, st: "both" } } });
+    keepStreaks() { return this.countIn("me"); },
+    friendKeeps(who) { return this.countIn(who); },
+    countIn(who) {
+      const before = this.state.group, group = withIn(before, who);
+      this.setState({ group });
+      return group.weeks - before.weeks;
     },
     befriend(who) {
       const s = this.state;
       if (s.friends.includes(who)) return;
       this.setState({
-        friends: s.friends.concat([who]), friendRequests: s.friendRequests.filter((r) => r.who !== who),
-        requested: { ...s.requested, [who]: false }, streaks: { ...s.streaks, [who]: { weeks: 0, st: "none" } }
+        friends: s.friends.concat([who]), friendRequests: s.friendRequests.filter((r) => r.who !== who), requested: { ...s.requested, [who]: false },
+        clipYes: { ...s.clipYes, got: { ...s.clipYes.got, [who]: PEOPLE[who].inClips } }
       });
+    },
+    addToGroup(who) {
+      const { group, groupWaiting } = this.state;
+      this.setState({ group: { ...group, members: group.members.concat([who]) }, groupWaiting: groupWaiting.filter((r) => r.who !== who) });
+      this.toast(who + "'s in the group");
+    },
+    okayGroup(who) {
+      this.befriend(who);
+      this.addToGroup(who);
+      this.askAboutClips(who);
+    },
+    turnAway(who) {
+      this.setState({ groupWaiting: this.state.groupWaiting.filter((r) => r.who !== who) });
+      this.toast("Not let in · " + who + " isn't told");
+    },
+    textGroupLink() {
+      copy(groupLink(this.state.group));
+      this.toast("Demo · Messages opens with your group link");
+    },
+    renewGroupLink() {
+      this.setState({ group: { ...this.state.group, code: newCode() } });
+      this.toast("New link made · the old one stopped working");
+    },
+    letIn() {
+      if (this.top().s !== "feed") return (this._joinT = setTimeout(() => this.letIn(), LET_IN_AGAIN_MS));
+      const theirs = startPosts().filter((p) => p.who !== "me").map((p) => ({ ...p, reviews: p.reviews.filter((r) => r.who !== "me"), bites: p.bites.filter((b) => b !== "me") }));
+      this.setState({ ...groupSeed(), joining: null, posts: [...this.state.posts, ...theirs] });
+      this.toast(JOIN_DEMO + " let you in · you're all friends now");
+      this.askAboutClips(null);
     },
     acceptFriend(who) {
       this.befriend(who);
       this.toast(who + "'s in · their dishes land in your feed");
+      this.askAboutClips(who);
     },
     ignoreFriend(who) {
       this.setState({ friendRequests: this.state.friendRequests.filter((r) => r.who !== who) });
@@ -90,6 +107,7 @@ export default {
       this.befriend(who);
       this.leaveCode();
       this.toast(already ? "You and " + who + " are already friends" : who + "'s in · you're on each other's feeds now");
+      if (!already) this.askAboutClips(who);
     }
   },
 
@@ -102,12 +120,12 @@ export default {
       .filter((f) => !q || f.includes(q) || PEOPLE[f].rest.toLowerCase().includes(q))
       .map((f) => {
         const latest = visible.filter((p) => p.who === f && p.days === 0).sort((a, b) => a.mins - b.mins)[0];
-        const k = s.streaks[f], yours = k && k.st === "yours", fresh = newOf(f);
+        const fresh = newOf(f), grouped = s.group.members.includes(f), isIn = s.group.in.includes(f);
         return {
           name: f, rest: PEOPLE[f].rest, when: latest ? (fresh ? "new · " : "") + latest.ago : "no dishes today", isNew: fresh,
           head: headOf(f),
-          streak: streakText(k, s.weekLeft), strong: yours ? "#1A1A1A" : "#9A9A9A", sw: yours ? 500 : 400,
-          sort: (fresh ? 0 : 2) + (yours ? 0 : 1),
+          week: !grouped ? "" : isIn ? "in this week ✓" : "not in this week yet", outside: !grouped, invite: () => self.addToGroup(f),
+          sort: fresh ? 0 : 1,
           open: () => self.go({ s: "rest", who: f })
         };
       })
@@ -116,6 +134,14 @@ export default {
     return {
       friendsNone: s.friends.length === 0, friendsInvited: s.friends.length > 0 && !q,
       invited: INVITED.filter((p) => !s.friends.includes(p.id)).map((p) => ({ name: p.name, sub: p.status, ini: p.name[0].toUpperCase() })),
+      groupOn: s.group.members.length > 0, groupOff: !s.group.members.length, groupSize: sizeOf(s.group) + " of you", groupWeeks: plural(s.group.weeks, "week"), groupLine: weekLine(s.group, s.weekLeft), groupKept: keptThisWeek(s.group),
+      groupHeads: ["me", ...s.group.members].map((who) => ({ head: headOf(who), name: who === "me" ? "you" : who, tick: s.group.in.includes(who), op: s.group.in.includes(who) ? 1 : 0.4 })),
+      groupLink: groupLink(s.group), textGroup: () => self.textGroupLink(), renewGroup: () => self.renewGroupLink(),
+      joining: s.joining === "waiting", joinVia: JOIN_DEMO,
+      hasGroupWaiting: s.groupWaiting.length > 0 && !q,
+      groupWaiting: s.groupWaiting.map((r) => ({
+        name: r.who, head: headOf(r.who), sub: "from your group link · " + mutualLine(r.who, s.friends), okay: () => self.okayGroup(r.who), no: () => self.turnAway(r.who)
+      })),
       hasRequests: s.friendRequests.length > 0 && !q,
       friendRequests: s.friendRequests.map((r) => ({
         name: r.who, head: headOf(r.who), sub: PEOPLE[r.who].rest + " · " + mutualLine(r.who, s.friends),
@@ -147,8 +173,8 @@ export default {
       freezeCount: s.freezes + " streak freeze ready",
       search: s.search, onSearch: (e) => self.setState({ search: e.target.value }),
       copyLink: () => {
-        try { navigator.clipboard && navigator.clipboard.writeText(INVITE_LINK); } catch (e) {}
-        self.toast("Invite link copied");
+        copy(groupLink(s.group));
+        self.toast("Group link copied");
       },
       contacts: CONTACTS.filter((c) => !s.friends.includes(c.id)).map((c) => {
         const r = !!s.requested[c.id];

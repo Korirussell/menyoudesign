@@ -1,0 +1,10 @@
+<sc-if value="{{ sheetClips }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">Clips with you in them</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:4px 0 8px">Who can share your head and voice outside MenYou, like on TikTok or in a text. You see every clip they share.</div>
+  <sc-for list="{{ clipPeople }}" as="cp"><div class="srow" style="min-height:58px;gap:12px"><chef-head of="{{ cp.head }}" size="32"></chef-head><span style="flex:1;font-weight:500">{{ cp.name }}</span><button onClick="{{ cp.flip }}" class="tgl" style="background:{{ cp.bg }}" aria-label="{{ cp.name }} can share clips of you"><span style="left:{{ cp.kx }}px"></span></button></div></sc-for>
+  <sc-if value="{{ clipNobody }}"><div style="font-size:13px;color:#8A8A8A;padding:18px 0">Add a friend first.</div></sc-if>
+  <button onClick="{{ closeSheet }}" class="btn" style="width:100%;margin-top:18px">Done</button>
+</div>
+</sc-if>

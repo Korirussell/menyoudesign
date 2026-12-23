@@ -2,23 +2,14 @@ import { PEOPLE } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { ageBlocks, blockAge, clearAgeBlocks } from "../../shared/age-block.js";
 import { startSelfie, stopSelfie, nextSnap, selfieView, shotLine } from "../../shared/selfie.js";
-import { ageFrom, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
+import { copy } from "../friends/friends.js";
+import { newCode } from "../../shared/link-code.js";
+import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
 
 const NAME_MAX = 20, TYPED_MIN = 3, TYPED_MAX = 80, POP_WAIT_MS = 500, SHORTEST_MS = 1800, REST_MS = 500;
-const CODE_LETTERS = "abcdefghjkmnpqrstuvwxyz23456789", CODE_LENGTH = 12, FAIR_BELOW = 256 - (256 % CODE_LETTERS.length);
+const DOODLE_NAME = "a friend";
 const drawnFace = (open) => (open ? ART.chef_open : ART.chef_closed);
 const addressOf = (link) => "menyou.app/d/" + (link ? link.code : "");
-
-function newCode() {
-  let code = "";
-  while (code.length < CODE_LENGTH) {
-    const [byte] = crypto.getRandomValues(new Uint8Array(1));
-    if (byte < FAIR_BELOW) code += CODE_LETTERS[byte % CODE_LETTERS.length];
-  }
-  return code;
-}
-
-const STATUS = { always: "always says yes · on the page ✓", waiting: "asked · waiting for a yes", no: "said no · stays in the app", never: "keeps out of links and videos" };
 
 export default {
   methods: {
@@ -31,7 +22,7 @@ export default {
       this.setState({ sheet: "link", sheetPost: postId });
     },
     sendLink(post, how) {
-      try { navigator.clipboard && navigator.clipboard.writeText(addressOf(this.state.links[post.id])); } catch (e) {}
+      copy(addressOf(this.state.links[post.id]));
       this.setState({ links: { ...this.state.links, [post.id]: { ...this.state.links[post.id], sent: true } } });
       this.toast(how);
     },
@@ -54,9 +45,14 @@ export default {
       this.back();
     },
     setWeblink(patch) { this.setState({ weblink: { ...this.state.weblink, ...patch } }); },
+    askGuestAge() {
+      const { name, birthday } = this.state.weblink;
+      if (!name.trim()) return this.toast("Add your name first");
+      if (ageFrom(birthday) === null) return this.toast("Check that date");
+      this.setWeblink({ step: "check" });
+    },
     checkGuest() {
       const { name, birthday } = this.state.weblink, age = ageFrom(birthday);
-      if (!name.trim()) return this.toast("Add your name first");
       if (age === null) return this.toast("Check that date");
       if (age < MIN_AGE) {
         blockAge("web");
@@ -83,12 +79,13 @@ export default {
     },
     keepGuestFace() {
       const { c, o } = this.state.weblink.selfie;
-      this.setState({ guest: { ...this.state.guest, c, o } });
+      this.setState({ guest: { ...this.state.guest, c, o, real: true } });
       this.setWeblink({ step: "review" });
     },
     postTypedGuest() {
       const text = this.state.weblink.text.trim();
       if (text.length < TYPED_MIN) return this.toast("Type a little more · at least 3 letters");
+      this.setState({ guest: { c: drawnFace(false), o: drawnFace(true), ...this.state.guest, name: this.state.weblink.name.trim() || DOODLE_NAME } });
       this.postGuestReview(this.top().id, { kind: "typed", text, dur: "" });
     },
     postGuestReview(postId, review) {
@@ -143,10 +140,7 @@ export default {
       guestOkay: () => self.okayGuest(), guestRemove: () => self.removeGuest(waiting.post),
 
       sheetLink: !!linked, linkAddress: linked ? addressOf(s.links[linked.id]) : "", linkImg: linked ? linked.img : "", linkDish: linked ? linked.dish : "", linkOn: !!(linked && s.links[linked.id] && s.links[linked.id].sent),
-      linkPeople: linked ? linked.reviews.filter((r) => r.who !== "guest").map((r) => {
-        const answer = self.clipAnswer(linked, r), unasked = answer === "unasked";
-        return { head: headOf(r.who), name: r.who, status: STATUS[answer] || (unasked ? "not on the page yet" : "on the page ✓"), ask: () => self.askForClip(linked.id, r.who), unasked };
-      }) : [],
+      linkPeople: linked ? linked.reviews.filter((r) => r.who !== "guest").map((r) => ({ head: headOf(r.who), name: r.who, status: self.clipCanLeave(linked, r) ? "on the page ✓" : "said no to clips · left out" })) : [],
       linkHasPeople: !!linked && linked.reviews.some((r) => r.who !== "guest"),
       linkText: () => self.sendLink(linked, "Demo · Messages opens with your link"), linkCopy: () => self.sendLink(linked, "Link copied"), linkOff: () => self.closeLink(linked.id),
       linkPeek: () => self.openWebPage(linked.id), openLink: () => self.openLink(t.id),
@@ -154,16 +148,17 @@ export default {
       scrWeb: !!shown, webAddress: shown ? addressOf(s.links[shown.id]) : "", web: page || {}, webCook: PEOPLE.me.name,
       webHeads: page ? page.reviews.filter((r, i) => open[i].who !== "guest") : [], webHasHeads: open.some((r) => r.who !== "guest"),
       webMore: kept > 0, webMoreLine: kept + (kept === 1 ? " more friend" : " more friends") + " talking in the app",
-      webListen: step === "listen", webWho: step === "who", webFace: step === "face", webYoung: step === "young", webReview: step === "review", webDone: step === "done", webDish: ["listen", "review", "done"].includes(step),
-      webMayTalk: !s.ageBlock.web, webBlocked: s.ageBlock.web, webUnblock: () => self.unblockWebAge(),
+      webListen: step === "listen", webWho: step === "who", webCheck: step === "check", webFace: step === "face", webYoung: step === "young", webReview: step === "review", webDone: step === "done", webDish: ["listen", "review", "done"].includes(step),
+      webMayTalk: !s.ageBlock.web, webBar: step === "listen" && !w.typing, webType: step === "listen" && !!w.typing,
+      webChomp: () => self.chomp(shown.id, "guest"), webChompText: shown && shown.bites.includes("guest") ? "Bitten" : "Chomp", webChompCss: shown && shown.bites.includes("guest") ? "color:#9A9A9A;border-color:#E4E4E4" : "", webBlocked: s.ageBlock.web, webUnblock: () => self.unblockWebAge(),
       webCam: selfieView("guestcam", selfie, drawnFace), webShot: shotLine(selfie), webSnapping: selfie.step !== "got", webSnapped: selfie.step === "got", webMine: selfie.c ? { ...headOf("guest"), face: selfie.c, openFace: selfie.o } : null,
       webSnap: () => self.snapGuest(), webDrawn: () => self.drawGuest(), webFaceAgain: () => self.startGuestFace(), webFaceKeep: () => self.keepGuestFace(),
       webDoneTitle: approved ? "You popped out of " + PEOPLE.me.name + "'s plate" : "Sent to " + PEOPLE.me.name,
-      webDoneText: approved ? "Their friends can hear you now. Get the app to hear what " + PEOPLE.me.name + " says back." : "Friends hear it once " + PEOPLE.me.name + " okays it. Get the app to hear what they say back. This review and your face come with you.",
-      webStart: () => self.setWeblink({ step: s.guest && s.guest.c ? "review" : "who" }), webBackToDish: () => self.setWeblink({ step: "listen" }),
+      webDoneText: approved ? "Their friends can hear you now. Get the app to hear what " + PEOPLE.me.name + " says back." : "Friends hear it once " + PEOPLE.me.name + " okays it. Get the app to ask to join their group and hear what they say back.",
+      webStart: () => self.setWeblink({ step: s.guest && s.guest.real ? "review" : "who" }), webBackToDish: () => self.setWeblink({ step: "listen" }),
       webName: w.name || "", webNameMax: NAME_MAX, onWebName: (e) => self.setWeblink({ name: e.target.value.slice(0, NAME_MAX) }),
-      webBirthday: birthdayFields(w.birthday || EMPTY_BIRTHDAY, (birthday) => self.setWeblink({ birthday })), webCheck: () => self.checkGuest(),
-      webHold: (e) => self.startRec(shown.id, e, "guest"), webTyping: !!w.typing, webTalking: !w.typing,
+      webBirthday: birthdayFields(w.birthday || EMPTY_BIRTHDAY, (birthday) => self.setWeblink({ birthday })), webAge: birthdayCheck(w.birthday || EMPTY_BIRTHDAY), webNext: () => self.askGuestAge(), webSure: () => self.checkGuest(), webFix: () => self.setWeblink({ step: "who" }),
+      webHold: (e) => self.startRec(shown.id, e, "guest"),
       webAa: () => self.setWeblink({ typing: !w.typing }), webText: w.text || "", webTextMax: TYPED_MAX, onWebText: (e) => self.setWeblink({ text: e.target.value.slice(0, TYPED_MAX) }), webPost: () => self.postTypedGuest(),
       webReplay: () => (play ? self.stopPlay() : self.playGuest(shown.id)), webReplayLabel: play ? "Stop" : "Hear it again",
       webGet: () => self.toast("Demo · the App Store opens here"), webClose: () => self.leaveWebPage()

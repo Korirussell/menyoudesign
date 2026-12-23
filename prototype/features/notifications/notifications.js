@@ -23,12 +23,12 @@ export default {
   },
 
   vals({ s, self, headOf }) {
-    const asks = s.clipAsks.filter((a) => a.to === "me" && a.answer === "waiting" && !s.blocked[a.from]);
     const guest = s.guestWaiting, hear = () => self.hearGuest(guest.post);
     const waiting = [
       ...(guest ? [{ text: PEOPLE.guest.name + " reviewed your dish", sub: s.posts.find((p) => p.id === guest.post).dish + " · okay it before friends hear it", head: headOf("guest"), label: "Listen", tap: hear, open: hear }] : []),
       ...s.friendRequests.map((r) => ({ text: r.who + " wants to be friends", sub: PEOPLE[r.who].rest, head: headOf(r.who), label: "Accept", tap: () => self.acceptFriend(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
-      ...asks.map((a) => ({ text: a.from + " wants to share a clip of you", sub: "your review of " + s.posts.find((p) => p.id === a.post).dish, head: headOf(a.from), label: "Watch", tap: () => self.openClipAsk(a), open: () => self.openClipAsk(a) }))
+      ...s.groupWaiting.map((r) => ({ text: r.who + " wants to join your group", sub: "from your group link", head: headOf(r.who), label: "Let in", tap: () => self.okayGroup(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
+      ...(s.me.doodle ? [{ text: "Your chef is still a doodle", sub: "snap your face when nobody's looking", head: headOf("me"), label: "Snap it", tap: () => self.openFace(), open: () => self.openFace() }] : [])
     ];
     const bites = bitesToday(s.posts, s.blocked);
     const earlier = [

@@ -6,6 +6,7 @@ import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { wantsRecipe } from "./recipe.js";
 import { sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
+import { weekLine } from "./group.js";
 
 export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
@@ -33,7 +34,7 @@ export function context(self) {
   const decorate = (p) => {
     const P = PEOPLE[p.who], playing = !!(play && play.post === p.id && !play.clip), mine = p.who === "me";
     const reviews = p.reviews.filter((r) => !s.blocked[r.who]), bites = p.bites.filter((b) => !s.blocked[b]);
-    const reviewed = reviews.some((r) => r.who === "me"), bitten = bites.includes("me"), k = s.streaks[p.who];
+    const reviewed = reviews.some((r) => r.who === "me"), bitten = bites.includes("me");
     const capPlaying = playing && !!play.cap, talker = playing ? play.who : null, said = playing ? play.text : "";
     const view = dishView({ ...p, bites }), first = reviews.find((r) => r.who !== "me"), askers = p.askedBy.filter((who) => !s.blocked[who]);
     return {
@@ -54,7 +55,7 @@ export function context(self) {
       hasRev: reviews.length > 0, noRev: reviews.length === 0,
       stack: reviews.slice(0, 4).map((r) => headOf(r.who)),
       labels: (p.labels || []).map(labelView),
-      streak: !mine && !!k && k.st === "yours", streakN: k ? k.weeks : 0, streakLine: k ? P.name + " cooked this week · " + plural(s.weekLeft, "day") + " left to keep your " + plural(k.weeks, "week") : "",
+      streak: !mine && s.group.members.includes(p.who) && !s.group.in.includes("me"), streakLine: "🔥 " + weekLine(s.group, s.weekLeft),
       playing, popHead: talker ? headOf(talker, true) : null, popText: said, popTop: headTopUnder(said),
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Bitten" : "Chomp", chompStyle: bitten ? "color:#9A9A9A;border-color:#E4E4E4" : "", chomp: () => self.chomp(p.id),
@@ -92,9 +93,8 @@ export function context(self) {
   };
 
   const feed = [...visible].sort((a, b) => a.mins - b.mins).slice(0, s.feedShown).map(decorate);
-  const yourTurnWith = friendsShown.filter((f) => s.streaks[f] && s.streaks[f].st === "yours");
 
-  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, headOf, visible, friendsShown, newOf, decorate, feed, yourTurnWith, LEVELS };
+  return { s, self, t, V, play, lvl, need, have, hatFill, faceOf, hatOf, lvlFor, headOf, visible, friendsShown, newOf, decorate, feed, LEVELS };
 }
 
 export function labelView(l) {

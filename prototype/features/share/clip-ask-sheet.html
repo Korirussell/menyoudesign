@@ -1,0 +1,9 @@
+<sc-if value="{{ sheetClipAsk }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="height:150px;border-radius:4px;background:#F7F7F7;display:flex;align-items:center;justify-content:center;gap:14px"><span style="margin-top:22px;display:flex"><sc-for list="{{ clipAskHeads }}" as="ch"><span style="margin-right:-8px"><chef-head of="{{ ch }}" size="64"></chef-head></span></sc-for></span><span class="bub" style="font-size:14px;margin-left:8px">can we post you?</span></div>
+  <div style="font-size:20px;font-weight:500;line-height:1.3;margin-top:18px;text-align:center">Can {{ clipAskWho }} share clips with you in them?</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:8px 14px 18px;text-align:center">Outside MenYou, like TikTok or a text. We ask this once. You see every clip they share, and you can change your mind in settings.</div>
+  <div style="display:flex;gap:8px"><button onClick="{{ clipAskNo }}" class="btn ghost" style="flex:1;height:50px">No, leave me out</button><button onClick="{{ clipAskYes }}" class="btn" style="flex:1">Yes, that's fine</button></div>
+</div>
+</sc-if>

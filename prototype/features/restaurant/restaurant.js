@@ -2,6 +2,7 @@ import { PEOPLE, titleOf } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { foodCounts } from "../../shared/food.js";
 import { bookTile } from "../menu-book/menu-book.js";
+import { weekLine } from "../../shared/group.js";
 
 const BOOK_TILES = 10, BOOK_FOODS = 3;
 
@@ -26,7 +27,7 @@ export default {
     const saved = me ? visible.filter((p) => s.saved.includes(p.id)) : [];
     const mineAll = s.posts.filter((p) => p.who === "me");
     const greetingTalking = !!(play && play.greet === restWho && V.on);
-    const k = s.streaks[restWho];
+    const grouped = s.group.members.includes(restWho);
     const fresh = me && s.newHere;
 
     return {
@@ -37,11 +38,8 @@ export default {
       playGreet: () => (play && play.greet ? self.stopPlay() : self.greet(restWho)),
       greetLabel: play && play.greet === restWho ? "Stop" : "Greeting",
       restPosts, todayCount: restPosts.length ? plural(restPosts.length, "dish", "dishes") : "", todayGrid: me || restPosts.length > 0, todayNone: !me && !restPosts.length, todayNoneLine: "Nothing from " + RP.name + " yet today",
-      statStreak: fresh ? 0 : 9,
-      streakShow: !me && restWho !== "founders",
-      streakTitle: !k || k.st === "none" ? "Start a streak" : k.weeks + "-week streak",
-      streakLeft: k && (k.st === "yours" || k.st === "theirs") ? plural(s.weekLeft, "day", "days") + " left" : "", freezeLine: s.freezes + " streak freeze ready · saves you once if you miss a week",
-      streakSub: !k ? "" : k.st === "yours" ? RP.name + " cooked this week · post, review or come back to keep it" : k.st === "theirs" ? "you're in this week · waiting on " + RP.name : k.st === "both" ? "you're both in this week · kept ✓" : "review each other in the same week to start one",
+      statStreak: s.group.weeks,
+      streakShow: grouped, streakTitle: plural(s.group.weeks, "week", "weeks") + " with the group", streakSub: weekLine(s.group, s.weekLeft),
       bookOn: all.length + saved.length > 0, bookNew: all.length + saved.length === 0, bookCount: plural(all.length, "dish", "dishes") + (saved.length ? " · " + saved.length + " saved" : ""),
       bookPrompt: me ? "How did I make that?" : "What does " + RP.name + " make?", openBook: () => self.openBook(restWho),
       bookFoods: foodCounts(all).filter(([, n]) => n > 1).slice(0, BOOK_FOODS).map(([food, n]) => ({ label: food + " × " + n, pick: () => self.openBook(restWho, food) })),
