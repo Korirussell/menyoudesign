@@ -1,6 +1,7 @@
 import { ITEMS, SOURCES, SUGGEST, SAY, XP, STICKER_PACKS, lab } from "../../shared/data.js";
 import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
+import { ingredientChips } from "../../shared/ingredients.js";
 import { labelView } from "../../shared/context.js";
 import { DAY_ENDS_AT } from "../../shared/cook-day.js";
 import { foodNamed, timesMade, timesLine } from "../../shared/food.js";
@@ -13,8 +14,8 @@ const camPost = (c) => ({ photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
 const camCaption = (c) => (c.capKind === "voice" && c.capVoice
   ? { cap: SAY.caption, capKind: "voice", capDur: "0:" + ("0" + Math.round(c.capVoice.ms / 1000)).slice(-2) }
   : { cap: (c.cap || "").trim(), capKind: "typed", capDur: "" });
-const CAP_ASK = { cooked: "How did you make it?", dorm: "What's the hack?", takeout: "Where's it from?" };
 const FULL = "3 dishes a day max · the day ends at " + DAY_ENDS_AT + " am";
+const withLabels = (c) => c.ingredients.map((x) => c.labels.find((l) => l.t === x.t) || x).concat(c.labels.filter((l) => !c.ingredients.some((x) => x.t === l.t))).map(({ t, sub }) => ({ t, sub }));
 const relabel = (labels) => labels.map((x, j) => lab(j, x.t, x.sub, x.px, x.py));
 
 export default {
@@ -24,7 +25,7 @@ export default {
       if (this.fullToday()) return this.toast(FULL);
       const last = this.state.posts.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins)[0];
       this.go({ s: "cam" });
-      this.setState({ capRec: null, cam: { step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
+      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
     },
     setCam(patch) { this.setState({ cam: { ...this.state.cam, ...patch } }); },
     addSticker(id) {
@@ -77,7 +78,7 @@ export default {
       const dish = (c.name || "").trim() || SAY.guess.dish;
       const id = "m" + Date.now();
       const post = {
-        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: CROFFLE, full: PHOTO, blob: "mango",
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
@@ -99,7 +100,7 @@ export default {
   },
 
   vals({ s, self, lvl, friendsShown, headOf, LEVELS }) {
-    const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], capKind: "voice", source: "cooked" };
+    const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], ingredients: [], capKind: "voice", source: "cooked" };
     const food = foodNamed(cam.name || "", s.posts, SAY.guess.food), posted = s.posts.find((p) => p.id === cam.id), draft = { who: "me", mins: 0, food, source: cam.source };
     const dressing = cam.step === "style", look = dishView(camPost(cam));
     const cc = {
@@ -114,7 +115,7 @@ export default {
       camSources: SOURCES.map((x) => ({ name: x.name, bg: cam.source === x.id ? "#1A1A1A" : "#FFF", fg: cam.source === x.id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ source: x.id }) })),
       camSourceHint: SOURCES.find((x) => x.id === cam.source).hint + (cam.source === "cooked" ? " · gets the chef's hat badge" : ""),
       camTimes: timesLine(posted ? timesMade(s.posts, posted) : timesMade([draft, ...s.posts], draft), draft),
-      capAsk: CAP_ASK[cam.source],
+      camChips: ingredientChips(self, cam.ingredients, (ingredients) => self.setCam({ ingredients, checked: true })), camGuessed: cam.checked ? "tap one to remove it" : "guessed from the photo, tap one if it's wrong",
       camPanels: PANELS.map(([id, label]) => ({ label, bg: cam.panel === id ? "#1A1A1A" : "#FFF", fg: cam.panel === id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ panel: id }) })),
       panelView: cam.panel === "view", panelTable: cam.panel === "table", panelStickers: cam.panel === "stickers", panelLabels: cam.panel === "labels",
       camViews: VIEWS.map(([id, label]) => ({

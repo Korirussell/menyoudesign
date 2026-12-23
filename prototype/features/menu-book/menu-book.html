@@ -2,7 +2,7 @@
 <div class="screen"><div class="topbar"><button onClick="{{ back }}" aria-label="Back" class="iconbtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">{{ bookTitle }}</span><span style="font-size:12px;color:#9A9A9A;padding-right:8px">{{ bookFound }}</span></div>
 <div style="position:absolute;left:0;right:0;top:98px;padding:12px 18px 0">
   <label class="booksearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input value="{{ bookQ }}" onInput="{{ bookFind }}" placeholder="A dish, an ingredient, anything said" aria-label="Search the menu book"><sc-if value="{{ bookHasQ }}"><button onClick="{{ bookClear }}" aria-label="Clear" style="width:28px;height:28px;color:#8A8A8A">✕</button></sc-if></label>
-  <div style="display:flex;gap:6px;margin-top:10px"><sc-for list="{{ bookSources }}" as="bs"><button onClick="{{ bs.pick }}" class="chip" style="background:{{ bs.bg }};color:{{ bs.fg }};border-color:{{ bs.bd }}">{{ bs.name }}</button></sc-for></div>
+  <div style="display:flex;gap:5px;margin-top:10px"><sc-for list="{{ bookSources }}" as="bs"><button onClick="{{ bs.pick }}" class="chip" style="padding:6px 11px;background:{{ bs.bg }};color:{{ bs.fg }};border-color:{{ bs.bd }}">{{ bs.name }}</button></sc-for></div>
 </div>
 <div class="scroll" style="top:200px;bottom:0;padding:0 18px 30px">
   <div class="sec" style="margin-top:8px">Most made</div>

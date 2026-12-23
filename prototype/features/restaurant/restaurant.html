@@ -34,6 +34,7 @@
       <sc-for list="{{ restPosts }}" as="p"><button onClick="{{ p.open }}" class="tile" style="{{ p.table }}"><img src="{{ p.img }}" alt="" style="width:{{ p.tileW }}px;transform:rotate({{ p.rot }}deg)"><span class="cnt">{{ p.revLabel }}</span></button></sc-for>
       <sc-for list="{{ slots }}" as="sl"><button onClick="{{ sl.snap }}" class="tile empty">{{ sl.label }}</button></sc-for>
     </div>
+    <sc-if value="{{ recapReady }}"><button onClick="{{ openRecap }}" class="recaprow"><chef-head of="{{ meHead }}" size="38"></chef-head><span style="flex:1;line-height:1.35"><span style="display:block;font-size:14px;font-weight:500">Your {{ recapMonth }}, by your chef</span><span style="font-size:12px;color:#8A8A8A">{{ recapSub }}</span></span><span class="dur">▶ Play</span></button></sc-if>
     <sc-if value="{{ bookOn }}">
     <div class="sec">Menu book <button onClick="{{ openBook }}" style="font-size:11.5px;color:#8A8A8A">{{ bookCount }} ›</button></div>
     <button onClick="{{ openBook }}" class="booksearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>{{ bookPrompt }}</button>

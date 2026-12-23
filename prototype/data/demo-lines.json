@@ -16,7 +16,12 @@
   "myVoiceRecipe": "low heat, don't rush it, and salt it twice",
   "photoGuess": {
     "dish": "Banana Croffle",
-    "food": "croffles"
+    "food": "croffles",
+    "ingredients": [
+      "Banana",
+      "Caramel",
+      "Chocolate"
+    ]
   },
   "autoBite": {
     "author": "mahdy",

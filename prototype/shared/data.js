@@ -42,6 +42,7 @@ export const SOURCES = sources;
 
 const toPost = (p) => ({
     id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
+    recipe: p.recipe && { kind: p.recipe.kind, text: p.recipe.text, dur: p.recipe.duration || "", place: p.recipe.place || "" }, ingredients: p.ingredients.map((x) => ({ t: x.text, sub: x.sub })), checked: p.ingredientsChecked,
     photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
     view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: daysAgo(p.minutesAgo), bites: p.bites,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
@@ -56,14 +57,14 @@ const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, xp: 0, hat: "classic",
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, xp: 0, hat: "classic",
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true,
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true,
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
     streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { weeks: v.weeks, st: v.turn }])),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,

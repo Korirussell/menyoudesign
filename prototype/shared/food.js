@@ -23,6 +23,9 @@ export function foodNamed(dish, posts, guess) {
   return known.find((food) => dish.toLowerCase().includes(food.replace(/s$/, ""))) || guess;
 }
 
+const ASK = { cooked: "How did you make it?", dorm: "What's the hack?", takeout: "Where's it from?" };
+export const recipeQuestion = (source) => ASK[source];
+
 export const cardName = (source) => (source === "takeout" ? "Order card" : "Recipe card");
 
 export const agoText = (ago) => (["now", "yesterday"].includes(ago) ? ago : ago + " ago");

@@ -1,0 +1,18 @@
+<sc-if value="{{ scrRecap }}">
+<div class="screen">
+  <div class="recapbars"><sc-for list="{{ rpBars }}" as="rb"><span style="background:{{ rb.bg }}"></span></sc-for></div>
+  <div class="recappic">
+    <sc-if value="{{ rpOpen }}"><span style="position:relative;width:354px;height:260px;display:flex;align-items:center;justify-content:center"><img src="{{ rpBlob }}" alt="" style="position:absolute;left:32px;top:10px;width:290px;height:234px;opacity:.7"><span class="hand" style="position:relative;font-size:74px;line-height:1">{{ recapMonth }}</span></span><span style="font-size:13px;color:#8A8A8A">{{ rpRest }}</span></sc-if>
+    <sc-if value="{{ rpCount }}"><span style="font-size:110px;font-weight:300;line-height:1">{{ rpN }}</span><span style="font-size:20px;font-weight:500;margin-top:4px">dishes</span><span style="font-size:13px;color:#8A8A8A;margin-top:4px">{{ rpKinds }}</span><span style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px"><sc-for list="{{ rpTiles }}" as="b"><span class="mini headin" style="width:78px;{{ b.table }}"><img src="{{ b.img }}" alt="" style="width:{{ b.miniW }}px"></span></sc-for></span></sc-if>
+    <sc-if value="{{ rpFood }}"><span style="position:relative;width:354px;height:230px"><sc-for list="{{ rpFan }}" as="f"><img src="{{ f.img }}" alt="" style="{{ f.css }}"></sc-for></span><span class="hand" style="font-size:60px;line-height:1">{{ rpFoodLine }}</span></sc-if>
+    <sc-if value="{{ rpTalker }}"><span class="bub" style="white-space:normal;font-size:16px;padding:10px 18px;max-width:300px;margin-bottom:62px">{{ rpQuote }}</span><span class="headin"><chef-head of="{{ rpTalkerHead }}" size="150" still></chef-head></span><span style="font-size:18px;font-weight:500;margin-top:16px">{{ rpTalkerLine }}</span></sc-if>
+    <sc-if value="{{ rpBest }}"><span style="width:358px;text-align:left"><dish-card of="{{ rpBestCard }}"></dish-card></span><span style="font-size:20px;font-weight:500;margin-top:16px">{{ rpBestCard.dish }}</span><span style="font-size:13px;color:#8A8A8A;margin-top:4px">{{ rpBestCard.revLabel }}</span></sc-if>
+    <sc-if value="{{ rpMenu }}"><span class="recipe" style="width:310px;padding:20px 22px;text-align:left;box-sizing:border-box;max-height:410px;overflow:hidden"><span style="display:block;text-align:center"><span class="hand" style="font-size:34px;line-height:1">{{ recapMonth }}</span><span style="display:block;font-size:12px;color:#8A8A8A;margin:4px 0 14px">{{ rpRest }}</span></span><sc-for list="{{ rpList }}" as="m"><span style="display:flex;align-items:baseline;gap:8px;font-size:14px;padding:5px 0"><span>{{ m.dish }}</span><span style="flex:1;border-bottom:1px dotted #C0C0C0"></span><span style="font-size:12px;color:#8A8A8A">{{ m.tag }}</span></span></sc-for><span style="display:block;text-align:center;font-size:12px;color:#8A8A8A;padding-top:6px">{{ rpMore }}</span></span></sc-if>
+  </div>
+  <div style="position:absolute;left:18px;right:18px;top:612px;display:flex;align-items:center;gap:16px"><chef-head of="{{ rpHead }}" size="92" still></chef-head><span class="bub" style="white-space:normal;font-size:15px;padding:10px 16px">{{ rpText }}</span></div>
+  <button onClick="{{ rpPrev }}" aria-label="Previous" style="position:absolute;left:0;top:100px;width:120px;bottom:0"></button>
+  <button onClick="{{ rpNext }}" aria-label="Next" style="position:absolute;left:120px;right:0;top:100px;bottom:0"></button>
+  <button onClick="{{ back }}" aria-label="Close" class="iconbtn" style="position:absolute;right:8px;top:64px;font-size:17px">✕</button>
+  <sc-if value="{{ rpMenu }}"><div class="bottombar" style="border:none"><button onClick="{{ back }}" class="btn" style="width:100%">Done</button></div></sc-if>
+</div>
+</sc-if>
