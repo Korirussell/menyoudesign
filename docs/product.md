@@ -12,8 +12,8 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 1. **Post a dish.** Snap it, see it cut out and plated, post it. Tag it Cooked, Takeout or Dorm hack, and say how you made it if you like. A Style button holds the views, backgrounds, stickers and ingredient labels. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
-3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. The bite stays, so popular dishes get eaten.
-4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth.
+3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. It's the app's like. The bite stays, so popular dishes get eaten, and friends who chomped a dish are caught munching on it as you scroll to it, with more crumbs for more chomps.
+4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in their own gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
 5. **The cook says how they made it.** The app asks after the first review, or a friend taps "Ask how they made it". Every friend can hear it on the recipe card. Takeout cards say "order again" or "skip", and add up to a list of spots ranked by the group.
 6. **Everyone answers back.** Short comebacks go under a review and play in order, and the cook can add a reaction.
 7. **Group streaks** keep it going, slowly: they count weeks, and any two people in the group keep one.
@@ -57,7 +57,7 @@ Every chef talks in their owner's own gibberish, like Animal Crossing. It starts
 
 ## Widgets
 
-- **Fresh from the kitchen**, small by default, medium and large if you like: a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark.
+- **Fresh from the kitchen**, small by default, medium and large if you like: a friend's newest dish, their head, and a dot until you've seen it. For a few hours after someone reviews your dish it switches to the **review drop** state: their head pops out of your plate with the transcript. After a chomp it quietly shows your dish with the bite mark. The app helps you add it once, right after your first dish or your first group.
 
 ## Safety
 
@@ -65,7 +65,9 @@ Nobody under 16 can join (the exact rules need a legal check before launch). Eve
 
 ## Sharing
 
-A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Review my plate" link for your story or a group chat, where anyone can bite or type a review and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
+A review can leave the app as a full-screen vertical video with every word captioned (`features/share/SPEC.md`), or as a "Review my plate" link for your story or a group chat, where anyone can chomp or type a review and you okay each one (`features/weblink/SPEC.md`). Friends show as a doodle with the house voice until they okay their real face, and anyone who says no is left out (`features/clip-okay/SPEC.md`).
+
+You can also start a clip from an old food photo: say something to it, send it to one friend, and their comeback finishes it (`features/start-clip/SPEC.md`).
 
 ## Adding friends
 
