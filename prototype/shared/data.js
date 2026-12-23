@@ -53,18 +53,20 @@ export const welcomePost = () => ({ ...toPost(welcome), demo: true });
 
 const clipAsks = () => seed.clipAsks.map((a) => ({ post: a.dish, who: a.reviewer, from: a.from, to: a.to, answer: a.answer }));
 
+const yesTo = (names) => Object.fromEntries(names.map((who) => [who, true]));
+
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, xp: 0, hat: "classic",
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], streaks: {}, clipAsks: [], notifs: [], notifPermission: "unasked", soundsAsked: false, alwaysYes: { given: {}, got: {} }, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true,
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], clipAsks: clipAsks(), notifPermission: "on", soundsAsked: true, alwaysYes: { given: yesTo(seed.alwaysYes.given), got: yesTo(seed.alwaysYes.got) },
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
     streaks: Object.fromEntries(Object.entries(seed.streaks).map(([k, v]) => [k, { weeks: v.weeks, st: v.turn }])),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,

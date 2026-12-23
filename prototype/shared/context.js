@@ -15,7 +15,7 @@ const headTopUnder = (text) => HEAD_TOP + 17 * Math.max(0, Math.ceil(text.length
 export function context(self) {
   const s = self.state, t = self.top(), V = s.v, play = s.play;
   Object.assign(PEOPLE.me, s.me);
-  if (s.guest) PEOPLE.guest.name = s.guest.name;
+  Object.assign(PEOPLE.guest, s.guest);
   const lvl = lvlOf(s.xp), need = xpFor(lvl + 1), have = xpFor(lvl);
   const hatFill = ITEMS.hats.find((h) => h[0] === s.hat)[3];
   const faceOf = (who, talking) => (talking && V.open ? PEOPLE[who].o : PEOPLE[who].c);

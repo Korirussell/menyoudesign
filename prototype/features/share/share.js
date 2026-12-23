@@ -7,7 +7,8 @@ const FORMATS = [["video/mp4", "mp4"], ["video/webm", "webm"]];
 const ANSWER_MS = 4000, NOMINAL_MS = 3000;
 const others = (post, review) => [post.who, review.who].filter((who) => who !== "me");
 const never = (post, review) => others(post, review).find((who) => PEOPLE[who].videoAsks === "never");
-const SAVE_LABELS = { free: "Save video", yes: "Save video", waiting: "Waiting for a yes", no: "Not this one", never: "Stays in MenYou" };
+const SAVE_LABELS = { free: "Save video", yes: "Save video", waiting: "Waiting for a yes", no: "Not this one", never: "Stays in MenYou", always: "Save video" };
+const CAN_LEAVE = ["free", "yes", "always"];
 
 export default {
   methods: {
@@ -15,9 +16,11 @@ export default {
     clipAnswer(post, review) {
       if (!others(post, review).length) return "free";
       if (never(post, review)) return "never";
+      if (this.state.alwaysYes.got[others(post, review)[0]]) return "always";
       const ask = this.state.clipAsks.find((a) => a.from === "me" && a.post === post.id && a.who === review.who);
       return ask ? ask.answer : "unasked";
     },
+    clipCanLeave(post, review) { return CAN_LEAVE.includes(this.clipAnswer(post, review)); },
     askForClip(postId, who) {
       const post = this.state.posts.find((p) => p.id === postId), to = others(post, { who })[0];
       this.setState({ clipAsks: this.state.clipAsks.concat([{ post: postId, who, from: "me", to, answer: "waiting" }]) });
@@ -34,8 +37,24 @@ export default {
       this.back();
       this.toast(answer === "yes" ? ask.from + " can share this clip" : "Not shared · " + ask.from + " just sees a no");
     },
+    setAlwaysYes(who, on) {
+      this.setState({ alwaysYes: { ...this.state.alwaysYes, given: { ...this.state.alwaysYes.given, [who]: on } } });
+    },
+    alwaysYesTo(ask) {
+      this.setAlwaysYes(ask.from, true);
+      this.setState({ clipAsks: this.state.clipAsks.map((a) => (a.to === "me" && a.from === ask.from && a.answer === "waiting" ? { ...a, answer: "yes" } : a)) });
+      this.back();
+      this.toast(ask.from + " can share clips of you now · stop it any time in settings");
+      const dish = this.state.posts.find((p) => p.id === ask.post).dish;
+      this._sharedT = setTimeout(() => this.setState({
+        notifs: [{ k: "n" + Date.now(), kind: "shared", icon: "mic", who: ask.from, text: ask.from + " shared a clip of you", sub: "just now · " + dish + " · you always say yes", go: "dish:" + ask.post }, ...this.state.notifs]
+      }), ANSWER_MS);
+    },
+    refuseClips() {
+      this.setState({ videoAsks: "never", alwaysYes: { ...this.state.alwaysYes, given: {} }, clipAsks: this.state.clipAsks.map((a) => (a.to === "me" && a.answer === "waiting" ? { ...a, answer: "no" } : a)) });
+    },
     stopClipAsks() {
-      this.setState({ videoAsks: "never", clipAsks: this.state.clipAsks.map((a) => (a.to === "me" && a.answer === "waiting" ? { ...a, answer: "no" } : a)) });
+      this.refuseClips();
       this.back();
       this.toast("Nobody can ask now · change it in settings");
     },
@@ -101,7 +120,8 @@ export default {
     }
   },
 
-  vals({ s, self, t, play, decorate, headOf }) {
+  vals({ s, self, t, play, decorate, headOf, friendsShown }) {
+    const given = friendsShown.filter((f) => s.alwaysYes.given[f]);
     const post = t.s === "share" && s.share ? s.posts.find((p) => p.id === t.id) : null, { who, saving } = s.share || {};
     const review = post && post.reviews.find((r) => r.who === who), playing = !!(play && play.clip);
     self._clipView = review ? {
@@ -117,9 +137,15 @@ export default {
       waiting: other + " sees this same clip and picks yes or no.",
       yes: other + " said yes to this clip. New clips need a new yes.",
       no: other + " said no to this one. It stays in MenYou.",
+      always: other + " always says yes to you, and can stop any time.",
       never: other + " keeps out of videos."
     };
     return {
+      sheetAlways: s.sheet === "always", openAlways: () => self.setState({ sheet: "always" }), alwaysNames: given.length ? given.join(", ") : "nobody", alwaysNobody: !friendsShown.length,
+      alwaysPeople: friendsShown.map((name) => {
+        const on = !!s.alwaysYes.given[name];
+        return { name, head: headOf(name), bg: on ? "#1A1A1A" : "#DADADA", kx: on ? 20 : 2, flip: () => self.setAlwaysYes(name, !on) };
+      }),
       scrShare: !!review, clipRef: (self._clipRef ||= (el) => self.mountClip(el)), clipW: CLIP.w, clipH: CLIP.h,
       sharePicks: review && !asked && post.who === "me" ? post.reviews.filter((r) => r.who !== "guest").map((r) => {
         const off = !!never(post, r), on = r.who === who;
@@ -140,10 +166,10 @@ export default {
       shareSave: () => {
         if (saving) return;
         if (answer === "unasked") return self.askForClip(post.id, who);
-        if (answer === "free" || answer === "yes") self.saveClip(post.id, who);
+        if (CAN_LEAVE.includes(answer)) self.saveClip(post.id, who);
       },
       shareSaveLabel: saving ? "Making your video…" : answer === "unasked" ? "Ask " + other : SAVE_LABELS[answer],
-      askTitle: asked ? other + " wants to share this" : "", askNote: "It leaves MenYou, like on TikTok or in a text. Yes covers this clip only.",
+      askTitle: asked ? other + " wants to share this" : "", askNote: "It leaves MenYou, like on TikTok or in a text. Yes covers this clip only.", askAlways: () => self.alwaysYesTo(ask), askAlwaysLabel: "Always yes to " + other,
       askYes: () => self.answerClip(ask, "yes"), askNo: () => self.answerClip(ask, "no"), askNever: () => self.stopClipAsks()
     };
   }

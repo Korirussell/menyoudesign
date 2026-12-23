@@ -1,0 +1,10 @@
+<sc-if value="{{ sheetAlways }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">Always yes</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin:4px 0 8px">These friends can share clips of you without asking. You see every clip they share, and you can turn it off whenever you like.</div>
+  <sc-for list="{{ alwaysPeople }}" as="ap"><div class="srow" style="min-height:58px;gap:12px"><chef-head of="{{ ap.head }}" size="32"></chef-head><span style="flex:1;font-weight:500">{{ ap.name }}</span><button onClick="{{ ap.flip }}" class="tgl" style="background:{{ ap.bg }}" aria-label="Always yes to {{ ap.name }}"><span style="left:{{ ap.kx }}px"></span></button></div></sc-for>
+  <sc-if value="{{ alwaysNobody }}"><div style="font-size:13px;color:#8A8A8A;padding:18px 0">Add a friend first.</div></sc-if>
+  <button onClick="{{ closeSheet }}" class="btn" style="width:100%;margin-top:18px">Done</button>
+</div>
+</sc-if>

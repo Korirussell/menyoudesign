@@ -58,18 +58,17 @@
   "voice": {
     "pitch": 4,
     "speed": 5,
-    "sounds": 8
+    "sounds": 3
   },
   "streakFreezes": 1,
   "streakWeekDaysLeft": 4,
+  "alwaysYes": {
+    "given": [],
+    "got": [
+      "jennah"
+    ]
+  },
   "clipAsks": [
-    {
-      "dish": "p5",
-      "reviewer": "jennah",
-      "from": "me",
-      "to": "jennah",
-      "answer": "yes"
-    },
     {
       "dish": "p2",
       "reviewer": "me",

@@ -12,7 +12,7 @@ export default {
         const has = i < v.sounds;
         return { snd, bg: has ? "#1A1A1A" : "#FFF", fg: has ? "#FFF" : "#9A9A9A", bd: has ? "#1A1A1A" : "#D0D0D0", hear: () => playSound("me", i, gibberishVoice("me", v).f0) };
       }),
-      voiceSoundsLine: v.sounds ? v.sounds + " of 8 sounds in your voice" : "Using the house gibberish",
+      voiceSoundsLine: v.sounds ? v.sounds + " sounds in your voice" : "Using the house gibberish",
       reRecord: () => self.openTeach(),
       sliders: SLIDERS.map(([id, label, lo, hi]) => ({
         label, lo, hi, val: v[id],

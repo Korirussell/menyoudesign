@@ -2,12 +2,12 @@
 <div class="sheet" style="top:auto;padding-bottom:34px">
   <div class="grab"></div>
   <div style="font-size:20px;font-weight:500">Text this dish</div>
-  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin-top:4px">For a friend without MenYou. They listen and leave one review in their browser.</div>
+  <div style="font-size:13px;color:#8A8A8A;line-height:1.5;margin-top:4px">For a friend without MenYou. They listen and leave one review in their browser. You okay it before friends hear it.</div>
   <div style="display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 14px;border-radius:4px;background:#F7F7F7"><img src="{{ linkImg }}" alt="" style="width:64px;height:64px;object-fit:contain"><span style="flex:1;min-width:0;line-height:1.45"><span style="font-size:14px;font-weight:500">{{ linkDish }}</span><br><span style="font-size:11.5px;color:#8A8A8A;overflow-wrap:anywhere">{{ linkAddress }}</span></span><button onClick="{{ linkCopy }}" class="obtn" style="background:#FFF">Copy</button></div>
   <sc-if value="{{ linkHasPeople }}"><div class="sec">Who they can hear<span>friends say yes first</span></div>
   <sc-for list="{{ linkPeople }}" as="lp"><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0F0;min-height:36px"><chef-head of="{{ lp.head }}" size="32"></chef-head><span style="flex:1;line-height:1.35"><span style="font-size:13.5px;font-weight:500">{{ lp.name }}</span><br><span style="font-size:11.5px;color:#8A8A8A">{{ lp.status }}</span></span><sc-if value="{{ lp.unasked }}"><button onClick="{{ lp.ask }}" class="obtn">Ask</button></sc-if></div></sc-for></sc-if>
   <button onClick="{{ linkText }}" class="btn" style="width:100%;margin-top:18px">Text the link</button>
   <button onClick="{{ linkPeek }}" class="btn ghost" style="width:100%;margin-top:10px">See what they'll see</button>
-  <div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:12px">Works for 7 days. <sc-if value="{{ linkOn }}"><button onClick="{{ linkOff }}" style="text-decoration:underline">Turn it off now</button></sc-if></div>
+  <div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:12px">Only people you send it to can find it. Works for 7 days. <sc-if value="{{ linkOn }}"><button onClick="{{ linkOff }}" style="text-decoration:underline">Turn it off now</button></sc-if></div>
 </div>
 </sc-if>

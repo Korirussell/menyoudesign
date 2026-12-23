@@ -35,3 +35,18 @@ export function snapSelfie(videoId) {
   g.drawImage(video, sx, sy, sw, sh, (W - HEAD.w) / 2, (H - HEAD.h) / 2, HEAD.w, HEAD.h);
   return canvas.toDataURL("image/webp", 0.9);
 }
+
+const DOUBLE_TAP_MS = 500;
+const CUES = { ready: "mouth closed", open: "now say ahh!" };
+
+export function nextSnap(selfie, videoId, standIn) {
+  const { step, c, at } = selfie;
+  if (step === "ready") return { step: "open", c: snapSelfie(videoId) || standIn(false), at: Date.now() };
+  if (step !== "open" || Date.now() - at < DOUBLE_TAP_MS) return selfie;
+  const o = snapSelfie(videoId) || standIn(true);
+  stopSelfie();
+  return { step: "got", c, o };
+}
+
+export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open" });
+export const shotLine = ({ step }) => (step === "open" ? "Picture 2 of 2: mouth open" : "Picture 1 of 2: mouth closed");

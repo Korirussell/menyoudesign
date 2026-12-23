@@ -61,10 +61,10 @@ export default {
       if (gain) this.gainXp(gain, "review posted" + extra);
       else this.toast("Review replaced");
       this.recipeOpened(postId, wasLocked);
+      if (review.kind === "voice") this.askForSounds();
     },
     openType(postId) {
       this.stopPlay();
-      if (!this.state.voice.sounds && !this.state.soundsAsked) return this.openTeach(postId);
       this.setState({ sheet: "type", sheetPost: postId, typed: SAY.typed });
     },
     hearTyped() {
