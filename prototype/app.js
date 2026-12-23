@@ -39,6 +39,7 @@ const PARTS = [
   ["chef-head", "shared/chef-head", chefHead],
   ["source-tag", "shared/source-tag", sourceTag],
   ["selfie-view", "shared/selfie-view", ({ of }) => ({ c: of })],
+  ["birthday-check", "shared/birthday-check", ({ of }) => ({ c: of })],
   ["birthday-fields", "shared/birthday-fields", ({ of }) => ({ fields: of })],
   ["dish-card", "shared/dish-card", ({ of }) => ({ c: of })],
   ["post-card", "features/feed/post-card", ({ of }) => ({ p: of })],

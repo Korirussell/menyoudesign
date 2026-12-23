@@ -1,7 +1,7 @@
 import { PEOPLE, ITEMS } from "../../shared/data.js";
 import { ART, DISH, faceImg } from "../../shared/assets.js";
 import { newcomerState } from "../../shared/state.js";
-import { ageFrom, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
+import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
 import { ageBlocks, blockAge, clearAgeBlocks } from "../../shared/age-block.js";
 import { startSelfie, stopSelfie, nextSnap, selfieView, shotLine } from "../../shared/selfie.js";
 import { SOUNDS, startMic, stopMic, playSound, forgetSounds, gibberishVoice } from "../../shared/gibberish.js";
@@ -43,14 +43,18 @@ export default {
     },
     getStarted() {
       if (this.state.onb) return this.go({ s: "onb-name" });
-      this.setState({ birthday: EMPTY_BIRTHDAY });
+      this.setState({ birthday: EMPTY_BIRTHDAY, birthdaySure: false });
       this._startedAt = Date.now();
       this.go({ s: "onb-birthday" });
+    },
+    checkBirthday() {
+      if (ageFrom(this.state.birthday) === null) return this.toast("Check that date");
+      this.setState({ birthdaySure: true });
     },
     signIn() {
       const age = ageFrom(this.state.birthday);
       if (age === null) return this.toast("Check that date");
-      this.setState({ birthday: EMPTY_BIRTHDAY });
+      this.setState({ birthday: EMPTY_BIRTHDAY, birthdaySure: false });
       if (age < MIN_AGE) {
         blockAge("signup");
         this.setState({ ageBlock: ageBlocks(), route: [{ s: "too-young" }] });
@@ -86,11 +90,11 @@ export default {
       this.back();
     },
     keepFace() {
-      const { c, o } = this.state.selfie;
-      this.setState({ me: { ...this.state.me, c, o } });
+      const { c, o, doodle } = this.state.selfie;
+      this.setState({ me: { ...this.state.me, c, o, doodle: !!doodle } });
       if (this.state.onb) return this.openShop();
       this.back();
-      this.toast("New face, same chef");
+      this.toast(doodle ? "Doodle chef on" : "New face, same chef");
     },
     askForSounds() {
       clearTimeout(this._soundsT);
@@ -162,6 +166,8 @@ export default {
     const me = s.me, demo = s.posts.find((p) => p.demo);
     return {
       onbWelcome: at.s === "onb-welcome", onbBirthday: at.s === "onb-birthday", onbTooYoung: at.s === "too-young", onbDrawnHead: { face: ART.chef_closed, openFace: ART.chef_open, hat: hatFill },
+      ageAsking: !s.birthdaySure, ageChecking: s.birthdaySure, ageTitle: s.birthdaySure ? "Did we get that right?" : "When's your birthday?", ageCheck: birthdayCheck(s.birthday || EMPTY_BIRTHDAY),
+      ageNext: () => self.checkBirthday(), ageFix: () => self.setState({ birthdaySure: false }), ageBack: () => (s.birthdaySure ? self.setState({ birthdaySure: false }) : self.back()),
       onbStart: () => self.getStarted(), birthdayFields: birthdayFields(s.birthday || EMPTY_BIRTHDAY, (birthday) => self.setState({ birthday })), onbName: at.s === "onb-name", onbOpen: at.s === "onb-open",
       onbInvite: at.s === "onb-invite", onbWidget: at.s === "onb-widget", onbFace: at.s === "face",
       onbBack: () => (at.s === "face" ? self.leaveFace() : at.s === "onb-name" ? self.leaveName() : self.back()),
@@ -180,16 +186,16 @@ export default {
       }),
       onbNamed: () => self.keepName(), onbNamedLabel: first ? "Next: your face" : "Save", onbNameCount: first ? "1 of 2" : "",
 
-      faceTitle: selfie.step === "got" ? "That's your chef" : "Snap your face", faceCount: first ? "2 of 2" : "",
+      faceTitle: selfie.step === "got" ? (selfie.doodle ? "Your chef for now" : "That's your chef") : "Now your face", faceCount: first ? "2 of 2" : "",
       faceLive: ["ready", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: selfie.step === "got",
       faceView: selfieView("selfie", selfie, myFace), faceShot: shotLine(selfie),
       facePlain: ART.chef_closed, faceMine: selfie.c || PEOPLE.me.c,
       faceSnap: () => self.snapFace(),
       faceNoCam: () => { stopSelfie(); self.setState({ selfie: { step: "off" } }); },
       faceSettings: () => { self.startFace(); self.toast("Demo · iPhone Settings opens here, then the camera comes back"); },
-      faceDrawn: () => { self.setState({ selfie: { step: "got", c: ART.chef_closed, o: ART.chef_open } }); },
+      faceDrawn: () => { stopSelfie(); self.setState({ selfie: { step: "got", c: ART.chef_closed, o: ART.chef_open, doodle: true } }); },
       faceAgain: () => self.startFace(),
-      faceKeep: () => self.keepFace(), faceKeepLabel: first ? "Open my restaurant" : "Keep this face",
+      faceKeep: () => self.keepFace(), faceKeepLabel: selfie.doodle ? "Use the doodle for now" : "Keep it", faceAgainLabel: selfie.doodle ? "Snap my face instead" : "Retake", faceHello: selfie.doodle ? "hello, doodle" : "hello, chef",
       faceHatGiven: first, faceHatPick: !first, faceHatName: myHat[1],
       faceHats: ITEMS.hats.slice(0, FREE_HATS).map((h) => ({ name: h[1], color: h[3], bd: s.hat === h[0] ? "#1A1A1A" : "#EBEBEB", pick: () => self.setState({ hat: h[0] }) })),
 

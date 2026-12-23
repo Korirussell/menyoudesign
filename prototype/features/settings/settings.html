@@ -3,7 +3,7 @@
 <div class="scroll" style="top:98px;bottom:0;padding:0 18px 30px">
   <div class="sgroup">Your chef</div>
   <button onClick="{{ rename }}" class="srow"><span>Restaurant name</span><span style="color:#9A9A9A">{{ myRest }} ›</span></button>
-  <button onClick="{{ retakeFace }}" class="srow"><span>Your face</span><span style="color:#9A9A9A">live camera only ›</span></button>
+  <button onClick="{{ retakeFace }}" class="srow"><span>Your face</span><span style="color:#9A9A9A">{{ faceState }} ›</span></button>
   <sc-for list="{{ sRows }}" as="r"><button onClick="{{ r.open }}" class="srow"><span>{{ r.label }}</span><span style="color:#9A9A9A">{{ r.val }} ›</span></button></sc-for>
   <div class="sgroup">Notifications</div>
   <sc-if value="{{ notifsOff }}"><button onClick="{{ turnOnNotifs }}" class="srow"><span>Notifications are off</span><span style="font-weight:500">Turn on ›</span></button></sc-if>

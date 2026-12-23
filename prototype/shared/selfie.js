@@ -1,3 +1,5 @@
+import { DISH } from "./assets.js";
+
 const W = 300, H = 291, HEAD = { w: 212, h: 271 };
 const VIEW = { w: 358, h: 440 }, OVAL = { x: 79, y: 86, w: 200, h: 256 };
 
@@ -37,7 +39,7 @@ export function snapSelfie(videoId) {
 }
 
 const DOUBLE_TAP_MS = 500;
-const CUES = { ready: "mouth closed", open: "now say ahh!" };
+const CUES = { ready: "normal face", open: "yell at the food!" };
 
 export function nextSnap(selfie, videoId, standIn) {
   const { step, c, at } = selfie;
@@ -48,5 +50,5 @@ export function nextSnap(selfie, videoId, standIn) {
   return { step: "got", c, o };
 }
 
-export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open" });
-export const shotLine = ({ step }) => (step === "open" ? "Picture 2 of 2: mouth open" : "Picture 1 of 2: mouth closed");
+export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open", yelling: step === "open", food: DISH.pancakes });
+export const shotLine = ({ step }) => (step === "open" ? "Picture 2 of 2" : "Picture 1 of 2");
