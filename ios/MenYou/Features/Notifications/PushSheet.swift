@@ -13,10 +13,11 @@ extension AppState {
 
     func offerPush() {
         guard feed?.pushOn == false, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
-        UserDefaults.standard.set(true, forKey: Self.asked)
         Task {
             try? await Task.sleep(for: .seconds(1))
-            if sheet == nil { sheet = .push }
+            guard sheet == nil, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
+            UserDefaults.standard.set(true, forKey: Self.asked)
+            sheet = .push
         }
     }
 

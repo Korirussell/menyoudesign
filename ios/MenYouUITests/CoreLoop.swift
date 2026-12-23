@@ -22,11 +22,62 @@ final class CoreLoop: XCTestCase {
         press("mango hat")
         shoot("3-chef")
         press("That's my chef")
+        see("Friends' food, right on your home screen")
+        sleep(1)
+        for step in 1...3 {
+            shoot("widget step \(step)")
+            sleep(3)
+        }
+        press("Not now")
+        see("Want to know when friends answer?")
+        press("Not now")
         see("Caramel Banana Croffle")
         sleep(2)
         shoot("4-feed")
         press("You")
         shoot("5-you")
+        press("Widget on your home screen, Show me how")
+        press("Go do it")
+        see("Swipe up to your home screen")
+    }
+
+    func testTheFirstDishBringsUpTheWidgetThenNotifications() {
+        open(joined: true, alone: true)
+        press("Post a dish")
+        press("Take photo")
+        type("Lonely croffle", into: "Dish name")
+        press("Post it")
+        press("Back to feed")
+        see("See who chomps it, right on your home screen")
+        shoot("1-widget")
+        press("Not now")
+        see("Want to know when friends answer?")
+        shoot("2-push")
+    }
+
+    func testAVoiceReviewCanBeTakenBack() {
+        open(joined: true)
+        press("Review")
+        hold("Hold to talk", for: 1)
+        allowIfAsked()
+        hold("Hold to talk", for: 3.5)
+        press("Hear it")
+        usleep(700_000)
+        shoot("1-hearing")
+        press("Undo")
+        see("Taken back · nobody heard it")
+        gone("Your review goes out")
+        sleep(6)
+        XCTAssertFalse(app.buttons["Redo review"].exists)
+        press("Review")
+        hold("Hold to talk", for: 3)
+        see("Your review goes out in a sec")
+        shoot("2-waiting")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        see("Redo review")
+        gone("Your review goes out")
+        shoot("3-sent")
     }
 
     func testAFriendChompsAndReviews() {
@@ -178,8 +229,8 @@ final class CoreLoop: XCTestCase {
         see("That code doesn't match a group")
     }
 
-    private func open(joined: Bool = false) {
-        app.launchArguments = ["-sample"] + (joined ? ["-joined"] : [])
+    private func open(joined: Bool = false, alone: Bool = false) {
+        app.launchArguments = ["-sample"] + (joined ? ["-joined"] : []) + (alone ? ["-alone"] : [])
         app.launch()
     }
 

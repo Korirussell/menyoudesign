@@ -10,6 +10,7 @@ extension AppState {
             self.pantry.empty()
             self.sheet = nil
             self.feed = nil
+            self.dropOutgoing()
             self.unsent = nil
             self.joining = Joining()
             self.tab = .feed
@@ -37,6 +38,7 @@ struct SettingsScreen: View {
                 .frame(maxWidth: .infinity).padding(.top, 60).padding(.bottom, 24)
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
                 row("Your face and hat", "Snap again") { app.changeFace() }
+                row("Widget on your home screen", "Show me how") { app.sheet = .addWidget }
                 row("Chef key", chefKey) {
                     UIPasteboard.general.string = ChefKey.saved
                     app.say("Chef key copied")

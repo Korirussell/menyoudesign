@@ -131,7 +131,9 @@ extension AppState {
         sheet = nil
         let files = [Upload(name: "recording", type: "audio/mp4", data: sound)]
         switch held.purpose {
-        case .review: send(ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: files))
+        case .review:
+            let draft = ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: files)
+            offerUndo(Outgoing(dish: held.dish, draft: draft, levels: held.levels, ms: held.ms, replacing: held.dish.reviews.contains { $0.who == feed?.me }))
         case .comeback(let who): send(comeback(to: who, on: held.dish, ["kind": "voice", "levels": held.levels], files))
         }
     }
@@ -141,13 +143,17 @@ extension AppState {
         guard words.count >= Self.typedShortest else { return say("Type a little more · at least 3 letters") }
         hush()
         sheet = nil
+        if outgoing?.dish.id == dish.id { dropOutgoing() }
         send(ReviewDraft(body: ["dish": dish.id, "kind": "typed", "words": words], files: []))
     }
 
     func send(_ draft: ReviewDraft) {
         unsent = nil
         say("Sending…")
+        var stay = UIBackgroundTaskIdentifier.invalid
+        stay = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(stay) }
         Task {
+            defer { UIApplication.shared.endBackgroundTask(stay) }
             do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
                 if !(error is Refused) { unsent = draft }
                 return say(error.localizedDescription)

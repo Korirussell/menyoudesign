@@ -28,6 +28,7 @@ struct RootView: View {
                 case .stickers(let dish): StickerSheet(dish: dish)
                 case .comeback(let dish, let who): ComebackSheet(dish: dish, who: who)
                 case .push: PushSheet()
+                case .addWidget: AddWidgetSheet()
                 case .leave: LeaveSheet()
                 }
             }
@@ -46,7 +47,11 @@ struct HomeScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if app.tab == .feed { FeedScreen() } else { SettingsScreen() }
+            Group { if app.tab == .feed { FeedScreen() } else { SettingsScreen() } }
+                .overlay(alignment: .bottom) {
+                    ZStack { if let outgoing = app.outgoing { UndoBar(outgoing: outgoing) } }
+                        .animation(.easeOut(duration: 0.25), value: app.outgoing == nil)
+                }
             TabBar()
         }
     }

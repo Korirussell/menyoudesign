@@ -122,7 +122,7 @@ struct CameraScreen: View {
                 Button("Back to feed") {
                     app.cameraOpen = false
                     app.tab = .feed
-                    app.offerPush()
+                    app.afterPosting()
                 }
                 .buttonStyle(.ink).padding(18)
             }

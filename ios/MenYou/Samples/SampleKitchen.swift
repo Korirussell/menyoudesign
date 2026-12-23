@@ -13,6 +13,12 @@ final class SampleKitchen: Kitchen {
     private var faces: [String: Data] = [:]
 
     static let key = "SAMPLEKEY123"
+    private let alone: Bool
+
+    init(alone: Bool = false) {
+        self.alone = alone
+        if alone { dishes = [] }
+    }
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         switch what {
@@ -24,7 +30,7 @@ final class SampleKitchen: Kitchen {
             return Data(#"{"key":"\#(Self.key)"}"#.utf8)
         case "feed":
             let people = [("me", "Ana", Hat.classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
-            let members = people.map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
+            let members = people.prefix(alone ? 1 : 5).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
             let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo)
             return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
         case "post":

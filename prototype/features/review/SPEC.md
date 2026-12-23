@@ -72,4 +72,5 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - A friend's dish has two buttons, **Chomp** and **Review**. After you review, the second says **Redo review**.
 - **Review** opens one sheet with everything: the preview, three starter lines with **More lines**, the text field with **Hear it** and **Post review**, and **Hold to talk**. While you hold, the waveform and timer take the place of the text field and the lines stay up to read out loud.
 - The line set comes from the dish's name, because the app doesn't guess the food yet.
-- Not built yet: the 5 seconds to undo a voice review, and starter lines in the feed itself.
+- A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. The dish shows your new review once it's out. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
+- Not built yet: starter lines in the feed itself.

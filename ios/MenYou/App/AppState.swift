@@ -6,13 +6,14 @@ final class AppState {
     enum Screen { case opening, code, agree, name, face, home }
     enum Tab { case feed, you }
     enum Sheet: Identifiable {
-        case review(Dish, String), stickers(Dish), comeback(Dish, String), push, leave
+        case review(Dish, String), stickers(Dish), comeback(Dish, String), push, addWidget, leave
         var id: String {
             switch self {
             case .review(let dish, _): "review" + dish.id
             case .stickers(let dish): "stickers" + dish.id
             case .comeback(let dish, let who): "comeback" + dish.id + who
             case .push: "push"
+            case .addWidget: "addWidget"
             case .leave: "leave"
             }
         }
@@ -41,12 +42,14 @@ final class AppState {
     var sizing: String?
     var mouthFull: String?
     var swats = 0
+    var outgoing: Outgoing?
     var unsent: ReviewDraft?
     var scrollTo: String?
     var linkedDish: String?
 
     @ObservationIgnored var toastTask: Task<Void, Never>?
     @ObservationIgnored var playTask: Task<Void, Never>?
+    @ObservationIgnored var undoTask: Task<Void, Never>?
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
     @ObservationIgnored var leftAt: Date?

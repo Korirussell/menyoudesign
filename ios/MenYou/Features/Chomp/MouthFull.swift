@@ -9,7 +9,7 @@ extension AppState {
     }
 
     func askWithMouthFull(_ dish: Dish) {
-        guard let me = feed?.me, !dish.reviews.contains(where: { $0.who == me }) else { return }
+        guard let me = feed?.me, outgoing?.dish.id != dish.id, !dish.reviews.contains(where: { $0.who == me }) else { return }
         mouthFull = dish.id
         Task {
             try? await Task.sleep(for: .seconds(mouthFullFor))

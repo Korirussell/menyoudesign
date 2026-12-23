@@ -25,7 +25,8 @@ struct MenYouApp: App {
         if wishes.contains("-sample") {
             ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
             UserDefaults.standard.removeObject(forKey: AppState.asked)
-            return SampleKitchen()
+            UserDefaults.standard.set(wishes.contains("-joined") && !wishes.contains("-alone"), forKey: AppState.offeredWidget)
+            return SampleKitchen(alone: wishes.contains("-alone"))
         }
         #endif
         return LiveKitchen()

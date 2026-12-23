@@ -24,6 +24,7 @@ extension AppState {
         let fresh = try JSONDecoder().decode(Feed.self, from: await kitchen.ask("feed"))
         pantry.stock(fresh, from: kitchen)
         feed = fresh
+        offerWidgetOnceInAGroup()
     }
 
     func refreshQuietly() async { try? await refresh() }
@@ -33,6 +34,7 @@ extension AppState {
             leftAt = .now
             hush()
             endHold()
+            sendOutgoing()
         } else if phase == .active, let left = leftAt {
             leftAt = nil
             guard ChefKey.saved != nil, screen == .home else { return }
