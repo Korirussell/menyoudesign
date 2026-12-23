@@ -11,7 +11,10 @@ final class SampleKitchen: Kitchen {
     ]
     private var faces: [String: Data] = [:]
 
-    init() { ChefKey.saved = nil }
+    init() {
+        ChefKey.saved = nil
+        UserDefaults.standard.removeObject(forKey: AppState.asked)
+    }
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         switch what {

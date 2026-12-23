@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension AppState {
-    private static let asked = "asked-push"
+    nonisolated static let asked = "asked-push"
 
     func offerPush() {
         guard feed?.pushOn == false, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
