@@ -50,7 +50,7 @@ export const toParts = (list) => list.map((x) => ({ t: x.text, sub: x.sub || "",
 const parked = (p) => {
   if (LATER) return p;
   const out = sources.some((x) => x.id === p.source && x.eatenOut);
-  return { ...p, source: out ? p.source : null, recipe: out ? p.recipe : null, ingredients: [], recipeAskedBy: [], labels: [], stickers: [], caption: p.author === "founders" ? p.caption : { ...p.caption, text: "" } };
+  return { ...p, source: out ? p.source : null, recipe: out ? p.recipe : null, ingredients: [], recipeAskedBy: [], labels: [], caption: p.author === "founders" ? p.caption : { ...p.caption, text: "" } };
 };
 
 const toPost = (p) => ({

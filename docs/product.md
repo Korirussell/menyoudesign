@@ -10,7 +10,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 ## The core loop
 
-1. **Post a dish.** Snap it, see it cut out and plated, pick all friends or one group, post it. The app picks the plate and background. Post as many as you like. The day ends at 4 am.
+1. **Post a dish.** Snap it, see it cut out and plated, pick all friends or one group, post it. The app picks the plate and background, and an optional Style button changes them or adds stickers. Post as many as you like. The day ends at 4 am.
 2. **It lands on friends' home screens** (the "Fresh from the kitchen" widget) and at the top of their feed.
 3. **Friends take a bite.** One tap on Chomp and their head bites a piece out of the dish. It's the app's like. The bite stays, so popular dishes get eaten, and friends who chomped a dish are caught munching on it as you scroll to it, with more crumbs for more chomps.
 4. **Friends review it.** Hold to record a voice note for 2 to 20 seconds, or tap **Aa** and type one that their chef says in gibberish. Their chef head pops out of your plate and says it, with a moving mouth. Every dish has three starter lines, to hype it, roast it or just say something.
@@ -76,4 +76,4 @@ One group link brings the whole chat in, and someone in the group okays each per
 
 ## Not in v1
 
-Levels, XP and unlocks (held), recipes, the menu book, the monthly recap, and styling a dish (all parked behind `?later`), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.
+Levels, XP and unlocks (held), recipes, the menu book, the monthly recap, dish captions and ingredient labels (all parked behind `?later`), the Your turn widget. The town, coins and the shop, the Test Kitchen bot, voice effects and disguise, Lock Screen and tinted widgets, public discover. Later ideas are in `ideas-later.md`. The older full design (town and economy) is kept in `history/launch-design-doc.md` for reference only.

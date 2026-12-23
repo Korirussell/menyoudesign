@@ -6,7 +6,7 @@ const BASE = process.env.MENYOU_URL || "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 
 const PAGES = 3;
-const PARKED = /^(menu-book|recipe-card|dish-asked|feed-recipe-ask|tell-sheet|recap-|camera-4-style|teach-voice|sounds-sheet)/;
+const PARKED = /^(menu-book|recipe-card|dish-asked|feed-recipe-ask|tell-sheet|recap-|teach-voice|sounds-sheet)/;
 
 const NEWCOMER = ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.checkBirthday()", "menyou.signIn()"];
 
@@ -141,7 +141,10 @@ const SHOTS = [
   ["onboarding-head-talks", [...NEWCOMER, "menyou.openShop()"], 1500],
   ["onboarding-invite", [...NEWCOMER, "menyou.go({ s: 'onb-invite' })", "menyou.setState({ onb: { contacts: true } })"]],
   ["feed-new-person", [...NEWCOMER, "menyou.finishOnboarding()"]],
-  ["restaurant-new-person", [...NEWCOMER, "menyou.finishOnboarding()", "menyou.root('you')"]]
+  ["restaurant-new-person", [...NEWCOMER, "menyou.finishOnboarding()", "menyou.root('you')"]],
+  ["camera-style-view", ["menyou.openCam()", "menyou.setCam({ step: 'style' })"]],
+  ["camera-style-background", ["menyou.openCam()", "menyou.setCam({ step: 'style', view: 'square', panel: 'table', table: 'marble' })"]],
+  ["camera-style-stickers", ["menyou.openCam()", "menyou.setCam({ step: 'style', view: 'sticker', panel: 'stickers' })", "menyou.addSticker('star')", "menyou.addSticker('heart')", "menyou.addSticker('sparkle')"]]
 ];
 
 await mkdir(OUT, { recursive: true });

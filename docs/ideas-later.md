@@ -24,7 +24,7 @@ Saved for updates after launch. Not in v1. ⭐ marks the ones to do first.
 ## Useful extras
 
 - **Menu book and recipes:** searchable cards of everything you made, how you made it, asking a friend, saving theirs. Built, behind `?later` (`features/menu-book`).
-- **Dish styling:** views, backgrounds, stickers, labels and captions. Built, behind `?later` (`features/camera`).
+- **Labels and captions on a dish:** ingredient labels, and a typed or voice caption. Built, behind `?later` (`features/camera`).
 
 ## Shelved
 

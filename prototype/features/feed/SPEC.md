@@ -18,7 +18,7 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 
 - Row: author head, name ("you" for your own), restaurant · time ago, and the group if it's only for one. Tap the name → their restaurant (yours → You tab). Tap the head → it gets poked (see `review/SPEC.md`).
 - **⋯** opens the More sheet (report / block).
-- The dish on its plate, on a background the app picked. Tap → dish screen, double tap → chomp. Friends who chomped it munch on it as it scrolls in, then run off (see `chomp/SPEC.md`).
+- The dish as its owner styled it (view, background, stickers; see `camera/SPEC.md`). Tap → dish screen, double tap → chomp. Friends who chomped it munch on it as it scrolls in, then run off (see `chomp/SPEC.md`).
 - Dish name (tap → dish screen), with a **Takeout** or **Dining hall** tag on the right if they said so.
 - Reviewer heads (up to 4), "N chomps · N reviews", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
 - **Chomp** (big black pill), **Hold to review** (outline pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Chomped" once you've chomped. Starter lines sit under them. See `chomp/SPEC.md` and `review/SPEC.md`.

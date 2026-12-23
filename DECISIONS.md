@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | Styling is back: plate views, backgrounds and stickers, behind one optional Style button next to Post it. Posting still takes two taps. This undoes part of the posting call below; labels, captions and tags stay parked. |
 | 2026-12-23 | Posting is four things: the photo, its name, who sees it (all friends or one group) and Post it. The app picks the plate and background. Style, tags, ingredients and captions are parked behind `?later`. |
 | 2026-12-23 | The menu book, recipes and the monthly recap are off the screens and parked behind `?later`. The You tab shows your older dishes as plain tiles instead. |
 | 2026-12-23 | A dish can go to one group instead of all friends. |

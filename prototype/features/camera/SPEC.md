@@ -10,16 +10,24 @@ Snap, see it plated, post: two taps once the camera is open.
 
 1. **Snap your dish:** the camera view with corner guides, "Center the dish · we cut it out for you", the shutter.
 2. **Cutting it out:** a scan line runs over the photo, the background fades, ~1.7 seconds, then moves on by itself.
-3. **Looks good?** Four things and nothing else:
+3. **Looks good?** Four things and one optional button:
    - **The photo**, cut out onto a plate. The app picks the background, a different one each time. Under it, one small line to use the plain photo (see "When the cut-out looks bad").
    - **Its name**, guessed from the photo. Type over it.
    - **Who sees it:** **All friends** or one of your groups. Starts on what you picked last time. Not shown while you have no friends.
-   - **Post it**.
+   - **Post it**, with a smaller **Style** button next to it. Skipping Style keeps it at two taps.
 4. **Done:** "on the menu!" in handwriting, your chef cheering with the plate, "Now on N home screens" (only people who can see it), the count line, **Ate out? Rank it** (see `spots/SPEC.md`), their heads, **Review my plate · share the link** and **Back to feed**. With no friends yet: "Now show the group chat", **Send it to the group chat**, **Put it on my story** and **Later** (see `weblink/SPEC.md`).
 
 A dish for one group shows that group's name after the time, only reaches its members, and only keeps that group's streak.
 
 Back on each step goes to the previous step (from "Looks good?", back to Snap).
+
+## Style (optional)
+
+The dish on top, three tabs under it, and **Done**, which goes back to "Looks good?". Friends see the dish exactly as you left it.
+
+- **View:** Plate, Square, Sticker or Photo, and **Rotate** for the cut-out ones. A framed photo offers only Photo and Framed, and no Rotate.
+- **Background:** 8 tables. It starts on the one the app picked.
+- **Stickers:** up to 5. Tap to add, drag to move, tap one on the dish to remove it.
 
 ## When the cut-out looks bad
 
@@ -35,7 +43,7 @@ Back on each step goes to the previous step (from "Looks good?", back to Snap).
 
 ## Parked behind `?later`
 
-Built and working, off the screen until people ask: the Style step (views, backgrounds, rotate, stickers, ingredient labels), tags for cooked food and dorm hacks, guessed ingredients, and a typed or voice caption. With `?later` they come back on "Looks good?", and old dishes show theirs again.
+Built and working, off the screen until people ask: ingredient labels (a fourth tab in Style), tags for cooked food and dorm hacks, guessed ingredients, and a typed or voice caption. With `?later` they come back on "Looks good?", and old dishes show theirs again.
 
 ## Demo only
 

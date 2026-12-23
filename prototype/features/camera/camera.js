@@ -9,7 +9,7 @@ import { dishView, VIEWS, MAX_STICKERS, STICKER_SIZE } from "../../shared/dish-v
 
 const STEPS = ["snap", "cut", "ready", "style"];
 const MAX_LABELS = 4, CAP_MIN_MS = 1000, CAP_MAX_MS = 15000, CARD_W = 358, CARD_H = 292;
-const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ["labels", "Labels"]];
+const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ...(LATER ? [["labels", "Labels"]] : [])];
 const SETTINGS = ["plain", "check", "marble", "picnic", "butcher", "tatami"];
 const PHOTO_VIEWS = ["frame", "photo"];
 const cutOf = (c) => (c.noCut ? PHOTO : CROFFLE);

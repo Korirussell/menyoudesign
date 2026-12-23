@@ -37,7 +37,7 @@
     </sc-if>
   </div>
   </div>
-  <div class="bottombar"><div style="display:flex;gap:8px"><sc-if value="{{ camExtras }}"><button onClick="{{ toStyle }}" class="btn ghost" style="flex:1;height:50px">Style</button></sc-if><button onClick="{{ post }}" class="btn" style="flex:2.2">Post it</button></div></div>
+  <div class="bottombar"><div style="display:flex;gap:8px"><button onClick="{{ toStyle }}" class="btn ghost" style="flex:1;height:50px">Style</button><button onClick="{{ post }}" class="btn" style="flex:2.2">Post it</button></div></div>
 </sc-if>
 <sc-if value="{{ camStyle }}"><div class="topbar"><button onClick="{{ camBackStep }}" class="iconbtn" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="flex:1;font-size:17px;font-weight:500">Style it</span></div><div style="height:97px"></div>
   <div style="padding:10px 16px 0"><dish-card of="{{ cc }}"></dish-card></div>
