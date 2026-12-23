@@ -20,6 +20,7 @@ struct PostCard: View {
             .padding(.top, 12)
             reviews
             if mine {
+                if dish.stickers != nil, app.feed?.isClean(dish) != true { Button(dish.stickers?.isEmpty == false ? "Change stickers" : "Add stickers") { app.sheet = .stickers(dish) }.buttonStyle(.quiet).padding(.top, 8) }
                 if dish.reviews.isEmpty { Text("Your dish is on friends' feeds · waiting for the first review").font(.inter(12.5)).foregroundStyle(Color.quiet).dashedBox() }
             } else {
                 ReviewBar(dish: dish).padding(.top, 14)
@@ -99,7 +100,7 @@ struct DishStage: View {
 
     private var stage: some View {
         ZStack(alignment: .topLeading) {
-            DishPicture(image: app.pantry.images[dish.photo], cutout: dish.isCutout, bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
+            DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
             if mine, !clean { Munchers(dish: dish) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
             if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
             if let playing {

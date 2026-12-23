@@ -77,10 +77,17 @@ struct Dish: Codable, Identifiable {
     var bites: [String]
     var biteSizes: [String: BiteSize]?
     var swatted: [String]?
+    let plate: String?
+    var stickers: [Sticker]?
     var reviews: [Review]
 
     func bite(by who: String) -> BiteSize { biteSizes?[who] ?? .chomp }
     var munching: [String] { swatted.map { swatted in bites.filter { !swatted.contains($0) } } ?? [] }
+
+    var plateStyle: PlateStyle {
+        guard isCutout, let style = plate.flatMap(PlateStyle.init), style != .photo else { return isCutout ? .porcelain : .photo }
+        return style
+    }
 
     var isCutout: Bool { photo.hasSuffix(".png") }
 

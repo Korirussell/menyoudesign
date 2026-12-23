@@ -18,7 +18,9 @@ struct CameraScreen: View {
     @State private var step = Step.snap
     @State private var name = ""
     @State private var source = FoodSource.cooked
-    @State private var plated = true
+    @State private var plate = PlateStyle.porcelain
+    @State private var posted: String?
+    @State private var decorating: Dish?
     private enum Step { case snap, off, cutting(UIImage), ready(Shot), done(Shot) }
     private static let longestName = 40
 
@@ -38,6 +40,7 @@ struct CameraScreen: View {
         }
         .task { source = app.lastSource; await open() }
         .onDisappear { camera.stop() }
+        .sheet(item: $decorating) { StickerSheet(dish: $0).fittedSheet() }
     }
 
     private var snapping: some View {
@@ -81,13 +84,7 @@ struct CameraScreen: View {
             TopBar(title: "Looks good?") { Task { await open() } }
             ScrollViewReader { reader in ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    DishPicture(image: plated ? shot.cutout : shot.photo, cutout: plated).clipShape(.rect(cornerRadius: 4)).frame(maxWidth: .infinity)
-                    if shot.cutout != nil {
-                        HStack(spacing: 6) {
-                            Chip(label: "Plate", on: plated) { plated = true }
-                            Chip(label: "Photo", on: !plated) { plated = false }
-                        }
-                    }
+                    PlatePicker(shot: shot, plate: $plate)
                     TextField("What is it?", text: $name).inkField().font(.inter(17, .medium)).accessibilityLabel("Dish name").id("name")
                         .onChange(of: name) { _, now in name = String(now.prefix(Self.longestName)) }
                     if app.feed?.cookingOnly != true {
@@ -119,6 +116,9 @@ struct CameraScreen: View {
                 Text(friends.isEmpty ? "Invite a friend and it lands on their feed." : "Watch who takes the first bite.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 6)
                 HStack(spacing: -6) { ForEach(friends) { ChefHead(face: app.face($0.id), size: 34) } }.padding(.top, 34)
                 Spacer()
+                if let dish = app.feed?.dishes.first(where: { $0.id == posted }), dish.stickers != nil {
+                    Button("Add stickers") { decorating = dish }.buttonStyle(.quiet).padding(.horizontal, 18)
+                }
                 Button("Back to feed") {
                     app.cameraOpen = false
                     app.tab = .feed
@@ -144,24 +144,33 @@ struct CameraScreen: View {
         return await camera.snap()
     }
 
+    private func cutOut(_ photo: UIImage) async -> Shot {
+        #if DEBUG
+        if app.kitchen is SampleKitchen { return Shot(photo: photo, cutout: SampleKitchen.cutout) }
+        #endif
+        return await CutOut.make(from: photo)
+    }
+
     private func snap() {
         app.busyWith {
             guard let photo = await photo() else { return app.say("The camera's still opening. Try again in a second") }
             camera.stop()
             step = .cutting(photo)
-            let shot = await CutOut.make(from: photo)
+            let shot = await cutOut(photo)
             guard case .cutting = step else { return }
-            plated = shot.cutout != nil
+            plate = shot.cutout == nil ? .photo : .porcelain
             withAnimation { step = .ready(shot) }
         }
     }
 
     private func post(_ shot: Shot) {
         app.busyWith {
-            let cut = plated ? shot.cutout?.pngData() : nil
+            let cut = plate == .photo ? nil : shot.cutout?.pngData()
             guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.8) else { return }
             let file = Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)
-            try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue], files: [file])
+            let answer = try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue, "plate": plate.rawValue], files: [file])
+            struct Posted: Decodable { let id: String }
+            posted = try? JSONDecoder().decode(Posted.self, from: answer).id
             withAnimation { step = .done(shot) }
             await app.refreshQuietly()
         }

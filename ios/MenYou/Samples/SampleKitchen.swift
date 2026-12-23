@@ -3,9 +3,9 @@ import UIKit
 
 final class SampleKitchen: Kitchen {
     static let photo = picture("sample-photo")
-    private static let cutout = picture("sample-cutout")
+    static let cutout = picture("sample-cutout")
     private var dishes: [Dish] = [
-        dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10"), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")]),
+        dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10"), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")], plate: "diner", stickers: [Sticker(id: "sparkle", x: 290, y: 226, turn: 12)]),
         dish("d2", "cam", "Croffle, the photo", .dorm, days: 0, bites: [], reviews: []),
         dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben", "cam"], reviews: []),
         dish("d4", "dee", "Almost gone pancakes", .cooked, days: 1, bites: ["ben", "cam", "eli"], reviews: [])
@@ -34,7 +34,10 @@ final class SampleKitchen: Kitchen {
             return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
         case "post":
             let ending = files[0].type == "image/png" ? ".png" : ".jpg"
-            dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending), at: 0)
+            dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending, plate: body["plate"] as? String), at: 0)
+            return Data(#"{"id":"\#(dishes[0].id)"}"#.utf8)
+        case "garnish":
+            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
         case "review":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
             let review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)
@@ -63,8 +66,8 @@ final class SampleKitchen: Kitchen {
     private static func picture(_ name: String) -> UIImage { UIImage(contentsOfFile: Bundle.main.path(forResource: name, ofType: "webp")!)! }
     private static func typed(_ who: String, _ words: String) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil) }
 
-    private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil) -> Dish {
-        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], swatted: [], reviews: reviews)
+    private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil, plate: String? = nil, stickers: [Sticker] = []) -> Dish {
+        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], swatted: [], plate: plate, stickers: stickers, reviews: reviews)
     }
 }
 #endif

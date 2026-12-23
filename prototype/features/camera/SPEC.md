@@ -60,3 +60,7 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
 ## On iPhone
 
 - No limit on dishes a day.
+- **Swipe the picture to change the plate** before posting: Porcelain, Paper plate, Diner, Cafeteria tray, Tin foil, Fancy (a cloche) and Just the photo. It starts on Porcelain. This replaces the Style button and the View and Background tabs.
+- If the cut-out fails there's only the photo, and the app says so.
+- **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
+- A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.

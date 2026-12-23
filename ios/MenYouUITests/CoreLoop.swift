@@ -96,6 +96,14 @@ final class CoreLoop: XCTestCase {
         press("Post a dish")
         shoot("1-snap")
         press("Take photo")
+        see("Porcelain · swipe to change")
+        for name in ["Paper plate", "Diner", "Cafeteria tray", "Tin foil", "Fancy", "Just the photo"] {
+            swipePlate(from: 0.85, to: 0.15)
+            see(name)
+            shoot("plate " + name)
+        }
+        swipePlate(from: 0.15, to: 0.85)
+        see("Fancy")
         type("Midnight croffle", into: "Dish name")
         sleep(1)
         shoot("2-ready")
@@ -103,8 +111,18 @@ final class CoreLoop: XCTestCase {
         press("Post it")
         see("on the menu!")
         shoot("3-done")
+        press("Add stickers")
+        press("Add egg")
+        press("Add heart")
+        let egg = app.buttons["egg sticker"].firstMatch
+        egg.press(forDuration: 0.1, thenDragTo: app.buttons["heart sticker"].firstMatch)
+        shoot("4-stickers")
+        app.buttons["heart sticker"].firstMatch.tap()
+        press("Done")
         press("Back to feed")
         see("Midnight croffle")
+        see("Change stickers")
+        shoot("5-feed")
     }
 
     func testTheLiveKitchenAnswers() {
@@ -152,6 +170,10 @@ final class CoreLoop: XCTestCase {
 
     private func see(_ words: String) {
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch.waitForExistence(timeout: 20), "never saw \(words)")
+    }
+
+    private func swipePlate(from start: Double, to end: Double) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: start, dy: 0.3)).press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: end, dy: 0.3)), withVelocity: .fast, thenHoldForDuration: 0)
     }
 
     private func gone(_ words: String) {
