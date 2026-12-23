@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 @Observable @MainActor
 final class AppState {
@@ -30,7 +31,9 @@ final class AppState {
     var cameraOpen = false
     var busy = false
     var toast = ""
-    var feed: Feed?
+    var feed: Feed? {
+        didSet { if feed?.newestFromFriends?.bites != oldValue?.newestFromFriends?.bites || feed?.newestFromFriends?.id != oldValue?.newestFromFriends?.id { updateWidget() } }
+    }
     var joining = Joining()
     var playing: Playing?
     var chomping: Chomping?
@@ -40,6 +43,7 @@ final class AppState {
     var swats = 0
     var unsent: ReviewDraft?
     var scrollTo: String?
+    var linkedDish: String?
 
     @ObservationIgnored var toastTask: Task<Void, Never>?
     @ObservationIgnored var playTask: Task<Void, Never>?
@@ -57,6 +61,8 @@ final class AppState {
         guard let member = member(id) else { return .drawn(hat: .classic) }
         return Face(closed: pantry.images[member.closed], open: pantry.images[member.open], hat: member.hat)
     }
+
+    func updateWidget() { WidgetCenter.shared.reloadAllTimelines() }
 
     func say(_ words: String) {
         toastTask?.cancel()

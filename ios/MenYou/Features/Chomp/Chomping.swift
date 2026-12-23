@@ -34,7 +34,10 @@ extension AppState {
             askWithMouthFull(dish)
         }
         Task {
-            do { try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue]) } catch {
+            do {
+                try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
+                updateWidget()
+            } catch {
                 say(error.localizedDescription)
                 await refreshQuietly()
             }

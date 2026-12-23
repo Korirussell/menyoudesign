@@ -10,6 +10,7 @@ struct MenYouApp: App {
             RootView()
                 .environment(app)
                 .preferredColorScheme(.light)
+                .onOpenURL { app.open($0) }
                 .task {
                     app.notifications = notifications
                     notifications.onTap = { app.openTappedDish() }
@@ -20,7 +21,12 @@ struct MenYouApp: App {
 
     private static func startingKitchen() -> any Kitchen {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-sample") { return SampleKitchen(joined: ProcessInfo.processInfo.arguments.contains("-joined")) }
+        let wishes = ProcessInfo.processInfo.arguments
+        if wishes.contains("-sample") {
+            ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
+            UserDefaults.standard.removeObject(forKey: AppState.asked)
+            return SampleKitchen()
+        }
         #endif
         return LiveKitchen()
     }

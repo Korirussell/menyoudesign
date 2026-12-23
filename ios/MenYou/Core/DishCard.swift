@@ -9,6 +9,7 @@ struct DishPicture: View {
     var bites: [Bite] = []
     var clean = false
     var peeking: AnyView?
+    var settled = false
 
     var body: some View {
         ZStack {
@@ -16,7 +17,7 @@ struct DishPicture: View {
             if clean {
                 Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
                 peeking
-                CleanPlate()
+                CleanPlate(shining: settled)
             } else if plate != .photo {
                 Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
                 peeking
@@ -32,6 +33,12 @@ struct DishPicture: View {
             ForEach(stickers) { StickerView(sticker: $0) }
         }
         .frame(width: Self.size.width, height: Self.size.height)
+    }
+}
+
+extension Dish {
+    func mark(_ slot: Int, size: BiteSize, on outline: FoodOutline) -> Bite {
+        isCutout ? outline.bite(slot, size: DishPicture.foodSize, scale: size.scale) : .photo(slot, in: DishPicture.size, scale: size.scale)
     }
 }
 

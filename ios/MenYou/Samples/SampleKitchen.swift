@@ -14,11 +14,6 @@ final class SampleKitchen: Kitchen {
 
     static let key = "SAMPLEKEY123"
 
-    init(joined: Bool) {
-        ChefKey.saved = joined ? Self.key : nil
-        UserDefaults.standard.removeObject(forKey: AppState.asked)
-    }
-
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         switch what {
         case "group":

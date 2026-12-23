@@ -48,9 +48,20 @@ extension AppState {
         Task { _ = try? await kitchen.ask("note", body) }
     }
 
+    func open(_ link: URL) {
+        guard link.host() == "dish" else { return }
+        linkedDish = link.lastPathComponent
+        openTappedDish()
+    }
+
     func openTappedDish() {
-        guard screen == .home, let dish = notifications?.takeTappedDish() else { return }
-        note("tapped_push", dish: dish)
+        guard screen == .home else { return }
+        if let dish = notifications?.takeTappedDish() {
+            note("tapped_push", dish: dish)
+            linkedDish = dish
+        }
+        guard let dish = linkedDish else { return }
+        linkedDish = nil
         Task {
             await refreshQuietly()
             sheet = nil

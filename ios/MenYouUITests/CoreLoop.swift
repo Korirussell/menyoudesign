@@ -153,6 +153,23 @@ final class CoreLoop: XCTestCase {
         shoot("5-feed")
     }
 
+    func testAFriendChompsFromTheWidget() {
+        open(joined: true)
+        see("Caramel Banana Croffle")
+        XCUIDevice.shared.press(.home)
+        placeWidget()
+        sleep(4)
+        shoot("1-fresh")
+        tapWidget(x: 0.73, y: 0.74)
+        sleep(3)
+        shoot("2-chomped")
+        XCTAssertFalse(home.buttons["Chomp"].exists)
+        tapWidget(x: 0.5, y: 0.3)
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+        see("Caramel Banana Croffle")
+        shoot("3-opened")
+    }
+
     func testTheLiveKitchenAnswers() {
         app.launch()
         if app.buttons["You"].waitForExistence(timeout: 5) { return }
@@ -178,6 +195,21 @@ final class CoreLoop: XCTestCase {
         wait(for: [done], timeout: 10)
     }
 
+    private var home: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
+    private var icon: XCUIElement { home.icons["MenYou"].firstMatch }
+
+    private func placeWidget() {
+        XCTAssertTrue(icon.waitForExistence(timeout: 20), "MenYou isn't on the home screen")
+        for _ in 0..<4 where !icon.isHittable { home.swipeLeft() }
+        if icon.value as? String == "Widget" { return }
+        icon.press(forDuration: 1.2)
+        let choice = home.buttons["Small widget"].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 20), "no small widget")
+        choice.tap()
+    }
+
+    private func tapWidget(x: Double, y: Double) { icon.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
+
     private func press(_ name: String) {
         let button = app.buttons[name].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 20), "no button \(name)")
@@ -185,7 +217,7 @@ final class CoreLoop: XCTestCase {
     }
 
     private func allowIfAsked() {
-        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        let allow = home.alerts.buttons["Allow"]
         if allow.waitForExistence(timeout: 5) { allow.tap() }
     }
 

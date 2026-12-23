@@ -114,8 +114,7 @@ struct DishStage: View {
     private var outline: FoodOutline { app.pantry.outlines[dish.photo] ?? .rough }
 
     private func biteOnFood(_ slot: Int) -> Bite {
-        let scale = (dish.bites.indices.contains(slot) ? dish.bite(by: dish.bites[slot]) : chomping?.size ?? .chomp).scale
-        return dish.isCutout ? outline.bite(slot, size: DishPicture.foodSize, scale: scale) : .photo(slot, in: DishPicture.size, scale: scale)
+        dish.mark(slot, size: dish.bites.indices.contains(slot) ? dish.bite(by: dish.bites[slot]) : chomping?.size ?? .chomp, on: outline)
     }
 
     private func biteOnCard(_ slot: Int) -> Bite {

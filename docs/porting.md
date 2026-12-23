@@ -36,4 +36,6 @@ The app lives in `ios/`, one folder per feature in `ios/MenYou/Features`, with s
 
 - Launch with `-sample` for made-up friends and no network, and add `-joined` to skip signing up. The UI tests in `ios/MenYouUITests` use both.
 - Fields the live kitchen doesn't send yet are optional, and what needs them stays hidden.
+- The widget is its own target in `ios/MenYouWidget`. It borrows files from `ios/MenYou/Core`, so a new file it needs has to be ticked for the MenYouWidget target too.
+- The app and widget read one chef key through the keychain group `com.korirussell.menyou.shared`.
 - Pop-up messages sit under the title, never on it.

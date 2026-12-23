@@ -31,6 +31,16 @@ In the demo, mahdy bites 3 seconds after you post and jennah reviews after 6.
 
 Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
 
+## On iPhone
+
+- The first build has the small size only. It shows friends' newest dish, never your own yet, so the chomp and review moments on your dish come later.
+- Under the plate: the cook's name, the dish's name and a **Chomp** button. Chomp takes a normal bite without opening the app. Nibble and devour stay in the app.
+- After your chomp the bite mark shows and the button reads "Chomped". When the whole group has chomped it shows the clean plate.
+- Tap anywhere else → the app, at that dish.
+- No dishes: "Kitchen's quiet". Not in a group: "Open the app to join your group". Without a connection it keeps the last dish.
+- It updates when the feed changes while the app is open, right after a chomp, and about every 30 minutes otherwise. iOS decides the exact time.
+- The sheet that teaches adding the widget isn't built yet.
+
 ## Decide on device
 
 Update speed, and whether faces read well at the small size.

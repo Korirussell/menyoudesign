@@ -134,6 +134,8 @@ struct Feed: Codable {
 
     var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) }
 
+    var newestFromFriends: Dish? { dishes.first { $0.who != me } }
+
     func isClean(_ dish: Dish) -> Bool {
         let friends = members.map(\.id).filter { $0 != dish.who }
         return !friends.isEmpty && friends.allSatisfy(dish.bites.contains)

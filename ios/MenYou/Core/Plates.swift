@@ -139,7 +139,7 @@ private struct Scallops: Shape {
 }
 
 struct CleanPlate: View {
-    @State private var shining = false
+    @State var shining = false
     private static let sparkle = VectorPath("M20 2Q22 18 38 20Q22 22 20 38Q18 22 2 20Q18 18 20 2Z", in: CGSize(width: 40, height: 40))
 
     var body: some View {
