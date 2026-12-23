@@ -2,6 +2,8 @@
 
 Written December 23, 2026, from the outside review of commit 7f21f8d. The app and server code haven't changed since then. The only later commit adds pictures.
 
+Kori said yes to starting number 1, and to suggestions 1 to 5, on December 23. Kori also said no to paying for Supabase, so the plan now fits its free plan.
+
 I checked every finding by reading the code. I didn't run the app, the server or any test for this plan.
 
 ## 1. Summary
@@ -10,44 +12,60 @@ I checked every finding by reading the code. I didn't run the app, the server or
 - **Friends:** pull requests 5 to 15 land by January 13. Upload that day, send it to Beta App Review, and invite friends once Apple approves. I'm aiming for January 18.
 - **The outside group:** safety fixes from January 19 to 31, so they can start February 1.
 - **The App Store:** after the test. It's only listed here.
-- **Biggest risk:** reporting, hiding and alerts (pull requests 8 and 9) are the largest new piece, and Apple can turn the build down without them.
-- **Room to spare:** about 10 days of work fit in 12 weekdays, leaving out January 1. If January slips, cut in the order at the end of part 4.
+- **Biggest risks:** reporting and hiding (pull requests 8 and 9) are the largest new piece, and Apple can turn the build down without them. The free plan's 5 GB of downloads a month is the other one, and numbers 5 and 12 deal with it.
+- **Room to spare:** about 11 days of work fit in 12 weekdays, leaving out January 1. If January slips, cut in the order at the end of part 4.
 
 ## 2. Decisions I need to make
 
-The first five touch something `DECISIONS.md` calls settled. The first pull request that waits on one is number 7.
+All six are answered. The first five change or build on something in `DECISIONS.md`, so each pull request below adds its line there.
 
-**1. When does a plate become clean?** Waiting: pull request 11.
+**1. When does a plate become clean?** Used by: pull request 11.
 - A: Keep it. The whole group chomping makes a clean plate, even in a group of 2.
-- **B (suggested): It needs at least 3 people besides the cook, and a tap brings the food back.** Below that, the food and munching heads stay.
+- **B (chosen): It needs at least 3 people besides the cook, and a tap brings the food back.** Below that, the food and munching heads stay.
 - Why: with 2 people, one chomp hides both the food and the munching head the cook wants to see.
 
-**2. How long does the mouth-full prompt stay?** Waiting: the F10 part of pull request 7.
+**2. How long does the mouth-full prompt stay?** Used by: the F10 part of pull request 7.
 - A: Always 3 seconds. After you allow the mic, a fresh 3 seconds starts.
-- **B (suggested): 3 seconds, but once you allow the mic it stays until you use it or 8 seconds pass.**
+- **B (chosen): 3 seconds, but once you allow the mic it stays until you use it or 8 seconds pass.**
 - Why: 3 seconds is short for someone who has just read Apple's question, and that happens only once.
 
-**3. Do chomps ever notify the cook?** Waiting: pull request 14.
-- **A (suggested): Build the one silent note 30 minutes after posting, as already decided.**
+**3. Do chomps ever notify the cook?** Used by: pull request 14.
+- **A (chosen): Build the one silent note 30 minutes after posting, as already decided.**
 - B: Leave chomps on the widget only for this test.
 - C: Notify for every chomp, as the review wants. This undoes your rule.
 - Why: it brings the cook back without buzzing. It's also the first thing to cut if time runs out.
 
-**4. When does the app ask about notifications?** Waiting: pull request 13.
+**4. When does the app ask about notifications?** Used by: pull request 13.
 - A: Only after a first post, as decided. The app also asks after a review today.
-- **B (suggested): After a first post, review or chomp, whichever comes first. Still asked only once.**
+- **B (chosen): After a first post, review or chomp, whichever comes first. Still asked only once.**
 - Why: people who only chomp are never asked today, so they never hear that a friend posted.
 
-**5. When does the widget guide open?** Waiting: pull request 13.
+**5. When does the widget guide open?** Used by: pull request 13.
 - A: After a first dish or first group, as now. In a group, that's one second after the feed loads.
-- **B (suggested): After they've heard a head talk, or on their second visit if they haven't.** If the notification question is due at the same moment, the guide goes first and the question waits for the next visit.
+- **B (chosen): After they've heard a head talk, or on their second visit if they haven't.** If the notification question is due at the same moment, the guide goes first and the question waits for the next visit.
 - Why: today it covers the feed before a new friend has seen what the app does.
 
-**6. Do we keep every dish until April 1, and who pays for the space?** No pull request waits on A or B. C adds one.
-- **A (suggested): Keep every dish, and pay for Supabase Pro from late January to April 1.** It's [$25 a month](https://supabase.com/pricing), it doesn't pause, and it has 100 GB of space.
-- B: Keep every dish on the free plan. It can pause, and it has 1 GB of storage and 5 GB of downloads a month.
-- C: Remove dishes after 14 days, row and files together. That covers the Sunday Roast, but people lose their older dishes.
-- Why: at the review's guess of 1 MB a dish, with 8 people each downloading it, 5 GB is only about 625 dishes a month. Measure a real dish before you pay.
+**6. Do we keep every dish until April 1?** Used by: pull requests 5 and 12.
+- **Chosen: stay on Supabase's free plan.** Every dish still stays until April 1, as long as pictures get smaller and the app stops downloading things it already has.
+- If downloads still run high, the fallback is below. Deleting dishes wouldn't help much, because old dishes are hardly ever downloaded again.
+
+### What the free plan means
+
+The limits are [1 GB of files and 5 GB of downloads a month](https://supabase.com/docs/guides/platform/billing-on-supabase). These numbers are my estimates for 16 people who each post once a day for 28 days, chomp, review and open the app 10 minutes a day. Nothing is measured on a real iPhone yet.
+
+| | Today's app | After numbers 5 and 12 |
+|---|---|---|
+| One dish picture | about 0.5 MB | about 0.1 MB or less |
+| Files stored by the end | about 0.3 GB of 1 GB | about 0.1 GB |
+| Pictures and voices downloaded | about 4 GB | about 1.3 GB |
+| Feed checks by the app and widget | about 3.4 GB | under 1 GB |
+| **Total downloads in the month** | **about 7 GB of 5 GB** | **about 2 GB** |
+
+- **Space is fine.** All dishes fit until April 1, even at today's picture size.
+- **Downloads are the problem.** Every phone downloads each picture for the app and again for the widget. The app also fetches the whole feed every 30 seconds, and the widget every 30 minutes, even when nothing changed.
+- **If we go over:** Supabase emails you and gives a grace period. After that, pictures and requests can [stop working until the next billing month](https://supabase.com/docs/guides/platform/billing-faq). So check the usage page every week, starting February 1.
+- **Fallback at 3 GB in one month:** the app checks every 2 minutes instead of 30 seconds, and the widget every 2 hours. More than about 30 testers would also need this.
+- **Pausing:** a free project can pause after about [a week of low activity](https://supabase.com/docs/guides/platform/free-project-pausing). Friends using the app should keep it awake. Before the test, and in March, open the app every day or two. A paused project can be restored for a year, but the app doesn't work until then, and the April 1 wipe needs it awake.
 
 ## 3. Findings checked
 
@@ -174,16 +192,17 @@ Rules for all of them:
 
 **Your own iPhone gets a build here.**
 
-### 5. The server refuses bad input and uses the new key
+### 5. The server refuses bad input, uses the new key and sends less
 
-- **Goal:** one bad value can't break a group's feed, and the server survives Supabase retiring its old key.
-- **Covers:** F30, the server key.
+- **Goal:** one bad value can't break a group's feed, the server survives Supabase retiring its old key, and unchanged feeds cost almost nothing.
+- **Covers:** F30, the server key, the server half of the download limit.
 - **Files:** `index.ts`, `check-kitchen.mjs`.
 - **Change:** `levels` must be a list of at most 240 numbers from 0 to 1. The app sends about 200 at most. The function reads the new key first and falls back to the old one.
+- **Change, downloads:** the app can say which version of the feed it has. If nothing changed, the server answers only "same". It also accepts HEIC, the iPhone's small picture format, which keeps see-through cut-outs.
 - **Database:** none. First, a read-only look for bad `levels` already saved.
 - **Undo:** put the previous function back.
-- **Done when:** checks refuse text, a huge list and a number above 1, and still take a normal recording. Turn the old key off only after the function has answered with the new one.
-- **Size:** under an hour. **Depends on:** nothing.
+- **Done when:** checks refuse text, a huge list and a number above 1, and still take a normal recording. Others get "same" for an unchanged feed, and the full feed after a chomp. Turn the old key off only after the function has answered with the new one.
+- **Size:** half a day. **Depends on:** nothing.
 
 ### 6. Taps never freeze or vanish
 
@@ -207,7 +226,7 @@ Rules for all of them:
 - **Database:** none.
 - **Undo:** revert.
 - **Done when:** the mouth-full test now expects the panel to stay, new tests cover emoji and Arabic, and iPhone steps 5, 6 and 7 pass.
-- **Size:** a day. **Depends on:** 6, and decision 2 for F10 only.
+- **Size:** a day. **Depends on:** 6.
 
 ### 8. Report, hide and delete, on the server
 
@@ -254,29 +273,30 @@ Rules for all of them:
 - **Database:** a new version of `add_sized_bite`.
 - **Undo:** revert, and run the old `add_sized_bite` again.
 - **Done when:** checks cover groups of 2, 4 and 8. Simulator tests see the food and head stay in a pair, and a tap bring the food back in a big group.
-- **Size:** half a day. **Depends on:** 9, and decision 1.
+- **Size:** half a day. **Depends on:** 9.
 
-### 12. The app opens on food
+### 12. The app opens on food and downloads less
 
-- **Goal:** no blank screen while the feed loads.
-- **Covers:** F43.
-- **Files:** `RootView.swift`, `Watching.swift`, `Pantry.swift`, `SettingsScreen.swift`.
+- **Goal:** no blank screen while the feed loads, and a month of testing fits the free plan.
+- **Covers:** F43, the app half of the download limit.
+- **Files:** `RootView.swift`, `Watching.swift`, `Pantry.swift`, `SettingsScreen.swift`, `CameraScreen.swift`, `Joining.swift`, `WidgetKitchen.swift`.
 - **Change:** save the last feed on the phone beside the saved photos. Show it at once, then swap in the new one. Without a saved feed, show a small loading head. Deleting everything clears it.
+- **Change, downloads:** the app and widget send the version of the feed they already have. Dish and face pictures upload as HEIC, or as a smaller PNG if a cut-out loses its clear background. The code that spots a cut-out by `.png` learns the new ending. The old web app can't show HEIC in every browser, so friends in a group should all use the iPhone app.
 - **Database:** none.
 - **Undo:** revert.
-- **Done when:** a simulator test opens with a slow server and sees the last dish. Another deletes everything and finds nothing saved.
-- **Size:** half a day. **Depends on:** 4.
+- **Done when:** a simulator test opens with a slow server and sees the last dish. Another deletes everything and finds nothing saved. A real dish from your iPhone is under 0.15 MB and still looks sharp.
+- **Size:** a day. **Depends on:** 4 and 5 live. **For Adil:** widgets.
 
 ### 13. The app asks at better moments
 
 - **Goal:** a new friend sees the food before any sheet.
 - **Covers:** F38, F44.
 - **Files:** `PushSheet.swift`, `AddWidgetSheet.swift`, `Chomping.swift`, `Watching.swift`, `DECISIONS.md`.
-- **Change:** follow decisions 4 and 5. With the suggested answers, two sheets never open in a row.
+- **Change:** follow decisions 4 and 5. Two sheets never open in a row.
 - **Database:** none.
 - **Undo:** revert.
 - **Done when:** simulator tests cover someone who only chomps, someone who posts first, and someone who hears no head on their first visit.
-- **Size:** half a day. **Depends on:** 3, 6, and decisions 4 and 5. **For Adil:** notifications, widgets.
+- **Size:** half a day. **Depends on:** 3 and 6. **For Adil:** notifications, widgets.
 
 ### 14. The silent note after 30 minutes
 
@@ -287,7 +307,7 @@ Rules for all of them:
 - **Database:** `dishes.noted_at`, and a timer using [Supabase's scheduler](https://supabase.com/docs/guides/functions/schedule-functions). The timer proves itself with its own secret.
 - **Undo:** turn the timer off.
 - **Done when:** checks cover one note per dish, none without chomps, and a refusal without the secret. iPhone step 13 passes.
-- **Size:** a day. **Depends on:** 8, decision 3, and the push key. **For Adil:** notifications.
+- **Size:** a day. **Depends on:** 8 and the push key. **For Adil:** notifications.
 
 ### 15. Everything goes to main, and the test build goes up
 
@@ -308,29 +328,27 @@ If number 9 isn't merged by January 8, cut in this order:
 1. Number 14, the 30-minute note.
 2. Number 13, the better moments.
 3. F16 in number 7, voices for emoji and other alphabets, if it isn't done.
-4. Number 12, opening on saved food.
+4. The opening screen in number 12. The smaller downloads in number 12 stay.
 
-F1, F2, F3 and G3 are never cut. I'd keep number 10 too, because Apple's rules ask for a contact people can find.
+F1, F2, F3 and G3 are never cut. The smaller downloads aren't either, because without them the free plan could cut everyone off mid-test. I'd keep number 10 too, because Apple's rules ask for a contact people can find.
 
 ## 5. Things only I can do
 
 | When | What |
 |---|---|
-| Now | Say yes to this plan. |
+| Now | Say yes to the rest of this plan. Number 1 already has your yes. |
 | By Dec 28 | Have the Mac on, with room for builds. It had about 4 GB free on December 23. |
 | Dec 28 | Be at the Mac to approve the database change for number 1. |
 | By Dec 31 | Put the first build on your iPhone from Xcode. Post one real dish, so the script can measure it. |
-| By Jan 4 | Answer decision 2. |
 | By Jan 4 | Make the Apple push key. Save it in Supabase as `APNS_KEY`, `APNS_KEY_ID` and `APPLE_TEAM_ID`. Numbers 8 and 14 need it. |
 | By Jan 4 | Check that the Supabase project has the new kind of secret key. Never paste it into a chat or the repo. |
 | By Jan 6 | Choose a contact email you're happy to make public. Read the privacy page before it goes live. |
-| By Jan 7 | Answer decisions 1, 3, 4 and 5. |
 | Jan 4 to 12 | Be at the Mac for the database changes for numbers 8, 11 and 14. |
 | By Jan 11 | In App Store Connect, fill in the beta description, feedback email, your contact details, the group code for Apple, and notes on how to try it. I couldn't confirm whether Apple requires a privacy link for a beta, so add it if there's a field. |
 | Jan 13 | Run the iPhone checklist, upload, make an external group, and send it to Beta App Review. A build uploaded before January 2 would stop working before April 1. |
 | When approved, about Jan 18 | Invite friends. This date is my guess, because Apple sets how long review takes. |
-| By Jan 25 | Answer decision 6, using the measured dish. Until then, open the app every day or two so the free project doesn't pause. |
-| Feb 1 | The test starts. Look at reports every day. |
+| Until Feb 1, and in March | Open the app every day or two so the free project doesn't pause. |
+| Feb 1 | The test starts. Look at reports every day, and at Supabase's usage page every week. |
 | Apr 1 | Run the wipe, then check that the tables and file storage are empty. |
 
 ## 6. Real iPhone checklist
@@ -350,7 +368,7 @@ Use the exact build friends will get. Steps marked **2 phones** need a second iP
 11. **2 phones.** Chomp each other's dishes, then swat. The plates follow decision 1.
 12. **2 phones.** Report a dish, a review and a person. Your phone says "New report" each time. Hide the person, and they're gone from the feed and widget.
 13. **2 phones.** Chomp a new dish and wait 35 minutes. The cook gets one silent note. Skip this if number 14 was cut.
-14. Force quit and open again on slow data. Your last feed shows straight away. Skip this if number 12 was cut.
+14. Force quit and open again on slow data. Your last feed shows straight away. Skip this if the opening screen was cut.
 15. Delete everything on a test chef. You land on the code screen, and the script finds none of their files.
 
 ## 7. Later
