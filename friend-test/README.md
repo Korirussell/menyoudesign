@@ -21,12 +21,13 @@ tools/
 
 ## Set it up once
 
-1. Make a free project on supabase.com in the region closest to the testers.
-2. Apply the migration, then deploy the `api` function with JWT checking off (`supabase/config.toml` already says so). The function makes its own notification keys the first time someone opens the feed.
-3. Put `https://<project>.supabase.co/functions/v1/api` in `LIVE` in `app/config.js`.
-4. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` puts the app at `/friends/` next to the prototype.
+1. Done: the free Supabase project is `menyou-friend-test`, in Ohio, with the migration applied and the `api` function deployed with JWT checking off. The function makes its own notification keys the first time someone opens the feed.
+2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
+3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` puts the app at `/friends/` next to the prototype.
 
 ## Run the test
+
+A free project pauses after a week without use, so open the Supabase dashboard before the test starts and check it's active.
 
 In the Supabase SQL editor:
 
@@ -36,7 +37,7 @@ select add_group('Oak House', 'anything');
 select add_group('Our friends', 'anything', practice => true);
 ```
 
-Each one returns a group code. The invite is `https://<site>/friends/?g=<code>`. The time zone is New York unless you add `time_zone => 'America/Los_Angeles'`.
+Each one returns a group code. The invite is `https://<site>/friends/?g=<code>`. The time zone is Chicago unless you add `time_zone => 'America/New_York'`.
 
 The start date and the day everyone can post anything are in `settings`:
 

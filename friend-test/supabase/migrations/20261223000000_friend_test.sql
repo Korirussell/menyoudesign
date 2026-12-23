@@ -12,7 +12,7 @@ create table groups (
   name text not null,
   food_rule text not null check (food_rule in ('cooking', 'anything')),
   practice boolean not null default false,
-  time_zone text not null default 'America/New_York',
+  time_zone text not null default 'America/Chicago',
   created_at timestamptz not null default now()
 );
 
@@ -82,7 +82,7 @@ language sql volatile as $$
   from (select extensions.gen_random_bytes(size) b) bytes, generate_series(0, size - 1) i
 $$;
 
-create function add_group(name text, food_rule text, practice boolean default false, time_zone text default 'America/New_York') returns text
+create function add_group(name text, food_rule text, practice boolean default false, time_zone text default 'America/Chicago') returns text
 language sql volatile as $$
   insert into groups (code, name, food_rule, practice, time_zone) values (random_code(6), name, food_rule, practice, time_zone) returning code
 $$;
@@ -299,12 +299,12 @@ end $$;
 create function forget_push(gone text) returns void
 language sql volatile as $$ delete from push_subscriptions where endpoint = gone $$;
 
-create view activity as
+create view activity with (security_invoker = true) as
   select g.code, g.name as group_name, g.food_rule, g.practice, e.member_id, e.kind, e.dish_id, e.detail, e.at,
     food_day(e.at, g.time_zone) as day, food_day(e.at, g.time_zone) - s.starts_on + 1 as test_day
   from events e join members m on m.id = e.member_id join groups g on g.code = m.group_code cross join settings s;
 
-create view week_four as
+create view week_four with (security_invoker = true) as
   select g.name as group_name, g.food_rule,
     (select count(*) from members m where m.group_code = g.code) as members,
     count(distinct a.member_id) as members_active, count(distinct a.day) as days_active,
@@ -312,7 +312,7 @@ create view week_four as
   from groups g left join activity a on a.code = g.code and a.kind in ('posted', 'reviewed') and a.test_day between 22 and 28
   where not g.practice group by g.code;
 
-create view by_week as
+create view by_week with (security_invoker = true) as
   select g.name as group_name, g.food_rule, g.practice, w.week,
     count(*) filter (where a.kind = 'posted') as dishes,
     count(*) filter (where a.kind = 'reviewed' and a.detail = 'voice') as voice_reviews,
@@ -325,14 +325,14 @@ create view by_week as
   from groups g cross join generate_series(1, 5) w(week) left join activity a on a.code = g.code and a.test_day between w.week * 7 - 6 and w.week * 7
   group by g.code, w.week;
 
-create view dishes_answered as
+create view dishes_answered with (security_invoker = true) as
   select g.name as group_name, count(*) as dishes,
     count(*) filter (where r.first_at <= d.created_at + interval '1 day') as reviewed_within_a_day
   from dishes d join members m on m.id = d.member_id join groups g on g.code = m.group_code
   left join lateral (select min(e.at) as first_at from events e where e.dish_id = d.id and e.kind = 'reviewed' and e.member_id <> d.member_id) r on true
   where not g.practice and d.created_at < now() - interval '1 day' group by g.code;
 
-create view food_switch as
+create view food_switch with (security_invoker = true) as
   select g.name as group_name, g.food_rule,
     round(count(*) filter (where a.test_day between 1 and 14)::numeric / nullif((select count(*) from members m where m.group_code = g.code), 0), 1) as dishes_each_days_1_to_14,
     round(count(*) filter (where a.test_day between 15 and 28)::numeric / nullif((select count(*) from members m where m.group_code = g.code), 0), 1) as dishes_each_days_15_to_28
