@@ -7,7 +7,7 @@ import { newCode } from "../../shared/link-code.js";
 import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
 
 const NAME_MAX = 20, TYPED_MIN = 3, TYPED_MAX = 80, POP_WAIT_MS = 500, SHORTEST_MS = 1800, REST_MS = 500;
-const DOODLE_NAME = "a friend";
+const DOODLE_NAME = PEOPLE.guest.name;
 const drawnFace = (open) => (open ? ART.chef_open : ART.chef_closed);
 const addressOf = (link) => "menyou.app/d/" + (link ? link.code : "");
 

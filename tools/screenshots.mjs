@@ -7,7 +7,7 @@ const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 
 const PAGES = 3;
 
-const NEWCOMER = ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.signIn()"];
+const NEWCOMER = ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.checkBirthday()", "menyou.signIn()"];
 
 const SHOTS = [
   ["feed", []],
@@ -30,15 +30,16 @@ const SHOTS = [
   ["comeback-playing", ["menyou.go({ s: 'dish', id: 'p1' })", "menyou.playComeback('p1', 'jennah', 1, false)"], 700],
   ["comeback-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openComeback('p5', 'jennah')"], 500],
   ["comeback-sheet-typing", ["menyou.go({ s: 'dish', id: 'p1' })", "menyou.openComeback('p1', 'mahdy')", "menyou.setComeback({ typing: true, text: 'he made me two' })"], 500],
-  ["share-ask-first", ["menyou.openShare('p5', 'adil')"], 900],
   ["share-ready", ["menyou.openShare('p5', 'jennah')"], 1500],
-  ["share-asked-of-you", ["menyou.openClipAsk(menyou.state.clipAsks.find((a) => a.to === 'me'))"], 900],
+  ["share-clip-of-you", ["menyou.openSharedClip('p2', 'me')"], 900],
   ["link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 500],
   ["web-1-listen", ["menyou.openWebPage('p5')"]],
   ["web-2-before-you-talk", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'who' })"]],
   ["web-3-face", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'face' })"]],
   ["web-4-review", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'review' })"]],
   ["web-5-sent", ["menyou.openWebPage('p5')", "menyou.setState({ guest: { name: 'Priya' } })", "menyou.postGuestReview('p5', { kind: 'typed', text: 'ok I need the recipe', dur: '' })"], 1000],
+  ["web-chomp", ["menyou.openWebPage('p5')", "menyou.chomp('p5', 'guest')"], 700],
+  ["web-type", ["menyou.openWebPage('p5')", "menyou.setWeblink({ typing: true })"]],
   ["web-guest-to-okay", ["menyou.setState({ guest: { name: 'Priya' }, guestWaiting: { post: 'p5', review: { who: 'guest', kind: 'typed', text: 'ok I need the recipe', dur: '' } } })", "menyou.hearGuest('p5')"], 700],
   ["notifications-guest-to-okay", ["menyou.setState({ guest: { name: 'Priya' }, guestWaiting: { post: 'p5', review: { who: 'guest', kind: 'typed', text: 'ok I need the recipe', dur: '' } } })", "menyou.go({ s: 'notifs' })"]],
   ["review-cancel", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: -110, line: 'the banana caramel ratio is crazy', who: 'adil' } })"]],
@@ -96,7 +97,8 @@ const SHOTS = [
   ["report-sheet", ["menyou.setState({ sheet: 'report', sheetPost: 'p1', sheetWho: 'adil' })"], 500],
   ["blocked", ["menyou.setState({ blocked: { mahdy: true } })", "menyou.go({ s: 'blocked' })"]],
   ["settings", ["menyou.go({ s: 'settings' })"]],
-  ["always-yes-sheet", ["menyou.go({ s: 'settings' })", "menyou.setAlwaysYes('adil', true)", "menyou.setState({ sheet: 'always' })"], 500],
+  ["clips-with-you", ["menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'clips' })"], 500],
+  ["clip-ask", ["menyou.setState({ sheet: 'friends' })", "menyou.askAboutClips('lena')"], 700],
   ["delete-sheet", ["menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'delete' })"], 500],
   ["deleted", ["menyou.setState({ deleted: true })"]],
   ["voice", ["menyou.go({ s: 'voice' })"]],
@@ -110,10 +112,12 @@ const SHOTS = [
   ["onboarding-welcome-talks", ["menyou.startNewcomer()"], 1700],
   ["onboarding-welcome", ["menyou.startNewcomer()"], 4400],
   ["onboarding-birthday", ["menyou.startNewcomer()", "menyou.getStarted()"]],
+  ["onboarding-birthday-check", ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.checkBirthday()"]],
+  ["onboarding-from-group-link", ["menyou.startNewcomer(true)"], 4400],
   ["onboarding-too-young", ["menyou.startNewcomer()", "menyou.go({ s: 'too-young' })"]],
   ["onboarding-1-name", NEWCOMER],
   ["onboarding-2-face", [...NEWCOMER, "menyou.openFace()"]],
-  ["onboarding-2-face-say-ahh", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
+  ["onboarding-2-face-yell", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'open' } })"]],
   ["onboarding-2-face-camera-off", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'off' } })"]],
   ["onboarding-2-face-hat", [...NEWCOMER, "menyou.openFace()", "menyou.setState({ selfie: { step: 'got' } })"], 700],
   ["onboarding-head-talks", [...NEWCOMER, "menyou.openShop()"], 1500],

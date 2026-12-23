@@ -29,5 +29,6 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Share | Whether the captions line up with a real voice, and what TikTok, Reels and Stories cover up. |
 | Onboarding | Whether the first screen's talking head should make sound by itself, and whether it lands on a phone set to silent. |
 | Web link | The two selfie pictures in mobile Safari and Chrome: camera permission, and what happens inside the Messages preview. |
+| Onboarding | Whether the talking-head video is ready the moment someone taps Send, and how it lands in Messages with the link. |
 | Web link | Hold to record in mobile Safari and Chrome: mic permission, and whether holding selects text or opens a menu. |
 | Widgets | Whether a bite mark shows up soon enough without a notification. |

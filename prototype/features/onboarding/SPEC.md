@@ -1,8 +1,8 @@
 # Onboarding
 
-**Status:** draft · **Owner:** Kori (proposed) · **Files:** `welcome.html`, `birthday.html`, `too-young.html`, `name.html`, `face.html`, `open.html`, `invite.html`, `add-widget.html`, `teach-voice.html`, `sounds-sheet.html`, `onboarding.js` (the birthday boxes are in `shared/birthday-fields.html`, the camera view in `shared/selfie-view.html`, the block in `shared/age-block.js`)
+**Status:** draft · **Owner:** Kori (proposed) · **Files:** `welcome.html`, `birthday.html`, `too-young.html`, `name.html`, `face.html`, `open.html`, `invite.html`, `add-widget.html`, `teach-voice.html`, `sounds-sheet.html`, `onboarding.js` (the birthday boxes are in `shared/birthday-fields.html`, the age check in `shared/birthday-check.html`, the camera view in `shared/selfie-view.html`, the block in `shared/age-block.js`)
 
-From first open to your own head talking in **about 30 seconds**: birthday, restaurant name, face. Your head talks in the house voice at first. You record your own sounds later, after your first voice review. Friends and the widget come after the head has talked, and both can be skipped. No first dish is needed, and notifications aren't asked for here.
+From first open to your own head talking in **about 30 seconds**: birthday, restaurant name, face. Your head talks in the house voice at first. You record your own sounds later, after your first voice review. Then you can send that head to your group chat and snap your first dish. Notifications aren't asked for here.
 
 | Step | Target |
 |---|---|
@@ -21,10 +21,11 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 ## Birthday
 
 - "When's your birthday?" with empty month, day and year boxes that jump to the next one. It comes before Apple sign-in, so nothing is collected from someone too young. It doesn't hint at an age.
-- **Continue with Apple.** Apple gives us the first name, so nothing more has to be typed. "By continuing you agree to the community rules and privacy." Both open as toasts for now.
+- **Next** shows the age we worked out, big: "April 17, 2005 · 21 years old", titled "Did we get that right?" Everyone sees this, whatever their age. **Fix my birthday** goes back.
+- **Yes, continue with Apple.** Apple gives us the first name, so nothing more has to be typed. "By continuing you agree to the community rules and privacy." Both open as toasts for now.
 - Not a real date: toast "Check that date".
-- **Under 13:** "You can't join MenYou right now. We didn't make an account, and we didn't keep your birthday or anything else about you." There's no way back from here, and opening the app again on that phone lands here too, so nobody can try another birthday. We keep one thing: that this phone is blocked.
-- Only the answer (13 or older) is kept, not the date.
+- **Under 16**, after that yes: "You can't join MenYou right now. We didn't make an account, and we didn't keep your birthday or anything else about you." There's no way back from here, and opening the app again on that phone lands here too, so nobody can try another birthday. We keep one thing: that this phone is blocked.
+- Only the answer (16 or older) is kept, not the date.
 
 ## 1 · Name your restaurant
 
@@ -35,23 +36,32 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 
 ## 2 · Snap your face
 
-- The front camera with an oval guide. "Live camera only, so every chef is really them." There is no photo library button anywhere, so nobody can upload someone else.
-- One press of the shutter for each picture: "mouth closed" (1 of 2), then "now say ahh!" (2 of 2). Nothing is taken by itself, so people get ready first. These are the two frames the mouth flaps between.
-- Then "hello, chef": your head pops in with a hat in a random launch colour (`levels.json`). "You got the Matcha hat. Change it any time in your closet." No choice to make here. **Open my restaurant** or **Snap it again**.
-- **Camera not working?** or camera permission refused: "The camera is off" with **Open Settings** and **Use a drawn face for now** (an ink face with an open and a closed mouth).
-- Opens again from **Your face** in settings, still live camera only, where you can also pick a hat and the button says **Keep this face**.
+- "Now your face": the front camera with an oval guide. "Live camera only, so it's really you." There is no photo library button anywhere, so nobody can upload someone else.
+- One press of the shutter for each picture: "normal face" (1 of 2), then "yell at the food!" (2 of 2), with a plate of pancakes sliding in under your chin. Nothing is taken by itself, so people get ready first. These are the two frames the mouth flaps between.
+- Then "hello, chef": your head pops in with a hat in a random launch colour (`levels.json`). "You got the Matcha hat. Change it any time in your closet." No choice to make here. **Keep it** or **Retake**.
+- **I'm in public** skips the camera: "hello, doodle", an ink face you use for now. Your real face is one tap away in settings, and a row under Waiting on you says "Your chef is still a doodle · snap your face when nobody's looking" until you do.
+- **Camera not working?** or camera permission refused: "The camera is off" with **Open Settings** and **Be a doodle for now**.
+- Opens again from **Your face** in settings, still live camera only, where you can also pick a hat.
 
 ## Your head talks
 
 - "open for business", confetti, your storefront, and your head pops up and says "welcome to <restaurant>! pull up a chair." in the house voice by itself. **Say it again** replays it.
-- "Open in 31 seconds. This is the house voice. You can teach it yours after your first voice review." The time shows if it took 60 seconds or less.
-- **Next: bring your friends** or **Go straight to my feed**.
+- "Open in 31 seconds. This is the house voice for now." The time shows if it took 60 seconds or less.
+- **Send it to the group chat:** the video is made while your head talks, so one tap opens the share sheet with the clip, "come eat with me on MenYou" and your group link. It looks like the review clips (`share/SPEC.md`), with your restaurant on the sign.
+- **Next: snap what you're eating** goes straight to the camera. After posting, **Send it to the group chat** texts the dish's web link, where friends can bite it without the app.
+- **Not eating right now** goes to Bring your friends.
+
+## Coming from a group link
+
+- The welcome screen adds "jennah sent you a group link". Sign-up is the same.
+- Then the feed says "Waiting at the door · Someone in jennah's group lets you in." The pancake is there to review meanwhile.
+- Once someone okays you, everyone's dishes and the group streak appear, and one sheet asks about clips for the whole group (`share/SPEC.md`).
 
 ## After
 
-- **Bring your friends:** your invite link with Copy, **Scan a code**, **Show my code** (see `friends/SPEC.md`), and **Find friends in my contacts**. The contacts permission is only asked when that is tapped. The button says **Later** until you've added someone, then **Next**.
+- **Bring your friends:** your group link with Copy, **Scan a code**, **Show my code** (see `friends/SPEC.md`), and **Find friends in my contacts**. The contacts permission is only asked when that is tapped. The button says **Later** until you've added someone, then **Next**.
 - **Put it on your home screen:** a preview of the small widget and the 3 taps to add it. **Got it · open my feed**.
-- You land in a feed with the founders' welcome dish. See `feed/SPEC.md`.
+- With no friends yet, the feed starts with "What are you eating? Snap it and send it to your group chat." **Snap it**, **Text my group link**. The founders' welcome dish is under it. See `feed/SPEC.md`.
 
 ## Teach your chef to talk (later)
 
@@ -67,7 +77,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 
 ## Demo only
 
-- Start it from settings → Demo → **Start as a new person**. **Reset the demo** brings everything back.
+- Start it from settings → Demo → **Start as a new person**, or **Start from a group link** (jennah lets you in after 5 seconds). **Reset the demo** brings everything back.
 - The blocked screen has two small demo links: **End demo** goes back to the app and leaves the block on, so starting as a new person lands on it again. **Clear the block** removes it. So does **Reset the demo**.
 - In a browser it uses your real camera and microphone if you allow them. The face is cut to an oval, kept only in the page, and gone on reload. Without a camera it uses Kori's face, and without a microphone a synthesized sound.
 
@@ -77,8 +87,7 @@ Per user: restaurant name, two face images (closed and open mouth), hat, 3 short
 
 ## Open questions
 
-- **Age rules need a proper legal check before launch.** 13 is the US line for collecting data from children (COPPA). Some countries set it higher, and Texas, Utah, Louisiana and California have passed app store age laws (2026 and 2027, check where each one stands) that expect apps to read the age the store sends. Apple's Declared Age Range may replace or back up our birthday screen.
-- An adult who mistypes the year gets blocked too. The real app needs a way to fix that, such as writing to support.
+- **Age rules need a proper legal check before launch.** 16 clears the US line of 13 for collecting data from children (COPPA) and the highest line in Europe, but Texas, Utah, Louisiana and California have passed app store age laws (2026 and 2027, check where each one stands) that expect apps to read the age the store sends. Apple's Declared Age Range may replace or back up our birthday screen.
 - The real block has to survive deleting the app, so it belongs in the iPhone Keychain.
 - The terms page.
 - Whose heads are on the welcome screen in the real app. They need to say yes.

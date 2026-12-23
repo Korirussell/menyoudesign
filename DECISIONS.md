@@ -4,6 +4,15 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | You have to be 16 to join or to leave a voice review on the web. This raises the 13 of 2026-12-22. |
+| 2026-12-23 | Everyone sees the age we worked out ("21 years old") and says yes or fixes it before moving on. The block only starts after that yes, so a typo can't lock anyone out. |
+| 2026-12-23 | The face pictures are asked for as "normal face", then "yell at the food!", with Keep it or Retake. "I'm in public" gives you a doodle chef for now, and the app reminds you quietly in the notifications screen. |
+| 2026-12-23 | Your new talking head can be sent to the group chat with one tap, as a short video with your group link. |
+| 2026-12-23 | Someone with no friends yet is asked to snap what they're eating and send it to their group chat. The founders' pancake stays under that in the feed. |
+| 2026-12-23 | One friend group per person. One link brings the whole group chat in, anyone already in the group okays each new person, and everyone in it becomes friends. |
+| 2026-12-23 | The group shares one weekly streak. A post, a review or a comeback puts you in for the week, and more than half of the group keeps it. One freeze for the group. This replaces the streaks between two friends. |
+| 2026-12-23 | Being in clips is asked once, when you add each other. A yes covers every clip and web link until you turn it off. Anyone who said no is left out, and you see each clip a friend shares of you. This replaces asking per clip, Always yes and the clip-ask notification. |
+| 2026-12-23 | On a web link anyone can chomp or type with a doodle head, with no name, birthday or face. Only a voice review asks for them. This replaces the birthday and selfie for every web guest. The cook still okays anything typed or said. |
 | 2026-12-23 | Recipes are open to every friend, reviewed or not. This reverses the 2026-12-22 call to hear it after a review, and its locked cards and search. |
 | 2026-12-23 | A friend's dish with no recipe has "Ask how they made it". The cook sees it under their dish and it never buzzes. |
 | 2026-12-23 | AI writes a voice note up as ingredients, steps and a shopping list, all editable. It never makes up an amount, and the card says it's unchecked until the cook has looked. The prototype fakes this step. |

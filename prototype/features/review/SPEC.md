@@ -15,7 +15,7 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
   - slid left → toast "Review cancelled", nothing saved.
   - under 2 seconds → toast "Hold a little longer · at least 2 seconds".
   - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
-- A review keeps this week's streak with that friend ("Review posted · streak kept with adil"). If you had no streak, it starts one and it becomes their turn. See `friends/SPEC.md`.
+- A review puts you in for the group's week ("Review posted"). See `friends/SPEC.md`.
 
 ## Typed review (Aa)
 
@@ -45,7 +45,7 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 
 ## Data
 
-Review: author, dish, kind (`voice` or `typed`), transcript, and for voice the audio and duration. Streak state per friend.
+Review: author, dish, kind (`voice` or `typed`), transcript, and for voice the audio and duration.
 
 ## Decide on device
 

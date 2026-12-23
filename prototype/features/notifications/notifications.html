@@ -7,7 +7,7 @@
   <sc-for list="{{ notifs }}" as="n"><button onClick="{{ n.open }}" style="display:flex;align-items:center;gap:12px;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid #F0F0F0"><chef-head of="{{ n.head }}" size="36"></chef-head>
     <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px">{{ n.text }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ n.sub }}</span></span><span style="color:#C0C0C0">›</span></button></sc-for>
   <sc-if value="{{ noNotifs }}"><div style="text-align:center;font-size:13px;color:#8A8A8A;padding:60px 30px;line-height:1.5">Nothing yet. When a friend reviews your dish, it shows up here.</div></sc-if>
-  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:18px 20px;line-height:1.5">You get a buzz for a review or comeback, a friend request, a friend asking to share a clip of you, a friend's new dish (2 a day at most) and one gentle streak nudge a week. Bites are counted up once a day, without a sound. Turn any of them off in settings.</div>
+  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:18px 20px;line-height:1.5">You get a buzz for a review or comeback, someone asking to be friends or join your group, a friend's new dish (2 a day at most) and one gentle streak nudge a week. Bites are counted up once a day, without a sound. Turn any of them off in settings.</div>
 </div>
 </div>
 </sc-if>

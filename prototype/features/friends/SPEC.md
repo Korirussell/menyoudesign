@@ -6,26 +6,30 @@
 
 Opens from the friends pill on the feed or Invite friends.
 
-- "Friends", "N friends · N new · N your turn", **+ Add**, close.
+- "Friends", "N friends · N new", **+ Add**, close.
+- **Your group**, at the top: everyone's head, faded until they're in this week, "🔥 6 weeks", "2 of 4 in this week · 1 more keeps it · 4 days left", **Text the group link** and **New link** (the old one stops working).
+- **Wants to join your group:** people who used the link, with **Let in** and ✕. Anyone in the group can okay them. ✕ is silent for them.
 - Search by name or restaurant.
 - **Wants to be friends**, above everyone else: head, name, restaurant and friends in common, **Accept** and ✕. Accept → "noor's in · their dishes land in your feed". ✕ is silent for them.
-- One row per friend: head (tap to poke), name with a coral dot if they posted something you haven't seen, "restaurant · new · 12 min" (or "no dishes today"), streak text ("🔥 6 weeks · your turn · 4 days left" in bold, "their turn", "both ✓", "Start a streak"), **Open** → their restaurant.
-- Sorted: new dishes first, then your-turn streaks.
+- One row per friend: head (tap to poke), name with a coral dot if they posted something you haven't seen, "restaurant · new · 12 min" (or "no dishes today"), "in this week ✓" or "not in this week yet", **+ Group** if they're a friend outside the group, **Open** → their restaurant.
+- Sorted: new dishes first.
 - Invited people who haven't joined (tre) with **Nudge**.
-- Streak freeze card: "1 streak freeze ready · Used by itself if you miss a week. A new one arrives on the 1st."
-- No friends yet: "No friends here yet. Tap + Add to send your link."
+- Streak freeze card: "1 streak freeze ready · Used by itself if the group misses a week. A new one arrives on the 1st."
+- No friends yet: "No friends here yet. Tap + Add to text your group link."
 
-## Weekly streaks
+## The group and its streak
 
-- A week runs Monday to Sunday and ends at 4 am, like the day.
-- A streak is between two friends. It's kept when both do something that week: **any post** (counts for all your streaks), or **a review or a reply** to that friend.
-- States: **your turn** (they're in this week, you aren't), **their turn**, **both ✓**, **none**. The number goes up when both are in.
-- Bites don't count. The first review between two friends starts a streak.
+- Everyone has one group. It starts with your link, and everyone in it is friends with everyone else. Friends you add with a code or a username are friends only, until someone taps **+ Group**.
+- The link is menyou.app/g/ and 12 random letters and numbers. Using it only puts you in line: someone in the group has to let you in.
+- After letting someone in, or accepting a friend, the app asks once about clips (`share/SPEC.md`).
+- **One streak for the group.** A week runs Monday to Sunday and ends at 4 am, like the day. A post, a review or a comeback puts you in. Bites don't.
+- The week is kept once more than half of the group is in (2 of 2, 2 of 3, 3 of 4, 3 of 5), so one busy friend can't end it. The number goes up at that moment. The rules are in `shared/group.js`.
+- It shows on the friends pill, the friends sheet, a friend's restaurant, and under a dish until you're in.
 
 ## Add friends sheet
 
 - **At the same table?** opens the scanner. **Show my code** and **Search username** below.
-- Your invite link with **Copy**.
+- Your group link with **Copy** and **Text it to the group chat**.
 - From your contacts: initials circle, name, **Add** → "Requested". Tap again to take it back.
 
 ## Code
@@ -41,6 +45,7 @@ Opens from the friends pill on the feed or Invite friends.
 
 ## Stand-ins
 
+- lena waits at the group link.
 - The scanner always finds tre after about 2.6 seconds. The code image is a fixed QR for menyou.app/kori.
 - People without a photo use the drawn face.
 

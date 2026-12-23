@@ -7,13 +7,13 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 ## Header
 
 - **MenYou** logo in handwriting, left.
-- **Friends pill:** up to 3 friends' heads plus a flame and the number of friends where it's your turn. Opens the friends sheet.
+- **Friends pill:** up to 3 friends' heads plus a flame and the group's streak weeks. Opens the friends sheet.
+- **What are you eating?** With no friends yet, a card above the welcome dish: "Snap it and send it to your group chat." **Snap it**, **Text my group link**. After the first post it becomes "Get the group in here". If you came from a group link it says "Waiting at the door" until someone lets you in.
 - **Bell**, with a coral dot when something is new or waiting on you. Opens notifications.
 
 ## Dish card (one per post)
 
 - Row: author head, name ("you" for your own), restaurant · time ago. Tap the name → their restaurant (yours → You tab). Tap the head → it gets poked (see `review/SPEC.md`).
-- Flame and streak weeks if it's your turn with this friend.
 - **⋯** opens the More sheet (report / block).
 - The dish as the owner styled it (view, background, stickers; see `camera/SPEC.md`), with up to 4 ingredient labels. Tap → dish screen.
 - Dish name (tap → dish screen), with its tag on the right: **Cooked** is a yellow badge with a chef's hat, **Takeout** and **Dorm hack** are plain outlines.
@@ -42,4 +42,4 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 
 ## Data
 
-Posts (author, dish, caption and its kind, image, view, background, stickers, labels, reviews, bites, time, days ago), friends, streaks, what you've seen.
+Posts (author, dish, caption and its kind, image, view, background, stickers, labels, reviews, bites, time, days ago), friends, the group, what you've seen.
