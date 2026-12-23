@@ -14,7 +14,7 @@ extension Color {
 extension Font {
     enum Heft: String { case light = "Inter-Light", regular = "Inter-Regular", medium = "Inter-Medium" }
     static func inter(_ size: CGFloat, _ heft: Heft = .regular) -> Font { .custom(heft.rawValue, fixedSize: size) }
-    static func hand(_ size: CGFloat) -> Font { .custom("NanumPen", fixedSize: size) }
+    static func hand(_ size: CGFloat) -> Font { .custom("NanumPen-Regular", fixedSize: size) }
 }
 
 struct PillButton: ButtonStyle {
