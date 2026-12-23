@@ -27,8 +27,7 @@ struct ChefHead: View {
             if let reaction { ReactionView(reaction: reaction, size: size) }
         }
         .frame(width: size, height: size - 1, alignment: .topLeading)
-        .rotationEffect(.degrees(open ? (mouth?.side ?? 1) * loud * 13 : 0), anchor: UnitPoint(x: 0.5, y: 0.9))
-        .animation(.linear(duration: 0.08), value: mouth?.side)
+        .animation(.linear(duration: 0.08)) { $0.rotationEffect(.degrees(open ? (mouth?.side ?? 1) * loud * 13 : 0), anchor: UnitPoint(x: 0.5, y: 0.9)) }
         .modifier(Hop(count: mouth?.hops ?? 0))
         .modifier(Shake(on: mouth?.shouting ?? false))
         .accessibilityHidden(true)
