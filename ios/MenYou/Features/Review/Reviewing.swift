@@ -1,0 +1,139 @@
+import SwiftUI
+
+struct Playing: Equatable {
+    let dish, who, words: String
+}
+
+struct Recording {
+    static let shortest = 2000.0, longest = 20000.0, cancelsAt = -90.0
+    let dish: Dish
+    var ms = 0.0, slide = 0.0
+    var levels: [Double] = []
+    var cancelling: Bool { slide < Self.cancelsAt }
+}
+
+struct ReviewDraft {
+    let body: [String: Any]
+    let files: [Upload]
+}
+
+extension AppState {
+    static let typedShortest = 3, typedLongest = 80
+    private static let pause = 500.0, leastTurn = 1500.0
+
+    func playAll(_ dish: Dish) {
+        note("played", dish: dish.id, detail: "all")
+        play(dish, dish.reviews)
+    }
+
+    func play(_ dish: Dish, from who: String) {
+        if playing?.dish == dish.id, playing?.who == who { return hush() }
+        guard let review = dish.reviews.first(where: { $0.who == who }) else { return }
+        note("played", dish: dish.id, detail: review.kind.rawValue)
+        play(dish, [review])
+    }
+
+    private func play(_ dish: Dish, _ reviews: [Review]) {
+        hush()
+        playTask = Task {
+            for review in reviews {
+                playing = Playing(dish: dish.id, who: review.who, words: review.words ?? "")
+                do {
+                    let ms = try await perform(review)
+                    try await Task.sleep(for: .milliseconds(max(Self.leastTurn, ms + Self.pause)))
+                } catch is CancellationError { return } catch {
+                    if Task.isCancelled { return }
+                    hush()
+                    return say("Couldn't play that one. Try again")
+                }
+            }
+            hush()
+        }
+    }
+
+    private func perform(_ review: Review) async throws -> Double {
+        guard review.kind == .voice, let path = review.recording else { return speak(review.words ?? "", as: review.who) }
+        let file = try await pantry.file(path, from: kitchen)
+        try Task.checkCancellation()
+        let ms = try speaker.play(file: file)
+        mouth.say(levels: review.levels ?? [])
+        return ms
+    }
+
+    @discardableResult
+    func speak(_ words: String, as who: String) -> Double {
+        let (sound, beats, ms) = Gibberish.speak(words, as: GibberishVoice(of: who))
+        speaker.play(sound)
+        mouth.say(beats, reactions: Reaction.found(in: words), ms: ms)
+        return ms
+    }
+
+    func hearTyped(_ words: String) {
+        hush()
+        guard let me = feed?.me else { return }
+        playing = Playing(dish: "", who: me, words: words)
+        let ms = speak(words, as: me)
+        playTask = Task {
+            try? await Task.sleep(for: .milliseconds(ms + 400))
+            if !Task.isCancelled { hush() }
+        }
+    }
+
+    func beginHold(_ dish: Dish) {
+        guard recording == nil, !busy else { return }
+        hush()
+        guard recorder.allowed else {
+            return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or tap Aa to type") }
+        }
+        do { try recorder.start() } catch { return say("The mic didn't open. Try again, or tap Aa to type") }
+        recording = Recording(dish: dish)
+        let start = ContinuousClock.now
+        recordTask = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(Mouth.levelMs))
+                guard !Task.isCancelled, recording != nil else { return }
+                let level = recorder.level
+                mouth.follow(level)
+                recording?.levels.append((level * 100).rounded() / 100)
+                recording?.ms = (ContinuousClock.now - start) / .milliseconds(1)
+                if let ms = recording?.ms, ms >= Recording.longest { endHold() }
+            }
+        }
+    }
+
+    func slideHold(_ dx: Double) { recording?.slide = min(0, dx) }
+
+    func endHold() {
+        guard let held = recording else { return }
+        recordTask?.cancel()
+        recording = nil
+        mouth.shut()
+        let sound = recorder.stop()
+        if held.cancelling { return say("Review cancelled") }
+        if held.ms < Recording.shortest { return say("Hold a little longer · at least 2 seconds") }
+        guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
+        send(ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: [Upload(name: "recording", type: "audio/mp4", data: sound)]))
+    }
+
+    func sendTyped(_ words: String, about dish: Dish) {
+        let words = words.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard words.count >= Self.typedShortest else { return say("Type a little more · at least 3 letters") }
+        hush()
+        sheet = nil
+        send(ReviewDraft(body: ["dish": dish.id, "kind": "typed", "words": words], files: []))
+    }
+
+    func send(_ draft: ReviewDraft) {
+        unsent = nil
+        say("Sending your review…")
+        Task {
+            do { try await kitchen.ask("review", draft.body, files: draft.files) } catch {
+                if !(error is Refused) { unsent = draft }
+                return say(error.localizedDescription)
+            }
+            await refreshQuietly()
+            say("Your head's on their plate")
+            offerPush()
+        }
+    }
+}

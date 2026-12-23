@@ -1,0 +1,80 @@
+import SwiftUI
+
+@Observable @MainActor
+final class AppState {
+    enum Screen { case opening, code, agree, name, face, home }
+    enum Tab { case feed, you }
+    enum Sheet: Identifiable {
+        case type(Dish), push, leave
+        var id: String {
+            switch self {
+            case .type(let dish): "type" + dish.id
+            case .push: "push"
+            case .leave: "leave"
+            }
+        }
+    }
+
+    let kitchen: any Kitchen
+    let mouth = Mouth()
+    let speaker = Speaker()
+    let recorder = Recorder()
+    let pantry = Pantry()
+    @ObservationIgnored var notifications: Notifications?
+
+    var screen = Screen.opening
+    var tab = Tab.feed
+    var sheet: Sheet?
+    var cameraOpen = false
+    var busy = false
+    var toast = ""
+    var feed: Feed?
+    var joining = Joining()
+    var playing: Playing?
+    var chomping: Chomping?
+    var recording: Recording?
+    var unsent: ReviewDraft?
+    var scrollTo: String?
+
+    @ObservationIgnored var toastTask: Task<Void, Never>?
+    @ObservationIgnored var playTask: Task<Void, Never>?
+    @ObservationIgnored var recordTask: Task<Void, Never>?
+    @ObservationIgnored var watching: Task<Void, Never>?
+    @ObservationIgnored var leftAt: Date?
+
+    init(kitchen: any Kitchen) { self.kitchen = kitchen }
+
+    var me: Member? { feed.flatMap { feed in feed.members.first { $0.id == feed.me } } }
+    func member(_ id: String) -> Member? { feed?.members.first { $0.id == id } }
+    func name(of id: String) -> String { id == feed?.me ? "you" : member(id)?.name ?? "" }
+
+    func face(_ id: String) -> Face {
+        guard let member = member(id) else { return .drawn(hat: .classic) }
+        return Face(closed: pantry.images[member.closed], open: pantry.images[member.open], hat: member.hat)
+    }
+
+    func say(_ words: String) {
+        toastTask?.cancel()
+        withAnimation(.easeOut(duration: 0.25)) { toast = words }
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { withAnimation { toast = "" } }
+        }
+    }
+
+    func busyWith(_ work: @escaping () async throws -> Void) {
+        guard !busy else { return }
+        busy = true
+        Task {
+            do { try await work() } catch { say(error.localizedDescription) }
+            busy = false
+        }
+    }
+
+    func hush() {
+        playTask?.cancel()
+        speaker.stop()
+        mouth.shut()
+        playing = nil
+    }
+}

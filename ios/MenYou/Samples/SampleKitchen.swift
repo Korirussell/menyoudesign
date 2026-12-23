@@ -1,0 +1,56 @@
+#if DEBUG
+import UIKit
+
+final class SampleKitchen: Kitchen {
+    static let photo = picture("sample-photo")
+    private static let cutout = picture("sample-cutout")
+    private var dishes: [Dish] = [
+        dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10"), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")]),
+        dish("d2", "cam", "Croffle, the photo", .dorm, days: 0, bites: [], reviews: []),
+        dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben"], reviews: [])
+    ]
+    private var faces: [String: Data] = [:]
+
+    init() { ChefKey.saved = nil }
+
+    func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+        switch what {
+        case "group":
+            guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
+            return Data(#"{"name":"Maple Street"}"#.utf8)
+        case "join":
+            for file in files { faces["faces/me-" + file.name] = file.data }
+            return Data(#"{"key":"SAMPLEKEY123"}"#.utf8)
+        case "feed":
+            let people = [("me", "Ana", Hat.classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
+            let members = people.map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
+            let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo)
+            return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
+        case "post":
+            let ending = files[0].type == "image/png" ? ".png" : ".jpg"
+            dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending), at: 0)
+        case "review":
+            guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
+            let old = dishes[i], review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)
+            dishes[i] = Dish(id: old.id, who: old.who, name: old.name, photo: old.photo, at: old.at, source: old.source, daysAgo: old.daysAgo, bites: old.bites, reviews: old.reviews.filter { $0.who != "me" } + [review])
+        case "bite":
+            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { dishes[i].bites.append("me") }
+        default: break
+        }
+        return Data("{}".utf8)
+    }
+
+    func file(_ link: String) async throws -> Data {
+        if let face = faces[link] { return face }
+        if link.hasPrefix("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
+        return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!
+    }
+
+    private static func picture(_ name: String) -> UIImage { UIImage(contentsOfFile: Bundle.main.path(forResource: name, ofType: "webp")!)! }
+    private static func typed(_ who: String, _ words: String) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil) }
+
+    private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil) -> Dish {
+        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, reviews: reviews)
+    }
+}
+#endif

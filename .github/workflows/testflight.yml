@@ -1,0 +1,32 @@
+name: Send to TestFlight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testflight
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      TEAM: ${{ vars.APPLE_TEAM_ID }}
+      KEY_ID: ${{ vars.APP_STORE_KEY_ID }}
+      ISSUER: ${{ vars.APP_STORE_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild archive -quiet -project ios/MenYou.xcodeproj -scheme MenYou -destination generic/platform=iOS -archivePath MenYou.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO
+          codesign --force --sign - --entitlements ios/MenYou/MenYou.entitlements MenYou.xcarchive/Products/Applications/MenYou.app
+      - name: Sign and upload
+        env:
+          KEY: ${{ secrets.APP_STORE_KEY }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+          (umask 077; printf '%s' "$KEY" > "$RUNNER_TEMP/key.p8")
+          plutil -insert teamID -string "$TEAM" ios/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath MenYou.xcarchive -exportPath out -exportOptionsPlist ios/ExportOptions.plist \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"

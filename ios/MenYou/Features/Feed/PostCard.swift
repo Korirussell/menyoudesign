@@ -1,0 +1,151 @@
+import SwiftUI
+
+struct PostCard: View {
+    @Environment(AppState.self) private var app
+    let dish: Dish
+    @State private var asking = false
+
+    private var mine: Bool { dish.who == app.feed?.me }
+    private var playing: Bool { app.playing?.dish == dish.id }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            header
+            DishStage(dish: dish)
+            HStack(alignment: .firstTextBaseline) {
+                Text(dish.name).font(.inter(18, .medium))
+                Spacer()
+                SourceTag(source: dish.source)
+            }
+            .padding(.top, 12)
+            reviews
+            if mine {
+                if dish.reviews.isEmpty { Text("Your dish is on friends' feeds · waiting for the first review").font(.inter(12.5)).foregroundStyle(Color.quiet).dashedBox() }
+            } else {
+                ReviewBar(dish: dish).padding(.top, 14)
+            }
+        }
+        .confirmationDialog(mine ? "Delete this dish and its reviews?" : "Report this dish? It's hidden for you, and Kori will see it.", isPresented: $asking, titleVisibility: .visible) {
+            Button(mine ? "Delete this dish" : "Report this dish", role: .destructive) { app.remove(dish) }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 10) {
+            PokeableHead(who: dish.who, size: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(app.name(of: dish.who)).font(.inter(15, .medium)).lineLimit(1)
+                Text(dish.ago).font(.inter(11.5)).foregroundStyle(Color.quiet)
+            }
+            Spacer()
+            Button { asking = true } label: { Image("icon-more").foregroundStyle(Color.faint).frame(width: 44, height: 44).contentShape(.rect) }
+                .accessibilityLabel(mine ? "Delete this dish" : "Report this dish")
+        }
+        .padding(.top, 20).padding(.bottom, 10)
+    }
+
+    private var tally: String {
+        let reviews = dish.reviews.count, bites = dish.bites.count
+        let parts = [reviews > 0 ? "\(reviews) review\(reviews == 1 ? "" : "s")" : nil, bites > 0 ? "\(bites) bite\(bites == 1 ? "" : "s")" : nil].compactMap { $0 }
+        return parts.isEmpty ? mine ? "No reviews yet" : "Be the first to review" : parts.joined(separator: " · ")
+    }
+
+    private var reviews: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 4) {
+                ForEach(dish.reviews, id: \.who) { review in
+                    Button { app.play(dish, from: review.who) } label: { ChefHead(face: app.face(review.who), size: 28).frame(minHeight: 44).contentShape(.rect) }
+                        .accessibilityLabel("Play \(app.name(of: review.who))'s review")
+                }
+            }
+            Text(tally).font(.inter(12.5)).foregroundStyle(Color(hex: 0x555555))
+            Spacer()
+            if !dish.reviews.isEmpty {
+                Button { playing ? app.hush() : app.playAll(dish) } label: {
+                    HStack(spacing: 5) {
+                        if !playing { Image("icon-play").resizable().frame(width: 12, height: 12) }
+                        Text(playing ? "Stop" : "Play all").font(.inter(12.5, .medium))
+                    }
+                    .padding(.horizontal, 11).frame(height: 26).overlay { Capsule().strokeBorder(Color.ink, lineWidth: 1.2) }
+                    .frame(minHeight: 44).contentShape(.rect)
+                }
+            }
+        }
+        .padding(.top, 6)
+    }
+}
+
+struct DishStage: View {
+    @Environment(AppState.self) private var app
+    let dish: Dish
+
+    private var playing: Playing? { app.playing?.dish == dish.id ? app.playing : nil }
+    private var chomping: Chomping? { app.chomping?.dish == dish.id ? app.chomping : nil }
+
+    var body: some View {
+        Color.clear.aspectRatio(DishPicture.size.width / DishPicture.size.height, contentMode: .fit)
+            .overlay {
+                GeometryReader { space in
+                    stage.scaleEffect(space.size.width / DishPicture.size.width, anchor: .topLeading)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 4))
+    }
+
+    private var stage: some View {
+        ZStack(alignment: .topLeading) {
+            DishPicture(image: app.pantry.images[dish.photo], cutout: dish.isCutout, bites: dish.bites.indices.map(biteOnFood), peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
+            if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
+            if let playing {
+                ChefHead(face: app.face(playing.who), size: 90, mouth: app.mouth)
+                    .rotationEffect(.degrees(6))
+                    .id(playing.who)
+                    .transition(.scale(scale: 0.4).combined(with: .opacity))
+                    .position(x: 245, y: 150)
+                if !playing.words.isEmpty { Bubble(text: playing.words).frame(width: 330).position(x: 179, y: 28) }
+            }
+        }
+        .frame(width: DishPicture.size.width, height: DishPicture.size.height)
+        .animation(.spring(duration: 0.4, bounce: 0.4), value: app.playing?.who)
+    }
+
+    private var outline: FoodOutline { app.pantry.outlines[dish.photo] ?? .rough }
+
+    private func biteOnFood(_ slot: Int) -> Bite {
+        dish.isCutout ? outline.bite(slot, size: DishPicture.foodSize) : .photo(slot, in: DishPicture.size)
+    }
+
+    private func biteOnCard(_ slot: Int) -> Bite {
+        let bite = biteOnFood(slot)
+        guard dish.isCutout else { return bite }
+        let half = DishPicture.foodSize / 2, turn = CGAffineTransform(translationX: DishPicture.size.width / 2, y: DishPicture.size.height / 2).rotated(by: -6 * .pi / 180).translatedBy(x: -half, y: -half)
+        return Bite(spot: bite.spot.applying(turn), side: bite.side, along: 0, radius: 16)
+    }
+}
+
+private struct Crowd: View {
+    @Environment(AppState.self) private var app
+    let dish: Dish
+    let talker: String?
+    private static let from = 3
+    private static let plateSeats = [(56.0, 24.0, -24.0), (240, 20, 22), (36, 226, -16), (262, 224, 16)]
+    private static let photoSeats = [(40.0, 246.0, -6.0), (150, 250, 4), (252, 246, 8), (98, 252, -4)]
+
+    var body: some View {
+        if dish.reviews.count >= Self.from {
+            let seats = dish.isCutout ? Self.plateSeats : Self.photoSeats
+            TimelineView(.animation) { clock in
+                let now = clock.date.timeIntervalSinceReferenceDate
+                ZStack(alignment: .topLeading) {
+                    ForEach(Array(dish.reviews.prefix(4).enumerated()), id: \.element.who) { i, review in
+                        let (x, y, lean) = seats[i], sway = sin((now + Double(i) * 0.7) * 2 * .pi / (talker == nil ? 2.8 : 0.7))
+                        ChefHead(face: app.face(review.who), size: 58)
+                            .rotationEffect(.degrees(lean + sway * 3)).scaleEffect(review.who == talker ? 0.01 : 1)
+                            .offset(x: x, y: y + sway * 2)
+                    }
+                }
+                .frame(width: DishPicture.size.width, height: DishPicture.size.height, alignment: .topLeading)
+            }
+        }
+    }
+}

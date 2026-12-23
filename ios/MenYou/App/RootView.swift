@@ -1,0 +1,82 @@
+import SwiftUI
+
+struct RootView: View {
+    @Environment(AppState.self) private var app
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        @Bindable var app = app
+        ZStack {
+            Color.white.ignoresSafeArea()
+            switch app.screen {
+            case .opening: Color.white
+            case .code: CodeScreen()
+            case .agree: AgreeScreen()
+            case .name: NameScreen()
+            case .face: FaceScreen()
+            case .home: HomeScreen()
+            }
+            if let recording = app.recording { RecordingScreen(recording: recording).transition(.opacity) }
+            ToastView(text: app.toast)
+        }
+        .foregroundStyle(Color.ink)
+        .font(.inter(15))
+        .sheet(item: $app.sheet) { sheet in
+            Group {
+                switch sheet {
+                case .type(let dish): TypeSheet(dish: dish)
+                case .push: PushSheet()
+                case .leave: LeaveSheet()
+                }
+            }
+            .environment(app)
+            .foregroundStyle(Color.ink)
+            .fittedSheet()
+        }
+        .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).foregroundStyle(Color.ink) }
+        .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
+    }
+}
+
+struct HomeScreen: View {
+    @Environment(AppState.self) private var app
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if app.tab == .feed { FeedScreen() } else { SettingsScreen() }
+            TabBar()
+        }
+    }
+}
+
+private struct TabBar: View {
+    @Environment(AppState.self) private var app
+
+    var body: some View {
+        HStack(alignment: .top) {
+            tab(.feed, "Feed", "icon-feed")
+            Button { app.openCamera() } label: {
+                Image("icon-camera").resizable().frame(width: 26, height: 26).foregroundStyle(.white)
+                    .frame(width: 58, height: 58).background(Color.ink, in: .circle)
+            }
+            .accessibilityLabel("Post a dish")
+            .offset(y: -16)
+            .frame(maxWidth: .infinity)
+            tab(.you, "You", "icon-you")
+        }
+        .padding(.top, 10)
+        .frame(height: 56, alignment: .top)
+        .background(alignment: .top) { Color.white.ignoresSafeArea(); Color.line.frame(height: 1) }
+    }
+
+    private func tab(_ tab: AppState.Tab, _ name: String, _ icon: String) -> some View {
+        Button { app.hush(); app.tab = tab } label: {
+            VStack(spacing: 3) {
+                Image(icon).resizable().frame(width: 24, height: 24)
+                Text(name).font(.inter(10.5))
+            }
+            .foregroundStyle(app.tab == tab ? Color.ink : Color(hex: 0xB0B0B0))
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
