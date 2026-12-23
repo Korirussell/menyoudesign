@@ -20,7 +20,13 @@ jobs:
         run: |
           xcodebuild archive -quiet -project ios/MenYou.xcodeproj -scheme MenYou -destination generic/platform=iOS -archivePath MenYou.xcarchive \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO
-          codesign --force --sign - --entitlements ios/MenYou/MenYou.entitlements MenYou.xcarchive/Products/Applications/MenYou.app
+          sign() {
+            sed -e "s/\$(AppIdentifierPrefix)/$TEAM./" -e 's/$(APS_ENVIRONMENT)/production/' "$1" > "$RUNNER_TEMP/rights.plist"
+            codesign --force --sign - --entitlements "$RUNNER_TEMP/rights.plist" "$2"
+          }
+          app=MenYou.xcarchive/Products/Applications/MenYou.app
+          sign ios/MenYouWidget/MenYouWidget.entitlements $app/PlugIns/MenYouWidget.appex
+          sign ios/MenYou/MenYou.entitlements $app
       - name: Sign and upload
         env:
           KEY: ${{ secrets.APP_STORE_KEY }}
