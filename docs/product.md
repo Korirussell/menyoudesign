@@ -20,7 +20,7 @@ Friends who eat together, or wish they did: college friends and roommates first.
 
 ## First minute
 
-Give your birthday, name your restaurant, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review. You record your own 8 sounds the first time you type a review, and the app asks for notifications after your first post.
+Watch a head pop out of a plate and talk. Then give your birthday, name your restaurant, snap your face with the live camera, and your own head talks in the house voice. That takes about 30 seconds. Inviting friends and adding the widget come after. Your feed starts with one welcome dish from the founders, ready to review. You record 3 sounds of your own after your first voice review, and the app asks for notifications after your first post.
 
 ## The three tabs
 
@@ -53,7 +53,7 @@ A streak with a friend counts weeks, Monday to Sunday. It stays alive when you b
 
 ## Voices
 
-Every chef talks in their owner's own gibberish, like Animal Crossing. It starts with the house voice, and the first time you type a review you record 8 short sounds (ba, ki, mo, pe, nu, ta, ri, so), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
+Every chef talks in their owner's own gibberish, like Animal Crossing. It starts with the house voice, and after your first voice review you can record 3 short sounds (ba, ki, mo), and the app strings them into gibberish for anything typed: your greeting, typed reviews and typed captions. Pitch and speed sliders tune it. Voice notes are always your real voice.
 
 ## Widgets
 

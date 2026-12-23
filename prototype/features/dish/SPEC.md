@@ -20,7 +20,7 @@ One dish in full, with every review.
 
 - Friend's dish: "adil cooked this week · 4 days left to keep your 6 weeks" when it's your turn, then **Chomp**, **Hold to review** and **Aa**.
 - Your dish: **Text this dish to a friend** (see `weblink/SPEC.md`), then **Recipe card** and **Play all reviews** (only **Recipe card** with no reviews).
-- A review left from your link shows a drawn head and a name, with **Remove**.
+- A review left from your link waits in a box above the reviews until you tap **Put it on the plate**. After that it's a normal row, still with **Remove** (see `weblink/SPEC.md`).
 
 ## States
 

@@ -7,8 +7,8 @@ Opened from the gear on your restaurant.
 ## Rows
 
 - **Your chef:** Restaurant name › (the name screen), Your face › "live camera only" (the face screen), Your chef's voice › with "your gibberish" or "house gibberish" (voice screen), Widgets on your home screen › (widgets preview), Blocked people › with count.
-- **Notifications:** toggles for the only 3 kinds: New reviews on your dishes, Friends' new dishes (2 a day at most), Gentle streak nudges. If notifications aren't allowed yet, one row instead: "Notifications are off · Turn on".
-- **Sharing:** Friends can ask to share me. "Nothing leaves MenYou until you say yes to that clip." On by default; off means nobody can ask (see `share/SPEC.md`).
+- **Notifications:** a toggle for each of the 5 kinds: New reviews on your dishes, Friend requests, Friends asking to share a clip of you, Friends' new dishes (2 a day at most), Gentle streak nudges. If notifications aren't allowed yet, one row instead: "Notifications are off · Turn on".
+- **Sharing:** Friends can ask to share me. "Nothing leaves MenYou until you say yes." On by default; off means nobody can ask. **Always yes** shows who can share you without asking and opens their switches (see `share/SPEC.md`).
 - **About:** Privacy (toast about faces and voices never being sold or used for training), Community rules (toast).
 - **Demo:** Show the empty feed (toggle), Start as a new person (onboarding), Reset the demo.
 - **Account:** Delete account (red).

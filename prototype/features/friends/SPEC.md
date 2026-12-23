@@ -46,4 +46,3 @@ Opens from the friends pill on the feed or Invite friends.
 
 ## Open questions
 
-- Requests only show in the app, because just 3 things may buzz you. Is that enough for a request to be seen?

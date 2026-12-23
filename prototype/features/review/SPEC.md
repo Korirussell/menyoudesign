@@ -19,7 +19,7 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 
 ## Typed review (Aa)
 
-- The first time you type a review without your own sounds, **Teach your chef to talk** opens first (see `onboarding/SPEC.md`). Recording or skipping brings you back here. While you use the house voice, the sheet says so and offers **Record my own**.
+- Typing never stops you to record sounds. While you use the house voice, the sheet says so and offers **Record my own**. The app asks for your sounds after your first voice review (see `onboarding/SPEC.md`).
 - The round **Aa** button next to Hold to review opens a sheet: "Type a review", "<name>'s dish", "Your chef says it in your own gibberish."
 - A preview: the dish, your chef head and a bubble with what you've typed so far.
 - A text field, **80 characters max**, counter "N / 80". "Same rules as voice · one review per dish".

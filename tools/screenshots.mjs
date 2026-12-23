@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const BASE = process.env.MENYOU_URL || "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 
+const PAGES = 3;
+
 const NEWCOMER = ["menyou.startNewcomer()", "menyou.getStarted()", "menyou.setState({ birthday: { month: '04', day: '17', year: '2005' } })", "menyou.signIn()"];
 
 const SHOTS = [
@@ -31,8 +33,11 @@ const SHOTS = [
   ["link-sheet", ["menyou.go({ s: 'dish', id: 'p5' })", "menyou.openLink('p5')"], 500],
   ["web-1-listen", ["menyou.openWebPage('p5')"]],
   ["web-2-before-you-talk", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'who' })"]],
-  ["web-3-review", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'review' })"]],
-  ["web-4-done", ["menyou.openWebPage('p5')", "menyou.setState({ guest: { name: 'Priya' } })", "menyou.postGuestReview('p5', { kind: 'typed', text: 'ok I need the recipe', dur: '' })"], 1000],
+  ["web-3-face", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'face' })"]],
+  ["web-4-review", ["menyou.openWebPage('p5')", "menyou.setWeblink({ step: 'review' })"]],
+  ["web-5-sent", ["menyou.openWebPage('p5')", "menyou.setState({ guest: { name: 'Priya' } })", "menyou.postGuestReview('p5', { kind: 'typed', text: 'ok I need the recipe', dur: '' })"], 1000],
+  ["web-guest-to-okay", ["menyou.setState({ guest: { name: 'Priya' }, guestWaiting: { post: 'p5', review: { who: 'guest', kind: 'typed', text: 'ok I need the recipe', dur: '' } } })", "menyou.hearGuest('p5')"], 700],
+  ["notifications-guest-to-okay", ["menyou.setState({ guest: { name: 'Priya' }, guestWaiting: { post: 'p5', review: { who: 'guest', kind: 'typed', text: 'ok I need the recipe', dur: '' } } })", "menyou.go({ s: 'notifs' })"]],
   ["review-cancel", ["menyou.setState({ rec: { post: 'p1', ms: 3400, dx: -110, line: 'the banana caramel ratio is crazy', who: 'adil' } })"]],
   ["camera-1-snap", ["menyou.openCam()"]],
   ["camera-2-cut", ["menyou.openCam()", "menyou.setCam({ step: 'cut' })"], 700],
@@ -82,15 +87,17 @@ const SHOTS = [
   ["report-sheet", ["menyou.setState({ sheet: 'report', sheetPost: 'p1', sheetWho: 'adil' })"], 500],
   ["blocked", ["menyou.setState({ blocked: { mahdy: true } })", "menyou.go({ s: 'blocked' })"]],
   ["settings", ["menyou.go({ s: 'settings' })"]],
+  ["always-yes-sheet", ["menyou.go({ s: 'settings' })", "menyou.setAlwaysYes('adil', true)", "menyou.setState({ sheet: 'always' })"], 500],
   ["delete-sheet", ["menyou.go({ s: 'settings' })", "menyou.setState({ sheet: 'delete' })"], 500],
   ["deleted", ["menyou.setState({ deleted: true })"]],
   ["voice", ["menyou.go({ s: 'voice' })"]],
-  ["teach-voice", ["menyou.openTeach()", "menyou.setState({ teach: { got: [true, true, true, false, false, false, false, false], hold: 3 } })"]],
-  ["teach-voice-first-review", ["menyou.startNewcomer()", "menyou.root('feed')", "menyou.openType('welcome')"]],
+  ["teach-voice", ["menyou.openTeach()", "menyou.setState({ teach: { got: [true, false, false], hold: 1 } })"]],
+  ["sounds-sheet", [...NEWCOMER, "menyou.finishOnboarding()", "menyou.postReview('welcome', { kind: 'voice', text: 'the fold on these', dur: '0:03' })"], 4600],
   ["widgets", ["menyou.go({ s: 'widgets' })"]],
   ["widgets-bite", ["menyou.go({ s: 'widgets' })", "menyou.setState({ widgetShown: 'bite' })"]],
   ["widgets-review-drop", ["menyou.go({ s: 'widgets' })", "menyou.setState({ widgetShown: 'review' })"]],
-  ["onboarding-welcome", ["menyou.startNewcomer()"]],
+  ["onboarding-welcome-talks", ["menyou.startNewcomer()"], 1700],
+  ["onboarding-welcome", ["menyou.startNewcomer()"], 4400],
   ["onboarding-birthday", ["menyou.startNewcomer()", "menyou.getStarted()"]],
   ["onboarding-too-young", ["menyou.startNewcomer()", "menyou.go({ s: 'too-young' })"]],
   ["onboarding-1-name", NEWCOMER],
@@ -107,17 +114,27 @@ const SHOTS = [
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-const page = await browser.newPage({ viewport: { width: 600, height: 920 }, deviceScaleFactor: 2 });
-let n = 0;
-for (const [name, steps, wait = 350] of SHOTS) {
-  await page.goto(BASE);
-  await page.waitForFunction(() => window.menyou);
-  await page.evaluate(() => { speechSynthesis.speak = () => {}; });
-  await page.addStyleTag({ content: "#phone { border-radius: 0 !important; box-shadow: none !important; }" });
-  for (const js of steps) await page.evaluate(js);
-  await page.waitForTimeout(wait);
-  n++;
-  await page.locator("#phone").screenshot({ path: `${OUT}${String(n).padStart(2, "0")}-${name}.png` });
+const queue = SHOTS.map((shot, i) => [String(i + 1).padStart(2, "0"), ...shot]);
+
+async function shoot() {
+  const page = await browser.newPage({ viewport: { width: 600, height: 920 }, deviceScaleFactor: 2 });
+  while (queue.length) {
+    const [number, name, steps, wait = 350] = queue.shift();
+    await page.goto(BASE);
+    await page.waitForFunction(() => window.menyou);
+    await page.evaluate(() => {
+      let byte = 0;
+      speechSynthesis.speak = () => {};
+      Math.random = () => 0.5;
+      crypto.getRandomValues = (bytes) => bytes.fill((byte += 37) % 248);
+    });
+    await page.addStyleTag({ content: "#phone { border-radius: 0 !important; box-shadow: none !important; }" });
+    for (const js of steps) await page.evaluate(js);
+    await page.waitForTimeout(wait);
+    await page.locator("#phone").screenshot({ path: `${OUT}${number}-${name}.png` });
+  }
 }
+
+await Promise.all(Array.from({ length: PAGES }, shoot));
 await browser.close();
-console.log(`${n} screenshots in screenshots/`);
+console.log(`${SHOTS.length} screenshots in screenshots/`);

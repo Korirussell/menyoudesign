@@ -4,12 +4,21 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
-| 2026-12-23 | A dish's recipe is separate from its caption. The caption is asked for when you post; the recipe is asked for once the first review lands ("How did you make it?"), and takeout asks for the place and your order. You can wave it off, and the card still offers it. This changes the 2026-12-22 call that the caption is the recipe. |
-| 2026-12-23 | Friends hear how a dish was made after they review it, by voice or typed. The name, photo, caption and ingredients are always open, and so are takeout orders. No padlocks or blurring: the cook's head says "jennah tells you once you've reviewed it", and starts telling it when you do. |
-| 2026-12-23 | Friends can still open and search each other's menu books. A locked recipe says "Review it to hear how", and its words never turn up in search. |
-| 2026-12-23 | A friend's dish can be saved to your menu book, reviewed or not. It's a pointer, not a copy: it keeps the cook's name, stays locked until you review it, and goes if they delete it or one of you blocks the other. The cook isn't told. |
-| 2026-12-23 | Ingredients are guessed from the photo so a card is never blank. A guess is marked as one, to friends too, until the cook fixes it or taps Looks right, and guesses are never drawn on the dish. |
-| 2026-12-23 | Your chef sums up last month: a short recap of your own food on the You tab, for months with 3 or more dishes. It never buzzes and it isn't shareable yet. The yearly recap stays skipped. |
+| 2026-12-22 | A dish's recipe is separate from its caption. The caption is asked for when you post; the recipe is asked for once the first review lands ("How did you make it?"), and takeout asks for the place and your order. You can wave it off, and the card still offers it. This changes the 2026-12-22 call that the caption is the recipe. |
+| 2026-12-22 | Friends hear how a dish was made after they review it, by voice or typed. The name, photo, caption and ingredients are always open, and so are takeout orders. No padlocks or blurring: the cook's head says "jennah tells you once you've reviewed it", and starts telling it when you do. |
+| 2026-12-22 | Friends can still open and search each other's menu books. A locked recipe says "Review it to hear how", and its words never turn up in search. |
+| 2026-12-22 | A friend's dish can be saved to your menu book, reviewed or not. It's a pointer, not a copy: it keeps the cook's name, stays locked until you review it, and goes if they delete it or one of you blocks the other. The cook isn't told. |
+| 2026-12-22 | Ingredients are guessed from the photo so a card is never blank. A guess is marked as one, to friends too, until the cook fixes it or taps Looks right, and guesses are never drawn on the dish. |
+| 2026-12-22 | Your chef sums up last month: a short recap of your own food on the You tab, for months with 3 or more dishes. It never buzzes and it isn't shareable yet. The yearly recap stays skipped. |
+| 2026-12-22 | The first screen plays a 3-second talking head before it asks for anything. |
+| 2026-12-22 | Your own voice is 3 sounds (ba, ki, mo), not 8, and the app asks for them after your first voice review instead of the first typed one. Typed reviews use the house voice until then. This reverses the 2026-12-22 call to keep 8. |
+| 2026-12-22 | Sign-up gives you a random hat colour. You change it in the closet, not during sign-up. |
+| 2026-12-22 | Someone under 13 stays blocked on that phone, or that browser for a web link. Going back, closing the app or a new birthday doesn't get around it. We keep only "blocked", never the birthday. |
+| 2026-12-22 | Friend requests and asks to share a clip buzz too, so there are 5 kinds of notification, each with its own switch. This replaces the 3-kind rule. |
+| 2026-12-22 | "Always yes": you can let one friend share clips of you without asking each time. You see every clip they share and can turn it off whenever you like. It adds to the yes-per-clip rule, which stays for everyone else. |
+| 2026-12-22 | A dish link ends in 12 random letters and numbers, never the dish name. Turning a link off kills that code for good. |
+| 2026-12-22 | The cook okays a web guest's review before any friend sees it. |
+| 2026-12-22 | Web guests take the same two live selfie pictures, so their real head pops out of the plate. A drawn head is only for when the camera doesn't work. They still give a birthday first. |
 | 2026-12-22 | The two face pictures take one press each, mouth closed and then open. Taking both from one press felt broken on a real iPhone. |
 | 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
 | 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |

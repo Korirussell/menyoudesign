@@ -13,8 +13,8 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Menu book | Whether "review to hear how" makes friends review or just skip the recipe. Count both in the friend test. |
 | Menu book | How well real voice captions transcribe in a noisy kitchen, since search depends on it. |
 | Camera | Shutter feel, flash, front/back camera. |
-| Voice | Whether 8 recorded sounds give enough variety, how much to speed them up, and how gibberish sounds through the phone speaker. |
-| Onboarding | Recording 8 sounds: mic permission timing, noisy kitchens, or record one sentence and slice it instead. |
+| Voice | Whether 3 recorded sounds give enough variety, how much to speed them up, and how gibberish sounds through the phone speaker. |
+| Onboarding | Recording 3 sounds: mic permission timing and noisy kitchens. |
 | Onboarding | Face cut-out quality, one face only, and spotting a photo held up to the camera. |
 | Onboarding | Whether real people finish in under 60 seconds. Time it with friends. |
 | Camera | Lifting the food off its own plate for the Plate and Square views; sticker drag and pinch feel. |
@@ -26,5 +26,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Share | Making the video on the phone: length, speed, and the share sheet. |
 | Friends | How fast the code scans across a table in dim light, and whether both phones update at once. |
 | Share | Whether the captions line up with a real voice, and what TikTok, Reels and Stories cover up. |
+| Onboarding | Whether the first screen's talking head should make sound by itself, and whether it lands on a phone set to silent. |
+| Web link | The two selfie pictures in mobile Safari and Chrome: camera permission, and what happens inside the Messages preview. |
 | Web link | Hold to record in mobile Safari and Chrome: mic permission, and whether holding selects text or opens a menu. |
 | Widgets | Whether a bite mark shows up soon enough without a notification. |

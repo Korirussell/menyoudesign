@@ -1,6 +1,6 @@
 # Share as a video
 
-**Status:** draft · **Owner:** Kori (proposed) · **Files:** `share.html`, `share.js` (the picture is drawn in `shared/clip-canvas.js`, the word timing in `shared/captions.js`)
+**Status:** draft · **Owner:** Kori (proposed) · **Files:** `share.html`, `always-yes-sheet.html`, `share.js` (the picture is drawn in `shared/clip-canvas.js`, the word timing in `shared/captions.js`)
 
 Turns one review into a short full-screen vertical video for TikTok, Reels or Stories.
 
@@ -18,9 +18,11 @@ Turns one review into a short full-screen vertical video for TikTok, Reels or St
 - Sharing is off for every clip with a friend in it, as the reviewer or the cook, until that friend says yes to that exact clip.
 - The main button walks through it: **Ask jennah** → **Waiting for a yes** → **Save video**. If they said no: "adil said no to this one. It stays in MenYou."
 - A clip with only you in it can be saved right away.
-- **Being asked:** a row under Waiting on you in notifications, "jennah wants to share a clip of you". It never buzzes. **Watch** plays the same clip, with **Yes, share it**, **Not this one** and "Don't let friends ask me".
+- **Being asked:** a row under Waiting on you in notifications, "jennah wants to share a clip of you". It buzzes (see `notifications/SPEC.md`). **Watch** plays the same clip, with **Yes, share it**, **Not this one**, **Always yes to jennah** and "Don't let friends ask me".
 - A yes covers that clip only, in a video or on the dish's web link. Recording a new review clears it.
-- Settings → **Friends can ask to share me**. Off means nobody can ask: **Share** doesn't show, and in the picker you're faded, "mahdy keeps out of videos".
+- **Always yes:** that friend can share any clip with you in it, as a video or on a dish's web link, without asking. Each time they do, you get a quiet row in notifications: "jennah shared a clip of you · you always say yes". Give it when they ask, or in Settings → **Always yes**, a list of friends with a switch each. Turn it off whenever you like; from then on they have to ask again.
+- When a friend always says yes to you, you skip the asking: "jennah always says yes to you, and can stop any time."
+- Settings → **Friends can ask to share me**. Off means nobody can ask, and it clears every Always yes: **Share** doesn't show, and in the picker you're faded, "mahdy keeps out of videos".
 - Saying no later can't pull back videos already saved.
 
 ## Stand-ins
