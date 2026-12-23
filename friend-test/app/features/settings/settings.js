@@ -26,6 +26,7 @@ export default {
       });
     },
     async shareInvite() {
+      this.note("invited");
       const url = location.origin + location.pathname + "?g=" + this.state.feed.code;
       try {
         if (navigator.share) await navigator.share({ title: "MenYou", text: "Join our table on MenYou", url });

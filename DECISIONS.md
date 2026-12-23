@@ -4,6 +4,18 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | The iPhone app is built now, straight in Swift with this prototype as the guide, and the demo goes out on TestFlight. Core first: face, posting with cut-outs, chomps, reviews, comebacks, the widget and notifications. Clips and the Sunday Roast come right after. |
+| 2026-12-23 | A dish has exactly two buttons, Chomp and Review. Review opens typing, starter lines and a mic. |
+| 2026-12-23 | Hold Chomp for a size: nibble, chomp or devour. A tap is a chomp. For 3 seconds after, the app asks you to talk with your mouth full. |
+| 2026-12-23 | The cook can swat a munching friend off the plate, once per friend per dish. The chomp still counts. |
+| 2026-12-23 | When the whole group has chomped a dish, it turns into a shiny, empty clean plate. |
+| 2026-12-23 | You swipe to change the plate before posting. Stickers come only after. This replaces the Style button. |
+| 2026-12-23 | The home screen widget has a Chomp button. |
+| 2026-12-23 | Joining a group asks a clear question about your real face in clips, with nothing preselected. |
+| 2026-12-23 | A short plate video goes to iMessage with the group link. This replaces "Review my plate" and the mini app, which are out. |
+| 2026-12-23 | Sunday Roast awards are friendlier. "Crime of the week" is gone. |
+| 2026-12-23 | The youngest age at launch is 18. |
+| 2026-12-23 | Posting together, ranked places to eat and the kitchen wall of past dishes wait until after the demo. |
 | 2026-12-23 | Styling is back: plate views, backgrounds and stickers, behind one optional Style button next to Post it. Posting still takes two taps. This undoes part of the posting call below; labels, captions and tags stay parked. |
 | 2026-12-23 | Posting is four things: the photo, its name, who sees it (all friends or one group) and Post it. The app picks the plate and background. Style, tags, ingredients and captions are parked behind `?later`. |
 | 2026-12-23 | The menu book, recipes and the monthly recap are off the screens and parked behind `?later`. The You tab shows your older dishes as plain tiles instead. |
@@ -72,6 +84,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-22 | A dish link ends in 12 random letters and numbers, never the dish name. Turning a link off kills that code for good. |
 | 2026-12-22 | The cook okays a web guest's review before any friend sees it. |
 | 2026-12-22 | Web guests take the same two live selfie pictures, so their real head pops out of the plate. A drawn head is only for when the camera doesn't work. They still give a birthday first. |
+| 2026-12-22 | Kori goes straight to a Swift app on TestFlight and shares it with friends there, not through the web link. Swift no longer waits for the friend test. This reverses "before any Swift" below. The test now runs on the Swift app and decides what comes next. |
+| 2026-12-22 | In the friend test, cooking groups stay home cooking only for all 4 weeks. Everyone gets a searchable list of their own past dishes, to see if anyone looks back. |
 | 2026-12-22 | The two face pictures take one press each, mouth closed and then open. Taking both from one press felt broken on a real iPhone. |
 | 2026-12-22 | Before any Swift, friend groups test a small shared web app for 30 days (`friend-test/`). Its backend is temporary and gets deleted, so the real Supabase work still comes last. |
 | 2026-12-22 | Sign-up is birthday, restaurant name and face, then your head talks in the house voice. You record your own 8 sounds the first time you type a review, and can skip that. This changes the same day's 3-step onboarding. |

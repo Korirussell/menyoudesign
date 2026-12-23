@@ -1,8 +1,8 @@
 # Friend test
 
-A small shared web app for the 30-day friend-group test, before any Swift. Friends open it from an icon on their iPhone. It's temporary: the app and its backend are deleted after the test, so the real Supabase work still comes last.
+A small shared web app, built to try the core loop with friends before the Swift app was ready. Friends now get the Swift app through TestFlight, and its first build uses this backend. Keep every ask in `functions/api` working the way it does.
 
-It has sign-up with a live face, one-tap posting, today plus 3 days of leftovers, chomp, voice and typed reviews with talking heads, and two notifications. It leaves out cut-outs, stickers, streaks, the menu book, restaurants, video sharing and the widget.
+It has sign-up with a live face, one-tap posting, today plus 3 days of leftovers, a searchable list of your own past dishes, chomp, voice and typed reviews with talking heads, and two notifications. It leaves out cut-outs, stickers, streaks, the menu book, restaurants, video sharing and the widget.
 
 ## What's where
 
@@ -25,6 +25,8 @@ tools/
 2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
 3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` that changes `app/` publishes it at https://korirussell.github.io/menyoudesign/. Only the app is published, not the prototype.
 
+4. Not done: the iPhone app needs the migrations after the first one applied and `api` deployed again. For iPhone notifications, make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
+
 ## Run the test
 
 A free project pauses after a week without use, so open the Supabase dashboard before the test starts and check it's active.
@@ -37,12 +39,14 @@ select add_group('Oak House', 'anything');
 select add_group('Our friends', 'anything', practice => true);
 ```
 
+For the 10 people who start on their own, make one group each, with `practice => true` so they stay out of the group results: `select add_group('Solo 1', 'anything', practice => true);`.
+
 Each one returns a group code. The invite is `https://korirussell.github.io/menyoudesign/?g=<code>`. The time zone is Chicago unless you add `time_zone => 'America/New_York'`.
 
-The start date and the day everyone can post anything are in `settings`:
+A cooking group stays home cooking only for all 4 weeks. The start date is in `settings`:
 
 ```sql
-update settings set starts_on = '2027-02-01', any_food_from = '2027-02-15';
+update settings set starts_on = '2027-02-01';
 ```
 
 | Question | Look at |
@@ -50,14 +54,16 @@ update settings set starts_on = '2027-02-01', any_food_from = '2027-02-15';
 | Is a group still going in week four? | `select * from week_four` |
 | Do talking heads stay fun? | `select * from by_week` |
 | Do dishes get an answer? | `select * from dishes_answered` |
-| Did cooking groups post more after the switch? | `select * from food_switch` |
+| Do cooking groups or anything groups do better? | `select * from cooking_or_anything` |
+| Does anyone look back at their food? | `select * from looked_back` |
+| Did the people on their own bring in 2 friends within 3 days? | `select * from brought_friends where group_name like 'Solo %'` |
 | Did someone report a dish? | `select * from activity where kind = 'reported'` |
 
 Someone lost the app: `select name, chef_key from members`. They enter the key under "Already joined?".
 
 Someone wants out: they use Leave and delete everything in settings. It removes their photos and recordings too. Deleting the row in SQL leaves the files behind.
 
-By April 1, 2027, delete the whole Supabase project.
+The web app promises everyone that everything is deleted by April 1, 2027. If the Swift app keeps going after that, settle what happens to this data first.
 
 ## Run it on a computer
 

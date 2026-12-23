@@ -45,6 +45,18 @@ const checks = {
     await ask("unpost", { key: cal, dish: id });
     assert.equal((await ask("feed", { key: ana })).dishes.length, 1);
   },
+  async "past dishes are only your own, and stay after the feed drops them"() {
+    const code = query("select add_group('Check F', 'anything')"), [hal, ivy] = await Promise.all([join(code, "Hal"), join(code, "Ivy")]);
+    const { id } = await ask("post", { key: hal, name: "Old stew", source: "cooked" }, { photo: picture() });
+    await ask("post", { key: ivy, name: "Not Hal's", source: "takeout" }, { photo: picture() });
+    query(`update dishes set created_at = now() - interval '20 days' where id = '${id}'`);
+    assert.deepEqual((await ask("feed", { key: ivy })).dishes.map((d) => d.name), ["Not Hal's"]);
+    const { dishes, links } = await ask("past", { key: hal });
+    for (const kind of ["looked_back", "searched", "invited"]) assert.ok((await ask("note", { key: hal, kind })).ok);
+    assert.deepEqual(dishes.map((d) => [d.name, d.daysAgo]), [["Old stew", 20]]);
+    assert.equal((await fetch(HOST + links[dishes[0].photo])).status, 200);
+    await refused("unknown_chef", "past", { key: "NOPE" });
+  },
   async "the rules hold"() {
     const code = query("select add_group('Check D', 'cooking')"), key = await join(code, "Dee");
     await refused("unknown_group", "group", { code: "NOPE22" });
@@ -52,8 +64,51 @@ const checks = {
     await refused("must_agree", "join", { code, name: "Eve", hat: "classic" }, { closed: picture(), open: picture() });
     await refused("bad_file", "post", { key, source: "cooked" });
     await refused("cooking_only", "post", { key, source: "takeout" }, { photo: picture() });
-    for (let i = 0; i < 3; i++) assert.ok((await ask("post", { key, source: "cooked" }, { photo: picture() })).id);
-    await refused("three_a_day", "post", { key, source: "cooked" }, { photo: picture() });
+    for (let i = 0; i < 4; i++) assert.ok((await ask("post", { key, source: "cooked" }, { photo: picture() })).id);
+  },
+  async "bites have sizes, cooks swat once, and a finished plate is noted"() {
+    const code = query("select add_group('Check G', 'anything')"), [ana, ben, cal] = await Promise.all([join(code, "Ana"), join(code, "Ben"), join(code, "Cal")]);
+    const { id } = await ask("post", { key: ana, name: "Pie", source: "cooked", plate: "foil" }, { photo: picture() });
+    const benId = (await ask("feed", { key: ben })).me, cleaned = () => query(`select count(*) from events where kind = 'cleaned_plate' and dish_id = '${id}'`);
+    await refused("bad_bite", "bite", { key: ben, dish: id, size: "inhale" });
+    await ask("bite", { key: ben, dish: id, size: "devour" });
+    assert.equal(cleaned(), "0");
+    await ask("bite", { key: cal, dish: id });
+    assert.equal(cleaned(), "1");
+    await refused("unknown_dish", "swat", { key: cal, dish: id, who: benId });
+    for (let i = 0; i < 2; i++) assert.ok((await ask("swat", { key: ana, dish: id, who: benId })).ok);
+    const [dish] = (await ask("feed", { key: ana })).dishes;
+    assert.deepEqual([dish.plate, dish.bites.length, dish.biteSizes[benId], dish.swatted], ["foil", 2, "devour", [benId]]);
+    assert.equal(query(`select count(*) from events where kind = 'swatted' and dish_id = '${id}'`), "1");
+  },
+  async "only the cook garnishes, with stickers that make sense"() {
+    const code = query("select add_group('Check H', 'anything')"), [ana, ben] = await Promise.all([join(code, "Ana"), join(code, "Ben")]);
+    await refused("bad_plate", "post", { key: ana, source: "cooked", plate: "gold" }, { photo: picture() });
+    const { id } = await ask("post", { key: ana, source: "cooked" }, { photo: picture() }), stickers = [{ id: "fire", x: 0.5, y: 0.2, turn: 10 }];
+    await refused("bad_stickers", "garnish", { key: ana, dish: id, stickers: [{ id: "<b>", x: 0, y: 0, turn: 0 }] });
+    await refused("unknown_dish", "garnish", { key: ben, dish: id, stickers });
+    await ask("garnish", { key: ana, dish: id, stickers });
+    assert.deepEqual((await ask("feed", { key: ben })).dishes[0].stickers, stickers);
+  },
+  async "comebacks take turns, and a new review clears them"() {
+    const code = query("select add_group('Check I', 'anything')"), [ana, ben] = await Promise.all([join(code, "Ana"), join(code, "Ben")]);
+    const { id } = await ask("post", { key: ana, source: "cooked" }, { photo: picture() }), benId = (await ask("feed", { key: ben })).me, on = { dish: id, review: benId };
+    const thread = async () => (await ask("feed", { key: ana })).dishes[0].reviews[0].comebacks;
+    await refused("unknown_review", "comeback", { key: ana, ...on, kind: "typed", words: "rude" });
+    await ask("review", { key: ben, dish: id, kind: "typed", words: "dry" });
+    await refused("your_turn_is_over", "comeback", { key: ben, ...on, kind: "typed", words: "me again" });
+    await ask("comeback", { key: ana, ...on, kind: "typed", words: "rude" });
+    await ask("comeback", { key: ana, ...on, kind: "voice", levels: [1] }, { recording: sound() });
+    await ask("comeback", { key: ben, ...on, kind: "typed", words: "still dry" });
+    const [voice, typed, ...rest] = await thread();
+    assert.deepEqual([voice.kind, typed.words, rest.length], ["voice", "still dry", 0]);
+    assert.equal((await fetch(HOST + (await ask("feed", { key: ana })).links[voice.recording])).status, 200);
+    await ask("uncomeback", { key: ana, comeback: typed.id });
+    assert.equal((await thread()).length, 2);
+    await ask("uncomeback", { key: ben, comeback: typed.id });
+    assert.equal((await thread()).length, 1);
+    await ask("review", { key: ben, dish: id, kind: "typed", words: "ok it's good" });
+    assert.deepEqual([(await thread()).length, query(`select count(*) from storage.objects where name = '${voice.recording}'`)], [0, "0"]);
   },
   async "nobody gets in with the public key"() {
     const open = query("select count(*) from information_schema.role_table_grants where grantee in ('anon', 'authenticated') and table_schema = 'public'");
