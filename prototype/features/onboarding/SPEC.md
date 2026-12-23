@@ -34,7 +34,7 @@ From first open to your own head talking in **about 30 seconds**: birthday, rest
 ## 2 · Snap your face
 
 - The front camera with an oval guide. "Live camera only, so every chef is really them." There is no photo library button anywhere, so nobody can upload someone else.
-- One tap on the shutter takes both pictures: "mouth closed", then "now say ahh!". These are the two frames the mouth flaps between.
+- One press of the shutter for each picture: "mouth closed" (1 of 2), then "now say ahh!" (2 of 2). Nothing is taken by itself, so people get ready first. These are the two frames the mouth flaps between.
 - Then "hello, chef": your head pops in with a hat. **Pick a hat** from the launch hats (`levels.json`). **Open my restaurant** or **Snap it again**.
 - **Camera not working?** or camera permission refused: "The camera is off" with **Open Settings** and **Use a drawn face for now** (an ink face with an open and a closed mouth).
 - Opens again from **Your face** in settings, still live camera only, where the button says **Keep this face**.
