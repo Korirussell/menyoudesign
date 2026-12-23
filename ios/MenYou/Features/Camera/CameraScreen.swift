@@ -1,11 +1,8 @@
 import SwiftUI
 
 extension AppState {
-    private static let mostADay = 3
-
     func openCamera() {
         hush()
-        if let feed, feed.dishes.filter({ $0.who == feed.me && $0.daysAgo <= 0 }).count >= Self.mostADay { return say(Refused.words["three_a_day"]!) }
         cameraOpen = true
     }
 
@@ -82,7 +79,7 @@ struct CameraScreen: View {
     private func ready(_ shot: Shot) -> some View {
         VStack(spacing: 0) {
             TopBar(title: "Looks good?") { Task { await open() } }
-            ScrollView {
+            ScrollViewReader { reader in ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     DishPicture(image: plated ? shot.cutout : shot.photo, cutout: plated).clipShape(.rect(cornerRadius: 4)).frame(maxWidth: .infinity)
                     if shot.cutout != nil {
@@ -91,7 +88,7 @@ struct CameraScreen: View {
                             Chip(label: "Photo", on: !plated) { plated = false }
                         }
                     }
-                    TextField("What is it?", text: $name).inkField().font(.inter(17, .medium)).accessibilityLabel("Dish name")
+                    TextField("What is it?", text: $name).inkField().font(.inter(17, .medium)).accessibilityLabel("Dish name").id("name")
                         .onChange(of: name) { _, now in name = String(now.prefix(Self.longestName)) }
                     if app.feed?.cookingOnly != true {
                         HStack(spacing: 6) { ForEach(FoodSource.allCases, id: \.self) { kind in Chip(label: kind.name, on: source == kind) { source = kind } } }
@@ -101,6 +98,8 @@ struct CameraScreen: View {
                 .padding(.horizontal, 16).padding(.top, 10)
             }
             .scrollDismissesKeyboard(.interactively)
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in withAnimation { reader.scrollTo("name", anchor: .bottom) } }
+            }
             Button(app.busy ? "Posting…" : "Post it") { post(shot) }.buttonStyle(.ink).disabled(app.busy).padding(.horizontal, 18).padding(.vertical, 12)
                 .overlay(alignment: .top) { Color.line.frame(height: 1) }
         }

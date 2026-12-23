@@ -12,7 +12,7 @@ extension AppState {
 
     func chomp(_ dish: Dish) {
         guard let me = feed?.me, chomping == nil else { return }
-        if dish.bites.contains(me) { return say("One bite each · leave some for the others") }
+        if dish.bites.contains(me) { return say("One chomp each · leave some for the others") }
         hush()
         chomping = Chomping(dish: dish.id, who: me, slot: dish.bites.count)
         Task {

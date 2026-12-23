@@ -11,8 +11,10 @@ final class SampleKitchen: Kitchen {
     ]
     private var faces: [String: Data] = [:]
 
-    init() {
-        ChefKey.saved = nil
+    static let key = "SAMPLEKEY123"
+
+    init(joined: Bool) {
+        ChefKey.saved = joined ? Self.key : nil
         UserDefaults.standard.removeObject(forKey: AppState.asked)
     }
 
@@ -23,7 +25,7 @@ final class SampleKitchen: Kitchen {
             return Data(#"{"name":"Maple Street"}"#.utf8)
         case "join":
             for file in files { faces["faces/me-" + file.name] = file.data }
-            return Data(#"{"key":"SAMPLEKEY123"}"#.utf8)
+            return Data(#"{"key":"\#(Self.key)"}"#.utf8)
         case "feed":
             let people = [("me", "Ana", Hat.classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
             let members = people.map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }

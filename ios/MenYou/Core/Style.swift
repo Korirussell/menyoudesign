@@ -110,7 +110,7 @@ struct ToastView: View {
             }
             Spacer()
         }
-        .padding(.horizontal, 20).padding(.top, 7)
+        .padding(.horizontal, 20).padding(.top, 58)
         .allowsHitTesting(false)
     }
 }

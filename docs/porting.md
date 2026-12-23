@@ -29,3 +29,11 @@ Then compare the simulator against `screenshots/` side by side, and fix the diff
 ## After the port
 
 Swap each `MockBackend` for a `LiveBackend` on Supabase, using `docs/data-model.md` for the tables.
+
+## Where the iPhone app is
+
+The app lives in `ios/`, one folder per feature in `ios/MenYou/Features`, with shared code in `ios/MenYou/Core`. Where it differs from the prototype, the feature's `SPEC.md` has an "On iPhone" part.
+
+- Launch with `-sample` for made-up friends and no network, and add `-joined` to skip signing up. The UI tests in `ios/MenYouUITests` use both.
+- Fields the live kitchen doesn't send yet are optional, and what needs them stays hidden.
+- Pop-up messages sit under the title, never on it.

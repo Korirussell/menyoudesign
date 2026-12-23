@@ -5,10 +5,10 @@ final class AppState {
     enum Screen { case opening, code, agree, name, face, home }
     enum Tab { case feed, you }
     enum Sheet: Identifiable {
-        case type(Dish), push, leave
+        case review(Dish, String), push, leave
         var id: String {
             switch self {
-            case .type(let dish): "type" + dish.id
+            case .review(let dish, _): "review" + dish.id
             case .push: "push"
             case .leave: "leave"
             }

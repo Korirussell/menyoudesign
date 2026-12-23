@@ -56,3 +56,7 @@ Source tag, food word, cut-out, view (`plate`, `square`, `sticker`, `photo`, `fr
 ## Decide on device
 
 Real cut-out quality and failure, shutter feel. Plate and Square views need the cut-out to lift the food off its own plate (the prototype fakes it with a clip). Photo view is the natural fallback when the cut-out fails. Sticker drag and pinch-to-resize feel.
+
+## On iPhone
+
+- No limit on dishes a day.

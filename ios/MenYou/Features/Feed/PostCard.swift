@@ -46,8 +46,8 @@ struct PostCard: View {
 
     private var tally: String {
         let reviews = dish.reviews.count, bites = dish.bites.count
-        let parts = [reviews > 0 ? "\(reviews) review\(reviews == 1 ? "" : "s")" : nil, bites > 0 ? "\(bites) bite\(bites == 1 ? "" : "s")" : nil].compactMap { $0 }
-        return parts.isEmpty ? mine ? "No reviews yet" : "Be the first to review" : parts.joined(separator: " · ")
+        let parts = [bites > 0 ? "\(bites) chomp\(bites == 1 ? "" : "s")" : nil, reviews > 0 ? "\(reviews) review\(reviews == 1 ? "" : "s")" : nil].compactMap { $0 }
+        return parts.isEmpty ? mine ? "No reviews yet" : "Be the first to chomp" : parts.joined(separator: " · ")
     }
 
     private var reviews: some View {

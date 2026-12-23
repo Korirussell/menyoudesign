@@ -9,8 +9,10 @@ struct GibberishVoice {
     let pitch, stepMs: Double
     let seed: UInt32
 
+    static func count(_ id: String) -> UInt32 { id.utf16.reduce(7) { $0 &* 31 &+ UInt32($1) } }
+
     init(of id: String) {
-        let n = id.utf16.reduce(UInt32(7)) { $0 &* 31 &+ UInt32($1) }
+        let n = Self.count(id)
         pitch = 120 + Double(n % 8) * 22
         stepMs = 125 - Double(2 + (n >> 5) % 4) * 9
         seed = Gibberish.hash(id) % 97

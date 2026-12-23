@@ -20,7 +20,7 @@ struct MenYouApp: App {
 
     private static func startingKitchen() -> any Kitchen {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-sample") { return SampleKitchen() }
+        if ProcessInfo.processInfo.arguments.contains("-sample") { return SampleKitchen(joined: ProcessInfo.processInfo.arguments.contains("-joined")) }
         #endif
         return LiveKitchen()
     }

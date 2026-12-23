@@ -16,7 +16,7 @@ struct RootView: View {
             case .face: FaceScreen()
             case .home: HomeScreen()
             }
-            if let recording = app.recording { RecordingScreen(recording: recording).transition(.opacity) }
+            if app.sheet == nil, let recording = app.recording { RecordingScreen(recording: recording).transition(.opacity) }
             ToastView(text: app.toast)
         }
         .foregroundStyle(Color.ink)
@@ -24,7 +24,7 @@ struct RootView: View {
         .sheet(item: $app.sheet) { sheet in
             Group {
                 switch sheet {
-                case .type(let dish): TypeSheet(dish: dish)
+                case .review(let dish, let words): ReviewSheet(dish: dish, words: words)
                 case .push: PushSheet()
                 case .leave: LeaveSheet()
                 }
@@ -32,6 +32,7 @@ struct RootView: View {
             .environment(app)
             .foregroundStyle(Color.ink)
             .fittedSheet()
+            .overlay { ToastView(text: app.toast) }
         }
         .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).foregroundStyle(Color.ink) }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }

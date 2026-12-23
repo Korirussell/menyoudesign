@@ -3,13 +3,6 @@ import SwiftUI
 struct RecordingScreen: View {
     @Environment(AppState.self) private var app
     let recording: Recording
-    private static let bars = 24
-
-    private var hint: String {
-        if recording.cancelling { return "Release to cancel" }
-        return recording.ms < Recording.shortest ? "Keep holding · min 2 sec" : "Release to post · slide ← to cancel"
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             Text("Reviewing \(app.name(of: recording.dish.who))'s dish").font(.inter(16, .medium)).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 18).padding(.top, 11)
@@ -18,15 +11,8 @@ struct RecordingScreen: View {
                 StickChef(face: app.face(app.feed?.me ?? ""), mouth: app.mouth, size: 104)
             }
             .frame(height: 300).offset(x: recording.slide * 0.4)
-            HStack(spacing: 3) {
-                ForEach(0..<Self.bars, id: \.self) { i in
-                    let at = recording.levels.count - Self.bars + i
-                    Capsule().fill(Color.ink).frame(width: 2, height: 4 + 36 * (at >= 0 ? recording.levels[at] : 0))
-                }
-            }
-            .frame(height: 40).padding(.top, 20)
-            Text("0:" + String(format: "%02d", Int(recording.ms / 1000))).font(.inter(34, .light)).monospacedDigit().tracking(1).padding(.top, 12)
-            Text("min 2 sec · max 20 sec").font(.inter(11.5)).foregroundStyle(Color.faint).padding(.top, 8)
+            Waveform(recording: recording).padding(.top, 20)
+            StarterReading(dish: recording.dish).padding(.top, 20)
             Spacer()
             ZStack {
                 Image("crayon-mic").resizable()
@@ -34,10 +20,43 @@ struct RecordingScreen: View {
                 Image("icon-mic").resizable().frame(width: 30, height: 30).foregroundStyle(.white)
             }
             .frame(width: 96, height: 96)
-            Text(hint).font(.inter(13)).padding(.top, 12).padding(.bottom, 14)
+            Text(recording.hint).font(.inter(13)).padding(.top, 12).padding(.bottom, 14)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.white.ignoresSafeArea())
+    }
+}
+
+struct Waveform: View {
+    let recording: Recording
+    private static let bars = 24
+
+    var body: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 3) {
+                ForEach(0..<Self.bars, id: \.self) { i in
+                    let at = recording.levels.count - Self.bars + i
+                    Capsule().fill(Color.ink).frame(width: 2, height: 4 + 36 * (at >= 0 ? recording.levels[at] : 0))
+                }
+            }
+            .frame(height: 40)
+            Text("0:" + String(format: "%02d", Int(recording.ms / 1000))).font(.inter(34, .light)).monospacedDigit().tracking(1)
+        }
+    }
+}
+
+private struct StarterReading: View {
+    let dish: Dish
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ForEach(StarterLines.lines(for: dish), id: \.mood) { line in
+                HStack(spacing: 8) {
+                    Text(line.mood.name).font(.inter(12)).foregroundStyle(Color.faint)
+                    Text(line.text).font(.inter(13.5)).foregroundStyle(Color(hex: 0x555555))
+                }
+            }
+        }
     }
 }
 

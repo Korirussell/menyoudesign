@@ -7,9 +7,8 @@ final class CoreLoop: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testAFriendJoinsPostsChompsAndReviews() {
-        app.launchArguments = ["-sample"]
-        app.launch()
+    func testAFriendJoins() {
+        open()
         type("SAMPLE", into: "Group code")
         shoot("1-code")
         press("Find my group")
@@ -26,40 +25,50 @@ final class CoreLoop: XCTestCase {
         see("Caramel Banana Croffle")
         sleep(2)
         shoot("4-feed")
+        press("You")
+        shoot("5-you")
+    }
+
+    func testAFriendChompsAndReviews() {
+        open(joined: true)
         press("Play all")
         usleep(900_000)
-        shoot("5-talking")
+        shoot("1-talking")
         press("Stop")
         press("Chomp")
         usleep(500_000)
-        shoot("6-chomp")
-        see("Bitten")
-        press("Type a review")
-        type("so crispy! 10/10", into: "Your review")
-        shoot("7-typing")
+        shoot("2-chomp")
+        see("Chomped")
+        press("Review")
+        shoot("3-review")
+        press("More lines")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Roast it'")).firstMatch.tap()
+        type(" 10/10", into: "Your review")
+        shoot("4-typing")
         press("Post review")
-        see("Hold to redo")
         press("Not now")
-        shoot("8-reviewed")
-        app.buttons["Hold to redo"].firstMatch.press(forDuration: 1)
+        press("Redo review")
+        hold("Hold to talk", for: 1)
         allowIfAsked()
-        let holding = expectation(description: "held")
-        DispatchQueue.global().asyncAfter(deadline: .now() + 2.5) { self.shoot("9-recording"); holding.fulfill() }
-        app.buttons["Hold to redo"].firstMatch.press(forDuration: 4)
-        wait(for: [holding], timeout: 10)
+        hold("Hold to talk", for: 4, shooting: "5-recording")
+        see("Your head's on their plate")
+        see("Redo review")
+    }
+
+    func testAFriendPosts() {
+        open(joined: true)
         press("Post a dish")
-        shoot("10-snap")
+        shoot("1-snap")
         press("Take photo")
         type("Midnight croffle", into: "Dish name")
-        app.swipeDown()
-        shoot("11-ready")
+        sleep(1)
+        shoot("2-ready")
+        XCTAssertLessThanOrEqual(app.textFields["Dish name"].frame.maxY, app.buttons["Post it"].frame.minY)
         press("Post it")
         see("on the menu!")
-        shoot("12-done")
+        shoot("3-done")
         press("Back to feed")
         see("Midnight croffle")
-        press("You")
-        shoot("13-you")
     }
 
     func testTheLiveKitchenAnswers() {
@@ -68,6 +77,23 @@ final class CoreLoop: XCTestCase {
         type("ZZZZZZ", into: "Group code")
         press("Find my group")
         see("That code doesn't match a group")
+    }
+
+    private func open(joined: Bool = false) {
+        app.launchArguments = ["-sample"] + (joined ? ["-joined"] : [])
+        app.launch()
+    }
+
+    private func hold(_ name: String, for seconds: Double, shooting shot: String? = nil) {
+        let button = app.buttons[name].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 20), "no button \(name)")
+        let done = expectation(description: "held")
+        DispatchQueue.global().asyncAfter(deadline: .now() + seconds * 0.6) {
+            if let shot { self.shoot(shot) }
+            done.fulfill()
+        }
+        button.press(forDuration: seconds)
+        wait(for: [done], timeout: 10)
     }
 
     private func press(_ name: String) {

@@ -5,11 +5,20 @@ struct Playing: Equatable {
 }
 
 struct Recording {
-    static let shortest = 2000.0, longest = 20000.0, cancelsAt = -90.0
+    static let cancelsAt = -90.0
+    enum Purpose { case review }
     let dish: Dish
+    let purpose: Purpose
     var ms = 0.0, slide = 0.0
     var levels: [Double] = []
     var cancelling: Bool { slide < Self.cancelsAt }
+    var shortest: Double { 2000 }
+    var longest: Double { 20000 }
+
+    var hint: String {
+        if cancelling { return "Release to cancel" }
+        return ms < shortest ? "Keep holding · min \(Int(shortest / 1000)) sec" : "Release to post · slide ← to cancel"
+    }
 }
 
 struct ReviewDraft {
@@ -20,6 +29,11 @@ struct ReviewDraft {
 extension AppState {
     static let typedShortest = 3, typedLongest = 80
     private static let pause = 500.0, leastTurn = 1500.0
+
+    func openReview(_ dish: Dish, with words: String = "") {
+        hush()
+        sheet = .review(dish, words)
+    }
 
     func playAll(_ dish: Dish) {
         note("played", dish: dish.id, detail: "all")
@@ -79,14 +93,14 @@ extension AppState {
         }
     }
 
-    func beginHold(_ dish: Dish) {
+    func beginHold(_ dish: Dish, for purpose: Recording.Purpose = .review) {
         guard recording == nil, !busy else { return }
         hush()
         guard recorder.allowed else {
-            return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or tap Aa to type") }
+            return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or type it") }
         }
-        do { try recorder.start() } catch { return say("The mic didn't open. Try again, or tap Aa to type") }
-        recording = Recording(dish: dish)
+        do { try recorder.start() } catch { return say("The mic didn't open. Try again, or type it") }
+        recording = Recording(dish: dish, purpose: purpose)
         let start = ContinuousClock.now
         recordTask = Task {
             while !Task.isCancelled {
@@ -96,7 +110,7 @@ extension AppState {
                 mouth.follow(level)
                 recording?.levels.append((level * 100).rounded() / 100)
                 recording?.ms = (ContinuousClock.now - start) / .milliseconds(1)
-                if let ms = recording?.ms, ms >= Recording.longest { endHold() }
+                if let ms = recording?.ms, let longest = recording?.longest, ms >= longest { endHold() }
             }
         }
     }
@@ -110,8 +124,9 @@ extension AppState {
         mouth.shut()
         let sound = recorder.stop()
         if held.cancelling { return say("Review cancelled") }
-        if held.ms < Recording.shortest { return say("Hold a little longer · at least 2 seconds") }
+        if held.ms < held.shortest { return say("Hold a little longer · at least 2 seconds") }
         guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
+        sheet = nil
         send(ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: [Upload(name: "recording", type: "audio/mp4", data: sound)]))
     }
 
