@@ -11,8 +11,7 @@ const lastOf = (list) => list[list.length - 1];
 export default {
   methods: {
     comebacksOf(post, review) {
-      const outside = this.top().s === "web";
-      return (review.comebacks || []).filter((c) => !this.state.blocked[c.who] && (!outside || c.who === post.who));
+      return (review.comebacks || []).filter((c) => !this.state.blocked[c.who] && (!post.outside || c.who === post.who));
     },
     toAnswer(post, review) {
       return lastOf([review, ...this.comebacksOf(post, review)].filter((line) => line.who !== "me"));

@@ -1,6 +1,7 @@
 import { SAY, XP, PEOPLE } from "../../shared/data.js";
 import { startersFor } from "../../shared/starter-lines.js";
 import { ART } from "../../shared/assets.js";
+import { LATER } from "../../shared/flags.js";
 import { talk, stopFlap, followMic } from "../../runtime/talk.js";
 import { stopGibberish, startMic, micLevel, takeRecording } from "../../shared/gibberish.js";
 
@@ -185,7 +186,7 @@ export default {
       typeShow: !!tp, typeWho: tp ? (tp.who === "me" ? "your" : PEOPLE[tp.who].name + "'s") : "", typeImg: tp ? tp.img : "",
       typeVal: typed, typeCount: typed.length + " / " + TYPED_MAX, typeMax: TYPED_MAX,
       onTyped: (e) => self.setState({ typed: e.target.value.slice(0, TYPED_MAX) }),
-      typeHead: headOf("me", typing), typeHouse: !s.voice.sounds, typeMine: !!s.voice.sounds, typeTeach: () => self.openTeach(s.sheetPost),
+      typeHead: headOf("me", typing), typeHouse: !s.voice.sounds, typeMine: !!s.voice.sounds, typeOwn: LATER, typeTeach: () => self.openTeach(s.sheetPost),
       typeBubble: typed.trim() || "…", typeTalking: typing, typeScale: typing ? 1.1 : 1,
       hearTyped: () => (play && play.typing ? self.stopPlay() : self.hearTyped()), hearLabel: play && play.typing ? "Stop" : "Hear it",
       postTyped: () => self.postTyped(),

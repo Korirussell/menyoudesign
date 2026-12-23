@@ -1,5 +1,5 @@
 <sc-if value="{{ sheetGroup }}">
-<div class="sheet" style="top:auto;padding-bottom:34px">
+<div class="sheet" style="top:auto;max-height:744px;box-sizing:border-box;padding-bottom:34px">
   <div class="grab"></div>
   <div style="display:flex;align-items:center;gap:4px"><button onClick="{{ groupBack }}" class="iconbtn" aria-label="Back to friends" style="margin-left:-10px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button><input value="{{ groupName }}" onInput="{{ onGroupName }}" maxlength="{{ groupNameMax }}" aria-label="Group name" style="flex:1;min-width:0;border:0;background:none;font:inherit;font-size:20px;font-weight:500;outline:none;padding:4px 0"><span style="font-size:15px;font-weight:500">{{ groupWeeks }}</span></div>
   <div style="display:flex;flex-wrap:wrap;gap:16px;margin:24px 0 12px"><sc-for list="{{ groupHeads }}" as="gh"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px"><span style="opacity:{{ gh.op }}"><chef-head of="{{ gh.head }}" size="46"></chef-head></span><span>{{ gh.name }}<sc-if value="{{ gh.tick }}"> ✓</sc-if></span></span></sc-for></div>
@@ -7,6 +7,9 @@
   <div style="font-size:11.5px;color:#9A9A9A;margin-top:3px">1 freeze saves you if a week slips. A new one comes on the 1st.</div>
   <sc-if value="{{ groupCanAdd }}"><div class="sec">Add a friend</div>
   <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ groupAdds }}" as="ga"><button onClick="{{ ga.add }}" class="chip" style="border-color:#1A1A1A">+ {{ ga.name }}</button></sc-for></div></sc-if>
+  <div class="sec">Struggle meal night<span>{{ groupMealLine }}</span></div>
+  <div style="display:flex;justify-content:space-between"><sc-for list="{{ groupMealDays }}" as="gd"><button onClick="{{ gd.flip }}" aria-label="{{ gd.id }}" style="width:40px;height:40px;border-radius:20px;box-sizing:border-box;border:1.2px solid {{ gd.bd }};background:{{ gd.bg }};color:{{ gd.fg }};font-size:13px;font-weight:500">{{ gd.letter }}</button></sc-for></div>
+  <div style="font-size:11.5px;color:#9A9A9A;margin-top:8px">Everybody posts what they're eating, however sad it is.</div>
   <sc-if value="{{ groupHasSpots }}"><button onClick="{{ openGroupSpots }}" class="recaprow"><span class="hand" style="width:24px;text-align:center;font-size:32px;line-height:1">1</span><span style="flex:1;line-height:1.35"><span style="display:block;font-size:14px;font-weight:500">Where to eat, ranked</span><span style="font-size:12px;color:#8A8A8A">{{ groupSpotsTop }}</span></span><span style="color:#8A8A8A">›</span></button></sc-if>
   <button onClick="{{ groupText }}" class="btn" style="width:100%;margin-top:20px">Text the group link</button>
   <div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:10px">{{ groupAddress }}<br>Someone in the group lets each person in.</div>

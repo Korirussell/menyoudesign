@@ -2,14 +2,15 @@
 <div class="sheet" style="top:auto;padding-bottom:30px">
   <div class="grab"></div>
   <div style="display:flex;gap:18px;margin-top:4px"><canvas ref="{{ linkCard }}" width="{{ linkCardW }}" height="{{ linkCardH }}" style="width:135px;height:240px;border:1.2px solid #1A1A1A;border-radius:14px;flex-shrink:0"></canvas>
-    <div style="flex:1;min-width:0"><div class="hand" style="font-size:34px;line-height:1">roast my plate</div>
-      <div style="font-size:13px;color:#555;line-height:1.5;margin-top:10px">Anyone who taps your link can bite it or type a roast. No app needed.</div>
-      <div style="font-size:13px;color:#555;line-height:1.5;margin-top:8px">You okay each roast before friends see it.</div>
+    <div style="flex:1;min-width:0"><div class="hand" style="font-size:32px;line-height:1">review my plate</div>
+      <div style="font-size:13px;color:#555;line-height:1.5;margin-top:10px">Anyone who taps your link can chomp it, type a review, or say it with their face. No app needed.</div>
+      <div style="font-size:13px;color:#555;line-height:1.5;margin-top:8px">Slurs and anything about bodies or eating never reach you. You okay the rest.</div>
       <button onClick="{{ linkCopy }}" class="obtn" style="margin-top:14px">Copy the link</button><div style="font-size:10.5px;color:#9A9A9A;margin-top:8px;overflow-wrap:anywhere">{{ linkAddress }}</div></div></div>
   <button onClick="{{ linkStory }}" class="btn" style="width:100%;margin-top:18px">Put it on my story</button>
   <div style="display:flex;gap:8px;margin-top:10px"><button onClick="{{ linkText }}" class="btn ghost" style="flex:1;height:48px;font-size:14px">Text a group chat</button><button onClick="{{ linkPeek }}" class="btn ghost" style="flex:1;height:48px;font-size:14px">See what they'll see</button></div>
+  <button onClick="{{ linkWeb }}" style="display:block;margin:10px auto 0;font-size:12px;color:#8A8A8A;padding:4px">Demo · see it in a browser</button>
   <sc-if value="{{ linkHasPeople }}"><div class="sec">Friends on the page</div>
   <sc-for list="{{ linkPeople }}" as="lp"><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0F0;min-height:30px"><chef-head of="{{ lp.head }}" size="28" still></chef-head><span style="flex:1;font-size:13px;font-weight:500">{{ lp.name }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ lp.status }}</span></div></sc-for></sc-if>
-  <div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:12px">Works for 7 days. <sc-if value="{{ linkOn }}"><button onClick="{{ linkOff }}" style="text-decoration:underline">Turn it off now</button></sc-if></div>
+  <div style="font-size:11.5px;color:#9A9A9A;text-align:center;margin-top:12px">Works for 7 days. One review per phone, 16 and up. <sc-if value="{{ linkOn }}"><button onClick="{{ linkOff }}" style="text-decoration:underline">Turn it off now</button></sc-if></div>
 </div>
 </sc-if>

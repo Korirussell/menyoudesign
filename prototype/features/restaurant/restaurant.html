@@ -10,6 +10,7 @@
     <span style="position:absolute;left:96px;top:142px;transform:scale({{ greetScale }});transform-origin:50% 90%;transition:transform .3s cubic-bezier(.3,1.6,.5,1)"><chef-head of="{{ restHead }}" size="74" badge></chef-head></span>
     <sc-if value="{{ greeting }}"><span class="bub" style="position:absolute;left:170px;right:14px;top:104px;white-space:normal">{{ greetText }}</span></sc-if>
     <span class="hand" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:32px;line-height:1">{{ restName }}</span>
+    <sc-if value="{{ restMe }}"><button onClick="{{ rename }}" style="position:absolute;right:10px;top:0;font-size:11.5px;color:#8A8A8A;padding:6px 8px">Rename</button></sc-if>
     <sc-if value="{{ restOther }}"><button onClick="{{ back }}" class="iconbtn" aria-label="Back" style="position:absolute;left:4px;top:2px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M15 5l-7 7 7 7"></path></svg></button>
       <button onClick="{{ restMore }}" class="iconbtn" aria-label="More" style="position:absolute;right:4px;top:2px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9A9A9A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></sc-if>
   </div>

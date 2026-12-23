@@ -26,6 +26,6 @@
   <sc-if value="{{ friendsNone }}"><div style="text-align:center;font-size:13px;color:#8A8A8A;padding:40px 20px;line-height:1.5">No friends here yet. Tap + Add to text your group link.</div></sc-if>
   <sc-if value="{{ friendsInvited }}"><sc-for list="{{ invited }}" as="iv"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0F0F0"><span style="width:38px;height:37px;box-sizing:border-box;border-radius:19px;border:1.2px dashed #B0B0B0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8A8A8A">{{ iv.ini }}</span>
     <span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px;font-weight:500;color:#8A8A8A">{{ iv.name }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ iv.sub }}</span></span><button onClick="{{ copyLink }}" class="obtn">Nudge</button></div></sc-for></sc-if>
-  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:12px;line-height:1.5">A post, a roast or a comeback counts in every group you're in. Any two people keep a group's streak.</div>
+  <div style="text-align:center;font-size:11px;color:#A0A0A0;padding:12px;line-height:1.5">A post, a review or a comeback counts in every group you're in. Any two people keep a group's streak.</div>
 </div>
 </sc-if>

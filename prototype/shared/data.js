@@ -4,8 +4,8 @@ import { newCode } from "./link-code.js";
 import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts, starters, cutouts] = await Promise.all(
-  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts", "starter-lines", "food-cutouts"].map(load)
+const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts, starters, cutouts, blockedWords] = await Promise.all(
+  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts", "starter-lines", "food-cutouts", "blocked-words"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
@@ -19,6 +19,7 @@ export const isGuest = (who) => who.startsWith("guest");
 export const FRIENDS = people.friends;
 export const INVITED = people.invited;
 export const CONTACTS = contacts;
+export const BLOCKED_WORDS = blockedWords;
 export const CUTOUTS = Object.fromEntries(cutouts.map((c) => [c.id, c]));
 
 export const TITLES = levels.titles.map((t) => [t.from, t.title]);
@@ -39,7 +40,7 @@ export const titleOf = (l) => TITLES.reduce((t, x) => (l >= x[0] ? x[1] : t), TI
 export const SLOTS = slots.map((s) => ({ tx: s.textX, ty: s.textY, lx: s.lineX, ly: s.lineY, side: s.side === "left" ? "l" : "r" }));
 export const lab = (i, t, sub, px, py) => ({ t, sub, px, py, ...SLOTS[i] });
 export const SUGGEST = suggestions.map((g) => [g.text, g.sub, g.pointX, g.pointY]);
-export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess, linkRoasts: lines.linkRoasts, webStarters: lines.webRoastStarters, comebackStarters: lines.comebackStarters };
+export const SAY = { me: lines.myReviews, typed: lines.myTypedReview, caption: lines.myVoiceCaption, auto: lines.autoReview, autoBite: lines.autoBite, comeback: lines.myComeback, comebacks: lines.friendComebacks, recipes: lines.myVoiceRecipes, answer: lines.recipeAnswer, guess: lines.photoGuess, linkReviews: lines.linkReviews, webStarters: lines.webReviewStarters, mini: lines.miniAppReview, comebackStarters: lines.comebackStarters };
 export const STARTERS = starters;
 export const STICKER_PACKS = stickers;
 export const SOURCES = sources;
@@ -66,24 +67,24 @@ export const welcomePost = () => ({ ...toPost(parked(welcome)), demo: true });
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
 const withCode = (group) => ({ ...group, code: newCode() });
-export const emptyGroup = (name) => ({ id: newCode(), name, code: newCode(), members: [], in: [], weeks: 0 });
+export const emptyGroup = (name) => ({ id: newCode(), name, code: newCode(), members: [], in: [], weeks: 0, mealDays: ["sun"] });
 
 export function newcomerSeed() {
   return {
-    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], groups: [emptyGroup("my group")], groupWaiting: [], notifs: [], notifPermission: "unasked", soundsAsked: false, clipOkays: {}, clipsOfMe: [], clipsToFinish: [], widgetOffered: false, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
+    me: { ...ME, rest: "Kori's Kitchen" }, friends: [], friendRequests: [], saved: [], groups: [emptyGroup("my group")], groupWaiting: [], notifs: [], notifPermission: "unasked", soundsAsked: false, clipOkays: {}, friendsAlways: {}, clipsOfMe: [], clipsToFinish: [], widgetOffered: false, xp: 0, hat: FREE_HATS[Math.floor(Math.random() * FREE_HATS.length)],
     table: "plain", voice: { ...seed.voice, sounds: 0 }
   };
 }
 
 export function seedState() {
   return {
-    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], notifPermission: "on", soundsAsked: true, clipOkays: { ...seed.clipOkays }, widgetOffered: true, clipsToFinish: seed.clipsToFinish.map((c) => ({ ...c })), clipsOfMe: seed.clipsOfMe.map((c) => ({ id: c.id, from: c.from, post: c.dish, face: c.face, seen: false })),
+    me: { ...ME }, friends: [...FRIENDS], friendRequests: people.friendRequests.map((r) => ({ who: r.from, ago: r.ago })), saved: [...seed.savedDishes], notifPermission: "on", soundsAsked: true, clipOkays: { ...seed.clipOkays }, friendsAlways: seed.friendsAlwaysOkay, widgetOffered: true, clipsToFinish: seed.clipsToFinish.map((c) => ({ ...c })), clipsOfMe: seed.clipsOfMe.map((c) => ({ id: c.id, from: c.from, post: c.dish, face: c.face, seen: false })),
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
     groups: seed.groups.map(withCode), groupWaiting: seed.groupWaiting.map((r) => ({ who: r.from, group: r.group, ago: r.ago })),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,
     notifs: seed.notifications.filter((n) => LATER || n.kind !== "ask").map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
-    voice: { ...seed.voice }
+    voice: { ...seed.voice, sounds: LATER ? seed.voice.sounds : 0 }
   };
 }
 
-export const groupSeed = () => ({ groups: [withCode(seed.groups[0])], friends: [...FRIENDS] });
+export const groupSeed = () => ({ friendsAlways: seed.friendsAlwaysOkay, groups: [withCode(seed.groups[0])], friends: [...FRIENDS] });

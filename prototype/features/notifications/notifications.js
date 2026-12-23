@@ -18,10 +18,10 @@ export default {
   },
 
   vals({ s, self, headOf }) {
-    const roasted = s.posts.map((p) => ({ post: p, by: s.roasts.filter((r) => r.post === p.id).map((r) => r.review.who) })).filter((x) => x.by.length);
+    const reviewed = s.posts.map((p) => ({ post: p, by: s.linkReviews.filter((r) => r.post === p.id).map((r) => r.review.who) })).filter((x) => x.by.length);
     const { starting } = s;
     const waiting = [
-      ...roasted.map(({ post, by }) => ({ text: PEOPLE[by[0]].name + (by.length > 1 ? " and " + (by.length - 1) + " more" : "") + " reviewed your " + post.dish, sub: "from your link · okay them before friends see", head: headOf(by[0]), label: "Look", tap: () => self.openRoasts(post.id), open: () => self.openRoasts(post.id) })),
+      ...reviewed.map(({ post, by }) => ({ text: PEOPLE[by[0]].name + (by.length > 1 ? " and " + (by.length - 1) + " more" : "") + " reviewed your " + post.dish, sub: "from your link · okay them before friends see", head: headOf(by[0]), label: "Look", tap: () => self.openLinkReviews(post.id), open: () => self.openLinkReviews(post.id) })),
       ...s.clipsToFinish.filter((c) => !s.blocked[c.from]).map((c) => ({ text: c.from + " started a clip", sub: "it needs your comeback", head: headOf(c.from), label: "Answer", tap: () => self.openFinishClip(c.id), open: () => self.openFinishClip(c.id) })),
       ...s.friendRequests.map((r) => ({ text: r.who + " wants to be friends", sub: PEOPLE[r.who].rest, head: headOf(r.who), label: "Accept", tap: () => self.acceptFriend(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
       ...s.groupWaiting.map((r) => ({ text: r.who + " wants to join " + s.groups.find((g) => g.id === r.group).name, sub: "from the group link", head: headOf(r.who), label: "Let in", tap: () => self.okayGroup(r.who), open: () => self.setState({ sheet: "friends", search: "" }) })),
@@ -29,6 +29,7 @@ export default {
       ...(s.me.doodle ? [{ text: "Your chef is still a doodle", sub: "snap your face when nobody's looking", head: headOf("me"), label: "Snap it", tap: () => self.openFace(), open: () => self.openFace() }] : [])
     ];
     const earlier = [
+      ...(self.mealGroups().length ? [{ text: "Struggle meal night · what have you got?", sub: "6 pm · until 4 am", head: headOf("me"), open: () => self.root("feed") }] : []),
       ...(starting && starting.step === "wait" ? [{ text: "Your clip is waiting for " + starting.sent.join(" or "), sub: "we'll tell you when they answer", head: headOf(starting.sent[0]), open: () => self.openStartClip() }] : []),
       ...bitesToday(s.posts, s.blocked).map((p) => ({
         text: plural(p.bites.length, "friend") + " chomped your " + p.dish, sub: p.mins < BITE_NOTE_MINS ? "live on your widget · one quiet note " + BITE_NOTE_MINS + " min after you posted" : p.ago,

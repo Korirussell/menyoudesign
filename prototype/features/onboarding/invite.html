@@ -8,6 +8,6 @@
     <sc-if value="{{ onbHasContacts }}"><div class="sec">From your contacts</div>
     <sc-for list="{{ contacts }}" as="c"><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0F0"><span style="width:36px;height:36px;border-radius:18px;border:1.2px solid #1A1A1A;display:flex;align-items:center;justify-content:center;font-size:13px">{{ c.ini }}</span><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:14px">{{ c.name }}</span><span style="font-size:11.5px;color:#8A8A8A">{{ c.sub }}</span></span><button onClick="{{ c.add }}" class="obtn" style="background:{{ c.bg }};color:{{ c.fg }};border-color:#1A1A1A">{{ c.label }}</button></div></sc-for></sc-if>
   </div>
-  <div class="bottombar"><button onClick="{{ onbToWidget }}" class="btn" style="width:100%">{{ onbInviteLabel }}</button></div>
+  <div class="bottombar"><button onClick="{{ onbFinish }}" class="btn" style="width:100%">{{ onbInviteLabel }}</button></div>
 </div>
 </sc-if>

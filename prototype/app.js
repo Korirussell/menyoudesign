@@ -28,15 +28,17 @@ import recap from "./features/recap/recap.js";
 import year from "./features/year/year.js";
 import spots from "./features/spots/spots.js";
 import weblink from "./features/weblink/weblink.js";
+import miniApp from "./features/mini-app/mini-app.js";
+import mealNight from "./features/meal-night/meal-night.js";
 import onboarding from "./features/onboarding/onboarding.js";
 
-const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, chomp, comeback, clipOkay, share, startClip, menuBook, recap, year, spots, weblink, onboarding];
+const FEATURES = [shell, feed, dish, review, camera, restaurant, levels, notifications, friends, moderation, settings, voice, widgets, chomp, comeback, clipOkay, share, startClip, menuBook, recap, year, spots, weblink, miniApp, mealNight, onboarding];
 
 const LAYERS = [
   "shell/status", "feed/feed", "restaurant/restaurant", "dish/dish", "menu-book/menu-book", "menu-book/recipe-card", "recap/recap", "year/year", "spots/spots", "levels/level", "notifications/notifications",
-  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "onboarding/add-widget", "widgets/widgets", "friends/code", "weblink/web-page", "start-clip/start-clip", "start-clip/finish-clip", "share/share", "camera/camera", "shell/tabs",
+  "settings/settings", "moderation/blocked", "voice/voice", "onboarding/welcome", "onboarding/birthday", "onboarding/too-young", "onboarding/name", "onboarding/face", "onboarding/teach-voice", "onboarding/open", "onboarding/invite", "widgets/widgets", "friends/code", "weblink/web-page", "mini-app/mini-app", "start-clip/start-clip", "start-clip/finish-clip", "mini-app/open-card", "share/share", "camera/camera", "shell/tabs",
   "shell/scrim", "friends/friends-sheet", "friends/group-sheet", "friends/add-friends-sheet", "friends/find-sheet", "moderation/more-sheet", "moderation/report-sheet",
-  "settings/delete-sheet", "clip-okay/clip-okay", "clip-okay/clips-sheet", "onboarding/sounds-sheet", "widgets/add-widget", "notifications/ask-sheet", "weblink/link-sheet", "menu-book/tell-sheet", "menu-book/shopping-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "review/undo-bar", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "shell/toast"
+  "settings/delete-sheet", "clip-okay/clip-okay", "clip-okay/always-sheet", "clip-okay/clips-sheet", "onboarding/sounds-sheet", "widgets/add-widget", "notifications/ask-sheet", "weblink/link-sheet", "weblink/no-thanks-sheet", "menu-book/tell-sheet", "menu-book/shopping-sheet", "review/type-sheet", "comeback/comeback-sheet", "review/recording", "review/undo-bar", "levels/level-up", "settings/deleted", "notifications/ios-prompt", "meal-night/buzz", "shell/toast"
 ];
 
 const PARTS = [
@@ -45,6 +47,8 @@ const PARTS = [
   ["selfie-view", "shared/selfie-view", ({ of }) => ({ c: of })],
   ["birthday-check", "shared/birthday-check", ({ of }) => ({ c: of })],
   ["birthday-fields", "shared/birthday-fields", ({ of }) => ({ fields: of })],
+  ["age-gate", "shared/age-gate", ({ of }) => ({ c: of })],
+  ["meal-table", "features/meal-night/table", ({ of }) => ({ m: of })],
   ["dish-card", "shared/dish-card", ({ of }) => ({ c: of.playing || of.chomping || of.munching ? { ...of, labels: [] } : of })],
   ["chomp-muncher", "features/chomp/muncher", ({ of, caught }) => ({ m: of, caught })],
   ["post-card", "features/feed/post-card", ({ of }) => ({ p: of })],

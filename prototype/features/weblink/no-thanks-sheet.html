@@ -1,0 +1,10 @@
+<sc-if value="{{ sheetNoThanks }}">
+<div class="sheet" style="top:auto;padding-bottom:34px">
+  <div class="grab"></div>
+  <div style="font-size:20px;font-weight:500">Not on your plate?</div>
+  <div style="display:flex;align-items:center;gap:12px;margin:28px 0 18px"><chef-head of="{{ noHead }}" size="38" still></chef-head><span class="bub" style="white-space:normal;font-size:13.5px">{{ noText }}</span></div>
+  <button onClick="{{ noRemove }}" class="btn" style="width:100%">Just remove it</button>
+  <button onClick="{{ noReport }}" class="btn ghost" style="width:100%;margin-top:10px;color:#D0453A">Report {{ noName }} and block that phone</button>
+  <div style="font-size:12px;color:#8A8A8A;text-align:center;line-height:1.5;margin-top:12px">They aren't told either way. <button onClick="{{ noLinkOff }}" style="text-decoration:underline">Turn the whole link off</button></div>
+</div>
+</sc-if>

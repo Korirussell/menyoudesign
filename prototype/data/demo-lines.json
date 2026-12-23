@@ -134,23 +134,28 @@
       "Boil the egg for 6 and a half"
     ]
   },
-  "linkRoasts": [
+  "linkReviews": [
     {
       "name": "priya",
-      "text": "gordon would cry, and not in a good way"
+      "text": "ok this is actually gorgeous, who are you"
+    },
+    {
+      "name": "someone",
+      "text": "should you be eating that"
     },
     {
       "name": "dev",
-      "text": "who hurt you and why was it brunch"
+      "text": "gordon would cry, and not in a good way"
     },
     {
       "name": "sofia",
-      "text": "this plate has seen things"
+      "text": "save me a bite or we're not friends"
     }
   ],
-  "webRoastStarters": [
-    "gordon would cry",
+  "webReviewStarters": [
+    "this looks SO good",
     "who hurt you",
-    "that plate has seen things"
-  ]
+    "save me a bite"
+  ],
+  "miniAppReview": "ok I'd eat this off the floor, no questions"
 }

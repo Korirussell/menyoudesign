@@ -44,7 +44,9 @@ export default {
         friends: s.friends.concat([who]), friendRequests: s.friendRequests.filter((r) => r.who !== who), requested: { ...s.requested, [who]: false }
       });
       const [first, another] = this.state.groups;
-      if (first && !another && !first.members.length) this.patchGroup(first.id, () => ({ members: [who] }));
+      if (!first || another || first.members.length) return;
+      this.patchGroup(first.id, () => ({ members: [who] }));
+      if (this.offerWidget) this.offerWidget();
     },
     addToGroup(who, id) {
       const active = this.state.groups.some((g) => g.in.includes(who));
@@ -77,6 +79,7 @@ export default {
       const theirs = startPosts().filter((p) => p.who !== "me").map((p) => ({ ...p, reviews: p.reviews.filter((r) => r.who !== "me"), bites: p.bites.filter((b) => b !== "me") }));
       this.setState({ ...groupSeed(), joining: null, posts: [...this.state.posts, ...theirs] });
       this.toast(JOIN_DEMO + " let you in · you're all friends now");
+      if (this.offerWidget) this.offerWidget();
     },
     acceptFriend(who) {
       this.befriend(who);
