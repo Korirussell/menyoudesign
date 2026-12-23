@@ -5,10 +5,6 @@ final class CoreLoop: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
-        addUIInterruptionMonitor(withDescription: "permissions") { alert in
-            for name in ["OK", "Allow"] where alert.buttons[name].exists { alert.buttons[name].tap(); return true }
-            return false
-        }
     }
 
     func testAFriendJoinsPostsChompsAndReviews() {
@@ -22,7 +18,7 @@ final class CoreLoop: XCTestCase {
         press("Next: your name")
         type("Ana", into: "Your name")
         press("Next: your face")
-        app.tap()
+        allowIfAsked()
         press("Use a drawn face for now")
         press("mango hat")
         shoot("3-chef")
@@ -46,7 +42,7 @@ final class CoreLoop: XCTestCase {
         press("Not now")
         shoot("8-reviewed")
         app.buttons["Hold to redo"].firstMatch.press(forDuration: 1)
-        app.tap()
+        allowIfAsked()
         let holding = expectation(description: "held")
         DispatchQueue.global().asyncAfter(deadline: .now() + 2.5) { self.shoot("9-recording"); holding.fulfill() }
         app.buttons["Hold to redo"].firstMatch.press(forDuration: 4)
@@ -78,6 +74,11 @@ final class CoreLoop: XCTestCase {
         let button = app.buttons[name].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 20), "no button \(name)")
         button.tap()
+    }
+
+    private func allowIfAsked() {
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
     }
 
     private func type(_ words: String, into field: String) {
