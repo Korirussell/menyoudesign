@@ -1,10 +1,10 @@
-import { ART, faceImg, imageOf } from "./assets.js";
+import { ART, faceImg, photoImg } from "./assets.js";
 import { newCode } from "./link-code.js";
 import { daysAgo } from "./cook-day.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts, starters] = await Promise.all(
-  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts", "starter-lines"].map(load)
+const [people, levels, posts, menuBook, sources, welcome, seed, stickers, slots, suggestions, lines, contacts, starters, cutouts] = await Promise.all(
+  ["people", "levels", "posts", "menu-book", "food-sources", "welcome-post", "seed", "stickers", "label-slots", "label-suggestions", "demo-lines", "contacts", "starter-lines", "food-cutouts"].map(load)
 );
 
 export const PEOPLE = Object.fromEntries(
@@ -18,6 +18,7 @@ export const isGuest = (who) => who.startsWith("guest");
 export const FRIENDS = people.friends;
 export const INVITED = people.invited;
 export const CONTACTS = contacts;
+export const CUTOUTS = Object.fromEntries(cutouts.map((c) => [c.id, c]));
 
 export const TITLES = levels.titles.map((t) => [t.from, t.title]);
 export const XP = levels.xp;
@@ -47,7 +48,7 @@ export const toParts = (list) => list.map((x) => ({ t: x.text, sub: x.sub || "",
 const toPost = (p) => ({
     id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
     recipe: p.recipe && { kind: p.recipe.kind, text: p.recipe.text, dur: p.recipe.duration || "", place: p.recipe.place || "", steps: p.recipe.steps || [] }, ingredients: toParts(p.ingredients), checked: p.ingredientsChecked, askedBy: p.recipeAskedBy, verdict: p.verdict || null,
-    photo: p.isPhoto, img: imageOf(p.image), full: p.originalPhoto ? imageOf(p.originalPhoto) : null, blob: p.blob,
+    hasPlate: CUTOUTS[p.image]?.hasPlate, img: photoImg(p.image), full: p.originalPhoto ? photoImg(p.originalPhoto) : null, blob: p.blob,
     view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: daysAgo(p.minutesAgo), bites: p.bites,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
     reviews: p.reviews.map((r) => ({ who: r.author, kind: r.kind, text: r.transcript, dur: r.duration || "", reaction: r.reaction || null, comebacks: (r.comebacks || []).map((c) => ({ who: c.author, kind: c.kind, text: c.transcript, dur: c.duration || "" })) }))

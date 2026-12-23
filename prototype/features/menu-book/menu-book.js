@@ -13,7 +13,7 @@ const TOP_FOODS = 4, SAVED = "saved", WRITING_MS = 1700;
 const KINDS = [["voice", "Voice"], ["typed", "Type"]];
 const clock = (ms) => "0:" + ("0" + Math.round(ms / 1000)).slice(-2);
 
-export const bookTile = (self, p) => ({ dish: p.dish, img: p.img, table: TABLE_BG[p.table] || TABLE_BG.plain, miniW: p.photo ? 46 : 56, open: () => self.openRecipe(p.id) });
+export const bookTile = (self, p) => ({ dish: p.dish, img: p.img, table: TABLE_BG[p.table] || TABLE_BG.plain, miniW: p.hasPlate ? 46 : 54, open: () => self.openRecipe(p.id) });
 
 const words = (p) => [p.dish, p.food, p.cap, recipeText(p.recipe), ...(AI_RECIPES && p.recipe ? p.recipe.steps : []), sourceView(p.source).name, verdictName(p.verdict), ...p.ingredients.flatMap((l) => [l.t, l.sub])].join(" ").toLowerCase();
 const finds = (p, q) => q.toLowerCase().split(/\s+/).every((word) => words(p).includes(word));

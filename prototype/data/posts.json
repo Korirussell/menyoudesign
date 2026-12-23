@@ -21,12 +21,11 @@
         "Pile it on, sesame on top"
       ]
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "plain",
-    "originalPhoto": "photo:croffle_photo",
+    "originalPhoto": "croffle_photo",
     "stickers": [
       {
         "id": "sparkle",
@@ -149,8 +148,7 @@
         "Stack it all on the sponge"
       ]
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "image": "cake_strawberry_cutout",
     "blob": "pink",
     "view": "sticker",
     "table": "check",
@@ -233,25 +231,24 @@
   {
     "id": "p8",
     "author": "jennah",
-    "dish": "Microwave Mug Pasta",
+    "dish": "Microwave Penne",
     "food": "pasta",
     "source": "dorm",
     "caption": {
       "kind": "typed",
-      "text": "dinner in four minutes, do not judge the mug"
+      "text": "dinner in four minutes, do not judge the bowl"
     },
     "recipe": {
       "kind": "voice",
-      "text": "One handful of penne, water, one mug, four minutes. The cheese goes in after or it glues itself shut.",
+      "text": "One handful of penne, water, one bowl, four minutes. The cheese goes in after or it glues itself shut.",
       "duration": "0:08",
       "steps": [
-        "Penne and water in a mug",
+        "Penne and water in a bowl",
         "Microwave for 4 minutes",
         "Stir the cheese in after, never before"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_penne_cutout",
     "blob": "peach",
     "view": "plate",
     "table": "butcher",
@@ -290,7 +287,7 @@
     "reviews": [
       {
         "author": "mahdy",
-        "transcript": "the mug?? you are unwell and I respect it",
+        "transcript": "the microwave?? you are unwell and I respect it",
         "kind": "voice",
         "duration": "0:04"
       }
@@ -311,8 +308,7 @@
       "text": "Chili oil I made last week finally earned its place."
     },
     "recipe": null,
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_garlic_cutout",
     "blob": "peach",
     "view": "square",
     "table": "marble",
@@ -396,8 +392,7 @@
         "Smash once and never touch it again"
       ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_double_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -482,8 +477,7 @@
       "text": "they said it couldn't be brunch at 9pm..."
     },
     "recipe": null,
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "image": "pancakes_ugly_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "picnic",
@@ -583,8 +577,7 @@
       "text": "Three al pastor, extra green sauce",
       "place": "The truck by the library"
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "tacos_truck_cutout",
     "blob": "mango",
     "view": "plate",
     "table": "check",
@@ -653,8 +646,7 @@
         "Crisp the bottoms in the same pan"
       ]
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "image": "dumplings_fried_cutout",
     "blob": "sky",
     "view": "sticker",
     "table": "tatami",
@@ -703,8 +695,7 @@
       "text": "Kale, chickpeas, way too much ranch",
       "place": "North dining hall"
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "image": "salad_kale_cutout",
     "blob": "matcha",
     "view": "sticker",
     "table": "plain",

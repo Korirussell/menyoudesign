@@ -6,6 +6,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 |---|---|
 | 2026-12-23 | Chomps are the app's like and the main button on a dish. Friends munch on a dish as it scrolls in, get caught with full cheeks, and leave their bite marks. More chomps, more crumbs. Screens say "chomps", data keeps `bites`. |
 | 2026-12-23 | Every dish offers three starter lines: hype, roast and just say it. They tease the food, never the person. |
+| 2026-12-23 | The demo dishes are real, messy snapshots instead of drawings, still cut out onto plates. Of 36 test photos, 29 cut out cleanly. The rest show why the framed photo stays as a fallback. |
 | 2026-12-23 | Roasting is not the goal of the app. Screens say "review" again, and a review can hype, roast or just say something. The link is "Review my plate". Only the Sunday Roast keeps the word. This undoes the earlier Dec 23 wording call below. |
 | 2026-12-23 | MenYou is mainly about roasting your friends' food, and the menu book is a quiet extra. Screens say "roast" where they said "review". Code and data keep `review`. |
 | 2026-12-23 | Your own dish has a "Roast my plate" link, for an Instagram story or a group chat. Anyone who taps it can bite or type a roast, and the cook okays each roast before friends see it. |

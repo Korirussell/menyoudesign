@@ -19,8 +19,7 @@
         "Add a big splash of pasta water"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_butter_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -93,8 +92,7 @@
         "Stir in the pecorino with pasta water so it doesn't clump"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_cheese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -173,8 +171,7 @@
         "Stir the peanut butter into the broth"
       ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -241,8 +238,7 @@
       "text": "Pork dumplings, chili crisp on the side",
       "place": "Lotus Thai on 4th"
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "image": "dumplings_box_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -293,8 +289,7 @@
         "Add the cream last"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_vodka_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -363,8 +358,7 @@
         "Flip when the bubbles stay open"
       ]
     },
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "image": "pancakes_stack_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -431,8 +425,7 @@
         "Press for 5 full minutes"
       ]
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -478,7 +471,7 @@
     "bites": [
       "jennah"
     ],
-    "originalPhoto": "photo:croffle_photo",
+    "originalPhoto": "croffle_photo",
     "recipeAskedBy": []
   },
   {
@@ -501,8 +494,7 @@
         "Lemon zest at the end"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_garlic_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -563,8 +555,7 @@
         "Crush chips on top"
       ]
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "image": "taco_salad_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -617,8 +608,7 @@
         "Blend the pesto with an ice cube so it stays green"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_pesto_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -680,8 +670,7 @@
         "Smash once and leave it alone"
       ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_fries_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -755,8 +744,7 @@
         "Bake 40 minutes at 400"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_bolognese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -816,8 +804,7 @@
         "Add the noodles"
       ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -885,8 +872,7 @@
         "Butter at the end"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_butter_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -933,8 +919,7 @@
         "Then add the eggs, so they don't scramble"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_cheese_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -1001,30 +986,14 @@
         "Whip the cream in a cold bowl"
       ]
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "image": "cake_birthday_photo",
     "blob": "mango",
-    "view": "sticker",
+    "view": "frame",
     "table": "butcher",
     "stickers": [],
     "ago": "8 weeks",
     "minutesAgo": 83580,
-    "labels": [
-      {
-        "text": "Cream",
-        "sub": "cold bowl",
-        "slot": 0,
-        "pointX": 196,
-        "pointY": 92
-      },
-      {
-        "text": "Strawberry",
-        "sub": "sugared",
-        "slot": 2,
-        "pointX": 120,
-        "pointY": 170
-      }
-    ],
+    "labels": [],
     "ingredients": [
       {
         "text": "Cream",
@@ -1050,7 +1019,8 @@
       "jennah",
       "adil"
     ],
-    "recipeAskedBy": []
+    "recipeAskedBy": [],
+    "originalPhoto": "cake_birthday_photo"
   },
   {
     "id": "b16",
@@ -1070,23 +1040,14 @@
         "Let the oven finish it"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_bake_photo",
     "blob": "mango",
-    "view": "sticker",
+    "view": "frame",
     "table": "plain",
     "stickers": [],
     "ago": "9 weeks",
     "minutesAgo": 90780,
-    "labels": [
-      {
-        "text": "Tuna",
-        "sub": "canned",
-        "slot": 0,
-        "pointX": 210,
-        "pointY": 110
-      }
-    ],
+    "labels": [],
     "ingredients": [
       {
         "text": "Tuna",
@@ -1097,7 +1058,8 @@
     "ingredientsChecked": true,
     "reviews": [],
     "bites": [],
-    "recipeAskedBy": []
+    "recipeAskedBy": [],
+    "originalPhoto": "pasta_bake_photo"
   },
   {
     "id": "b17",
@@ -1117,8 +1079,7 @@
         "Char the tortillas on the burner, 10 seconds a side"
       ]
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "tacos_home_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -1185,8 +1146,7 @@
         "Let it get properly brown"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_takeout_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -1244,8 +1204,7 @@
         "Stir a lot, the starch makes the sauce"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_vodka_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -1290,8 +1249,7 @@
         "Open the jar"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_penne_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1344,8 +1302,7 @@
         "Don't open the iron early"
       ]
     },
-    "image": "photo:croffle_cutout",
-    "isPhoto": true,
+    "image": "croffle_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -1391,7 +1348,7 @@
     "bites": [
       "jennah"
     ],
-    "originalPhoto": "photo:croffle_photo",
+    "originalPhoto": "croffle_photo",
     "recipeAskedBy": []
   },
   {
@@ -1413,8 +1370,7 @@
         "Then flip"
       ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_box_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -1467,8 +1423,7 @@
         "Press them with an iron"
       ]
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "quesadilla_pan_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1514,8 +1469,7 @@
         "Plus cream"
       ]
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_penne_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -1562,8 +1516,7 @@
         "Salt right before they go on"
       ]
     },
-    "image": "dish:burger",
-    "isPhoto": false,
+    "image": "burger_fries_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -1594,7 +1547,7 @@
   {
     "id": "jennah-b1",
     "author": "jennah",
-    "dish": "Matcha Pancakes",
+    "dish": "Banana Pancakes",
     "food": "pancakes",
     "source": "cooked",
     "caption": {
@@ -1603,14 +1556,14 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Sift the matcha or you get lumps.",
+      "text": "Mash one banana into the batter, slice the other on top.",
       "duration": "0:04",
       "steps": [
-        "Sift the matcha so there are no lumps"
+        "Mash one banana into the batter",
+        "Slice the other on top"
       ]
     },
-    "image": "dish:pancakes",
-    "isPhoto": false,
+    "image": "pancakes_banana_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -1619,7 +1572,7 @@
     "minutesAgo": 11580,
     "labels": [
       {
-        "text": "Matcha",
+        "text": "Banana",
         "sub": "sifted",
         "slot": 0,
         "pointX": 196,
@@ -1628,7 +1581,7 @@
     ],
     "ingredients": [
       {
-        "text": "Matcha",
+        "text": "Banana",
         "sub": "sifted",
         "amount": ""
       }
@@ -1641,7 +1594,7 @@
   {
     "id": "jennah-b2",
     "author": "jennah",
-    "dish": "Lemon Cake",
+    "dish": "Carrot Cake",
     "food": "cake",
     "source": "cooked",
     "caption": {
@@ -1650,14 +1603,13 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Rub the zest into the sugar with your fingers first.",
+      "text": "Squeeze the carrots out first or it never sets.",
       "duration": "0:05",
       "steps": [
-        "Rub the zest into the sugar with your fingers"
+        "Squeeze the carrots out first"
       ]
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "image": "cake_carrot_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1666,7 +1618,7 @@
     "minutesAgo": 24540,
     "labels": [
       {
-        "text": "Lemon",
+        "text": "Carrot",
         "sub": "zest in sugar",
         "slot": 0,
         "pointX": 196,
@@ -1675,7 +1627,7 @@
     ],
     "ingredients": [
       {
-        "text": "Lemon",
+        "text": "Carrot",
         "sub": "zest in sugar",
         "amount": ""
       }
@@ -1684,7 +1636,7 @@
     "reviews": [
       {
         "author": "me",
-        "transcript": "rubbing the zest in changed my life",
+        "transcript": "squeezing the carrots changed my life",
         "kind": "typed"
       }
     ],
@@ -1708,8 +1660,7 @@
         "Salt the tomatoes 10 minutes early"
       ]
     },
-    "image": "dish:salad",
-    "isPhoto": false,
+    "image": "salad_kale_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -1740,7 +1691,7 @@
   {
     "id": "jennah-b4",
     "author": "jennah",
-    "dish": "Vanilla Cake",
+    "dish": "Firework Cake",
     "food": "cake",
     "source": "cooked",
     "caption": {
@@ -1749,14 +1700,13 @@
     },
     "recipe": {
       "kind": "voice",
-      "text": "Room temperature eggs. That is the whole secret.",
+      "text": "Pour all the icings at once and do not look back.",
       "duration": "0:05",
       "steps": [
-        "Bring the eggs to room temperature"
+        "Pour all the icings at once"
       ]
     },
-    "image": "dish:shortcake",
-    "isPhoto": false,
+    "image": "cake_rainbow_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "butcher",
@@ -1765,7 +1715,7 @@
     "minutesAgo": 57660,
     "labels": [
       {
-        "text": "Eggs",
+        "text": "Icing",
         "sub": "room temp",
         "slot": 0,
         "pointX": 196,
@@ -1774,7 +1724,7 @@
     ],
     "ingredients": [
       {
-        "text": "Eggs",
+        "text": "Icing",
         "sub": "room temp",
         "amount": ""
       }
@@ -1799,8 +1749,7 @@
       "text": "Tonkotsu, extra noodles, always",
       "place": "The Spot"
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_tonkotsu_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "plain",
@@ -1847,8 +1796,7 @@
         "Fry the kimchi until it goes dark"
       ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_kimchi_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",
@@ -1901,8 +1849,7 @@
         "Let it fry dry"
       ]
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "image": "dumplings_fried_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -1949,8 +1896,7 @@
         "Stir in the miso"
       ]
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_garlic_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "marble",
@@ -1993,8 +1939,7 @@
       "text": "Two al pastor, one birria, extra lime",
       "place": "The truck by the library"
     },
-    "image": "dish:tacos",
-    "isPhoto": false,
+    "image": "tacos_paper_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "check",
@@ -2026,10 +1971,9 @@
       "text": "The pasta. do not get the pasta.",
       "place": "North dining hall"
     },
-    "image": "dish:pasta",
-    "isPhoto": false,
+    "image": "pasta_mystery_photo",
     "blob": "mango",
-    "view": "sticker",
+    "view": "frame",
     "table": "butcher",
     "stickers": [],
     "ago": "3 weeks",
@@ -2040,7 +1984,8 @@
     "reviews": [],
     "bites": [],
     "verdict": "skip",
-    "recipeAskedBy": []
+    "recipeAskedBy": [],
+    "originalPhoto": "pasta_mystery_photo"
   },
   {
     "id": "jennah-b5",
@@ -2057,8 +2002,7 @@
       "text": "Tonkotsu, soft egg, no bamboo",
       "place": "The Spot"
     },
-    "image": "dish:ramen",
-    "isPhoto": false,
+    "image": "ramen_tonkotsu_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "tatami",
@@ -2090,8 +2034,7 @@
       "text": "Dumplings, skip the noodles",
       "place": "Lotus Thai on 4th"
     },
-    "image": "dish:dumplings",
-    "isPhoto": false,
+    "image": "dumplings_box_cutout",
     "blob": "mango",
     "view": "sticker",
     "table": "picnic",

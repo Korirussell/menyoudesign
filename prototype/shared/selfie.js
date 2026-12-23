@@ -1,4 +1,4 @@
-import { DISH } from "./assets.js";
+import { PANCAKES } from "./assets.js";
 
 const W = 300, H = 291, HEAD = { w: 212, h: 271 };
 const VIEW = { w: 358, h: 440 }, OVAL = { x: 79, y: 86, w: 200, h: 256 };
@@ -50,5 +50,5 @@ export function nextSnap(selfie, videoId, standIn) {
   return { step: "got", c, o };
 }
 
-export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open", yelling: step === "open", food: DISH.pancakes });
+export const selfieView = (id, { step }, standIn) => ({ id, standIn: standIn(step === "open"), cue: CUES[step] || "", flash: step === "open", yelling: step === "open", food: PANCAKES });
 export const shotLine = ({ step }) => (step === "open" ? "Picture 2 of 2" : "Picture 1 of 2");

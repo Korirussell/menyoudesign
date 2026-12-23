@@ -55,7 +55,7 @@ export function context(self) {
       askWhy: askers.length ? PEOPLE[askers[0]].name + (askers.length > 1 ? " and " + (askers.length - 1) + " more want" : " wants") + " to know" : reviews.length === 1 && first ? PEOPLE[first.who].name + "'s review is in" : plural(reviews.length, "review") + " in",
       tell: () => self.openTell(p.id), dontTell: () => self.setState({ notAsked: { ...self.state.notAsked, [p.id]: askers.length } }),
       name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,
-      tileW: p.photo ? 78 : 92, imgW: p.photo ? 196 : 236, imgL: p.photo ? 81 : 61, rot: p.photo ? (p.rot ?? -6) : 0, ...view,
+      tileW: p.hasPlate ? 78 : 88, rot: p.hasPlate ? (p.rot ?? -6) : 0, ...view,
       ...crowdView(reviews.map((r) => r.who), talker, playing, view.view, (who) => shown(who)),
       ...chompView(s.chomp && s.chomp.post === p.id ? s.chomp : null, view.biteAt, (who, open) => ({ ...headOf(who), open, face: open ? PEOPLE[who].o : PEOPLE[who].c, loud: open ? 1 : 0 })),
       hasCap: !!p.cap, capVoice: p.capKind === "voice", capTyped: p.capKind !== "voice", capDur: p.capKind === "voice" ? p.capDur : "",

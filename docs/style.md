@@ -24,5 +24,5 @@ The look is HEYTEA-like: a clean white page with thin ink drawing and a few cray
 ## Where the pieces live
 
 - Shared CSS classes: `prototype/styles.css`.
-- Art: `prototype/assets/art`, dishes `prototype/assets/dishes`, faces `prototype/assets/faces`.
+- Art: `prototype/assets/art`, food photos `prototype/assets/photos` (credits in `CREDITS.md` there), faces `prototype/assets/faces`.
 - Reference screenshots of every screen: `screenshots/`.

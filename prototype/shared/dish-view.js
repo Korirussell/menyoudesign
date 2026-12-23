@@ -26,8 +26,8 @@ function turned(point, size, deg) {
 export function dishView(p) {
   const view = WHOLE[p.view] && !p.full ? "sticker" : p.view || "sticker";
   const plated = !!PLATES[view], whole = WHOLE[view], bites = p.bites || [];
-  const w = p.photo ? (plated ? 244 : 196) : plated ? 200 : 236, left = 179 - w / 2, top = p.photo ? (plated ? 24 : 52) : plated ? 46 : 30;
-  const rot = p.photo ? (p.rot ?? -6) : 0;
+  const w = p.hasPlate ? (plated ? 244 : 196) : plated ? 200 : 210, left = 179 - w / 2, top = p.hasPlate ? (plated ? 24 : 52) : plated ? 46 : 41;
+  const rot = p.hasPlate ? (p.rot ?? -6) : 0;
   const shadow = "drop-shadow(0 6px 8px rgba(0,0,0,.14))";
   const biteAt = (slot) => {
     if (whole) { const b = photoBite(slot, whole.w, whole.h); return { ...b, x: whole.x + b.x, y: whole.y + b.y }; }
@@ -35,16 +35,16 @@ export function dishView(p) {
     return { ...b, x: left + at.x, y: top + at.y };
   };
   const marks = bites.map((_, i) => (whole ? photoBite(i, whole.w, whole.h) : foodBite(p, i, w, plated))), mask = biteMask(marks);
-  const holes = marks.filter((m) => !m.white).flatMap((m) => m.circles);
+  const holes = marks.flatMap((m) => m.circles);
   return {
     view, table: TABLE_BG[p.table || "plain"] || TABLE_BG.plain, blob: ART["blob_" + p.blob], full: p.full, biteAt,
     bitten: bites.length > 0, ink: biteInk(p, marks, whole ? whole.w : w, whole ? whole.h : w, whole ? null : plated),
     drawing: whole ? { src: p.full, ...whole, rot: 0, holes }
-      : { src: p.img, x: left, y: top, w, h: w, rot, lifted: plated && p.photo, holes },
+      : { src: p.img, x: left, y: top, w, h: w, rot, lifted: plated && p.hasPlate, holes },
     blobOn: !whole, cutOn: !whole, photoOn: !!whole, frameOn: view === "frame", frameCss: FRAME, inkCss: whole ? `position:absolute;left:${whole.x}px;top:${whole.y}px` : "", plateOn: plated,
     plateCss: plated ? RIM + PLATES[view] : "",
     foodCss: `position:absolute;left:${left}px;top:${top}px;width:${w}px;transform:rotate(${rot}deg);filter:${view === "sticker" ? DIE_CUT + " " : ""}${shadow};transition:transform .3s`,
-    imgCss: (plated && p.photo ? FOOD_ONLY : "") + `display:block;width:${w}px;` + mask,
+    imgCss: (plated && p.hasPlate ? FOOD_ONLY : "") + `display:block;width:${w}px;` + mask,
     photoCss: whole ? `position:absolute;left:${whole.x}px;top:${whole.y}px;width:${whole.w}px;height:${whole.h}px;object-fit:cover;` + mask : "",
     stickers: (p.stickers || []).map((k) => ({
       src: stickerImg(k.id),

@@ -1,5 +1,5 @@
 import { PEOPLE, ITEMS } from "../../shared/data.js";
-import { ART, DISH, faceImg } from "../../shared/assets.js";
+import { ART, PANCAKES, faceImg } from "../../shared/assets.js";
 import { newcomerState } from "../../shared/state.js";
 import { ageFrom, birthdayCheck, birthdayFields, EMPTY_BIRTHDAY, MIN_AGE } from "../../shared/birthday.js";
 import { ageBlocks, blockAge, clearAgeBlocks } from "../../shared/age-block.js";
@@ -219,7 +219,7 @@ export default {
       onbStart: () => self.getStarted(), birthdayFields: birthdayFields(s.birthday || EMPTY_BIRTHDAY, (birthday) => self.setState({ birthday })), onbName: at.s === "onb-name", onbOpen: at.s === "onb-open",
       onbInvite: at.s === "onb-invite", onbWidget: at.s === "onb-widget", onbFace: at.s === "face",
       onbBack: () => (at.s === "face" ? self.leaveFace() : at.s === "onb-name" ? self.leaveName() : self.back()),
-      onbBlob: ART.blob_mango, onbDish: demo ? demo.img : DISH.pancakes, onbDishName: demo ? demo.dish : "", onbAwning: ART["aw_" + PEOPLE.me.aw], onbWindow: ART.win,
+      onbBlob: ART.blob_mango, onbDish: demo ? demo.img : PANCAKES, onbDishName: demo ? demo.dish : "", onbAwning: ART["aw_" + PEOPLE.me.aw], onbWindow: ART.win,
       helloHead: headOf(HELLO.who, helloing), helloIn: s.hello !== "wait", helloCss: met ? "transform:none" : "transform:translate(106px,58px) scale(1.7) rotate(10deg)",
       helloSays: helloing || met, helloLine: HELLO.text, helloDone: met, helloSkip: () => (met ? self.playHello() : self.endHello()),
       onbHeads: [["adil", 206, 104, 8], ["mahdy", 82, 178, 4]].map(([who, x, y, rot]) => ({

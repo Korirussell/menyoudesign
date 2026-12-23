@@ -2,7 +2,7 @@ import { CLIP, W, H, image, drawDish, drawHead, drawCaption, drawSign, outlined,
 import { captionAt } from "./captions.js";
 
 const INK = "#1A1A1A", GREY = "#8A8A8A", POP_MS = 380, STAGGER_MS = 110;
-const SPOTS = [[105, 360], [275, 340], [445, 340], [615, 360], [95, 545], [625, 545], [100, 720], [620, 720]];
+const SPOTS = [[105, 392], [275, 376], [445, 376], [615, 392], [95, 545], [625, 545], [100, 720], [620, 720]];
 const BIG = { x: 165, y: 650, size: 390 }, SMALL = { x: 200, y: 760, size: 320 };
 
 const landed = (elapsed, i) => (elapsed == null ? 1 : bounce(Math.max(0, Math.min(1, (elapsed - i * STAGGER_MS) / POP_MS))));
@@ -38,7 +38,7 @@ const PICTURES = {
     write(g, unit, 632, "500 36px Inter, sans-serif");
   },
   food(g, { line, images }, elapsed) {
-    images.forEach((src, i, all) => food(g, src, W / 2 + (i - (all.length - 1) / 2) * 118, 375 + (i % 2) * 64, 250, (i - (all.length - 1) / 2) * 7, landed(elapsed, i)));
+    images.forEach((src, i, all) => food(g, src, W / 2 + (i - (all.length - 1) / 2) * 118, 405 + (i % 2) * 60, 230, (i - (all.length - 1) / 2) * 7, landed(elapsed, i)));
     write(g, line, 660, "118px 'Nanum Pen Script', cursive");
   },
   dish(g, { look }, elapsed, ms) { drawDish(g, look, 1 + 0.07 * Math.min(1, (elapsed == null ? ms : elapsed) / ms)); },

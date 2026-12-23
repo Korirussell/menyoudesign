@@ -11,7 +11,7 @@ const MAX_LABELS = 4, CAP_MIN_MS = 1000, CAP_MAX_MS = 15000, CARD_W = 358, CARD_
 const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ["labels", "Labels"]];
 const PHOTO_VIEWS = ["frame", "photo"];
 const cutOf = (c) => (c.noCut ? PHOTO : CROFFLE);
-const camPost = (c) => ({ photo: true, img: cutOf(c), full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
+const camPost = (c) => ({ hasPlate: true, img: cutOf(c), full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
 const camCaption = (c) => (c.capKind === "voice" && c.capVoice
   ? { cap: SAY.caption, capKind: "voice", capDur: "0:" + ("0" + Math.round(c.capVoice.ms / 1000)).slice(-2) }
   : { cap: (c.cap || "").trim(), capKind: "typed", capDur: "" });
@@ -75,7 +75,7 @@ export default {
       const dish = (c.name || "").trim() || SAY.guess.dish;
       const id = "m" + Date.now();
       const post = {
-        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), photo: true, img: cutOf(c), full: PHOTO, blob: "mango",
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), hasPlate: true, img: cutOf(c), full: PHOTO, blob: "mango",
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.noCut ? 0 : c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
