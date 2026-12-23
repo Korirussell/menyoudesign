@@ -295,7 +295,8 @@
     "bites": [
       "mahdy"
     ],
-    "recipeAskedBy": []
+    "recipeAskedBy": [],
+    "group": "brunch"
   },
   {
     "id": "p3",
@@ -685,7 +686,7 @@
     "author": "jennah",
     "dish": "Dining Hall Salad Bar",
     "food": "salad",
-    "source": "takeout",
+    "source": "dining",
     "caption": {
       "kind": "typed",
       "text": "I am a rabbit now"

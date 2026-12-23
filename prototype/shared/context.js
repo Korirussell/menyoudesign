@@ -7,7 +7,7 @@ import { startersFor } from "./starter-lines.js";
 import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { wantsRecipe } from "./recipe.js";
-import { sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
+import { ateOut, hasCard, sourceView, cardName, recipeQuestion, askFriend, verdictName } from "./food.js";
 import { weekLine, groupsWith, keptThisWeek } from "./group.js";
 
 export const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
@@ -48,10 +48,10 @@ export function context(self) {
     const view = dishView({ ...p, bites }), first = reviews.find((r) => r.who !== "me"), askers = p.askedBy.filter((who) => !s.blocked[who]);
     const open = mine ? null : groupsWith(s.groups, p.who).find((g) => !keptThisWeek(g) && !g.in.includes("me"));
     return {
-      id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id),
-      recipeLine: !p.recipe ? cardName(p.source) : p.source === "takeout" ? "Where " + P.name + " got it" + (p.verdict ? " · " + verdictName(p.verdict).toLowerCase() : "") : "How " + P.name + " made it",
+      id: p.id, source: sourceView(p.source), cardName: cardName(p.source), openRecipe: () => self.openRecipe(p.id), carded: hasCard(p.source), untold: mine && !hasCard(p.source), onlyFor: p.group ? " · only " + (s.groups.find((g) => g.id === p.group) || { name: "a group" }).name : "",
+      recipeLine: !p.recipe ? cardName(p.source) : ateOut(p.source) ? "Where " + P.name + " got it" + (p.verdict ? " · " + verdictName(p.verdict, p.source).toLowerCase() : "") : "How " + P.name + " made it",
       canAsk: !mine && !p.recipe && !askers.includes("me"), asked: !mine && !p.recipe && askers.includes("me"), askText: askFriend(p.source), ask: () => self.askRecipe(p.id),
-      asking: wantsRecipe({ ...p, reviews, askedBy: askers }) && (s.notAsked[p.id] === undefined || askers.length > s.notAsked[p.id]), askHead: askers.length ? headOf(askers[0]) : first && headOf(first.who), askWhat: recipeQuestion(p.source),
+      asking: hasCard(p.source) && wantsRecipe({ ...p, reviews, askedBy: askers }) && (s.notAsked[p.id] === undefined || askers.length > s.notAsked[p.id]), askHead: askers.length ? headOf(askers[0]) : first && headOf(first.who), askWhat: recipeQuestion(p.source),
       askWhy: askers.length ? PEOPLE[askers[0]].name + (askers.length > 1 ? " and " + (askers.length - 1) + " more want" : " wants") + " to know" : reviews.length === 1 && first ? PEOPLE[first.who].name + "'s review is in" : plural(reviews.length, "review") + " in",
       tell: () => self.openTell(p.id), dontTell: () => self.setState({ notAsked: { ...self.state.notAsked, [p.id]: askers.length } }),
       name: mine ? "you" : P.name, rest: P.rest, ago: p.ago, dish: p.dish, cap: p.cap, img: p.img, days: p.days,

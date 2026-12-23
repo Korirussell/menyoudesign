@@ -1,11 +1,12 @@
 import { PEOPLE, SOURCES, isGuest } from "../../shared/data.js";
+import { LATER } from "../../shared/flags.js";
 import { ART } from "../../shared/assets.js";
 import { LAST_MONTH } from "../../shared/cook-day.js";
 import { foodCounts } from "../../shared/food.js";
 import { bookTile } from "../menu-book/menu-book.js";
 
 const MIN_DISHES = 3, NEXT_MS = 1500, FIRST_MS = 450, GRID = 12, FAN = 5, LIST = 9;
-const COUNT_NAMES = { cooked: ["cooked", "cooked"], takeout: ["takeout", "takeouts"], dorm: ["dorm hack", "dorm hacks"] };
+const COUNT_NAMES = { cooked: ["cooked", "cooked"], takeout: ["takeout", "takeouts"], dining: ["dining hall", "dining halls"], dorm: ["dorm hack", "dorm hacks"] };
 const month = LAST_MONTH.name.toLowerCase();
 const top = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
 
@@ -54,7 +55,7 @@ export default {
 
   vals({ s, self, t, play, decorate, headOf }) {
     const m = monthOf(s.posts, s.blocked), ready = !s.newHere && m.dishes.length >= MIN_DISHES, on = t.s === "recap";
-    const base = { recapReady: ready && t.s === "you", recapMonth: LAST_MONTH.name, recapSub: m.dishes.length + " dishes, summed up in a minute", openRecap: () => self.openRecap(), scrRecap: on };
+    const base = { recapReady: LATER && ready && t.s === "you", recapMonth: LAST_MONTH.name, recapSub: m.dishes.length + " dishes, summed up in a minute", openRecap: () => self.openRecap(), scrRecap: on };
     if (!on) return base;
     const pages = pagesOf(m), at = s.recap || 0, page = pages[at], is = (id) => page.id === id, talker = m.talker && m.talker[0];
     return {

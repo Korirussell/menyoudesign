@@ -1,4 +1,5 @@
 import { ART, faceImg, photoImg } from "./assets.js";
+import { LATER } from "./flags.js";
 import { newCode } from "./link-code.js";
 import { daysAgo } from "./cook-day.js";
 
@@ -45,16 +46,22 @@ export const SOURCES = sources;
 
 export const toParts = (list) => list.map((x) => ({ t: x.text, sub: x.sub || "", amount: x.amount || "" }));
 
+const parked = (p) => {
+  if (LATER) return p;
+  const out = sources.some((x) => x.id === p.source && x.eatenOut);
+  return { ...p, source: out ? p.source : null, recipe: out ? p.recipe : null, ingredients: [], recipeAskedBy: [], labels: [], stickers: [], caption: p.author === "founders" ? p.caption : { ...p.caption, text: "" } };
+};
+
 const toPost = (p) => ({
-    id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
+    id: p.id, who: p.author, dish: p.dish, food: p.food, source: p.source, group: p.group || null, cap: p.caption.text, capKind: p.caption.kind, capDur: p.caption.duration || "",
     recipe: p.recipe && { kind: p.recipe.kind, text: p.recipe.text, dur: p.recipe.duration || "", place: p.recipe.place || "", steps: p.recipe.steps || [] }, ingredients: toParts(p.ingredients), checked: p.ingredientsChecked, askedBy: p.recipeAskedBy, verdict: p.verdict || null,
     hasPlate: CUTOUTS[p.image]?.hasPlate, img: photoImg(p.image), full: p.originalPhoto ? photoImg(p.originalPhoto) : null, blob: p.blob,
     view: p.view, table: p.table, stickers: p.stickers.map((k) => ({ id: k.id, x: k.x, y: k.y, rot: k.rotation })), ago: p.ago, mins: p.minutesAgo, days: daysAgo(p.minutesAgo), bites: p.bites,
     labels: p.labels.map((l) => lab(l.slot, l.text, l.sub, l.pointX, l.pointY)),
     reviews: p.reviews.map((r) => ({ who: r.author, kind: r.kind, text: r.transcript, dur: r.duration || "", reaction: r.reaction || null, comebacks: (r.comebacks || []).map((c) => ({ who: c.author, kind: c.kind, text: c.transcript, dur: c.duration || "" })) }))
 });
-export const startPosts = () => [...posts, ...menuBook].map(toPost);
-export const welcomePost = () => ({ ...toPost(welcome), demo: true });
+export const startPosts = () => [...posts, ...menuBook].map(parked).map(toPost);
+export const welcomePost = () => ({ ...toPost(parked(welcome)), demo: true });
 
 const ME = { rest: PEOPLE.me.rest, c: PEOPLE.me.c, o: PEOPLE.me.o };
 
@@ -74,7 +81,7 @@ export function seedState() {
     xp: seed.xp, hat: seed.hat, table: seed.table, banner: seed.banner,
     groups: seed.groups.map(withCode), groupWaiting: seed.groupWaiting.map((r) => ({ who: r.from, group: r.group, ago: r.ago })),
     weekLeft: seed.streakWeekDaysLeft, freezes: seed.streakFreezes,
-    notifs: seed.notifications.map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
+    notifs: seed.notifications.filter((n) => LATER || n.kind !== "ask").map((n) => ({ k: n.id, kind: n.kind, icon: n.icon, who: n.from, text: n.text, sub: n.sub, go: n.opens })),
     voice: { ...seed.voice }
   };
 }

@@ -4,9 +4,10 @@
   <div style="font-size:20px;font-weight:500">{{ tellTitle }}</div>
   <div style="font-size:12.5px;color:#8A8A8A;margin-top:3px">{{ tellSub }}</div>
   <sc-if value="{{ tellOrder }}">
-    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:16px">The place<input value="{{ tellPlace }}" onInput="{{ onTellPlace }}" class="field" placeholder="The truck by the library"></label>
+    <div style="display:flex;gap:6px;margin-top:16px"><sc-for list="{{ tellSpots }}" as="ts"><button onClick="{{ ts.pick }}" class="chip" style="background:{{ ts.bg }};color:{{ ts.fg }};border-color:#1A1A1A">{{ ts.name }}</button></sc-for></div>
+    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:16px">The place<input value="{{ tellPlace }}" onInput="{{ onTellPlace }}" class="field" placeholder="{{ tellPlaceHint }}"></label>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><sc-for list="{{ tellKnown }}" as="k"><button onClick="{{ k.pick }}" class="chip" style="font-size:12px;padding:5px 11px">{{ k.place }}</button></sc-for></div>
-    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:12px">Your order<input value="{{ tellText }}" onInput="{{ onTellText }}" class="field" placeholder="Three al pastor, extra green sauce"></label>
+    <label style="display:block;font-size:11.5px;color:#8A8A8A;margin-top:12px">What to get (optional)<input value="{{ tellText }}" onInput="{{ onTellText }}" class="field" placeholder="{{ tellTextHint }}"></label>
     <div style="font-size:11.5px;color:#8A8A8A;margin:14px 0 7px">Next time</div><div style="display:flex;gap:6px"><sc-for list="{{ tellVerdicts }}" as="v"><button onClick="{{ v.pick }}" class="chip" style="background:{{ v.bg }};color:{{ v.fg }};border-color:{{ v.bd }}">{{ v.label }}</button></sc-for></div>
   </sc-if>
   <sc-if value="{{ tellHow }}">

@@ -1,8 +1,9 @@
+import { LATER } from "../../shared/flags.js";
 import { startState } from "../../shared/state.js";
 import { clearAgeBlocks } from "../../shared/age-block.js";
 
 const ROWS = [["voice", "Your chef's voice", (s) => (s.voice.sounds ? "your gibberish" : "house gibberish")], ["widgets", "Widgets on your home screen", () => "preview"], ["blocked", "Blocked people", (s) => String(Object.values(s.blocked).filter(Boolean).length)]];
-const TOGGLES = [["reviews", "Reviews and comebacks"], ["requests", "People asking to be friends or join a group"], ["clips", "Clips with you in them"], ["asks", "Friends asking how you made it"], ["dishes", "New dishes · 2 a day at most"], ["streaks", "Gentle streak nudges"], ["bites", "Chomps, 30 minutes after you post · silent"]];
+const TOGGLES = [["reviews", "Reviews and comebacks"], ["requests", "People asking to be friends or join a group"], ["clips", "Clips with you in them"], ...(LATER ? [["asks", "Friends asking how you made it"]] : []), ["dishes", "New dishes · 2 a day at most"], ["streaks", "Gentle streak nudges"], ["bites", "Chomps, 30 minutes after you post · silent"]];
 
 export default {
   vals({ s, self }) {

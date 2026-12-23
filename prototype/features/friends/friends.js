@@ -18,10 +18,10 @@ const mutualLine = (who, friends) => {
 
 export default {
   methods: {
-    keepStreaks() { return this.countIn("me"); },
+    keepStreaks(group) { return this.countIn("me", group); },
     friendKeeps(who) { return this.countIn(who); },
-    countIn(who) {
-      const before = this.state.groups, touched = groupsWith(before, who), groups = before.map((g) => (touched.includes(g) ? withIn(g, who) : g));
+    countIn(who, only) {
+      const before = this.state.groups, touched = groupsWith(before, who).filter((g) => typeof only !== "string" || g.id === only), groups = before.map((g) => (touched.includes(g) ? withIn(g, who) : g));
       this.setState({ groups });
       return groups.filter((g, i) => g.weeks > before[i].weeks).length;
     },

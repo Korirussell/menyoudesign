@@ -1,3 +1,4 @@
+import { LATER } from "../../shared/flags.js";
 import { PEOPLE, titleOf } from "../../shared/data.js";
 import { ART } from "../../shared/assets.js";
 import { foodCounts } from "../../shared/food.js";
@@ -40,7 +41,7 @@ export default {
       restPosts, todayCount: restPosts.length ? plural(restPosts.length, "dish", "dishes") : "", todayGrid: me || restPosts.length > 0, todayNone: !me && !restPosts.length, todayNoneLine: "Nothing from " + RP.name + " yet today",
       statStreak: longestStreak(s.groups),
       streakShow: !!ours, streakTitle: ours ? plural(ours.weeks, "week", "weeks") + " with " + ours.name : "", streakSub: ours ? weekLine(ours, s.weekLeft) : "",
-      bookOn: all.length + saved.length > 0, bookNew: all.length + saved.length === 0, bookCount: plural(all.length, "dish", "dishes") + (saved.length ? " · " + saved.length + " saved" : ""),
+      bookOn: LATER && all.length + saved.length > 0, bookNew: LATER && all.length + saved.length === 0, pastOn: !LATER && past.length > 0, pastCount: plural(past.length, "dish", "dishes"), pastTiles: LATER ? [] : past.map((p) => ({ ...bookTile(self, p), open: () => self.go({ s: "dish", id: p.id }) })), bookCount: plural(all.length, "dish", "dishes") + (saved.length ? " · " + saved.length + " saved" : ""),
       bookPrompt: me ? "How did I make that?" : "What does " + RP.name + " make?", openBook: () => self.openBook(restWho),
       bookFoods: foodCounts(all).filter(([, n]) => n > 1).slice(0, BOOK_FOODS).map(([food, n]) => ({ label: food + " × " + n, pick: () => self.openBook(restWho, food) })),
       bookTiles: (past.length ? past : all.length ? all : saved).slice(0, BOOK_TILES).map((p) => bookTile(self, p)),

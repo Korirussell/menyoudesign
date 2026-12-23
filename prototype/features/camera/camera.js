@@ -1,4 +1,5 @@
 import { ITEMS, SOURCES, SUGGEST, SAY, XP, STICKER_PACKS, lab } from "../../shared/data.js";
+import { LATER } from "../../shared/flags.js";
 import { CROFFLE, PHOTO, stickerImg } from "../../shared/assets.js";
 import { TABLE_BG } from "../../shared/tables.js";
 import { ingredientChips } from "../../shared/ingredients.js";
@@ -9,6 +10,7 @@ import { dishView, VIEWS, MAX_STICKERS, STICKER_SIZE } from "../../shared/dish-v
 const STEPS = ["snap", "cut", "ready", "style"];
 const MAX_LABELS = 4, CAP_MIN_MS = 1000, CAP_MAX_MS = 15000, CARD_W = 358, CARD_H = 292;
 const PANELS = [["view", "View"], ["table", "Background"], ["stickers", "Stickers"], ["labels", "Labels"]];
+const SETTINGS = ["plain", "check", "marble", "picnic", "butcher", "tatami"];
 const PHOTO_VIEWS = ["frame", "photo"];
 const cutOf = (c) => (c.noCut ? PHOTO : CROFFLE);
 const camPost = (c) => ({ hasPlate: true, img: cutOf(c), full: PHOTO, blob: "mango", rot: c.rot, view: c.view, table: c.table, stickers: c.stickers });
@@ -23,7 +25,7 @@ export default {
     openCam() {
       const last = this.state.posts.filter((p) => p.who === "me").sort((a, b) => a.mins - b.mins)[0];
       this.go({ s: "cam" });
-      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "", amount: "" })), checked: false, step: "snap", source: last ? last.source : "cooked", table: this.state.table, rot: -6, view: "plate", panel: "view", noCut: false, cutFailed: false, stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
+      this.setState({ capRec: null, adding: null, cam: { ingredients: SAY.guess.ingredients.map((t) => ({ t, sub: "", amount: "" })), checked: false, step: "snap", source: LATER ? (last && last.source) || "cooked" : null, table: LATER ? this.state.table : SETTINGS[(SETTINGS.indexOf(last && last.table) + 1) % SETTINGS.length], group: last && this.state.groups.some((g) => g.id === last.group) ? last.group : null, rot: -6, view: "plate", panel: "view", noCut: false, cutFailed: false, stickers: [], labels: [], name: SAY.guess.dish, cap: "", capKind: "voice", capVoice: null } });
     },
     setCam(patch) { this.setState({ cam: { ...this.state.cam, ...patch } }); },
     addSticker(id) {
@@ -70,21 +72,25 @@ export default {
       if (r.ms < CAP_MIN_MS) return this.toast("Hold a little longer · at least 1 second");
       this._keepCap(r.ms + 100);
     },
+    seersOf(group) {
+      const { friends, blocked, groups } = this.state, only = groups.find((g) => g.id === group);
+      return friends.filter((who) => !blocked[who] && (!only || only.members.includes(who)));
+    },
     postDish() {
       const c = this.state.cam;
       const dish = (c.name || "").trim() || SAY.guess.dish;
-      const id = "m" + Date.now();
+      const id = "m" + Date.now(), seers = this.seersOf(c.group);
       const post = {
-        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, recipe: null, askedBy: [], verdict: null, ingredients: withLabels(c), checked: c.checked, ...camCaption(c), hasPlate: true, img: cutOf(c), full: PHOTO, blob: "mango",
+        id, who: "me", dish, food: foodNamed(dish, this.state.posts, SAY.guess.food), source: c.source, group: c.group, recipe: null, askedBy: [], verdict: null, ingredients: LATER ? withLabels(c) : [], checked: c.checked, ...camCaption(c), hasPlate: true, img: cutOf(c), full: PHOTO, blob: "mango",
         ago: "now", mins: 0, days: 0, labels: c.labels, reviews: [], bites: [], table: c.table, rot: c.noCut ? 0 : c.rot, view: c.view, stickers: c.stickers
       };
       this.setState({ posts: [post, ...this.state.posts] });
-      this.keepStreaks();
+      this.keepStreaks(c.group);
       this.setCam({ step: "done", id });
       clearTimeout(this._dropT);
       clearTimeout(this._biteT);
-      if (this.state.friends.includes(SAY.autoBite.author)) this._biteT = setTimeout(() => this.friendBites(id, SAY.autoBite.author), SAY.autoBite.afterSeconds * 1000);
-      if (this.state.friends.includes(SAY.auto.author)) this._dropT = setTimeout(() => this.friendReviews(post), SAY.auto.afterSeconds * 1000);
+      if (seers.includes(SAY.autoBite.author)) this._biteT = setTimeout(() => this.friendBites(id, SAY.autoBite.author), SAY.autoBite.afterSeconds * 1000);
+      if (seers.includes(SAY.auto.author)) this._dropT = setTimeout(() => this.friendReviews(post), SAY.auto.afterSeconds * 1000);
     },
     friendReviews(post) {
       const who = SAY.auto.author, s = this.state;
@@ -99,7 +105,7 @@ export default {
   vals({ s, self, lvl, friendsShown, headOf, LEVELS }) {
     const cam = s.cam || { step: "snap", labels: [], table: "plain", rot: -6, view: "plate", panel: "view", stickers: [], ingredients: [], capKind: "voice", source: "cooked" };
     const food = foodNamed(cam.name || "", s.posts, SAY.guess.food), posted = s.posts.find((p) => p.id === cam.id), draft = { who: "me", mins: 0, food, source: cam.source };
-    const dressing = cam.step === "style", look = dishView(camPost(cam));
+    const groups = s.groups.filter((g) => g.members.length), seers = self.seersOf(cam.group), dressing = cam.step === "style", look = dishView(camPost(cam));
     const cc = {
       ...look, img: cutOf(cam),
       stickers: look.stickers.map((k, i) => (dressing ? { ...k, cls: "stk", grab: (e) => self.grabSticker(i, e) } : { ...k, css: k.css + ";pointer-events:none" })),
@@ -107,6 +113,9 @@ export default {
     };
     return {
       cc, openCam: () => self.openCam(),
+      camExtras: LATER, camPlain: !LATER, camHasGroups: friendsShown.length > 0 && groups.length > 0,
+      camGroups: [{ id: null, name: "All friends" }, ...groups].map((g) => ({ name: g.name, on: cam.group === g.id, bg: cam.group === g.id ? "#1A1A1A" : "#FFF", fg: cam.group === g.id ? "#FFF" : "#1A1A1A", pick: () => self.setCam({ group: g.id }) })),
+      camRank: () => { self.root("feed"); self.openTell(cam.id); },
       camSnap: cam.step === "snap", camCut: cam.step === "cut", camReady: cam.step === "ready", camStyle: cam.step === "style", camDone: cam.step === "done",
       photo: PHOTO, croffle: CROFFLE, camThumb: cutOf(cam),
       camCutFine: !cam.noCut, camCanTurn: !look.photoOn, camFramed: cam.noCut && !cam.cutFailed, camCutFailed: !!cam.cutFailed,
@@ -174,9 +183,9 @@ export default {
         else self.setCam({ step: STEPS[i === 2 ? 0 : i - 1] });
       },
       post: () => self.postDish(),
-      camDoneTitle: friendsShown.length ? "Now on " + friendsShown.length + " home screens" : "Now show the group chat",
+      camDoneTitle: friendsShown.length ? "Now on " + seers.length + (seers.length === 1 ? " home screen" : " home screens") : "Now show the group chat",
       camDoneSub: friendsShown.length ? "Your dish just landed on your friends' widgets and feeds. Watch who takes the first chomp." : "They can chomp it or review it without the app.",
-      doneFaces: friendsShown.map((f) => headOf(f)),
+      doneFaces: seers.map((f) => headOf(f)),
       camAlone: friendsShown.length === 0, camTogether: friendsShown.length > 0, camSend: () => { self.makeLink(cam.id); self.sendLink(posted, "Demo · Messages opens with your dish"); self.afterPosting(); },
       camRoast: () => { self.root("feed"); self.openLink(cam.id); },
       camFinish: () => self.afterPosting()
