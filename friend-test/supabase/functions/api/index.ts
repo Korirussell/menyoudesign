@@ -93,15 +93,24 @@ function later(work: Promise<unknown>) {
   (globalThis as any).EdgeRuntime?.waitUntil(quiet);
 }
 
+function retryId(id: unknown) {
+  if (id === undefined || id === null) return null;
+  if (typeof id !== "string" || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) throw new Refused("bad_id");
+  return id;
+}
+
 const file = (form: FormData, name: string) => form.get(name) as File | null;
 
 const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promise<unknown>> = {
   group: async ({ code }) => (await sql("group_info", { code })) || Promise.reject(new Refused("unknown_group")),
   join: async (ask, form) => {
     if (ask.agreed !== true) throw new Refused("must_agree");
+    const join_id = retryId(ask.joinId);
     if (!(await sql("group_info", { code: ask.code }))) throw new Refused("unknown_group");
     const faces = [await store("faces", file(form, "closed"), "image/"), await store("faces", file(form, "open"), "image/")];
-    return { key: await keeping(faces, () => sql("join_group", { code: ask.code, name: ask.name, hat: ask.hat, face_closed: faces[0], face_open: faces[1] })) };
+    const { key, replaced } = await keeping(faces, () => sql("join_once", { code: ask.code, name: ask.name, hat: ask.hat, face_closed: faces[0], face_open: faces[1], join_id }));
+    await clear(replaced);
+    return { key };
   },
   feed: async ({ key }) => {
     await pushKeys();
@@ -115,10 +124,11 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   post: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
     if (ask.plate && !PLATES.includes(ask.plate)) throw new Refused("bad_plate");
+    const post_id = retryId(ask.postId);
     const photo = await store("dishes", file(form, "photo"), "image/");
-    const id = await keeping([photo], () => sql("add_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo }));
-    if (ask.plate) await sql("set_plate", { key: ask.key, dish: id, plate: ask.plate });
-    later(tell(ask, id, "told_post", site));
+    const { id, repeat, replaced } = await keeping([photo], () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo, plate: ask.plate || null, post_id }));
+    await clear(replaced);
+    if (!repeat) later(tell(ask, id, "told_post", site));
     return { id };
   },
   garnish: ({ key, dish, stickers }) => {
