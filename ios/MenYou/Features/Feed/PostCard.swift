@@ -55,7 +55,7 @@ struct PostCard: View {
 
     private var reviews: some View {
         HStack(spacing: 10) {
-            Text(tally).font(.inter(12.5)).foregroundStyle(Color(hex: 0x555555))
+            Text(tally).font(.inter(12.5)).foregroundStyle(Color.soft)
             Spacer()
             if !dish.reviews.isEmpty {
                 Button { playing ? app.hush() : app.playAll(dish) } label: {

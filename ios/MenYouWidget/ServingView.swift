@@ -36,7 +36,7 @@ private struct PlatedView: View {
             }
             .padding(.leading, 14).padding(.trailing, 10)
             .frame(height: 48)
-            .background(.white)
+            .background(.paper)
         }
     }
 
@@ -45,7 +45,7 @@ private struct PlatedView: View {
             Text("Chomped").font(.inter(11.5, .medium)).foregroundStyle(Color.quiet).fixedSize()
         } else {
             Button(intent: ChompIntent(dish: dish.id)) {
-                Text("Chomp").font(.inter(12, .medium)).foregroundStyle(.white).fixedSize()
+                Text("Chomp").font(.inter(12, .medium)).foregroundStyle(.paper).fixedSize()
                     .padding(.horizontal, 12).frame(height: 32).background(Color.ink, in: .capsule)
             }
             .buttonStyle(.plain)

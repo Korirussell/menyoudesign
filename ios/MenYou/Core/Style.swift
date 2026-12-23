@@ -2,13 +2,24 @@ import SwiftUI
 
 extension Color {
     init(hex: UInt32) { self.init(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255) }
-    static let ink = Color(hex: 0x1A1A1A)
-    static let quiet = Color(hex: 0x8A8A8A)
-    static let faint = Color(hex: 0x9A9A9A)
-    static let line = Color(hex: 0xEFEFEF)
-    static let edge = Color(hex: 0xD8D8D8)
-    static let card = Color(hex: 0xF7F7F7)
+    private init(light: UInt32, dark: UInt32) { self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) }) }
+
+    static let paper = Color(light: 0xFFFFFF, dark: 0x171411)
+    static let ink = Color(light: 0x1A1A1A, dark: 0xF3EDE4)
+    static let soft = Color(light: 0x555555, dark: 0xC2B9AD)
+    static let quiet = Color(light: 0x8A8A8A, dark: 0xA39A8E)
+    static let faint = Color(light: 0x9A9A9A, dark: 0x91887D)
+    static let pale = Color(light: 0xB0B0B0, dark: 0x7A7268)
+    static let edge = Color(light: 0xD8D8D8, dark: 0x4B443D)
+    static let line = Color(light: 0xEFEFEF, dark: 0x2D2823)
+    static let card = Color(light: 0xF7F7F7, dark: 0x221E1A)
+    static let sheet = Color(light: 0xF7F7F7, dark: 0xE9E2D8)
+    static let pen = Color(hex: 0x1A1A1A)
     static let mango = Color(hex: 0xF7DA92)
+}
+
+extension ShapeStyle where Self == Color {
+    static var paper: Color { Color.paper }
 }
 
 extension Font {
@@ -25,9 +36,9 @@ struct PillButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.inter(kind == .quiet ? 14 : kind == .outline ? 15 : 16, .medium))
-            .foregroundStyle(kind == .ink ? .white : Color.ink)
+            .foregroundStyle(kind == .ink ? .paper : Color.ink)
             .frame(maxWidth: .infinity, minHeight: kind == .quiet ? 46 : 50)
-            .background(kind == .ink ? Color.ink : .white, in: .capsule)
+            .background(kind == .ink ? Color.ink : .paper, in: .capsule)
             .overlay { Capsule().strokeBorder(kind == .outline ? Color.ink : kind == .quiet ? Color.edge : .clear, lineWidth: 1.2) }
             .contentShape(.capsule)
             .opacity(enabled ? configuration.isPressed ? 0.8 : 1 : 0.35)
@@ -47,7 +58,7 @@ struct Bubble: View {
     var body: some View {
         Text(text).font(.inter(size)).multilineTextAlignment(.center).foregroundStyle(Color.ink)
             .padding(.horizontal, size > 13 ? 16 : 12).padding(.vertical, size > 13 ? 8 : 5)
-            .background(.white, in: .rect(cornerRadius: 14))
+            .background(.paper, in: .rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 1.2) }
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -60,9 +71,9 @@ struct Chip: View {
 
     var body: some View {
         Button(action: pick) {
-            Text(label).font(.inter(12.5)).foregroundStyle(on ? .white : Color.ink)
+            Text(label).font(.inter(12.5)).foregroundStyle(on ? .paper : Color.ink)
                 .frame(maxWidth: .infinity, minHeight: 30)
-                .background(on ? Color.ink : .white, in: .capsule)
+                .background(on ? Color.ink : .paper, in: .capsule)
                 .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 1.2) }
         }
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -103,7 +114,7 @@ struct ToastView: View {
     var body: some View {
         VStack {
             if !text.isEmpty {
-                Text(text).font(.inter(13)).foregroundStyle(.white).multilineTextAlignment(.center)
+                Text(text).font(.inter(13)).foregroundStyle(.paper).multilineTextAlignment(.center)
                     .padding(.horizontal, 16).padding(.vertical, 9)
                     .background(Color.ink, in: .rect(cornerRadius: 18))
                     .shadow(color: .black.opacity(0.18), radius: 9, y: 6)
@@ -121,7 +132,7 @@ struct InkField: ViewModifier {
 
     func body(content: Content) -> some View {
         content.focused($typing).textFieldStyle(.plain).padding(.horizontal, 12).frame(height: 50)
-            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(typing ? Color.ink : Color(hex: 0xDADADA), lineWidth: 1.2) }
+            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(typing ? Color.ink : Color.edge, lineWidth: 1.2) }
     }
 }
 
@@ -136,7 +147,7 @@ private struct FittedSheet: ViewModifier {
             .presentationDetents([.height(height)])
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(18)
-            .presentationBackground(.white)
+            .presentationBackground(.paper)
     }
 }
 

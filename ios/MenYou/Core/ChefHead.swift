@@ -21,9 +21,9 @@ struct ChefHead: View {
         ZStack(alignment: .topLeading) {
             features.brightness(reaction == .smoke ? -0.35 : 0).saturation(reaction == .smoke ? 0.5 : 1)
             HatView(color: face.hat.color)
-                .frame(width: size * 0.72, height: size * 0.648)
+                .frame(width: size * 0.66, height: size * 0.594)
                 .modifier(HatPop(popping: reaction == .hat))
-                .offset(x: size * 0.14, y: -size * 0.34)
+                .offset(x: size * 0.17, y: -size * 0.3)
             if let reaction { ReactionView(reaction: reaction, size: size) }
         }
         .frame(width: size, height: size - 1, alignment: .topLeading)
@@ -63,10 +63,10 @@ struct HatView: View {
             let pen = StrokeStyle(lineWidth: 1.5 * space.size.width / 40, lineCap: .round, lineJoin: .round)
             ZStack {
                 Self.puff.fill(color)
-                Self.puff.stroke(Color.ink, style: pen)
-                Self.folds.stroke(Color.ink, lineWidth: space.size.width / 40)
+                Self.puff.stroke(Color.pen, style: pen)
+                Self.folds.stroke(Color.pen, lineWidth: space.size.width / 40)
                 Self.band.fill(.white)
-                Self.band.stroke(Color.ink, style: pen)
+                Self.band.stroke(Color.pen, style: pen)
             }
         }
         .aspectRatio(40 / 36, contentMode: .fit)
@@ -159,7 +159,7 @@ private struct ReactionView: View {
     private func phase(_ now: Double, every: Double, late: Double) -> Double { ((now - late) / every).truncatingRemainder(dividingBy: 1) }
 
     private func inked(_ shape: VectorPath, fill: Color, width: Double) -> some View {
-        shape.fill(fill).overlay { shape.stroke(Color.ink, style: StrokeStyle(lineWidth: width * size / 48, lineCap: .round, lineJoin: .round)) }
+        shape.fill(fill).overlay { shape.stroke(Color.pen, style: StrokeStyle(lineWidth: width * size / 48, lineCap: .round, lineJoin: .round)) }
     }
 
     private func rising(_ view: some View, _ step: Double) -> some View {

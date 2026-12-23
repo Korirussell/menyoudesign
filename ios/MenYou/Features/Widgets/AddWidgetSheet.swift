@@ -61,7 +61,7 @@ struct AddWidgetSheet: View {
                         Text(Self.steps[i]).font(.inter(13.5))
                         Spacer(minLength: 0)
                     }
-                    .foregroundStyle(i == step ? Color.ink : Color(hex: 0xB0B0B0))
+                    .foregroundStyle(i == step ? Color.ink : Color.pale)
                     .padding(.vertical, 7).padding(.horizontal, 4)
                     .accessibilityElement(children: .combine)
                 }

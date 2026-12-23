@@ -56,7 +56,7 @@ struct BittenFood: View {
                 layer.draw(Image(uiImage: image), in: CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h))
                 let nibbles = bites.flatMap(\.nibbles).map { Path(ellipseIn: $0) }
                 layer.blendMode = .sourceAtop
-                for nibble in nibbles { layer.stroke(nibble, with: .color(.ink), lineWidth: 2.8) }
+                for nibble in nibbles { layer.stroke(nibble, with: .color(fills ? .ink : .pen), lineWidth: 2.8) }
                 layer.blendMode = .destinationOut
                 for nibble in nibbles { layer.fill(nibble, with: .color(.black)) }
             }

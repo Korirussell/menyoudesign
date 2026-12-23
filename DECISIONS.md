@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | The iPhone app has a dark mode. You switch it by pulling a light cord at the top right of the feed. It starts light and remembers your choice, and the widget follows the phone. |
 | 2026-12-23 | Faces are cut-out stickers of the real head, hair and ears included, with a white edge and an ink line. No more circles. |
 | 2026-12-23 | You can fix a plate's cut-out by hand before posting: tap a thing, erase, or bring back. |
 | 2026-12-23 | The iPhone app is built now, straight in Swift with this prototype as the guide, and the demo goes out on TestFlight. Core first: face, posting with cut-outs, chomps, reviews, comebacks, the widget and notifications. Clips and the Sunday Roast come right after. |

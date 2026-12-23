@@ -30,17 +30,17 @@ struct FixCutOut: View {
             GeometryReader { space in picture(in: space.size) }.clipped()
             tools
         }
-        .background(Color.white.ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
     }
 
     private func picture(in space: CGSize) -> some View {
         let fit = min(space.width / Double(mask.width), space.height / Double(mask.height))
         let size = CGSize(width: Double(mask.width) * fit, height: Double(mask.height) * fit), corner = CGPoint(x: (space.width - size.width) / 2, y: (space.height - size.height) / 2)
         return ZStack(alignment: .topLeading) {
-            Color.white
+            Color.paper
             ZStack {
-                Color.quiet
-                Image(uiImage: shot.photo).resizable().opacity(0.35)
+                Color.pen
+                Image(uiImage: shot.photo).resizable().opacity(0.4)
                 if let stencil { Image(uiImage: shot.photo).resizable().mask { Image(decorative: stencil, scale: 1).resizable() } }
             }
             .frame(width: size.width, height: size.height)
@@ -48,7 +48,7 @@ struct FixCutOut: View {
             .scaleEffect(view.scale, anchor: .topLeading)
             .offset(view.slide)
             if let spot {
-                Circle().fill(.white.opacity(0.25)).strokeBorder(Color.ink, lineWidth: 1.6).background { Circle().stroke(.white, lineWidth: 2) }
+                Circle().fill(.white.opacity(0.25)).strokeBorder(Color.pen, lineWidth: 1.6).background { Circle().stroke(.white, lineWidth: 2) }
                     .frame(width: brush * 2, height: brush * 2).position(spot)
             }
             FingerPad(value: "\(Int((mask.kept * 100).rounded()))% kept") { touch in feel(touch, fit: fit, corner: corner, space: space) }
@@ -95,7 +95,7 @@ struct FixCutOut: View {
 
     private func finish() {
         guard mask.kept > 0.002 else { return app.say("Nothing's left on the plate. Bring something back") }
-        done(shot.cut(to: mask))
+        done(shot.cut(to: mask.withoutScraps()))
     }
 
     private func feel(_ touch: FingerPad.Touch, fit: Double, corner: CGPoint, space: CGSize) {

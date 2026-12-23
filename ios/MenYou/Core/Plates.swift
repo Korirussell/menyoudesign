@@ -35,7 +35,7 @@ private struct Porcelain: View {
     var body: some View {
         Circle().fill(.white).frame(width: 256, height: 256)
             .shadow(color: .black.opacity(0.06), radius: 5, y: 6)
-            .overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.4) }
+            .overlay { Circle().strokeBorder(Color.pen, lineWidth: 1.4) }
             .overlay { Circle().strokeBorder(Color(hex: 0xD6D6D6), lineWidth: 1.2).padding(17.4) }
     }
 }
@@ -44,7 +44,7 @@ private struct PaperPlate: View {
     var body: some View {
         Scallops(count: 40, depth: 5).fill(.white).frame(width: 258, height: 258)
             .shadow(color: .black.opacity(0.06), radius: 5, y: 6)
-            .overlay { Scallops(count: 40, depth: 5).stroke(Color.ink, lineWidth: 1.4) }
+            .overlay { Scallops(count: 40, depth: 5).stroke(Color.pen, lineWidth: 1.4) }
             .overlay { Circle().inset(by: 18).stroke(Color(hex: 0xDADADA), style: StrokeStyle(lineWidth: 16, dash: [1.4, 7])) }
             .overlay { Circle().strokeBorder(Color(hex: 0xD6D6D6), lineWidth: 1.2).padding(28) }
     }
@@ -58,7 +58,7 @@ private struct DinerPlate: View {
             .shadow(color: .black.opacity(0.06), radius: 5, y: 6)
             .overlay { Circle().inset(by: 14).stroke(Self.blue, style: StrokeStyle(lineWidth: 10, dash: [11, 11])) }
             .overlay { Circle().inset(by: 24).stroke(Self.blue, style: StrokeStyle(lineWidth: 10, dash: [10, 10], dashPhase: 10)) }
-            .overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.4) }
+            .overlay { Circle().strokeBorder(Color.pen, lineWidth: 1.4) }
             .overlay { Circle().strokeBorder(Self.blue, lineWidth: 1.6).padding(34) }
     }
 }
@@ -67,9 +67,9 @@ private struct Tray: View {
     var body: some View {
         RoundedRectangle(cornerRadius: 26).fill(Color(hex: 0xC6E0BE)).frame(width: 328, height: 256)
             .shadow(color: .black.opacity(0.08), radius: 5, y: 6)
-            .overlay { RoundedRectangle(cornerRadius: 26).strokeBorder(Color.ink, lineWidth: 1.4) }
-            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Color.ink.opacity(0.25), lineWidth: 1.2).padding(10) }
-            .overlay { Circle().fill(.white).padding(16).overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.2).padding(16) } }
+            .overlay { RoundedRectangle(cornerRadius: 26).strokeBorder(Color.pen, lineWidth: 1.4) }
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(Color.pen.opacity(0.25), lineWidth: 1.2).padding(10) }
+            .overlay { Circle().fill(.white).padding(16).overlay { Circle().strokeBorder(Color.pen, lineWidth: 1.2).padding(16) } }
             .overlay(alignment: .topTrailing) { Well(width: 46, height: 46).padding(18) }
             .overlay(alignment: .bottomLeading) { Well(width: 34, height: 70).padding(18) }
     }
@@ -77,7 +77,7 @@ private struct Tray: View {
     private struct Well: View {
         let width, height: Double
         var body: some View {
-            RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.55)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.ink.opacity(0.4), lineWidth: 1.2) }.frame(width: width, height: height)
+            RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.55)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.pen.opacity(0.4), lineWidth: 1.2) }.frame(width: width, height: height)
         }
     }
 }
@@ -92,7 +92,7 @@ private struct Foil: View {
             .shadow(color: .black.opacity(0.1), radius: 5, y: 6)
             .overlay { Self.creases.stroke(.white, lineWidth: 2.4).offset(x: 1, y: 1) }
             .overlay { Self.creases.stroke(Color(hex: 0x9A9A9A), lineWidth: 1) }
-            .overlay { Self.sheet.stroke(Color.ink, style: StrokeStyle(lineWidth: 1.4, lineJoin: .round)) }
+            .overlay { Self.sheet.stroke(Color.pen, style: StrokeStyle(lineWidth: 1.4, lineJoin: .round)) }
             .frame(width: Self.box.width, height: Self.box.height)
     }
 }
@@ -112,11 +112,11 @@ private struct Cloche: View {
     private var lid: some View {
         ZStack {
             Self.dome.fill(LinearGradient(colors: [.white, Color(hex: 0xD2D2D2)], startPoint: .topLeading, endPoint: .bottomTrailing))
-            Self.dome.stroke(Color.ink, lineWidth: 1.4)
+            Self.dome.stroke(Color.pen, lineWidth: 1.4)
             Self.shine.stroke(.white, style: StrokeStyle(lineWidth: 6, lineCap: .round))
             Self.rim.fill(Color.mango)
-            Self.rim.stroke(Color.ink, lineWidth: 1.4)
-            Circle().fill(Color.mango).overlay { Circle().strokeBorder(Color.ink, lineWidth: 1.4) }.frame(width: 18, height: 18).position(x: 100, y: 10)
+            Self.rim.stroke(Color.pen, lineWidth: 1.4)
+            Circle().fill(Color.mango).overlay { Circle().strokeBorder(Color.pen, lineWidth: 1.4) }.frame(width: 18, height: 18).position(x: 100, y: 10)
         }
     }
 }
@@ -148,7 +148,7 @@ struct CleanPlate: View {
                 Capsule().fill(.white).frame(width: 34, height: 340).rotationEffect(.degrees(28)).offset(x: shining ? 220 : -220).blur(radius: 5)
                     .frame(width: 252, height: 252).background(Color(hex: 0xEDF4F8)).clipShape(.circle).blendMode(.multiply)
             }
-            .overlay { Text("clean plate").font(.hand(34)).foregroundStyle(Color.ink) }
+            .overlay { Text("clean plate").font(.hand(34)).foregroundStyle(Color.pen) }
             .overlay { sparkle(34).offset(x: 78, y: -70) }
             .overlay { sparkle(20).offset(x: 102, y: -38) }
             .overlay { sparkle(24).offset(x: -84, y: 66) }
@@ -157,7 +157,7 @@ struct CleanPlate: View {
     }
 
     private func sparkle(_ size: Double) -> some View {
-        Self.sparkle.fill(Color.mango).overlay { Self.sparkle.stroke(Color.ink, lineWidth: 1.2) }
+        Self.sparkle.fill(Color.mango).overlay { Self.sparkle.stroke(Color.pen, lineWidth: 1.2) }
             .frame(width: size, height: size).scaleEffect(shining ? 1 : 0.2).rotationEffect(.degrees(shining ? 0 : -60))
     }
 }

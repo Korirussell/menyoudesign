@@ -4,7 +4,7 @@ import Foundation
 struct CutMask: Equatable {
     let width, height: Int
     private(set) var dots: [UInt8]
-    private static let softEdge = 3.0
+    private static let softEdge = 3.0, scrap = 0.02
 
     init(width: Int, height: Int, dots: [UInt8]? = nil) {
         (self.width, self.height) = (width, height)
@@ -52,6 +52,35 @@ struct CutMask: Equatable {
         let mine = thing.dots.indices.filter { thing.dots[$0] > 127 }, on = mine.count { dots[$0] > 127 }
         let removing = on * 2 > mine.count
         for i in dots.indices { dots[i] = removing ? min(dots[i], 255 - thing.dots[i]) : max(dots[i], thing.dots[i]) }
+    }
+
+    func withoutScraps() -> CutMask {
+        var piece = [Int32](repeating: -1, count: dots.count), sizes: [Int] = []
+        for start in dots.indices where dots[start] > 127 && piece[start] < 0 {
+            var next = [start], size = 0
+            piece[start] = Int32(sizes.count)
+            while let i = next.popLast() {
+                size += 1
+                for n in neighbors(of: i) where dots[n] > 127 && piece[n] < 0 {
+                    piece[n] = Int32(sizes.count)
+                    next.append(n)
+                }
+            }
+            sizes.append(size)
+        }
+        let smallest = Self.scrap * Double(sizes.reduce(0, +))
+        var tidy = CutMask(width: width, height: height), rim = dots.indices.filter { piece[$0] >= 0 && Double(sizes[Int(piece[$0])]) >= smallest }
+        for i in rim { tidy.dots[i] = dots[i] }
+        for _ in 0..<Int(Self.softEdge) {
+            rim = rim.flatMap { neighbors(of: $0) }.filter { tidy.dots[$0] == 0 && dots[$0] > 0 && piece[$0] < 0 }
+            for i in rim { tidy.dots[i] = dots[i] }
+        }
+        return tidy
+    }
+
+    private func neighbors(of i: Int) -> [Int] {
+        let x = i % width
+        return [x > 0 ? i - 1 : -1, x < width - 1 ? i + 1 : -1, i - width, i + width].filter { dots.indices.contains($0) }
     }
 
     var box: CGRect? {

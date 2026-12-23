@@ -13,7 +13,7 @@ struct MiniHome: View {
         TimelineView(.animation(paused: still)) { clock in
             let now = clock.date.timeIntervalSinceReferenceDate
             ZStack(alignment: .topLeading) {
-                Color(hex: 0xEDEDEB)
+                Color.line
                 apps(now)
                 if step == 0 { Touch(now: now).offset(x: 58, y: 96) }
                 if step == 1 { edit(now).transition(.opacity) }
@@ -27,7 +27,7 @@ struct MiniHome: View {
     private func apps(_ now: Double) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(Self.app), spacing: 14), count: 3), spacing: 16) {
             ForEach(0..<9, id: \.self) { i in
-                RoundedRectangle(cornerRadius: 10).fill(.white).frame(height: Self.app)
+                RoundedRectangle(cornerRadius: 10).fill(.paper).frame(height: Self.app)
                     .rotationEffect(.degrees(step == 2 || still ? 0 : sin(now * 22 + Double(i)) * 2.5))
             }
         }
@@ -36,15 +36,15 @@ struct MiniHome: View {
 
     private func edit(_ now: Double) -> some View {
         ZStack(alignment: .topLeading) {
-            Text(Self.hasEditMenu ? "Edit" : "+").font(.inter(12, .medium)).padding(.horizontal, 12).padding(.vertical, 4).background(.white, in: .capsule).offset(x: 18, y: 14)
+            Text(Self.hasEditMenu ? "Edit" : "+").font(.inter(12, .medium)).padding(.horizontal, 12).padding(.vertical, 4).background(.paper, in: .capsule).offset(x: 18, y: 14)
             if Self.hasEditMenu {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(["Add Widget", "Customize", "Edit Pages"], id: \.self) { name in
                         Text(name).font(.inter(12, name == "Add Widget" ? .medium : .light)).padding(.horizontal, 12).frame(width: 132, height: 34, alignment: .leading)
-                            .overlay(alignment: .bottom) { Color(hex: 0xF0F0F0).frame(height: 1) }
+                            .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
                     }
                 }
-                .background(.white, in: .rect(cornerRadius: 12)).shadow(color: .black.opacity(0.08), radius: 8, y: 6).offset(x: 18, y: 44)
+                .background(.paper, in: .rect(cornerRadius: 12)).shadow(color: .black.opacity(0.08), radius: 8, y: 6).offset(x: 18, y: 44)
             }
             Touch(now: now).offset(x: Self.hasEditMenu ? 104 : 14, y: Self.hasEditMenu ? 46 : 9)
         }
@@ -59,7 +59,7 @@ struct MiniHome: View {
                 Text(dish.who == app.feed?.me ? "waiting for a chomp" : app.name(of: dish.who)).font(.inter(11, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 10).frame(height: 36).background(.white)
+            .padding(.horizontal, 10).frame(height: 36).background(.paper)
         }
         .frame(width: Self.widget, height: Self.widget).background(Color.card).clipShape(.rect(cornerRadius: 22))
     }

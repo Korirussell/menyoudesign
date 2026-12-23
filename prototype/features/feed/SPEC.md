@@ -44,3 +44,13 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 ## Data
 
 Posts (author, dish, caption and its kind, image, view, background, stickers, labels, reviews, bites, time, days ago), friends, the group, what you've seen.
+
+## On iPhone: the light cord
+
+- A pull cord hangs from the very top edge on the right, past the battery, with a little light bulb on the end, level with the logo. The group name sits to its left.
+- The bulb is mango with small rays when the lights are on, and hollow when they're off.
+- Tap it or drag it down. The cord stretches, springs back with a small swing, clicks softly, gives a light tap in your hand, and the colours fade over a quarter of a second. The click follows the ring switch and doesn't stop your music.
+- Letting go after a tiny drag does nothing.
+- With Reduce Motion on, the cord stays still and only the colours fade.
+- VoiceOver calls it "Lights", on or off.
+- The app starts with the lights on and remembers your choice. The widget follows the phone's own setting.

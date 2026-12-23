@@ -11,9 +11,9 @@ struct ChompButton: View {
             Image("icon-chomp").resizable().frame(width: 20, height: 20)
             Text(chomped ? "Chomped" : "Chomp").font(.inter(16, .medium))
         }
-        .foregroundStyle(chomped ? Color.faint : .white)
+        .foregroundStyle(chomped ? Color.faint : .paper)
         .frame(maxWidth: .infinity, minHeight: 50)
-        .background(chomped ? .white : Color.ink, in: .capsule)
+        .background(chomped ? .paper : Color.ink, in: .capsule)
         .overlay { Capsule().strokeBorder(chomped ? Color.edge : .clear, lineWidth: 1.2) }
         .contentShape(.capsule)
         .onTapGesture { app.chomp(dish) }
@@ -38,7 +38,7 @@ struct BiteSizes: View {
                         Image("icon-chomp").resizable().frame(width: 24 * size.scale, height: 24 * size.scale).frame(height: 36)
                         Text(size.name).font(.inter(12.5, .medium))
                     }
-                    .frame(maxWidth: .infinity).frame(height: 70).background(.white, in: .rect(cornerRadius: 14)).contentShape(.rect)
+                    .frame(maxWidth: .infinity).frame(height: 70).background(.paper, in: .rect(cornerRadius: 14)).contentShape(.rect)
                     .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 1.2) }
                 }
                 .accessibilityLabel(size.name)

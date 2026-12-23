@@ -66,6 +66,6 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
   - **Tap a thing** adds or takes off a whole thing the phone found, like a cable or a second bowl.
   - **Erase** and **Bring back** are a brush with a size slider. The brush circle sits just above your finger so you can see it.
   - Two fingers zoom and move. **Undo** goes back up to 20 steps, **Start over** goes back to the phone's own cut-out.
-  - **Done** puts it on the plate you picked. The full photo is kept until you post.
+  - **Done** drops loose scraps smaller than 2% of what's kept, then puts it on the plate you picked. The full photo is kept until you post.
 - **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
 - A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.

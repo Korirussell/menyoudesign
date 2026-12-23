@@ -7,9 +7,9 @@ struct RootView: View {
     var body: some View {
         @Bindable var app = app
         ZStack {
-            Color.white.ignoresSafeArea()
+            Color.paper.ignoresSafeArea()
             switch app.screen {
-            case .opening: Color.white
+            case .opening: Color.paper
             case .code: CodeScreen()
             case .agree: AgreeScreen()
             case .name: NameScreen()
@@ -17,7 +17,7 @@ struct RootView: View {
             case .home: HomeScreen()
             }
             if app.sheet == nil, let recording = app.recording { RecordingScreen(recording: recording).transition(.opacity) }
-            ToastView(text: app.toast)
+            if app.sheet == nil { ToastView(text: app.toast) }
         }
         .foregroundStyle(Color.ink)
         .font(.inter(15))
@@ -64,7 +64,7 @@ private struct TabBar: View {
         HStack(alignment: .top) {
             tab(.feed, "Feed", "icon-feed")
             Button { app.openCamera() } label: {
-                Image("icon-camera").resizable().frame(width: 26, height: 26).foregroundStyle(.white)
+                Image("icon-camera").resizable().frame(width: 26, height: 26).foregroundStyle(.paper)
                     .frame(width: 58, height: 58).background(Color.ink, in: .circle)
             }
             .accessibilityLabel("Post a dish")
@@ -75,7 +75,7 @@ private struct TabBar: View {
         .padding(.top, 10)
         .frame(height: 56, alignment: .top)
         .background(alignment: .top) { Color.line.frame(height: 1) }
-        .background { Color.white.ignoresSafeArea() }
+        .background { Color.paper.ignoresSafeArea() }
     }
 
     private func tab(_ tab: AppState.Tab, _ name: String, _ icon: String) -> some View {
@@ -84,7 +84,7 @@ private struct TabBar: View {
                 Image(icon).resizable().frame(width: 24, height: 24)
                 Text(name).font(.inter(10.5))
             }
-            .foregroundStyle(app.tab == tab ? Color.ink : Color(hex: 0xB0B0B0))
+            .foregroundStyle(app.tab == tab ? Color.ink : Color.pale)
             .frame(maxWidth: .infinity)
         }
     }

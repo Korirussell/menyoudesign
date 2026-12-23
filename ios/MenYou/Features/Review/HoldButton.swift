@@ -12,7 +12,7 @@ struct HoldButton: View {
             Image("icon-mic").resizable().frame(width: 16, height: 16)
             Text(label).font(.inter(15, .medium)).lineLimit(1)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.paper)
         .frame(maxWidth: .infinity, minHeight: 50)
         .background(Color.ink, in: .capsule)
         .contentShape(.capsule)

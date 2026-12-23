@@ -14,7 +14,7 @@ struct StickerView: View {
     var body: some View {
         if Sticker.all.contains(sticker.id) {
             Image("sticker-" + sticker.id).resizable()
-                .shadow(color: .white, radius: 1).shadow(color: .black.opacity(0.18), radius: 2, y: 2)
+                .shadow(color: .white, radius: 0.7).shadow(color: .white, radius: 0.7).shadow(color: .white, radius: 0.7).shadow(color: .black.opacity(0.18), radius: 2, y: 2)
                 .frame(width: Sticker.size, height: Sticker.size)
                 .rotationEffect(.degrees(sticker.turn))
                 .position(x: sticker.x + Sticker.size / 2, y: sticker.y + Sticker.size / 2)

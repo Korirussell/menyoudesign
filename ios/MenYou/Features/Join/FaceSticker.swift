@@ -12,7 +12,7 @@ struct SnappedHead {
 
 enum FaceSticker {
     static let page = CGSize(width: 600, height: 582)
-    private static let mouthFromTop = 0.72, hairFromTop = 0.13
+    private static let mouthFromTop = 0.72, hairFromTop = 0.045, underHat = 1.25
     private static let whiteEdge = 14.0, inkEdge = 18.0, smoothing = 9.0
     private static let reach = 4.0, grain = 120.0
     private static var board: Int { Int(reach * 2 * grain) }
@@ -48,8 +48,8 @@ enum FaceSticker {
     static func pair(closed: SnappedHead, open: SnappedHead) -> (closed: CGImage, open: CGImage)? {
         let longHair = hasLongHair(closed) || hasLongHair(open)
         guard let shut = shape(of: closed, longHair: longHair), let wide = shape(of: open, longHair: longHair) else { return nil }
-        let all = shut.box.union(wide.box), below = page.height * (1 - mouthFromTop), mouth = closed.mouth
-        let size = min((mouthFromTop - hairFromTop) * page.height / (shut.box.maxY - mouth), (page.width - inkEdge * 2) / all.width, (below - inkEdge - 5) / (mouth - all.minY), (page.height - below - inkEdge) / (all.maxY - mouth))
+        let all = shut.box.union(wide.box), below = page.height * (1 - mouthFromTop), mouth = min(closed.mouth, open.mouth)
+        let size = min((mouthFromTop - hairFromTop) * page.height / (all.maxY - mouth), (page.width - inkEdge * 2 - 12) / all.width, (below - inkEdge - 6) / (mouth - all.minY), (page.height - below - inkEdge) / (all.maxY - mouth))
         let place = CGAffineTransform(translationX: page.width / 2, y: below).scaledBy(x: size, y: size).translatedBy(x: -all.midX, y: -mouth)
         guard let first = sticker(closed, shut.mask, place), let second = sticker(open, wide.mask, place) else { return nil }
         return (first, second)
@@ -104,12 +104,13 @@ enum FaceSticker {
             table.addLines(between: [CGPoint(x: middle + (start.x - middle) * 1.06, y: start.y)] + jaw + [CGPoint(x: jaw.last!.x, y: end.y), CGPoint(x: jaw.last!.x, y: -reach), CGPoint(x: jaw[0].x, y: -reach)])
             table.fillPath()
         }
-        let head = CGMutablePath(), width = 2.4, height = 3.4
-        head.move(to: CGPoint(x: middle - width, y: brow))
-        head.addCurve(to: CGPoint(x: middle, y: height), control1: CGPoint(x: middle - width, y: height * 0.7), control2: CGPoint(x: middle - width * 0.6, y: height))
-        head.addCurve(to: CGPoint(x: middle + width, y: brow), control1: CGPoint(x: middle + width * 0.6, y: height), control2: CGPoint(x: middle + width, y: height * 0.7))
-        head.addCurve(to: CGPoint(x: middle, y: bottom), control1: CGPoint(x: middle + width, y: bottom * 0.7), control2: CGPoint(x: middle + width * 0.6, y: bottom))
-        head.addCurve(to: CGPoint(x: middle - width, y: brow), control1: CGPoint(x: middle - width * 0.6, y: bottom), control2: CGPoint(x: middle - width, y: bottom * 0.7))
+        let head = CGMutablePath(), wide = 2.1, bend = 0.5523
+        for tip in [underHat, bottom] {
+            head.move(to: CGPoint(x: middle - wide, y: 0))
+            head.addCurve(to: CGPoint(x: middle, y: tip), control1: CGPoint(x: middle - wide, y: tip * bend), control2: CGPoint(x: middle - wide * bend, y: tip))
+            head.addCurve(to: CGPoint(x: middle + wide, y: 0), control1: CGPoint(x: middle + wide * bend, y: tip), control2: CGPoint(x: middle + wide, y: tip * bend))
+            head.closeSubpath()
+        }
         table.addRect(CGRect(x: -reach, y: -reach, width: reach * 2, height: reach * 2))
         table.addPath(head)
         table.fillPath(using: .evenOdd)

@@ -64,7 +64,7 @@ struct ChompingHead: View {
                 .animation(.spring(duration: 0.28, bounce: 0.2), value: away)
             ForEach(Self.crumbs.indices, id: \.self) { i in
                 let (x, y, size) = Self.crumbs[i]
-                Circle().fill(Color(hex: 0xD9A05B)).strokeBorder(Color.ink, lineWidth: 1).frame(width: size, height: size)
+                Circle().fill(Color(hex: 0xD9A05B)).strokeBorder(Color.pen, lineWidth: 1).frame(width: size, height: size)
                     .offset(x: fallen ? x * 1.5 : 0, y: fallen ? y * 1.2 + 44 : 0)
                     .opacity(crumbling && !fallen ? 1 : 0)
             }

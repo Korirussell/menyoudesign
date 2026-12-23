@@ -28,7 +28,7 @@ struct ComebackSheet: View {
                 .frame(height: 160).clipShape(.rect(cornerRadius: 4))
                 if let mine = review.mine(me) {
                     HStack {
-                        Text("You said: \(mine.said)").font(.inter(12.5)).foregroundStyle(Color(hex: 0x555555)).lineLimit(2)
+                        Text("You said: \(mine.said)").font(.inter(12.5)).foregroundStyle(Color.soft).lineLimit(2)
                         Spacer()
                         Button("Remove") { app.takeBack(mine) }.font(.inter(12.5, .medium)).underline().disabled(app.busy)
                     }

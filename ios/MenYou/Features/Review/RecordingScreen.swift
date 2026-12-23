@@ -17,13 +17,13 @@ struct RecordingScreen: View {
             ZStack {
                 Image("crayon-mic").resizable()
                 Circle().fill(Color.ink).frame(width: 70, height: 70)
-                Image("icon-mic").resizable().frame(width: 30, height: 30).foregroundStyle(.white)
+                Image("icon-mic").resizable().frame(width: 30, height: 30).foregroundStyle(.paper)
             }
             .frame(width: 96, height: 96)
             Text(recording.hint).font(.inter(13)).padding(.top, 12).padding(.bottom, 14)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.white.ignoresSafeArea())
+        .background(Color.paper.ignoresSafeArea())
     }
 }
 
@@ -53,7 +53,7 @@ private struct StarterReading: View {
             ForEach(StarterLines.lines(for: dish), id: \.mood) { line in
                 HStack(spacing: 8) {
                     Text(line.mood.name).font(.inter(12)).foregroundStyle(Color.faint)
-                    Text(line.text).font(.inter(13.5)).foregroundStyle(Color(hex: 0x555555))
+                    Text(line.text).font(.inter(13.5)).foregroundStyle(Color.soft)
                 }
             }
         }

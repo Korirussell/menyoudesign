@@ -10,7 +10,10 @@ struct FeedScreen: View {
                 Spacer()
                 Text(app.feed?.group ?? "").font(.inter(13)).foregroundStyle(Color.quiet).lineLimit(1)
             }
-            .padding(.horizontal, 16).padding(.top, 6)
+            .padding(.leading, 16).padding(.trailing, 46).padding(.top, 6).padding(.bottom, 8)
+            .background(Color.paper).overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+            .overlay(alignment: .topTrailing) { PullCord().padding(.trailing, 2) }
+            .zIndex(1)
             if let feed = app.feed { dishes(feed) } else { unreachable }
         }
     }
@@ -57,9 +60,9 @@ struct FeedScreen: View {
 
     private var caughtUp: some View {
         HStack(spacing: 12) {
-            Color(hex: 0xEBEBEB).frame(height: 1)
+            Color.line.frame(height: 1)
             Text("You're all caught up").font(.inter(12)).foregroundStyle(Color.quiet).fixedSize()
-            Color(hex: 0xEBEBEB).frame(height: 1)
+            Color.line.frame(height: 1)
         }
         .padding(.top, 30).padding(.bottom, 10)
     }
@@ -85,14 +88,14 @@ private struct Unsent: View {
             Spacer()
             Button("Try again") { app.send(draft) }.font(.inter(13, .medium)).underline()
         }
-        .padding(14).background(.white).overlay(alignment: .top) { Color.line.frame(height: 1) }
+        .padding(14).background(.paper).overlay(alignment: .top) { Color.line.frame(height: 1) }
     }
 }
 
 extension View {
     func dashedBox() -> some View {
         frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(14)
-            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xD0D0D0), style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])) }
+            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.edge, style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])) }
             .padding(.top, 14)
     }
 }

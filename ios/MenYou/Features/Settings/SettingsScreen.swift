@@ -61,7 +61,7 @@ struct SettingsScreen: View {
             }
             .frame(minHeight: 52).contentShape(.rect)
         }
-        .overlay(alignment: .bottom) { Color(hex: 0xF0F0F0).frame(height: 1) }
+        .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
         .disabled(app.busy)
     }
 }

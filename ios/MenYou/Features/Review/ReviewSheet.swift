@@ -44,7 +44,7 @@ struct ReviewSheet: View {
                         Spacer(minLength: 0)
                     }
                     .padding(.horizontal, 12).frame(height: 38).contentShape(.rect)
-                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color(hex: 0xE4E4E4), lineWidth: 1.2) }
+                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color.edge, lineWidth: 1.2) }
                 }
             }
         }

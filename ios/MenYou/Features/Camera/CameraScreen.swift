@@ -27,7 +27,7 @@ struct CameraScreen: View {
 
     var body: some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            Color.paper.ignoresSafeArea()
             VStack(spacing: 0) {
                 switch step {
                 case .snap: snapping

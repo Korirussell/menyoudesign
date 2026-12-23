@@ -36,7 +36,7 @@ struct StickerSheet: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
                 ForEach(Sticker.all, id: \.self) { id in
                     Button { add(id) } label: {
-                        Image("sticker-" + id).resizable().scaledToFit().padding(8).frame(height: 52).frame(maxWidth: .infinity).background(Color.card, in: .rect(cornerRadius: 12))
+                        Image("sticker-" + id).resizable().scaledToFit().padding(8).frame(height: 52).frame(maxWidth: .infinity).background(Color.sheet, in: .rect(cornerRadius: 12))
                     }
                     .accessibilityLabel("Add \(id)").opacity(stickers.contains { $0.id == id } ? 0.35 : 1)
                 }

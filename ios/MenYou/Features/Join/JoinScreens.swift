@@ -43,12 +43,12 @@ struct AgreeScreen: View {
             Text("You're joining \(app.joining.room)").font(.inter(22, .medium)).padding(.top, 36)
             Text("Read this first. It's what you're saying yes to.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
             VStack(alignment: .leading, spacing: 10) { ForEach(promises, id: \.self) { Text($0).font(.inter(14)).lineSpacing(4) } }
-                .padding(16).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color(hex: 0xE4E4E4), lineWidth: 1.2) }.padding(.vertical, 16)
+                .padding(16).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.edge, lineWidth: 1.2) }.padding(.vertical, 16)
             Button { app.joining.agreed.toggle() } label: {
                 HStack(spacing: 12) {
-                    RoundedRectangle(cornerRadius: 6).fill(app.joining.agreed ? Color.ink : .white).frame(width: 24, height: 24)
+                    RoundedRectangle(cornerRadius: 6).fill(app.joining.agreed ? Color.ink : .paper).frame(width: 24, height: 24)
                         .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: 1.2) }
-                        .overlay { if app.joining.agreed { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white) } }
+                        .overlay { if app.joining.agreed { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(.paper) } }
                     Text("I'm 18 or older and I agree")
                 }
                 .frame(minHeight: 44)

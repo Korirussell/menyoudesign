@@ -146,7 +146,7 @@ private struct HatPicker: View {
                         Text(hat.rawValue.capitalized).font(.inter(10)).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .padding(.top, 12).padding(.bottom, 8).frame(maxWidth: .infinity)
-                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(app.joining.hat == hat ? Color.ink : Color(hex: 0xEBEBEB), lineWidth: 1.2) }
+                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(app.joining.hat == hat ? Color.ink : Color.line, lineWidth: 1.2) }
                 }
                 .accessibilityLabel("\(hat.rawValue) hat")
             }
@@ -160,7 +160,7 @@ private struct FaceGuide: View {
     var body: some View {
         let window = CGRect(origin: .zero, size: CameraView.window)
         ZStack {
-            Path { $0.addRect(window); $0.addPath(Self.head.path(in: window)) }.fill(.white.opacity(0.62), style: FillStyle(eoFill: true))
+            Path { $0.addRect(window); $0.addPath(Self.head.path(in: window)) }.fill(.paper.opacity(0.62), style: FillStyle(eoFill: true))
             Self.head.stroke(Color.ink, style: StrokeStyle(lineWidth: 1.6, dash: [7, 7]))
         }
         .allowsHitTesting(false)
@@ -193,7 +193,7 @@ enum FaceCut {
         format.scale = 2
         return UIGraphicsImageRenderer(size: page, format: format).image { canvas in
             let spot = CGRect(x: (page.width - head.width) / 2, y: (page.height - head.height) / 2, width: head.width, height: head.height)
-            UIColor(Color.ink).setFill()
+            UIColor(Color.pen).setFill()
             UIBezierPath(ovalIn: spot.insetBy(dx: -9, dy: -9)).fill()
             UIColor.white.setFill()
             UIBezierPath(ovalIn: spot.insetBy(dx: -7, dy: -7)).fill()

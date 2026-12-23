@@ -81,7 +81,7 @@ struct UndoBar: View {
             button("Hear it") { app.hearOutgoing() }
             button("Undo") { app.takeBack() }.underline()
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.paper)
         .padding(.leading, 16).padding(.trailing, 4).padding(.vertical, 4)
         .background(Color.ink)
         .overlay(alignment: .bottomLeading) { timeLeft }
