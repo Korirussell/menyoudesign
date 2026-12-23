@@ -3,8 +3,8 @@ import { blobOf } from "../../shared/photo.js";
 import { HATS, hatColor } from "../../shared/hats.js";
 import { startSelfie, stopSelfie, snapSelfie } from "../../kitchen/selfie.js";
 
-const CLOSED_MS = 900, OPEN_MS = 1500, NAME_MAX = 20;
-const CUES = { ready: "look right here", closed: "mouth closed", open: "now say ahh!" };
+const DOUBLE_TAP_MS = 500, NAME_MAX = 20;
+const CUES = { ready: "mouth closed", open: "now say ahh!" };
 const onIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
 const fromIcon = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
@@ -43,20 +43,15 @@ export default {
       });
     },
     snapFace() {
-      if (this.state.selfie.step !== "ready") return;
-      this.setState({ selfie: { step: "closed" } });
-      this._faceT = setTimeout(() => {
-        const closed = snapSelfie("selfie");
-        this.setState({ selfie: { step: "open" } });
-        this._faceT = setTimeout(() => {
-          const open = snapSelfie("selfie");
-          stopSelfie();
-          this.setState({ selfie: closed && open ? { step: "got", closed, open } : { step: "off" } });
-        }, OPEN_MS);
-      }, CLOSED_MS);
+      const { step, closed, at } = this.state.selfie;
+      if (step === "open" && Date.now() - at < DOUBLE_TAP_MS) return;
+      const shot = snapSelfie("selfie");
+      if (!shot) return this.toast("The camera's still opening. Try again in a second");
+      if (step === "ready") return this.setState({ selfie: { step: "open", closed: shot, at: Date.now() } });
+      stopSelfie();
+      this.setState({ selfie: { step: "got", closed, open: shot } });
     },
     leaveFace() {
-      clearTimeout(this._faceT);
       stopSelfie();
       this.setState({ screen: this.state.faceFor === "join" ? "name" : "settings", selfie: null });
     },
@@ -84,8 +79,8 @@ export default {
       agreed: s.agreed, tickAgree: (e) => self.setState({ agreed: e.target.checked }), notAgreed: !s.agreed, toName: () => self.setState({ screen: "name" }),
       myName: s.name, typeName: (e) => self.setState({ name: e.target.value.slice(0, NAME_MAX) }), noName: !s.name.trim(), toFace: () => self.openFace("join"),
       backToAgree: () => self.setState({ screen: "agree" }),
-      faceLive: ["ready", "closed", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: got, faceCue: CUES[selfie.step] || "",
-      faceDash: selfie.step === "ready" ? "7 7" : "none", snapFace: () => self.snapFace(), snapping: selfie.step !== "ready",
+      faceLive: ["ready", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: got, faceCue: CUES[selfie.step] || "",
+      snapFace: () => self.snapFace(), faceFlash: selfie.step === "open", snapLabel: selfie.step === "open" ? "Snap 2 of 2: mouth open" : "Snap 1 of 2: mouth closed",
       leaveFace: () => self.leaveFace(), faceAgain: () => self.openFace(s.faceFor), keepFace: () => self.keepFace(),
       myHead: got ? { face: selfie.closed, hat: hatColor(s.hat) } : {},
       hats: HATS.map(([id, color]) => ({ id, head: { face: "assets/chef_closed.svg", hat: color }, bd: s.hat === id ? "#1A1A1A" : "#EBEBEB", pick: () => self.setState({ hat: id }) }))

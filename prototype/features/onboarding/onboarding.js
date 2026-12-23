@@ -8,8 +8,8 @@ import { SOUNDS, startMic, stopMic, playSound, forgetSounds, gibberishVoice } fr
 const MAX_HOLD_MS = 1500;
 const SAMPLE = "hi! welcome to my kitchen, you have to try the croffle";
 const REST_MAX = 24, FREE_HATS = 6;
-const CLOSED_MS = 900, OPEN_MS = 1500;
-const CUES = { ready: "look right here", closed: "mouth closed", open: "now say ahh!" };
+const DOUBLE_TAP_MS = 500;
+const CUES = { ready: "mouth closed", open: "now say ahh!" };
 const WIDGET_STEPS = ["Hold an empty spot on your home screen", "Tap Edit, then Add Widget", "Search MenYou and pick the big one"];
 const firstName = () => PEOPLE.me.name[0].toUpperCase() + PEOPLE.me.name.slice(1);
 const nameIdeas = () => ["Kitchen", "Diner", "Midnight Snacks", "Table"].map((x) => firstName() + "'s " + x);
@@ -60,22 +60,14 @@ export default {
       startSelfie("selfie", () => this.top().s === "face");
     },
     snapFace() {
-      if (this.state.selfie.step !== "ready") return;
-      const shots = {};
-      this.setState({ selfie: { step: "closed" } });
-      clearTimeout(this._faceT);
-      this._faceT = setTimeout(() => {
-        shots.c = snapSelfie("selfie") || faceImg("kori", false);
-        this.setState({ selfie: { step: "open" } });
-        this._faceT = setTimeout(() => {
-          shots.o = snapSelfie("selfie") || faceImg("kori", true);
-          stopSelfie();
-          this.setState({ selfie: { step: "got", ...shots } });
-        }, OPEN_MS);
-      }, CLOSED_MS);
+      const { step, c, at } = this.state.selfie;
+      if (step === "ready") return this.setState({ selfie: { step: "open", c: snapSelfie("selfie") || faceImg("kori", false), at: Date.now() } });
+      if (step !== "open" || Date.now() - at < DOUBLE_TAP_MS) return;
+      const o = snapSelfie("selfie") || faceImg("kori", true);
+      stopSelfie();
+      this.setState({ selfie: { step: "got", c, o } });
     },
     leaveFace() {
-      clearTimeout(this._faceT);
       stopSelfie();
       this.back();
     },
@@ -164,12 +156,12 @@ export default {
       onbNamed: () => self.keepName(), onbNamedLabel: first ? "Next: your face" : "Save", onbNameCount: first ? "1 of 2" : "",
 
       faceTitle: selfie.step === "got" ? "That's your chef" : "Snap your face", faceCount: first ? "2 of 2" : "",
-      faceLive: ["ready", "closed", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: selfie.step === "got",
+      faceLive: ["ready", "open"].includes(selfie.step), faceOff: selfie.step === "off", faceGot: selfie.step === "got",
       faceStandIn: faceImg("kori", selfie.step === "open"), faceCue: CUES[selfie.step] || "",
-      faceDash: selfie.step === "ready" ? "7 7" : "none", faceFlash: selfie.step === "open", faceShutterOp: selfie.step === "ready" ? 1 : 0.3,
+      faceFlash: selfie.step === "open", faceShot: selfie.step === "open" ? "Picture 2 of 2: mouth open" : "Picture 1 of 2: mouth closed",
       facePlain: ART.chef_closed, faceMine: selfie.c || PEOPLE.me.c,
       faceSnap: () => self.snapFace(),
-      faceNoCam: () => { clearTimeout(self._faceT); stopSelfie(); self.setState({ selfie: { step: "off" } }); },
+      faceNoCam: () => { stopSelfie(); self.setState({ selfie: { step: "off" } }); },
       faceSettings: () => { self.startFace(); self.toast("Demo · iPhone Settings opens here, then the camera comes back"); },
       faceDrawn: () => { self.setState({ selfie: { step: "got", c: ART.chef_closed, o: ART.chef_open } }); },
       faceAgain: () => self.startFace(),
