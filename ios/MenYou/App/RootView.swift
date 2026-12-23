@@ -37,7 +37,9 @@ struct RootView: View {
             .fittedSheet()
             .overlay { ToastView(text: app.toast) }
         }
-        .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).foregroundStyle(Color.ink) }
+        .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
+        .dynamicTypeSize(.readable)
+        .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
     }
 }

@@ -13,15 +13,15 @@ struct ReviewSheet: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Review").font(.inter(17, .medium))
                 Spacer()
-                Text("\(app.name(of: dish.who))'s dish").font(.inter(12)).foregroundStyle(Color.faint)
+                Text("\(app.name(of: dish.who))'s dish").font(.inter(12)).foregroundStyle(Color.faint).lineLimit(1)
             }
             ZStack(alignment: .topLeading) {
                 Color.card
                 SmallDish(dish: dish, size: 106).offset(x: 14, y: 22)
                 ChefHead(face: app.face(app.feed?.me ?? ""), size: 70, mouth: app.mouth).offset(x: 190, y: 72)
-                if app.recording == nil { Bubble(text: words.isEmpty ? "…" : words).frame(maxWidth: 210, alignment: .center).offset(x: 130, y: 10) }
+                if app.recording == nil { Bubble(text: words.isEmpty ? "…" : words).frame(maxWidth: 220, alignment: .center).offset(x: 128, y: 8) }
             }
-            .frame(height: 150).clipShape(.rect(cornerRadius: 4)).padding(.top, 12)
+            .frame(height: 150).clipShape(.rect(cornerRadius: 4)).dynamicTypeSize(.large).padding(.top, 12)
             starters.padding(.top, 14)
             if let recording = app.recording { Waveform(recording: recording).frame(maxWidth: .infinity).frame(height: 140) } else { typing }
             HoldButton(dish: dish, label: app.recording?.hint ?? "Hold to talk").padding(.top, 10)
@@ -53,8 +53,8 @@ struct ReviewSheet: View {
     private var typing: some View {
         VStack(alignment: .trailing, spacing: 6) {
             TextField("hype it, roast it, or just say it", text: $words).inkField().accessibilityLabel("Your review")
-                .onChange(of: words) { _, now in words = String(now.prefix(AppState.typedLongest)) }
-            Text("\(words.count) / \(AppState.typedLongest)").font(.inter(11)).foregroundStyle(Color.faint)
+                .onChange(of: words) { _, now in words = now.fitting(AppState.typedLongest) }
+            Text("\(words.utf16.count) / \(AppState.typedLongest)").font(.inter(11)).foregroundStyle(Color.faint)
             HStack(spacing: 8) {
                 Button(app.playing == nil ? "Hear it" : "Stop") { app.playing == nil ? app.hearTyped(words) : app.hush() }.buttonStyle(.quiet).frame(width: 118)
                 Button("Post review") { app.sendTyped(words, about: dish) }.buttonStyle(.outline)

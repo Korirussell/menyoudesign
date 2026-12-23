@@ -9,7 +9,9 @@ extension AppState {
             return screen = .code
         } catch { say(error.localizedDescription) }
         screen = .home
+        Ears.warmUp()
         note("opened")
+        keepPushFresh()
         openTappedDish()
         watching?.cancel()
         watching = Task {
@@ -30,10 +32,10 @@ extension AppState {
     func refreshQuietly() async { try? await refresh() }
 
     func phaseChanged(to phase: ScenePhase) {
+        if phase != .active { dropHold() }
         if phase == .background {
             leftAt = .now
             hush()
-            endHold()
             sendOutgoing()
         } else if phase == .active, let left = leftAt {
             leftAt = nil

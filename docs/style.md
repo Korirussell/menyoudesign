@@ -40,6 +40,8 @@ The iPhone app has a dark mode, switched by the light cord on the feed. It's a w
 
 - Phone frame: 390×844. Status bar 47px. Top bar 50px. Tab bar 84px.
 - Side padding 16–18px. Body text 15px. Small text 11.5–13px.
+- On the phone, text grows with the iPhone's own text size, up to about a quarter bigger. The dish card and speech bubbles don't. A bubble longer than 40 letters uses smaller text so it never covers a face.
+- With Reduce Motion on, peeking and munching heads hold still and a swatted friend fades instead of flying off.
 - Dish card: full width, 292px tall.
 
 ## Where the pieces live

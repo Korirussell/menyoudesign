@@ -71,7 +71,7 @@ struct NameScreen: View {
         VStack(spacing: 14) {
             TopBar(title: "What do friends call you?") { app.screen = .agree }
             TextField("Your name", text: $app.joining.name).inkField().font(.inter(17)).textContentType(.givenName).autocorrectionDisabled().padding(.horizontal, 18)
-                .onChange(of: app.joining.name) { _, name in app.joining.name = String(name.prefix(Self.longest)) }
+                .onChange(of: app.joining.name) { _, name in app.joining.name = name.fitting(Self.longest) }
             Button("Next: your face") { app.screen = .face }.buttonStyle(.ink).padding(.horizontal, 18)
                 .disabled(app.joining.name.trimmingCharacters(in: .whitespaces).isEmpty)
             Spacer()

@@ -20,7 +20,7 @@ struct MiniHome: View {
                 if step == 2, let dish { widget(dish).transition(.scale(scale: 0.6).combined(with: .opacity)).offset(x: 22, y: 33) }
             }
         }
-        .frame(height: 212).clipShape(.rect(cornerRadius: 4))
+        .frame(height: 212).clipShape(.rect(cornerRadius: 4)).dynamicTypeSize(.large)
         .accessibilityHidden(true)
     }
 

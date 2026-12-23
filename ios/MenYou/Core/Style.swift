@@ -24,8 +24,12 @@ extension ShapeStyle where Self == Color {
 
 extension Font {
     enum Heft: String { case light = "Inter-Light", regular = "Inter-Regular", medium = "Inter-Medium" }
-    static func inter(_ size: CGFloat, _ heft: Heft = .regular) -> Font { .custom(heft.rawValue, fixedSize: size) }
-    static func hand(_ size: CGFloat) -> Font { .custom("NanumPen-Regular", fixedSize: size) }
+    static func inter(_ size: CGFloat, _ heft: Heft = .regular) -> Font { .custom(heft.rawValue, size: size) }
+    static func hand(_ size: CGFloat) -> Font { .custom("NanumPen-Regular", size: size) }
+}
+
+extension RangeExpression where Self == PartialRangeThrough<DynamicTypeSize> {
+    static var readable: Self { ...DynamicTypeSize.xxLarge }
 }
 
 struct PillButton: ButtonStyle {
@@ -54,9 +58,10 @@ extension ButtonStyle where Self == PillButton {
 struct Bubble: View {
     let text: String
     var size: CGFloat = 13
+    private static let long = 40
 
     var body: some View {
-        Text(text).font(.inter(size)).multilineTextAlignment(.center).foregroundStyle(Color.ink)
+        Text(text).font(.inter(text.count > Self.long ? size * 0.82 : size)).multilineTextAlignment(.center).foregroundStyle(Color.ink)
             .padding(.horizontal, size > 13 ? 16 : 12).padding(.vertical, size > 13 ? 8 : 5)
             .background(.paper, in: .rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 1.2) }
@@ -153,5 +158,12 @@ private struct FittedSheet: ViewModifier {
 
 extension View {
     func inkField() -> some View { modifier(InkField()) }
-    func fittedSheet() -> some View { modifier(FittedSheet()) }
+    func shrinksToFit(_ size: CGSize) -> some View {
+        GeometryReader { space in
+            scaleEffect(min(1, space.size.height / size.height)).position(x: space.size.width / 2, y: space.size.height / 2)
+        }
+        .frame(maxWidth: size.width, maxHeight: size.height).layoutPriority(1)
+    }
+
+    func fittedSheet() -> some View { dynamicTypeSize(.readable).modifier(FittedSheet()) }
 }

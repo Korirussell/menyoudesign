@@ -40,11 +40,11 @@ struct FaceScreen: View {
                 Color.white.opacity(flash ? 1 : 0).allowsHitTesting(false)
             }
             .frame(width: CameraView.window.width, height: CameraView.window.height)
-            .clipShape(.rect(cornerRadius: 4))
-            Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4)
-            Spacer()
+            .clipShape(.rect(cornerRadius: 4)).shrinksToFit(CameraView.window)
+            Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
             Shutter(label: step == .closed ? "Snap 1 of 2: mouth closed" : "Snap 2 of 2: mouth open") { snap() }.disabled(app.busy)
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding(.top, 13)
     }

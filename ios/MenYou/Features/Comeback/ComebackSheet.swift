@@ -25,7 +25,7 @@ struct ComebackSheet: View {
                     .padding(.horizontal, 26).padding(.top, 70)
                     Bubble(text: theirs.said).frame(maxWidth: 260, maxHeight: .infinity, alignment: .topLeading).frame(maxWidth: .infinity, alignment: .leading).padding(10)
                 }
-                .frame(height: 160).clipShape(.rect(cornerRadius: 4))
+                .frame(height: 160).clipShape(.rect(cornerRadius: 4)).dynamicTypeSize(.large)
                 if let mine = review.mine(me) {
                     HStack {
                         Text("You said: \(mine.said)").font(.inter(12.5)).foregroundStyle(Color.soft).lineLimit(2)
@@ -42,8 +42,8 @@ struct ComebackSheet: View {
     private var typing: some View {
         VStack(alignment: .trailing, spacing: 6) {
             TextField("oh yeah?", text: $words).inkField().accessibilityLabel("Your comeback")
-                .onChange(of: words) { _, now in words = String(now.prefix(AppState.comebackLongest)) }
-            Text("\(words.count) / \(AppState.comebackLongest)").font(.inter(11)).foregroundStyle(Color.faint)
+                .onChange(of: words) { _, now in words = now.fitting(AppState.comebackLongest) }
+            Text("\(words.utf16.count) / \(AppState.comebackLongest)").font(.inter(11)).foregroundStyle(Color.faint)
             Button("Send") { app.sendComeback(words, to: who, on: dish) }.buttonStyle(.outline).disabled(tooShort)
         }
         .frame(height: 130)

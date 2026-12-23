@@ -14,6 +14,8 @@ enum PlateStyle: String, CaseIterable {
         case .photo: "Just the photo"
         }
     }
+
+    var hidesTheCrowd: Bool { self == .tray || self == .foil }
 }
 
 struct PlateView: View {

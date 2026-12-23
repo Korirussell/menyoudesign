@@ -23,7 +23,7 @@ The home tab. Today's dishes, newest first, then leftovers: everything before to
 - Reviewer heads (up to 4), "N chomps · N reviews", and **Play all**, which plays every review in order: each reviewer's head pops out of the plate with a speech bubble holding the whole review and a flapping mouth for about 3.5 seconds. During play the button says **Stop**.
 - **Chomp** (big black pill), **Hold to review** (outline pill) and a round **Aa** button to type, on friends' dishes. "Hold to redo" once you've reviewed, "Chomped" once you've chomped. Starter lines sit under them. See `chomp/SPEC.md` and `review/SPEC.md`.
 - Your own dish with no reviews shows a dashed box: "Your dish is on friends' home screens · waiting for the first chomp".
-- With 3 or more reviews, up to 4 reviewers' heads peek out from around the plate and jostle, faster while a review plays. The one talking leaves the rim and pops out of the plate. In photo view they peek up from the bottom edge.
+- With 3 or more reviews, up to 4 reviewers' heads peek out from around the plate and jostle, faster while a review plays. The one talking leaves the rim and pops out of the plate. In photo view, and on the cafeteria tray and tin foil, which fill the card, they peek up from the bottom edge.
 
 ## Today, then leftovers
 

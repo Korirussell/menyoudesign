@@ -3,6 +3,8 @@ import SwiftUI
 struct PullCord: View {
     @AppStorage(Lights.key) private var on = true
     @Environment(\.accessibilityReduceMotion) private var still
+    @GestureState private var drag: CGSize?
+    @State private var ended = false
     @State private var pulled = 0.0
     @State private var swing = 0.0
     private static let above = 120.0, hang = 8.0, furthest = 22.0, enough = 9.0, tap = 4.0
@@ -11,7 +13,11 @@ struct PullCord: View {
         Color.clear.frame(width: 44, height: 50)
             .overlay(alignment: .top) { cord.offset(y: -Self.above) }
             .contentShape(.rect)
-            .gesture(DragGesture(minimumDistance: 0).onChanged { stretch($0.translation.height) }.onEnded { letGo($0.translation) })
+            .gesture(DragGesture(minimumDistance: 0).updating($drag) { move, drag, _ in drag = move.translation }.onEnded { letGo($0.translation) })
+            .onChange(of: drag) { _, now in
+                if let now { stretch(now.height) } else if !ended { settle() }
+                ended = false
+            }
             .sensoryFeedback(.impact(weight: .light), trigger: on)
             .accessibilityElement()
             .accessibilityLabel("Lights")
@@ -35,6 +41,7 @@ struct PullCord: View {
     }
 
     private func letGo(_ move: CGSize) {
+        ended = true
         if hypot(move.width, move.height) < Self.tap { return tug() }
         move.height > Self.enough ? release() : settle()
     }

@@ -1,5 +1,31 @@
 import AVFoundation
 
+enum Ears {
+    private static let line = DispatchQueue(label: "ears")
+
+    static func warmUp() { line.async { listenAlong() } }
+    static func playing() { line.sync { listenAlong() } }
+
+    static func recording() throws {
+        try line.sync {
+            try AVAudioSession.sharedInstance().setCategory(.playAndRecord, options: [.defaultToSpeaker])
+            try AVAudioSession.sharedInstance().setActive(true)
+        }
+    }
+
+    static func doneRecording() {
+        line.async {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            listenAlong()
+        }
+    }
+
+    private static func listenAlong() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
+        try? AVAudioSession.sharedInstance().setActive(true)
+    }
+}
+
 @MainActor
 final class Speaker {
     private var player: AVAudioPlayer?
@@ -21,8 +47,7 @@ final class Speaker {
     }
 
     private func start(_ player: AVAudioPlayer?) -> AVAudioPlayer? {
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
-        try? AVAudioSession.sharedInstance().setActive(true)
+        Ears.playing()
         player?.play()
         return player
     }
@@ -37,8 +62,7 @@ final class Recorder {
     func askToListen() async -> Bool { await AVAudioApplication.requestRecordPermission() }
 
     func start() throws {
-        try AVAudioSession.sharedInstance().setCategory(.playAndRecord, options: [.defaultToSpeaker])
-        try AVAudioSession.sharedInstance().setActive(true)
+        try Ears.recording()
         let recorder = try AVAudioRecorder(url: tape, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 48000])
         recorder.isMeteringEnabled = true
         guard recorder.record() else { throw CocoaError(.fileWriteUnknown) }
@@ -55,7 +79,7 @@ final class Recorder {
         guard let taping else { return nil }
         taping.stop()
         self.taping = nil
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        Ears.doneRecording()
         return try? Data(contentsOf: tape)
     }
 }

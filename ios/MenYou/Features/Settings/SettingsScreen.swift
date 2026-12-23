@@ -55,7 +55,7 @@ struct SettingsScreen: View {
     private func row(_ name: String, _ value: String, _ tap: @escaping () -> Void) -> some View {
         Button(action: tap) {
             HStack {
-                Text(name).font(.inter(14))
+                Text(name).font(.inter(14)).multilineTextAlignment(.leading)
                 Spacer()
                 Text(value).font(.inter(13)).foregroundStyle(Color.quiet)
             }

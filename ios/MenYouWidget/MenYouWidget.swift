@@ -6,7 +6,7 @@ struct FreshFromTheKitchen: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "FreshFromTheKitchen", provider: Waiter()) { serving in
             ServingView(moment: serving.moment)
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(Color.ink).dynamicTypeSize(.large)
                 .containerBackground(Color.card, for: .widget)
         }
         .configurationDisplayName("Fresh from the kitchen")

@@ -119,6 +119,23 @@ extension AppState {
 
     func slideHold(_ dx: Double) { recording?.slide = min(0, dx) }
 
+    func lostHold() {
+        guard recording != nil else { return }
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            if UIApplication.shared.applicationState == .active { endHold() } else { dropHold() }
+        }
+    }
+
+    func dropHold() {
+        guard recording != nil else { return }
+        recordTask?.cancel()
+        recording = nil
+        mouth.shut()
+        _ = recorder.stop()
+        say("Stopped when you left · hold to try again")
+    }
+
     func endHold() {
         guard let held = recording else { return }
         recordTask?.cancel()

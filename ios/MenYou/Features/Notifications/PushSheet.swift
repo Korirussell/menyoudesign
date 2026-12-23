@@ -1,7 +1,9 @@
 import SwiftUI
+import UserNotifications
 
 extension AppState {
     nonisolated static let asked = "asked-push"
+    private static let pushedTo = "pushed-to"
 
     private static let server = {
         #if DEBUG
@@ -15,7 +17,8 @@ extension AppState {
         guard feed?.pushOn == false, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
         Task {
             try? await Task.sleep(for: .seconds(1))
-            guard sheet == nil, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
+            while !toast.isEmpty { try? await Task.sleep(for: .milliseconds(200)) }
+            guard sheet == nil, recording == nil, !cameraOpen, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
             UserDefaults.standard.set(true, forKey: Self.asked)
             sheet = .push
         }
@@ -27,16 +30,32 @@ extension AppState {
                 self.sheet = nil
                 return self.say("Notifications are off. Turn them on in iPhone Settings")
             }
-            try await self.kitchen.ask("pushOn", ["endpoint": "apns:\(Self.server):\(token)", "keys": [String: String]()])
+            try await self.givePush(token)
             self.sheet = nil
             await self.refreshQuietly()
             self.say("Notifications are on")
         }
     }
 
+    func keepPushFresh() {
+        guard feed?.pushOn == true, kitchen is LiveKitchen else { return }
+        Task {
+            guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized, let token = await notifications?.turnOn() else { return }
+            try? await givePush(token)
+        }
+    }
+
+    private func givePush(_ token: String) async throws {
+        let endpoint = "apns:\(Self.server):\(token)"
+        guard feed?.pushOn != true || UserDefaults.standard.string(forKey: Self.pushedTo) != endpoint else { return }
+        try await kitchen.ask("pushOn", ["endpoint": endpoint, "keys": [String: String]()])
+        UserDefaults.standard.set(endpoint, forKey: Self.pushedTo)
+    }
+
     func turnOffPush() {
         busyWith {
             try await self.kitchen.ask("pushOff")
+            UserDefaults.standard.removeObject(forKey: Self.pushedTo)
             await self.refreshQuietly()
             self.say("Notifications are off")
         }

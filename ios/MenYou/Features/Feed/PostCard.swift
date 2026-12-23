@@ -95,7 +95,7 @@ struct DishStage: View {
 
     private var stage: some View {
         ZStack(alignment: .topLeading) {
-            DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who)))
+            DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who, behind: clean || dish.isCutout && !dish.plateStyle.hidesTheCrowd)))
             if mine, !clean { Munchers(dish: dish) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
             if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
             if let playing {
@@ -107,7 +107,7 @@ struct DishStage: View {
                 if !playing.words.isEmpty { Bubble(text: playing.words).frame(width: 330).position(x: 179, y: 28) }
             }
         }
-        .frame(width: DishPicture.size.width, height: DishPicture.size.height)
+        .frame(width: DishPicture.size.width, height: DishPicture.size.height).dynamicTypeSize(.large)
         .animation(.spring(duration: 0.4, bounce: 0.4), value: app.playing?.who)
     }
 
@@ -129,6 +129,8 @@ private struct Crowd: View {
     @Environment(AppState.self) private var app
     let dish: Dish
     let talker: String?
+    let behind: Bool
+    @Environment(\.accessibilityReduceMotion) private var still
     private static let from = 3
     private static let plateSeats = [(56.0, 24.0, -24.0), (240, 20, 22), (36, 226, -16), (262, 224, 16)]
     private static let photoSeats = [(40.0, 246.0, -6.0), (150, 250, 4), (252, 246, 8), (98, 252, -4)]
@@ -136,8 +138,8 @@ private struct Crowd: View {
     var body: some View {
         let guests = dish.reviews.filter { dish.who != app.feed?.me || !dish.munching.contains($0.who) }
         if guests.count >= Self.from {
-            let seats = dish.isCutout ? Self.plateSeats : Self.photoSeats
-            TimelineView(.animation) { clock in
+            let seats = behind ? Self.plateSeats : Self.photoSeats
+            TimelineView(.animation(paused: still)) { clock in
                 let now = clock.date.timeIntervalSinceReferenceDate
                 ZStack(alignment: .topLeading) {
                     ForEach(Array(guests.prefix(4).enumerated()), id: \.element.who) { i, review in

@@ -20,12 +20,13 @@ struct DishPicture: View {
                 CleanPlate(shining: settled)
             } else if plate != .photo {
                 Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
-                peeking
+                if !plate.hidesTheCrowd { peeking }
                 PlateView(style: plate)
                 BittenFood(image: image, bites: bites, fills: false)
                     .frame(width: Self.foodSize, height: Self.foodSize)
                     .rotationEffect(.degrees(-6))
                     .shadow(color: .black.opacity(0.14), radius: 4, y: 6)
+                if plate.hidesTheCrowd { peeking }
             } else {
                 BittenFood(image: image, bites: bites, fills: true)
                 peeking

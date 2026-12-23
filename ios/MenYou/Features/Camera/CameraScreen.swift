@@ -62,7 +62,7 @@ struct CameraScreen: View {
                 CameraView(camera: camera)
                 VectorPath("M30 60V30H60M298 30H328V60M328 380V410H298M60 410H30V380", in: CameraView.window).stroke(.white, lineWidth: 2)
             }
-            .frame(width: CameraView.window.width, height: CameraView.window.height).clipShape(.rect(cornerRadius: 4)).padding(.top, 13)
+            .frame(width: CameraView.window.width, height: CameraView.window.height).clipShape(.rect(cornerRadius: 4)).shrinksToFit(CameraView.window).padding(.top, 13)
             Text("Center the dish · we cut it out for you").font(.inter(12.5)).foregroundStyle(Color.quiet).padding(.top, 16)
             Spacer()
             Shutter(label: "Take photo") { snap() }.disabled(app.busy)
@@ -98,7 +98,7 @@ struct CameraScreen: View {
                 VStack(alignment: .leading, spacing: 12) {
                     PlatePicker(shot: shot, plate: $plate) { fixing = shot }
                     TextField("What is it?", text: $name).inkField().font(.inter(17, .medium)).accessibilityLabel("Dish name").id("name")
-                        .onChange(of: name) { _, now in name = String(now.prefix(Self.longestName)) }
+                        .onChange(of: name) { _, now in name = now.fitting(Self.longestName) }
                     if app.feed?.cookingOnly != true {
                         HStack(spacing: 6) { ForEach(FoodSource.allCases, id: \.self) { kind in Chip(label: kind.name, on: source == kind) { source = kind } } }
                     }
@@ -134,6 +134,7 @@ struct CameraScreen: View {
                 Button("Back to feed") {
                     app.cameraOpen = false
                     app.tab = .feed
+                    app.scrollTo = posted
                     app.afterPosting()
                 }
                 .buttonStyle(.ink).padding(18)

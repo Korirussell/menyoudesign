@@ -39,9 +39,10 @@ struct Munchers: View {
 private struct Muncher: View {
     let face: Face
     let size: Double
+    @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.22)) { clock in
+        TimelineView(.animation(minimumInterval: 0.22, paused: still)) { clock in
             ChefHead(face: face, size: size, wide: Int(clock.date.timeIntervalSinceReferenceDate / 0.22) % 2 == 0)
         }
         .contentShape(.rect)
@@ -50,6 +51,10 @@ private struct Muncher: View {
 
 private struct Flung: ViewModifier {
     let side, far: Double
+    @Environment(\.accessibilityReduceMotion) private var still
 
-    func body(content: Content) -> some View { content.rotationEffect(.degrees(side * 420 * far)).offset(x: side * 260 * far, y: -90 * far) }
+    func body(content: Content) -> some View {
+        let fling = still ? 0 : far
+        content.rotationEffect(.degrees(side * 420 * fling)).offset(x: side * 260 * fling, y: -90 * fling).opacity(still ? 1 - far : 1)
+    }
 }

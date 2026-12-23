@@ -18,7 +18,7 @@ extension AppState {
         hush()
         mouthFull = nil
         chomping = Chomping(dish: dish.id, who: me, slot: dish.bites.count, size: size)
-        Task {
+        let eating = Task {
             let start = ContinuousClock.now
             for (phase, at) in Self.beats {
                 try? await Task.sleep(until: start + .milliseconds(at))
@@ -38,10 +38,19 @@ extension AppState {
                 try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
                 updateWidget()
             } catch {
+                await eating.value
+                spitOut(dish, by: me)
                 say(error.localizedDescription)
                 await refreshQuietly()
             }
         }
+    }
+
+    private func spitOut(_ dish: Dish, by me: String) {
+        if mouthFull == dish.id { mouthFull = nil }
+        guard let i = feed?.dishes.firstIndex(where: { $0.id == dish.id }) else { return }
+        feed?.dishes[i].bites.removeAll { $0 == me }
+        feed?.dishes[i].biteSizes?[me] = nil
     }
 }
 

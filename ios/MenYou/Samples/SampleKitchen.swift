@@ -13,14 +13,31 @@ final class SampleKitchen: Kitchen {
     private var faces: [String: Data] = [:]
 
     static let key = "SAMPLEKEY123"
+    enum Signal { case good, slow, drops, none }
     private let alone: Bool
+    private let signal: Signal
+    private var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
-    init(alone: Bool = false) {
+    init(alone: Bool = false, crowd: Bool = false, signal: Signal = .good) {
         self.alone = alone
+        self.signal = signal
         if alone { dishes = [] }
+        if crowd { fillTheRoom() }
+    }
+
+    private func fillTheRoom() {
+        people += [("fay", "Bartholomew Wolfe IV", .matcha), ("gus", "WWWWWWWWWWWWWWWWWWWW", .mango), ("hal", "Jo", .classic)]
+        let long = "WWWWW super crispy loaded nachos supreme"
+        let everyone = people.dropFirst().map(\.0)
+        let loud = String(repeating: "WHO MADE THIS ", count: 6).prefix(80)
+        dishes.insert(Self.dish("d5", "gus", long, .dorm, days: 0, bites: Array(everyone.prefix(5)), reviews: everyone.filter { $0 != "gus" }.map { Self.typed($0, String(loud), [Comeback(id: "x" + $0, who: "gus", kind: .typed, words: String(loud.prefix(60)), recording: nil, levels: nil)]) }, plate: "tray"), at: 0)
+        dishes.insert(Self.dish("d6", "fay", "", .takeout, days: 0, bites: [], reviews: [], ending: ".jpg"), at: 1)
+        dishes += (7...20).map { Self.dish("d\($0)", everyone[$0 % everyone.count], "Leftover number \($0)", .cooked, days: 1 + $0 / 8, bites: [], reviews: [], plate: PlateStyle.allCases[$0 % 6].rawValue) }
     }
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+        if signal == .slow { try await Task.sleep(for: .seconds(4)) }
+        if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         switch what {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
@@ -29,9 +46,8 @@ final class SampleKitchen: Kitchen {
             for file in files { faces["faces/me-" + file.name] = file.data }
             return Data(#"{"key":"\#(Self.key)"}"#.utf8)
         case "feed":
-            let people = [("me", "Ana", Hat.classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
-            let members = people.prefix(alone ? 1 : 5).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
-            let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo)
+            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed", open: "faces/\($0.0)-open", hat: $0.2) }
+            let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
             return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
         case "post":
             let ending = files[0].type == "image/png" ? ".png" : ".jpg"
@@ -42,12 +58,12 @@ final class SampleKitchen: Kitchen {
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
         case "review":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
-            let review = Review(who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil, comebacks: [])
+            let review = Review(who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double], comebacks: [])
             dishes[i].reviews = dishes[i].reviews.filter { $0.who != "me" } + [review]
         case "comeback":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let r = dishes[i].reviews.firstIndex(where: { $0.who == body["review"] as? String }) else { break }
             let old = dishes[i].reviews[r].comebacks ?? []
-            dishes[i].reviews[r].comebacks = (old.last?.who == "me" ? old.dropLast() : old) + [Comeback(id: UUID().uuidString, who: "me", kind: .typed, words: body["words"] as? String ?? "voice", recording: nil, levels: nil)]
+            dishes[i].reviews[r].comebacks = (old.last?.who == "me" ? old.dropLast() : old) + [Comeback(id: UUID().uuidString, who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double])]
         case "uncomeback":
             for i in dishes.indices { for r in dishes[i].reviews.indices { dishes[i].reviews[r].comebacks?.removeAll { $0.id == body["comeback"] as? String } } }
         case "bite":
@@ -57,6 +73,13 @@ final class SampleKitchen: Kitchen {
         default: break
         }
         return Data("{}".utf8)
+    }
+
+    private func keep(_ files: [Upload]) -> String? {
+        guard let sound = files.first else { return nil }
+        let path = "reviews/\(UUID().uuidString).m4a"
+        faces[path] = sound.data
+        return path
     }
 
     private func add(_ size: String?, to i: Int) {

@@ -21,10 +21,12 @@ struct HoldButton: View {
                 .updating($held) { value, held, _ in
                     if case .second(true, let drag) = value { held = drag?.translation.width ?? 0 }
                 }
+                .onEnded { _ in app.endHold() }
         )
         .onChange(of: held) { old, now in
-            if old == nil, now != nil { app.beginHold(dish, for: purpose) } else if let now { app.slideHold(now) } else { app.endHold() }
+            if old == nil, now != nil { app.beginHold(dish, for: purpose) } else if let now { app.slideHold(now) } else { app.lostHold() }
         }
+        .onAppear { Ears.warmUp() }
         .sensoryFeedback(.impact, trigger: held != nil)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)

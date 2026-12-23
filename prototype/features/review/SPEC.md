@@ -14,6 +14,7 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 - Release:
   - slid left → toast "Review cancelled", nothing saved.
   - under 2 seconds → toast "Hold a little longer · at least 2 seconds".
+  - leaving the app, or a call coming in, while you hold → nothing is sent. "Stopped when you left · hold to try again".
   - otherwise the review is posted. One review per person per dish: recording again replaces yours ("Review replaced").
 - A review puts you in for the group's week ("Review posted"). See `friends/SPEC.md`.
 
