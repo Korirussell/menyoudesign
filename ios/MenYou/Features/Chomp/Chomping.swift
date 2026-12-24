@@ -37,6 +37,7 @@ extension AppState {
             do {
                 try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
                 updateWidget()
+                tookPart()
             } catch {
                 await eating.value
                 spitOut(dish, by: me)

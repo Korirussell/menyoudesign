@@ -136,7 +136,7 @@ struct CameraScreen: View {
                     app.cameraOpen = false
                     app.tab = .feed
                     app.scrollTo = posted
-                    app.afterPosting()
+                    app.tookPart()
                 }
                 .buttonStyle(.ink).padding(18)
             }

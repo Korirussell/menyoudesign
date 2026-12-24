@@ -85,6 +85,7 @@ final class Awkward: Diner {
         shoot("1-posting")
         see("on the menu!")
         press("Back to feed")
+        press("Not now")
         sleep(5)
         XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
     }
@@ -210,7 +211,7 @@ final class Awkward: Diner {
         see("on the menu!")
         press("Back to feed")
         sleep(2)
-        if app.buttons["Not now"].firstMatch.exists { press("Not now") }
+        press("Not now")
         XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
     }
 
@@ -232,8 +233,6 @@ final class Awkward: Diner {
         see("No connection. Try again")
         shoot("1-join lost")
         press("That's my chef")
-        press("Not now")
-        if app.buttons["Not now"].firstMatch.waitForExistence(timeout: 5) { press("Not now") }
         press("Post a dish")
         press("Take photo")
         press("Post it")
@@ -242,7 +241,8 @@ final class Awkward: Diner {
         see("Now on 4 friends' feeds")
         shoot("2-one of me")
         press("Back to feed")
-        sleep(2)
+        press("Not now")
+        sleep(1)
         XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
         press("You")
         press("Leave and delete everything")

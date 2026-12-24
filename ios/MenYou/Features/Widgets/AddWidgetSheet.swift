@@ -2,39 +2,13 @@ import SwiftUI
 import WidgetKit
 
 extension AppState {
-    nonisolated static let offeredWidget = "offered-widget"
-
-    private var widgetOffered: Bool { UserDefaults.standard.bool(forKey: Self.offeredWidget) }
-
-    private func widgetIsPlaced() async -> Bool {
+    func widgetIsPlaced() async -> Bool {
         #if DEBUG
         if kitchen is SampleKitchen { return false }
         #endif
         return await withCheckedContinuation { answer in
             WidgetCenter.shared.getCurrentConfigurations { answer.resume(returning: (try? $0.get().isEmpty) == false) }
         }
-    }
-
-    func offerWidget() async -> Bool {
-        guard !widgetOffered, await !widgetIsPlaced() else { return false }
-        try? await Task.sleep(for: .seconds(1))
-        guard !widgetOffered, screen == .home, sheet == nil, !cameraOpen, recording == nil else { return false }
-        UserDefaults.standard.set(true, forKey: Self.offeredWidget)
-        sheet = .addWidget
-        return true
-    }
-
-    func offerWidgetOnceInAGroup() {
-        guard !widgetOffered, let feed, feed.members.count > 1 else { return }
-        Task { await offerWidget() }
-    }
-
-    func afterPosting() {
-        Task { if await !offerWidget() { offerPush() } }
-    }
-
-    func leaveWidgetSheet() {
-        if feed?.dishes.contains(where: { $0.who == feed?.me }) == true { offerPush() }
     }
 }
 
@@ -77,6 +51,5 @@ struct AddWidgetSheet: View {
             Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
         }
         .multilineTextAlignment(.center)
-        .onDisappear { app.leaveWidgetSheet() }
     }
 }

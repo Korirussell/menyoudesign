@@ -9,7 +9,7 @@ extension AppState {
         } catch { say(error.localizedDescription) }
         screen = .home
         Ears.warmUp()
-        note("opened")
+        startVisit()
         keepPushFresh()
         openTappedDish()
         watching?.cancel()
@@ -24,6 +24,7 @@ extension AppState {
     func backToTheDoor() {
         ChefKey.saved = nil
         watching?.cancel()
+        nudging?.cancel()
         hush()
         pantry.empty()
         sheet = nil
@@ -40,7 +41,6 @@ extension AppState {
         let fresh = try JSONDecoder().decode(Feed.self, from: await kitchen.ask("feed"))
         pantry.stock(fresh, from: kitchen)
         feed = fresh
-        offerWidgetOnceInAGroup()
     }
 
     func refreshQuietly() async { try? await refresh() }
@@ -54,7 +54,7 @@ extension AppState {
         } else if phase == .active, let left = leftAt {
             leftAt = nil
             guard ChefKey.saved != nil, screen == .home else { return }
-            if Date.now.timeIntervalSince(left) > Self.visitGap { note("opened") }
+            if Date.now.timeIntervalSince(left) > Self.visitGap { startVisit() }
             Task { await refreshQuietly() }
         }
     }

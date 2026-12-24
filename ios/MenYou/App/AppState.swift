@@ -55,6 +55,8 @@ final class AppState {
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
     @ObservationIgnored var leftAt: Date?
+    @ObservationIgnored var nudging: Task<Void, Never>?
+    @ObservationIgnored var nudged = false
 
     init(kitchen: any Kitchen) { self.kitchen = kitchen }
 

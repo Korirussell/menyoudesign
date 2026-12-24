@@ -4,6 +4,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | The app asks about notifications after your first post, review or chomp, whichever comes first. Still only once. This changes the call to ask only after a first post. |
+| 2026-12-23 | The widget guide opens after you've heard a head talk, or on your second visit if you haven't. If the notification question is due too, the guide goes first and the question waits for your next visit. |
 | 2026-12-23 | The "talk with your mouth full" box still stays 3 seconds, but once you allow the mic it stays until you use it or 8 seconds pass. |
 | 2026-12-23 | A plate turns clean only when everyone has chomped and there are at least 3 people besides the cook. A tap brings the food back. In smaller groups the food and munching heads stay. This changes the clean plate call from earlier the same day. |
 | 2026-12-23 | The iPhone app has a dark mode. You switch it by pulling a light cord at the top right of the feed. It starts light and remembers your choice, and the widget follows the phone. |

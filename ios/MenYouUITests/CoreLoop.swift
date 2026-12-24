@@ -2,7 +2,7 @@ import XCTest
 
 final class CoreLoop: Diner {
     func testAFriendJoins() {
-        open()
+        open(with: ["-newhere"])
         type("SAMPLE", into: "Group code")
         shoot("1-code")
         press("Find my group")
@@ -19,6 +19,10 @@ final class CoreLoop: Diner {
         press("mango hat")
         shoot("3-chef")
         press("That's my chef")
+        see("Caramel Banana Croffle")
+        sleep(4)
+        XCTAssertFalse(app.buttons["Go do it"].exists)
+        press("Play all")
         see("Friends' food, right on your home screen")
         sleep(1)
         for step in 1...3 {
@@ -26,9 +30,6 @@ final class CoreLoop: Diner {
             sleep(3)
         }
         press("Not now")
-        see("Want to know when friends answer?")
-        press("Not now")
-        see("Caramel Banana Croffle")
         sleep(2)
         shoot("4-feed")
         press("You")
@@ -38,18 +39,52 @@ final class CoreLoop: Diner {
         see("Swipe up to your home screen")
     }
 
-    func testTheFirstDishBringsUpTheWidgetThenNotifications() {
-        open(joined: true, alone: true)
+    func testTheFirstDishAsksAboutNotificationsAndTheWidgetWaits() {
+        open(joined: true, alone: true, with: ["-newhere"])
         press("Post a dish")
         press("Take photo")
         type("Lonely croffle", into: "Dish name")
         press("Post it")
         press("Back to feed")
-        see("When a friend posts, it lands on your home screen")
-        shoot("1-widget")
-        press("Not now")
         see("Want to know when friends answer?")
-        shoot("2-push")
+        shoot("1-push")
+        press("Not now")
+        sleep(4)
+        XCTAssertFalse(app.buttons["Go do it"].exists)
+        app.terminate()
+        open(joined: true, alone: true, with: ["-kept"])
+        see("When a friend posts, it lands on your home screen")
+        shoot("2-widget")
+        press("Not now")
+        sleep(4)
+        XCTAssertFalse(app.buttons["Turn on notifications"].exists)
+    }
+
+    func testAChompIsEnoughToAskAboutNotifications() {
+        open(joined: true)
+        press("Chomp")
+        see("Want to know when friends answer?")
+        press("Not now")
+        app.terminate()
+        open(joined: true, with: ["-kept"])
+        sleep(4)
+        XCTAssertFalse(app.buttons["Turn on notifications"].exists)
+    }
+
+    func testTheWidgetGuideGoesFirstAndNotificationsWait() {
+        open(joined: true, with: ["-newhere"])
+        sleep(4)
+        XCTAssertFalse(app.buttons["Go do it"].exists)
+        app.terminate()
+        open(joined: true, with: ["-kept"])
+        press("Go do it")
+        press("Chomp")
+        gone("talk with your mouth full")
+        sleep(4)
+        XCTAssertFalse(app.buttons["Turn on notifications"].exists)
+        app.terminate()
+        open(joined: true, with: ["-kept"])
+        see("Want to know when friends answer?")
     }
 
     func testAVoiceReviewCanBeTakenBack() {

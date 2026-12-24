@@ -28,7 +28,10 @@ struct SettingsScreen: View {
                 }
                 .frame(maxWidth: .infinity).padding(.top, 60).padding(.bottom, 24)
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
-                row("Widget on your home screen", "Show me how") { app.sheet = .addWidget }
+                row("Widget on your home screen", "Show me how") {
+                    Nudges.mark(Nudges.offeredWidget)
+                    app.sheet = .addWidget
+                }
                 row("Chef key", chefKey) {
                     UIPasteboard.general.string = ChefKey.saved
                     app.say("Chef key copied")

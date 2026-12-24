@@ -1,0 +1,57 @@
+import SwiftUI
+
+enum Nudges {
+    static let offeredWidget = "offered-widget", askedPush = "asked-push", tookPart = "took-part", heardSomeone = "heard-someone", visits = "visits"
+
+    static func did(_ thing: String) -> Bool { UserDefaults.standard.bool(forKey: thing) }
+    static func mark(_ thing: String) { UserDefaults.standard.set(true, forKey: thing) }
+    static func forget() { [offeredWidget, askedPush, tookPart, heardSomeone, visits].forEach(UserDefaults.standard.removeObject) }
+}
+
+extension AppState {
+    private var calm: Bool {
+        screen == .home && sheet == nil && !cameraOpen && recording == nil && playing == nil && chomping == nil && mouthFull == nil && outgoing == nil && !busy && toast.isEmpty
+    }
+
+    func startVisit() {
+        note("opened")
+        nudged = false
+        UserDefaults.standard.set(UserDefaults.standard.integer(forKey: Nudges.visits) + 1, forKey: Nudges.visits)
+        nudge()
+    }
+
+    func tookPart() {
+        Nudges.mark(Nudges.tookPart)
+        nudge()
+    }
+
+    func heardSomeone() {
+        guard !Nudges.did(Nudges.heardSomeone) else { return }
+        Nudges.mark(Nudges.heardSomeone)
+        nudge()
+    }
+
+    private func nudge() {
+        nudging?.cancel()
+        guard !nudged else { return }
+        nudging = Task {
+            guard let next = await nextNudge() else { return }
+            var calmFor = 0
+            while calmFor < 5 {
+                try? await Task.sleep(for: .milliseconds(200))
+                if Task.isCancelled { return }
+                calmFor = calm ? calmFor + 1 : 0
+            }
+            guard !nudged else { return }
+            if case .push = next { Nudges.mark(Nudges.askedPush) } else { Nudges.mark(Nudges.offeredWidget) }
+            nudged = true
+            sheet = next
+        }
+    }
+
+    private func nextNudge() async -> Sheet? {
+        let ready = Nudges.did(Nudges.heardSomeone) || UserDefaults.standard.integer(forKey: Nudges.visits) > 1
+        if ready, !Nudges.did(Nudges.offeredWidget), await !widgetIsPlaced() { return .addWidget }
+        return Nudges.did(Nudges.tookPart) && !Nudges.did(Nudges.askedPush) && feed?.pushOn == false ? .push : nil
+    }
+}

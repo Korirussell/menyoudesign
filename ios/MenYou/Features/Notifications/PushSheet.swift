@@ -2,7 +2,6 @@ import SwiftUI
 import UserNotifications
 
 extension AppState {
-    nonisolated static let asked = "asked-push"
     private static let pushedTo = "pushed-to"
 
     private static let server = {
@@ -12,17 +11,6 @@ extension AppState {
         "live"
         #endif
     }()
-
-    func offerPush() {
-        guard feed?.pushOn == false, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
-        Task {
-            try? await Task.sleep(for: .seconds(1))
-            while !toast.isEmpty { try? await Task.sleep(for: .milliseconds(200)) }
-            guard sheet == nil, recording == nil, !cameraOpen, !UserDefaults.standard.bool(forKey: Self.asked) else { return }
-            UserDefaults.standard.set(true, forKey: Self.asked)
-            sheet = .push
-        }
-    }
 
     func turnOnPush() {
         busyWith {

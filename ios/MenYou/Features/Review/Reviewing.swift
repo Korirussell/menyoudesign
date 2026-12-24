@@ -63,6 +63,7 @@ extension AppState {
                 do {
                     let ms = try await perform(review)
                     try await Task.sleep(for: .milliseconds(max(Self.leastTurn, ms + Self.pause)))
+                    if review.who != feed?.me { heardSomeone() }
                 } catch is CancellationError { return } catch {
                     if Task.isCancelled { return }
                     hush()
@@ -222,7 +223,7 @@ extension AppState {
     private func arrived(_ draft: ReviewDraft) {
         throwAway(draft)
         say(draft.sent)
-        if draft.ask == "review" { offerPush() }
+        if draft.ask == "review" { tookPart() }
     }
 
     func throwAway(_ draft: ReviewDraft) { drafts.removeAll { $0.id == draft.id } }
