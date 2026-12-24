@@ -3,7 +3,7 @@ import SwiftUI
 struct Joining {
     static let seats = 8, faceSide = 480
     var code = "", chefKey = "", name = "", room = ""
-    var agreed = false
+    var isAdult = false, agreed = false
     var hat = Hat.classic
     var closed, open: UIImage?
     var changingFace = false
