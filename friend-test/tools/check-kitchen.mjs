@@ -111,20 +111,28 @@ const checks = {
     assert.equal(stored([dishes[0].photo]), 1);
     assert.notEqual((await serve(ned, "Ned's soup")).id, first.id);
   },
-  async "bites have sizes, cooks swat once, and a finished plate is noted"() {
+  async "bites have sizes, and cooks swat once"() {
     const code = query("select add_group('Check G', 'anything')"), [ana, ben, cal] = await Promise.all([join(code, "Ana"), join(code, "Ben"), join(code, "Cal")]);
     const { id } = await ask("post", { key: ana, name: "Pie", source: "cooked", plate: "foil" }, { photo: picture() });
-    const benId = (await ask("feed", { key: ben })).me, cleaned = () => query(`select count(*) from events where kind = 'cleaned_plate' and dish_id = '${id}'`);
+    const benId = (await ask("feed", { key: ben })).me;
     await refused("bad_bite", "bite", { key: ben, dish: id, size: "inhale" });
     await ask("bite", { key: ben, dish: id, size: "devour" });
-    assert.equal(cleaned(), "0");
     await ask("bite", { key: cal, dish: id });
-    assert.equal(cleaned(), "1");
     await refused("unknown_dish", "swat", { key: cal, dish: id, who: benId });
     for (let i = 0; i < 2; i++) assert.ok((await ask("swat", { key: ana, dish: id, who: benId })).ok);
     const [dish] = (await ask("feed", { key: ana })).dishes;
     assert.deepEqual([dish.plate, dish.bites.length, dish.biteSizes[benId], dish.swatted], ["foil", 2, "devour", [benId]]);
     assert.equal(query(`select count(*) from events where kind = 'swatted' and dish_id = '${id}'`), "1");
+  },
+  async "a plate is clean once everyone chomps, with at least 3 people besides the cook"() {
+    for (const [size, noted] of [[2, "0"], [3, "0"], [4, "1"], [8, "1"]]) {
+      const code = query(`select add_group('Check W${size}', 'anything')`), [cook, ...eaters] = await Promise.all(Array.from({ length: size }, (_, i) => join(code, "Chef " + i)));
+      const { id } = await ask("post", { key: cook, source: "cooked" }, { photo: picture() }), cleaned = () => query(`select count(*) from events where kind = 'cleaned_plate' and dish_id = '${id}'`);
+      for (const key of eaters.slice(1)) await ask("bite", { key, dish: id });
+      assert.equal(cleaned(), "0");
+      for (let i = 0; i < 2; i++) await ask("bite", { key: eaters[0], dish: id });
+      assert.equal(cleaned(), noted, `${size} people`);
+    }
   },
   async "only the cook garnishes, with stickers that make sense"() {
     const code = query("select add_group('Check H', 'anything')"), [ana, ben] = await Promise.all([join(code, "Ana"), join(code, "Ben")]);
