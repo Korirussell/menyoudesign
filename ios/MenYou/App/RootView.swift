@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 struct RootView: View {
@@ -41,6 +42,9 @@ struct RootView: View {
         .dynamicTypeSize(.readable)
         .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
         .onChange(of: app.handsFull) { _, full in if !full { app.openTappedDish() } }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) { news in
+            if news.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue { app.interrupted() }
+        }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
     }
 }

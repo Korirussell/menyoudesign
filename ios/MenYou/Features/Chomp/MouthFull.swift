@@ -1,6 +1,7 @@
 import SwiftUI
 
 extension AppState {
+    static let afterAllowing = 8.0, afterSlipping = 3.0
     private var mouthFullFor: Double {
         #if DEBUG
         if kitchen is SampleKitchen { return 8 }
@@ -11,12 +12,14 @@ extension AppState {
     func askWithMouthFull(_ dish: Dish) {
         guard let me = feed?.me, outgoing?.dish.id != dish.id, !dish.reviews.contains(where: { $0.who == me }) else { return }
         mouthFull = dish.id
+        mouthFullUntil = .now + mouthFullFor
         Task {
-            try? await Task.sleep(for: .seconds(mouthFullFor))
-            while recording != nil || busy { try? await Task.sleep(for: .milliseconds(200)) }
+            while mouthFull == dish.id, mouthFullUntil > .now || recording != nil || busy { try? await Task.sleep(for: .milliseconds(200)) }
             if mouthFull == dish.id { mouthFull = nil }
         }
     }
+
+    func keepMouthFull(_ seconds: Double) { mouthFullUntil = max(mouthFullUntil, .now + seconds) }
 }
 
 struct MouthFull: View {

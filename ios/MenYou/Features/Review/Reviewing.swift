@@ -106,7 +106,11 @@ extension AppState {
         if let busyDoing { return say(busyDoing) }
         hush()
         guard recorder.allowed else {
-            return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or type it") }
+            return busyWith {
+                let allowed = await self.recorder.askToListen()
+                if allowed { self.keepMouthFull(Self.afterAllowing) }
+                self.say(allowed ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or type it")
+            }
         }
         do { try recorder.start() } catch { return say("The mic didn't open. Try again, or type it") }
         recording = Recording(dish: dish, purpose: purpose)
@@ -134,17 +138,24 @@ extension AppState {
         }
     }
 
-    func dropHold() {
+    func interrupted() {
+        dropHold(because: "A call stopped it")
+        hush()
+    }
+
+    func dropHold(because reason: String = "Stopped when you left") {
         guard recording != nil else { return }
+        keepMouthFull(Self.afterSlipping)
         recordTask?.cancel()
         recording = nil
         mouth.shut()
         _ = recorder.stop()
-        say("Stopped when you left · hold to try again")
+        say(reason + " · hold to try again")
     }
 
     func endHold() {
         guard let held = recording else { return }
+        keepMouthFull(Self.afterSlipping)
         recordTask?.cancel()
         recording = nil
         mouth.shut()

@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 @main
@@ -17,6 +18,10 @@ struct MenYouApp: App {
                     notifications.onTap = { app.openTappedDish() }
                     await app.openDoor()
                     #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-ringing") {
+                        while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }
+                        NotificationCenter.default.post(name: AVAudioSession.interruptionNotification, object: nil, userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue])
+                    }
                     if app.kitchen is SampleKitchen, let dish = UserDefaults.standard.string(forKey: "tapped") {
                         try? await Task.sleep(for: .seconds(12))
                         app.open(URL(string: "menyou://dish/" + dish)!)

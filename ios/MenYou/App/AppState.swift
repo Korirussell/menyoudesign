@@ -42,6 +42,7 @@ final class AppState {
     var recording: Recording?
     var sizing: String?
     var mouthFull: String?
+    var mouthFullUntil = Date.now
     var swats = 0
     var outgoing: Outgoing?
     var drafts: [ReviewDraft] = []
@@ -77,7 +78,7 @@ final class AppState {
         }
     }
 
-    static let sending = "Still sending, one second"
+    nonisolated static let sending = "Still sending, one second"
 
     func busyWith(_ doing: String = sending, _ work: @escaping () async throws -> Void) {
         if let busyDoing { return say(busyDoing) }

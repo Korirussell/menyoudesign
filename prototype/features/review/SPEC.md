@@ -75,5 +75,8 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - The line set comes from the dish's name, because the app doesn't guess the food yet.
 - A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. The dish shows your new review once it's out. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
 - **A review that didn't send stays with its dish**, under the buttons: "Your review didn't send", with **Throw away** and **Try again**. Comebacks do the same. You can review other dishes meanwhile, and a new review of the same dish takes its place. Force quitting the app loses it.
+- **A call stops a recording** and says "A call stopped it · hold to try again". Leaving the app says "Stopped when you left · hold to try again". Nothing half-recorded is sent.
+- **Silent mode:** crunches and pokes follow the ring switch. A review you tap to hear always plays, and so do pokes while it's playing, so they can't mute it.
+- Typed words in any alphabet get the made-up voice, and each emoji gets one short sound and mouth movement.
 - Tapping or holding while something else is sending says "Still sending, one second", so no tap is ignored.
 - Not built yet: starter lines in the feed itself.

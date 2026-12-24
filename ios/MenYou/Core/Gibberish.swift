@@ -99,14 +99,27 @@ enum Gibberish {
         return wave.map { Float($0 / peak * 0.5) }
     }
 
+    private static let marks: [Character: String] = [".": ".", ",": ",", "!": "!", "?": "?", "…": "…", "،": ",", "、": ",", "，": ",", "。": ".", "।": ".", "！": "!", "؟": "?", "？": "?"]
+
+    private static func isEmoji(_ letter: Character) -> Bool {
+        letter.unicodeScalars.contains { $0.properties.isEmojiPresentation || $0.properties.isEmoji && letter.unicodeScalars.count > 1 }
+    }
+
     private static func phrases(_ text: String) -> [(words: [String], mark: String)] {
-        var phrases: [(words: [String], mark: String)] = [], words: [String] = []
-        for match in text.matches(of: /[A-Za-z0-9']+|\.{2,}|…|[.,!?]+/) {
-            let token = String(match.0)
-            if token.contains(where: { $0.isLetter || $0.isNumber || $0 == "'" }) { words.append(token); continue }
-            phrases.append((words, token))
-            words = []
+        var phrases: [(words: [String], mark: String)] = [], words: [String] = [], word = "", mark = ""
+        func endWord() { if !word.isEmpty { words.append(word); word = "" } }
+        func endPhrase() {
+            if !mark.isEmpty { phrases.append((words, mark)); words = []; mark = "" }
         }
+        for letter in text {
+            if let found = marks[letter] { endWord(); mark += found; continue }
+            endPhrase()
+            if letter.isLetter || letter.isNumber || "'’".contains(letter) { word.append(letter); continue }
+            endWord()
+            if isEmoji(letter) { words.append(String(letter)) }
+        }
+        endWord()
+        endPhrase()
         return words.isEmpty ? phrases : phrases + [(words, "")]
     }
 
@@ -116,7 +129,7 @@ enum Gibberish {
             let asks = mark.contains("?"), bounces = mark.contains("!"), drags = mark.contains("..") || mark.contains("…")
             var left = words.reduce(0) { $0 + ($1.count + 1) / 2 }, n = 0
             for (w, word) in words.enumerated() {
-                let shout = word == word.uppercased() && word.contains(/[A-Z]{2}/), drag = drags && w >= words.count - 2
+                let shout = word == word.uppercased() && word.count(where: \.isUppercase) > 1, drag = drags && w >= words.count - 2
                 let length = step * (shout ? 0.72 : 1) * (drag ? 2.3 : 1), letters = Array(word.lowercased())
                 for i in Swift.stride(from: 0, to: letters.count, by: 2) {
                     left -= 1

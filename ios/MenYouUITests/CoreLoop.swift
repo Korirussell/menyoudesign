@@ -104,6 +104,7 @@ final class CoreLoop: Diner {
     }
 
     func testAFriendDevoursAndTalksWithTheirMouthFull() {
+        app.resetAuthorizationStatus(for: .microphone)
         open(joined: true)
         app.buttons["Chomp"].firstMatch.press(forDuration: 0.8)
         see("Nibble")
@@ -112,13 +113,38 @@ final class CoreLoop: Diner {
         see("talk with your mouth full")
         shoot("2-mouth-full")
         hold("Hold to talk", for: 1)
-        allowIfAsked()
-        gone("talk with your mouth full")
-        scroll(to: app.buttons["Chomp"].firstMatch)
-        app.buttons["Chomp"].firstMatch.doubleTap()
+        let allow = home.alerts.buttons["Allow"]
+        XCTAssertTrue(allow.waitForExistence(timeout: 10))
+        sleep(4)
+        allow.tap()
+        see("Mic's on. Now hold to record")
         see("talk with your mouth full")
         hold("Hold to talk", for: 4, shooting: "3-recording")
         see("Your head's on their plate")
+    }
+
+    func testACallStopsTheRecording() {
+        open(joined: true, with: ["-ringing"])
+        press("Review")
+        hold("Hold to talk", for: 1)
+        allowIfAsked()
+        hold("Hold to talk", for: 2.2)
+        see("A call stopped it")
+        see("Post review")
+        hold("Hold to talk", for: 3)
+        see("Your review goes out in a sec")
+    }
+
+    func testEmojiAndArabicHaveAVoice() {
+        for words in ["🍕🍕❤️🍕🍕🔥🍕🍕", "أحلى طبق أكلته في حياتي"] {
+            open(joined: true)
+            press("Review")
+            type(words, into: "Your review")
+            press("Hear it")
+            usleep(900_000)
+            XCTAssertTrue(app.buttons["Stop"].firstMatch.exists, "no voice for \(words)")
+            shoot("voice \(words.first!)")
+        }
     }
 
     func testTheCookSwatsAndThePlateGetsCleaned() {
