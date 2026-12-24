@@ -58,7 +58,7 @@ update settings set starts_on = '2027-02-01';
 | Do cooking groups or anything groups do better? | `select * from cooking_or_anything` |
 | Does anyone look back at their food? | `select * from looked_back` |
 | Did the people on their own bring in 2 friends within 3 days? | `select * from brought_friends where group_name like 'Solo %'` |
-| Did someone report a dish? | `select * from activity where kind = 'reported'` |
+| What did people report? | `select * from reports where handled_at is null` |
 
 Someone lost the app: `select name, chef_key from members`. They enter the key under "Already joined?".
 
@@ -68,7 +68,7 @@ The web app promises everyone that everything is deleted by April 1, 2027. If th
 
 ## Look after the files
 
-`tools/kitchen-admin.mjs` works on the live project, so it only says what it would do until you add `--yes`. It needs the secret key from Supabase under Settings → API Keys. This keeps the key out of your command history:
+`tools/kitchen-admin.mjs` works on the live project, so anything that deletes only says what it would do until you add `--yes`. It needs the secret key from Supabase under Settings → API Keys. This keeps the key out of your command history:
 
 ```
 export SUPABASE_URL=https://shztjiprabaprzioqhrt.supabase.co
@@ -81,8 +81,23 @@ node tools/kitchen-admin.mjs sizes
 | See how much space the files use | `sizes` |
 | Delete files older than a day that nothing points to | `loose` |
 | See who is in a group, with their ids | `chefs <group code>` |
+| Read what people reported, with links to the pictures and voices | `reports` |
+| Delete a reported dish, review or comeback | `takedown <report id>` |
+| Cross off a report without deleting anything | `handled <report id>` |
+| Choose whose phone hears about new reports | `alerts <id>` |
 | Remove one person and all their files | `remove <id>` |
 | Delete everyone and everything, on April 1 | `wipe` |
+
+## The 30-minute note
+
+Every 5 minutes the database looks for dishes that are 30 minutes old and have a chomp, then asks the function to send the cook one silent note. It only rings when `door` is set, so a local copy never rings the live project. In the Supabase SQL editor:
+
+```
+update settings set door = 'https://shztjiprabaprzioqhrt.supabase.co/functions/v1/api';
+update settings set door = null;
+```
+
+The first line turns it on, and the second turns it off.
 
 ## Run it on a computer
 
