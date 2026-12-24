@@ -72,6 +72,7 @@ struct DishStage: View {
     @Environment(AppState.self) private var app
     let dish: Dish
     @State private var foodBack = false
+    @AppStorage(Nudges.peeked) private var peeked = false
 
     private var playing: Playing? { app.playing?.dish == dish.id ? app.playing : nil }
     private var chomping: Chomping? { app.chomping?.dish == dish.id ? app.chomping : nil }
@@ -89,14 +90,20 @@ struct DishStage: View {
             .clipShape(.rect(cornerRadius: 4))
             .contentShape(.rect)
             .onTapGesture(count: finished ? 1 : 2) {
-                if finished { withAnimation(.easeInOut(duration: 0.3)) { foodBack.toggle() } } else if !mine { app.chomp(dish) }
+                if finished { withAnimation(.easeInOut(duration: 0.3)) { peek() } } else if !mine { app.chomp(dish) }
             }
-            .accessibilityActions { if finished { Button(foodBack ? "Clean the plate" : "Bring the food back") { foodBack.toggle() } } }
+            .accessibilityActions { if finished { Button(foodBack ? "Clean the plate" : "Bring the food back") { peek() } } }
+    }
+
+    private func peek() {
+        foodBack.toggle()
+        peeked = true
     }
 
     private var stage: some View {
         ZStack(alignment: .topLeading) {
             DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who, behind: clean || dish.isCutout && !dish.plateStyle.hidesTheCrowd)))
+            if clean, !peeked, playing == nil { Text("tap to peek").font(.hand(20)).foregroundStyle(Color.pen.opacity(0.6)).position(x: DishPicture.size.width / 2, y: DishPicture.size.height / 2 + 34) }
             if mine, !clean { Munchers(dish: dish, hidden: app.feed?.hidden ?? []) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
             if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
             if let playing {

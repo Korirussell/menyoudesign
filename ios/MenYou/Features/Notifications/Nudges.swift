@@ -1,11 +1,11 @@
 import SwiftUI
 
 enum Nudges {
-    static let offeredWidget = "offered-widget", askedPush = "asked-push", tookPart = "took-part", heardSomeone = "heard-someone", visits = "visits"
+    static let offeredWidget = "offered-widget", askedPush = "asked-push", tookPart = "took-part", heardSomeone = "heard-someone", visits = "visits", peeked = "peeked"
 
     static func did(_ thing: String) -> Bool { UserDefaults.standard.bool(forKey: thing) }
     static func mark(_ thing: String) { UserDefaults.standard.set(true, forKey: thing) }
-    static func forget() { [offeredWidget, askedPush, tookPart, heardSomeone, visits].forEach(UserDefaults.standard.removeObject) }
+    static func forget() { [offeredWidget, askedPush, tookPart, heardSomeone, visits, peeked].forEach(UserDefaults.standard.removeObject) }
 }
 
 extension AppState {

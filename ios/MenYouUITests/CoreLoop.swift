@@ -202,10 +202,17 @@ final class CoreLoop: Diner {
         sleep(1)
         let plate = app.staticTexts["clean plate"].firstMatch
         XCTAssertTrue(plate.isHittable)
-        plate.tap()
+        see("tap to peek")
+        let middle = plate.frame
+        let spot = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: middle.midX, dy: middle.midY))
+        spot.tap()
         gone("clean plate")
         sleep(1)
         shoot("4-food back")
+        spot.tap()
+        see("clean plate")
+        XCTAssertFalse(app.staticTexts["tap to peek"].exists)
+        shoot("5-clean again")
     }
 
     func testAPairKeepsTheFood() {
