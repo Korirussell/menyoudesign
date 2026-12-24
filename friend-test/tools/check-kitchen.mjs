@@ -3,8 +3,11 @@ import { execFileSync } from "node:child_process";
 
 const API = process.env.KITCHEN || "http://127.0.0.1:54321/functions/v1/api";
 const HOST = new URL(API).origin;
+const STACK = "http://127.0.0.1:54321";
 const DB = "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
 const query = (text) => execFileSync("psql", [DB, "-Atqc", text], { encoding: "utf8" }).trim();
+const SECRET = process.env.SUPABASE_SECRET_KEY || execFileSync("docker", ["exec", "supabase_edge_runtime_menyou-friend-test", "printenv", "SUPABASE_SERVICE_ROLE_KEY"], { encoding: "utf8" }).trim();
+const admin = (...words) => execFileSync("node", [new URL("kitchen-admin.mjs", import.meta.url).pathname, ...words], { encoding: "utf8", env: { ...process.env, SUPABASE_URL: STACK, SUPABASE_SECRET_KEY: SECRET } });
 const picture = () => new File([new Uint8Array([255, 216, 255])], "p.jpg", { type: "image/jpeg" });
 const sound = () => new File([new Uint8Array([1, 2, 3])], "r.m4a", { type: "audio/mp4" });
 
@@ -169,6 +172,44 @@ const checks = {
     assert.equal(query(`select count(*) from storage.objects where name in (${paths.map((p) => `'${p}'`)})`), "0");
     const left = await ask("feed", { key: gus });
     assert.deepEqual([left.members.length, left.dishes.length, left.dishes[0].reviews.length], [1, 1, 0]);
+    assert.ok((await ask("leave", { key: fay })).ok);
+    await refused("unknown_chef", "feed", { key: fay });
+  },
+  async "a bad second face leaves nothing behind"() {
+    const code = query("select add_group('Check N', 'anything')"), key = await join(code, "Nia"), size = 700000 + Math.floor(Math.random() * 90000);
+    const face = new File([new Uint8Array(size)], "p.png", { type: "image/png" }), wrong = new File(["hi"], "p.txt", { type: "text/plain" });
+    const ours = () => query(`select count(*) from storage.objects where bucket_id = 'kitchen' and (metadata->>'size')::int = ${size}`);
+    await refused("bad_file", "join", { code, name: "Half", hat: "classic", agreed: true }, { closed: face, open: wrong });
+    await refused("bad_file", "face", { key, hat: "classic" }, { closed: face, open: wrong });
+    assert.equal(ours(), "0");
+    assert.ok((await ask("face", { key, hat: "classic" }, { closed: face, open: picture() })).ok);
+    assert.equal(ours(), "1");
+  },
+  async "the admin script lists first, and removes only what it should"() {
+    const code = query("select add_group('Check O', 'anything')"), [oli, pam] = await Promise.all([join(code, "Oli"), join(code, "Pam")]);
+    const { id } = await ask("post", { key: pam, source: "cooked" }, { photo: picture() });
+    await ask("review", { key: oli, dish: id, kind: "voice", levels: [1] }, { recording: sound() });
+    const paths = (key) => JSON.parse(query(`select to_json(files_of(id)) from members where chef_key = '${key}'`));
+    const [olis, pams] = [paths(oli), paths(pam).filter((p) => !p.startsWith("reviews/"))], loose = [`faces/${crypto.randomUUID()}.png`, `faces/${crypto.randomUUID()}.png`];
+    for (const path of loose) {
+      const res = await fetch(`${STACK}/storage/v1/object/kitchen/${path}`, { method: "POST", headers: { apikey: SECRET, authorization: `Bearer ${SECRET}`, "content-type": "image/png" }, body: new Uint8Array([1]) });
+      assert.ok(res.ok);
+    }
+    query(`update storage.objects set created_at = now() - interval '2 days' where name in ('${[loose[0], ...pams].join("','")}')`);
+    assert.match(admin("loose"), /Nothing was deleted/);
+    assert.equal(stored(loose), 2);
+    assert.match(admin("loose", "--yes"), /Done/);
+    assert.deepEqual([stored([loose[0]]), stored([loose[1]]), stored(pams)], [0, 1, 3]);
+    const oliId = (await ask("feed", { key: oli })).me;
+    assert.match(admin("chefs", code), new RegExp(`${oliId} Oli`));
+    admin("remove", oliId);
+    assert.equal(stored(olis), 3);
+    assert.match(admin("remove", oliId, "--yes"), /Oli and 3 files\. Done/);
+    const left = await ask("feed", { key: pam });
+    assert.deepEqual([stored(olis), stored(pams), left.members.length, left.dishes[0].reviews.length], [0, 3, 1, 0]);
+    assert.match(admin("wipe"), /Nothing was deleted/);
+    query(`update storage.objects set created_at = now() - interval '2 days' where name = '${loose[1]}'`);
+    admin("loose", "--yes");
   }
 };
 

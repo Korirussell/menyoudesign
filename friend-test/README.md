@@ -16,6 +16,7 @@ supabase/
   functions/api/       the only door to the data
 tools/
   check-kitchen.mjs    checks the backend's rules
+  kitchen-admin.mjs    measures space, cleans up files, removes a person, wipes everything
   try-with-friends.mjs plays several friends in a real browser
 ```
 
@@ -61,9 +62,27 @@ update settings set starts_on = '2027-02-01';
 
 Someone lost the app: `select name, chef_key from members`. They enter the key under "Already joined?".
 
-Someone wants out: they use Leave and delete everything in settings. It removes their photos and recordings too. Deleting the row in SQL leaves the files behind.
+Someone wants out: they use Leave and delete everything in settings. It removes their photos and recordings too. If they can't, use `kitchen-admin.mjs` below. Deleting the row in SQL leaves the files behind.
 
 The web app promises everyone that everything is deleted by April 1, 2027. If the Swift app keeps going after that, settle what happens to this data first.
+
+## Look after the files
+
+`tools/kitchen-admin.mjs` works on the live project, so it only says what it would do until you add `--yes`. It needs the secret key from Supabase under Settings → API Keys. This keeps the key out of your command history:
+
+```
+export SUPABASE_URL=https://shztjiprabaprzioqhrt.supabase.co
+read -s SUPABASE_SECRET_KEY && export SUPABASE_SECRET_KEY
+node tools/kitchen-admin.mjs sizes
+```
+
+| Do this | With |
+|---|---|
+| See how much space the files use | `sizes` |
+| Delete files older than a day that nothing points to | `loose` |
+| See who is in a group, with their ids | `chefs <group code>` |
+| Remove one person and all their files | `remove <id>` |
+| Delete everyone and everything, on April 1 | `wipe` |
 
 ## Run it on a computer
 
