@@ -16,6 +16,12 @@ struct MenYouApp: App {
                     app.notifications = notifications
                     notifications.onTap = { app.openTappedDish() }
                     await app.openDoor()
+                    #if DEBUG
+                    if app.kitchen is SampleKitchen, let dish = UserDefaults.standard.string(forKey: "tapped") {
+                        try? await Task.sleep(for: .seconds(12))
+                        app.open(URL(string: "menyou://dish/" + dish)!)
+                    }
+                    #endif
                 }
         }
     }
@@ -29,7 +35,7 @@ struct MenYouApp: App {
             ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
             UserDefaults.standard.removeObject(forKey: AppState.asked)
             UserDefaults.standard.set(wishes.contains("-joined") && !wishes.contains("-alone"), forKey: AppState.offeredWidget)
-            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-slow") ? .slow : .good)
+            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-slow") ? .slow : .good)
             sample.hasCamera = !wishes.contains("-nocamera")
             if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
             return sample

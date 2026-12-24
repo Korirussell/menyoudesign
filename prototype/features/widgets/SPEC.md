@@ -40,6 +40,7 @@ Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
 - No dishes: "Kitchen's quiet". Not in a group: "Open the app to join your group". Without a connection it keeps the last dish.
 - It updates when the feed changes while the app is open, right after a chomp, and about every 30 minutes otherwise. iOS decides the exact time.
 - The sheet with the three steps shows once: when you're in a group with someone else in it, or right after your first dish. It never shows if the widget is already there. "Widget on your home screen" in the You tab opens it again.
+- With no friend's dish yet, that sheet says "When a friend posts, it lands on your home screen" and shows the quiet widget, because your own dish never shows there.
 - iPhone apps can't close themselves, so **Go do it** closes the sheet and says "Swipe up to your home screen and hold an empty spot".
 - On iOS 17 step 2 reads "Tap + in the corner", because the Edit menu came with iOS 18.
 

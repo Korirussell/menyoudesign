@@ -58,18 +58,29 @@ extension AppState {
         openTappedDish()
     }
 
+    var handsFull: Bool {
+        if screen != .home || cameraOpen || recording != nil { return true }
+        switch sheet {
+        case .review, .comeback, .stickers: return true
+        default: return false
+        }
+    }
+
     func openTappedDish() {
-        guard screen == .home else { return }
         if let dish = notifications?.takeTappedDish() {
             note("tapped_push", dish: dish)
             linkedDish = dish
         }
         guard let dish = linkedDish else { return }
+        if handsFull {
+            if screen == .home { say("Got it · that dish opens when you're done here") }
+            return
+        }
         linkedDish = nil
         Task {
             await refreshQuietly()
+            if handsFull { return linkedDish = dish }
             sheet = nil
-            cameraOpen = false
             tab = .feed
             scrollTo = dish
         }

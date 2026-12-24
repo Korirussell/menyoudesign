@@ -40,6 +40,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
         .dynamicTypeSize(.readable)
         .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
+        .onChange(of: app.handsFull) { _, full in if !full { app.openTappedDish() } }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
     }
 }

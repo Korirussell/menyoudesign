@@ -27,6 +27,7 @@ struct ReviewDraft {
     var ask = "review", sent = "Your head's on their plate"
     let body: [String: Any]
     let files: [Upload]
+    var known: Set<String>?
 }
 
 extension AppState {
@@ -146,6 +147,7 @@ extension AppState {
         if held.ms < held.shortest { return say(held.isComeback ? "Hold it while you talk" : "Hold a little longer · at least 2 seconds") }
         guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
         sheet = nil
+        mouthFull = nil
         let files = [Upload(name: "recording", type: "audio/mp4", data: sound)]
         switch held.purpose {
         case .review:
@@ -164,18 +166,36 @@ extension AppState {
         send(ReviewDraft(body: ["dish": dish.id, "kind": "typed", "words": words], files: []))
     }
 
+    private func mine(like draft: ReviewDraft) -> Set<String> {
+        guard let me = feed?.me, let dish = feed?.dishes.first(where: { $0.id == draft.body["dish"] as? String }) else { return [] }
+        if draft.ask == "review" { return Set(dish.reviews.filter { $0.who == me }.map { ($0.recording ?? "") + ($0.words ?? "") }) }
+        return Set(dish.reviews.first { $0.who == draft.body["review"] as? String }?.comebacks?.filter { $0.who == me }.map(\.id) ?? [])
+    }
+
+    private func landed(_ draft: ReviewDraft) -> Bool { !mine(like: draft).subtracting(draft.known ?? []).isEmpty }
+
     func send(_ draft: ReviewDraft) {
         unsent = nil
         say("Sending…")
+        let tried = draft.known != nil
+        var draft = draft
+        draft.known = draft.known ?? mine(like: draft)
         var stay = UIBackgroundTaskIdentifier.invalid
         stay = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(stay) }
         Task {
             defer { UIApplication.shared.endBackgroundTask(stay) }
-            do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
-                if !(error is Refused) { unsent = draft }
-                return say(error.localizedDescription)
+            if tried { await refreshQuietly() }
+            if !tried || !landed(draft) {
+                do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
+                    if error is Refused { return say(error.localizedDescription) }
+                    await refreshQuietly()
+                    if !landed(draft) {
+                        unsent = draft
+                        return say(error.localizedDescription)
+                    }
+                }
+                await refreshQuietly()
             }
-            await refreshQuietly()
             say(draft.sent)
             if draft.ask == "review" { offerPush() }
         }

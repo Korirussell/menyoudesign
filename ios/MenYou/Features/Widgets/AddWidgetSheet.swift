@@ -49,32 +49,34 @@ struct AddWidgetSheet: View {
 
     var body: some View {
         let friends = app.feed?.newestFromFriends
-        TimelineView(.periodic(from: opened, by: Self.stepSeconds)) { clock in
-            let step = Int((clock.date.timeIntervalSince(opened) / Self.stepSeconds).rounded()) % Self.steps.count
-            VStack(spacing: 0) {
-                MiniHome(step: step, dish: friends ?? app.feed?.dishes.first)
-                Text(friends == nil ? "See who chomps it, right on your home screen" : "Friends' food, right on your home screen").font(.inter(20, .medium)).padding(.top, 18)
-                Text("New dishes and chomps show up there without opening the app.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 6).padding(.bottom, 8)
-                ForEach(Self.steps.indices, id: \.self) { i in
-                    HStack(spacing: 12) {
-                        Text("\(i + 1)").font(.inter(12)).frame(width: 24, height: 24).overlay { Circle().strokeBorder(lineWidth: 1.2) }
-                        Text(Self.steps[i]).font(.inter(13.5))
-                        Spacer(minLength: 0)
+        VStack(spacing: 0) {
+            TimelineView(.periodic(from: opened, by: Self.stepSeconds)) { clock in
+                let step = Int((clock.date.timeIntervalSince(opened) / Self.stepSeconds).rounded()) % Self.steps.count
+                VStack(spacing: 0) {
+                    MiniHome(step: step, dish: friends)
+                    Text(friends == nil ? "When a friend posts, it lands on your home screen" : "Friends' food, right on your home screen").font(.inter(20, .medium)).padding(.top, 18)
+                    Text("New dishes and chomps show up there without opening the app.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 6).padding(.bottom, 8)
+                    ForEach(Self.steps.indices, id: \.self) { i in
+                        HStack(spacing: 12) {
+                            Text("\(i + 1)").font(.inter(12)).frame(width: 24, height: 24).overlay { Circle().strokeBorder(lineWidth: 1.2) }
+                            Text(Self.steps[i]).font(.inter(13.5))
+                            Spacer(minLength: 0)
+                        }
+                        .foregroundStyle(i == step ? Color.ink : Color.pale)
+                        .padding(.vertical, 7).padding(.horizontal, 4)
+                        .accessibilityElement(children: .combine)
                     }
-                    .foregroundStyle(i == step ? Color.ink : Color.pale)
-                    .padding(.vertical, 7).padding(.horizontal, 4)
-                    .accessibilityElement(children: .combine)
                 }
-                Button("Go do it") {
-                    app.sheet = nil
-                    app.say("Swipe up to your home screen and hold an empty spot")
-                }
-                .buttonStyle(.ink).padding(.top, 14)
-                Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
+                .animation(.easeInOut(duration: 0.35), value: step)
             }
-            .multilineTextAlignment(.center)
-            .animation(.easeInOut(duration: 0.35), value: step)
+            Button("Go do it") {
+                app.sheet = nil
+                app.say("Swipe up to your home screen and hold an empty spot")
+            }
+            .buttonStyle(.ink).padding(.top, 14)
+            Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
         }
+        .multilineTextAlignment(.center)
         .onDisappear { app.leaveWidgetSheet() }
     }
 }

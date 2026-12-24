@@ -172,6 +172,59 @@ final class Awkward: Diner {
         }
     }
 
+    func testANotificationWaitsForYourReview() {
+        open(joined: true, with: ["-tapped", "d2"])
+        press("Review")
+        type("half a thought", into: "Your review")
+        see("that dish opens when you're done here")
+        shoot("1-review kept")
+        XCTAssertEqual(app.textFields["Your review"].value as? String, "half a thought")
+        press("Post review")
+        see("Croffle, the photo")
+        XCTAssertTrue(app.staticTexts["Croffle, the photo"].firstMatch.isHittable)
+        shoot("2-opened after")
+    }
+
+    func testANotificationWaitsForYourDish() {
+        open(joined: true, with: ["-tapped", "d3"])
+        press("Post a dish")
+        press("Take photo")
+        type("Almost posted", into: "Dish name")
+        see("that dish opens when you're done here")
+        shoot("1-dish kept")
+        press("Post it")
+        press("Back to feed")
+        press("Not now")
+        sleep(1)
+        shoot("2-opened after")
+        XCTAssertTrue(app.staticTexts["Last night's croffle"].firstMatch.isHittable)
+    }
+
+    func testALostAnswerNeverPostsTwice() {
+        open(joined: true, with: ["-lostanswer"])
+        press("Post a dish")
+        press("Take photo")
+        press("Post it")
+        see("No connection. Try again")
+        press("Post it")
+        see("on the menu!")
+        press("Back to feed")
+        sleep(2)
+        if app.buttons["Not now"].firstMatch.exists { press("Not now") }
+        XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
+    }
+
+    func testALostAnswerNeverReviewsTwice() {
+        open(joined: true, with: ["-lostanswer"])
+        press("Review")
+        type("nice one", into: "Your review")
+        press("Post review")
+        see("That didn't send.")
+        press("Try again")
+        see("Redo review")
+        gone("That didn't send.")
+    }
+
     private func refuseIfAsked() {
         let no = home.alerts.buttons["Don\u{2019}t Allow"]
         if no.waitForExistence(timeout: 5) { no.tap() }
