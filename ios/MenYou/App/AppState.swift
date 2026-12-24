@@ -30,7 +30,8 @@ final class AppState {
     var tab = Tab.feed
     var sheet: Sheet?
     var cameraOpen = false
-    var busy = false
+    var busyDoing: String?
+    var busy: Bool { busyDoing != nil }
     var toast = ""
     var feed: Feed? {
         didSet { if feed?.newestFromFriends?.bites != oldValue?.newestFromFriends?.bites || feed?.newestFromFriends?.id != oldValue?.newestFromFriends?.id { updateWidget() } }
@@ -43,7 +44,7 @@ final class AppState {
     var mouthFull: String?
     var swats = 0
     var outgoing: Outgoing?
-    var unsent: ReviewDraft?
+    var drafts: [ReviewDraft] = []
     var scrollTo: String?
     var linkedDish: String?
 
@@ -76,12 +77,14 @@ final class AppState {
         }
     }
 
-    func busyWith(_ work: @escaping () async throws -> Void) {
-        guard !busy else { return }
-        busy = true
+    static let sending = "Still sending, one second"
+
+    func busyWith(_ doing: String = sending, _ work: @escaping () async throws -> Void) {
+        if let busyDoing { return say(busyDoing) }
+        busyDoing = doing
         Task {
             do { try await work() } catch { say(error.localizedDescription) }
-            busy = false
+            busyDoing = nil
         }
     }
 

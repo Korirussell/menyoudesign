@@ -11,11 +11,11 @@ struct CodeScreen: View {
                 Text("What's your group code?").font(.inter(22, .medium)).padding(.top, 40)
                 Text("It's the 6 letters and numbers in your invite.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
                 TextField("Group code", text: $app.joining.code).codeField(size: 20).padding(.vertical, 14)
-                Button("Find my group") { app.findGroup() }.buttonStyle(.ink).disabled(app.busy || ChefKey.tidy(app.joining.code).isEmpty)
+                Button("Find my group") { app.findGroup() }.buttonStyle(.ink).disabled(ChefKey.tidy(app.joining.code).isEmpty)
                 Text("Already joined?").font(.inter(16, .medium)).padding(.top, 56)
                 Text("Use the chef key from your settings. If you don't have it, text Kori.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
                 TextField("Chef key", text: $app.joining.chefKey).codeField(size: 16).padding(.vertical, 14)
-                Button("Get back in") { app.comeBack() }.buttonStyle(.quiet).disabled(app.busy || ChefKey.tidy(app.joining.chefKey).isEmpty)
+                Button("Get back in") { app.comeBack() }.buttonStyle(.quiet).disabled(ChefKey.tidy(app.joining.chefKey).isEmpty)
             }
             .padding(.horizontal, 18)
         }

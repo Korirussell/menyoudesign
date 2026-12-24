@@ -41,7 +41,7 @@ struct StickerSheet: View {
                     .accessibilityLabel("Add \(id)").opacity(stickers.contains { $0.id == id } ? 0.35 : 1)
                 }
             }
-            Button(app.busy ? "Saving…" : "Done") { app.garnish(dish, with: stickers) { dismiss() } }.buttonStyle(.ink).disabled(app.busy)
+            Button(app.busy ? "Saving…" : "Done") { app.garnish(dish, with: stickers) { dismiss() } }.buttonStyle(.ink)
         }
     }
 

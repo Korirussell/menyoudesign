@@ -46,7 +46,6 @@ struct FeedScreen: View {
                 app.scrollTo = nil
             }
         }
-        .safeAreaInset(edge: .bottom) { if let draft = app.unsent { Unsent(draft: draft) } }
     }
 
     private var alone: some View {
@@ -75,20 +74,6 @@ struct FeedScreen: View {
             Spacer()
         }
         .padding(.horizontal, 40)
-    }
-}
-
-private struct Unsent: View {
-    @Environment(AppState.self) private var app
-    let draft: ReviewDraft
-
-    var body: some View {
-        HStack {
-            Text("That didn't send.").font(.inter(13))
-            Spacer()
-            Button("Try again") { app.send(draft) }.font(.inter(13, .medium)).underline()
-        }
-        .padding(14).background(.paper).overlay(alignment: .top) { Color.line.frame(height: 1) }
     }
 }
 

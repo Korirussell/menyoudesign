@@ -69,4 +69,5 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
   - **Done** drops loose scraps smaller than 2% of what's kept, then puts it on the plate you picked. The full photo is kept until you post.
 - **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
 - A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.
+- If the camera doesn't answer in 5 seconds, it gives up and you can press the shutter again. Pressing it twice says "Hold still, one second".
 - Every photo gets one ID, sent with the post. If the answer gets lost and you tap **Post it** again, the server finds that ID and updates the same dish. A new photo gets a new ID.

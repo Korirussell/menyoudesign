@@ -30,7 +30,7 @@ struct ComebackSheet: View {
                     HStack {
                         Text("You said: \(mine.said)").font(.inter(12.5)).foregroundStyle(Color.soft).lineLimit(2)
                         Spacer()
-                        Button("Remove") { app.takeBack(mine) }.font(.inter(12.5, .medium)).underline().disabled(app.busy)
+                        Button("Remove") { app.takeBack(mine) }.font(.inter(12.5, .medium)).underline()
                     }
                 }
                 if let recording = app.recording { Waveform(recording: recording).frame(maxWidth: .infinity).frame(height: 130) } else { typing }

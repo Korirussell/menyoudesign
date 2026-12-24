@@ -52,7 +52,6 @@ struct SettingsScreen: View {
             .frame(minHeight: 52).contentShape(.rect)
         }
         .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
-        .disabled(app.busy)
     }
 }
 
@@ -73,7 +72,7 @@ struct LeaveSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Leave the test?").font(.inter(20, .medium))
             Text("This deletes your face, dishes, reviews and history right away. It can't be undone.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
-            Button("Delete everything") { app.leaveTest() }.buttonStyle(.ink).disabled(app.busy).padding(.top, 18)
+            Button("Delete everything") { app.leaveTest() }.buttonStyle(.ink).padding(.top, 18)
             Button("Stay") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
         }
     }

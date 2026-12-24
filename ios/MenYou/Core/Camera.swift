@@ -8,7 +8,11 @@ final class Camera: NSObject {
     private let output = AVCapturePhotoOutput()
     private let queue = DispatchQueue(label: "camera")
     private var ready = false
-    private var waiting: CheckedContinuation<UIImage?, Never>?
+    private let photo = Reply<UIImage>()
+    private static let patience = Duration.seconds(5)
+    #if DEBUG
+    static var sticks = false
+    #endif
 
     init(_ position: AVCaptureDevice.Position) { self.position = position }
 
@@ -29,11 +33,14 @@ final class Camera: NSObject {
     }
 
     func snap() async -> UIImage? {
-        guard session.isRunning, waiting == nil, output.connection(with: .video)?.isActive == true else { return nil }
-        return await withCheckedContinuation {
-            waiting = $0
-            output.capturePhoto(with: AVCapturePhotoSettings(), delegate: self)
+        #if DEBUG
+        if Self.sticks {
+            defer { Self.sticks = false }
+            return await photo.wait(Self.patience) {}
         }
+        #endif
+        guard session.isRunning, !photo.isDue, output.connection(with: .video)?.isActive == true else { return nil }
+        return await photo.wait(Self.patience) { output.capturePhoto(with: AVCapturePhotoSettings(), delegate: self) }
     }
 
     private func setUp() -> Bool {
@@ -59,10 +66,7 @@ final class Camera: NSObject {
 extension Camera: AVCapturePhotoCaptureDelegate {
     nonisolated func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
         let image = photo.fileDataRepresentation().flatMap { UIImage(data: $0) }
-        Task { @MainActor in
-            waiting?.resume(returning: image)
-            waiting = nil
-        }
+        Task { @MainActor in self.photo.give(image) }
     }
 }
 

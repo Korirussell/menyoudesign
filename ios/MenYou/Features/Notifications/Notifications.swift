@@ -1,22 +1,38 @@
 import UIKit
 import UserNotifications
 
+struct TurnedOff: LocalizedError {
+    var errorDescription: String? { "Notifications are off. Turn them on in iPhone Settings" }
+}
+
+struct NoToken: LocalizedError {
+    var errorDescription: String? { "Notifications didn't turn on. Try again in a minute" }
+}
+
 final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var onTap: (() -> Void)?
     private var tappedDish: String?
-    private var waiting: [CheckedContinuation<String?, Never>] = []
+    private let token = Reply<String>()
+    private static let patience = Duration.seconds(10)
+    #if DEBUG
+    static var sticks = false
+    #endif
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         return true
     }
 
-    func turnOn() async -> String? {
-        guard (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true else { return nil }
-        return await withCheckedContinuation {
-            waiting.append($0)
-            UIApplication.shared.registerForRemoteNotifications()
+    func turnOn() async throws -> String {
+        #if DEBUG
+        if Self.sticks {
+            _ = await token.wait(Self.patience) {}
+            throw NoToken()
         }
+        #endif
+        guard (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true else { throw TurnedOff() }
+        guard let given = await token.wait(Self.patience, for: UIApplication.shared.registerForRemoteNotifications) else { throw NoToken() }
+        return given
     }
 
     func takeTappedDish() -> String? {
@@ -25,15 +41,10 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken token: Data) {
-        answer(token.map { String(format: "%02x", $0) }.joined())
+        self.token.give(token.map { String(format: "%02x", $0) }.joined())
     }
 
-    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: any Error) { answer(nil) }
-
-    private func answer(_ token: String?) {
-        waiting.forEach { $0.resume(returning: token) }
-        waiting = []
-    }
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: any Error) { token.give(nil) }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions { [.banner, .sound] }
 

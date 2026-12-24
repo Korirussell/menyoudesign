@@ -74,4 +74,6 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - **Review** opens one sheet with everything: the preview, three starter lines with **More lines**, the text field with **Hear it** and **Post review**, and **Hold to talk**. While you hold, the waveform and timer take the place of the text field and the lines stay up to read out loud.
 - The line set comes from the dish's name, because the app doesn't guess the food yet.
 - A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. The dish shows your new review once it's out. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
+- **A review that didn't send stays with its dish**, under the buttons: "Your review didn't send", with **Throw away** and **Try again**. Comebacks do the same. You can review other dishes meanwhile, and a new review of the same dish takes its place. Force quitting the app loses it.
+- Tapping or holding while something else is sending says "Still sending, one second", so no tap is ignored.
 - Not built yet: starter lines in the feed itself.

@@ -43,7 +43,7 @@ struct FaceScreen: View {
             .clipShape(.rect(cornerRadius: 4)).shrinksToFit(CameraView.window)
             Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Shutter(label: step == .closed ? "Snap 1 of 2: mouth closed" : "Snap 2 of 2: mouth open") { snap() }.disabled(app.busy)
+            Shutter(label: step == .closed ? "Snap 1 of 2: mouth closed" : "Snap 2 of 2: mouth open") { snap() }
             Spacer(minLength: 0)
         }
         .padding(.top, 13)
@@ -78,7 +78,7 @@ struct FaceScreen: View {
             .padding(.vertical, 12)
             HatPicker()
             Spacer()
-            Button(app.joining.changingFace ? "Keep this face" : "That's my chef") { app.keepFace() }.buttonStyle(.ink).disabled(app.busy)
+            Button(app.joining.changingFace ? "Keep this face" : "That's my chef") { app.keepFace() }.buttonStyle(.ink)
             Button("Snap it again") { Task { await open() } }.buttonStyle(.quiet).padding(.vertical, 10)
         }
         .padding(.horizontal, 16)
@@ -94,7 +94,7 @@ struct FaceScreen: View {
     }
 
     private func snap() {
-        app.busyWith {
+        app.busyWith("Hold still, one second") {
             guard let photo = await photo() else { return app.say("The camera's still opening. Try again in a second") }
             flash = true
             withAnimation(.easeOut(duration: 0.3)) { flash = false }
@@ -122,7 +122,7 @@ struct FaceScreen: View {
 
     private func photo() async -> UIImage? {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return SampleKitchen.selfie(open: step == .open) }
+        if app.kitchen is SampleKitchen, !Camera.sticks { return SampleKitchen.selfie(open: step == .open) }
         #endif
         return await camera.snap()
     }

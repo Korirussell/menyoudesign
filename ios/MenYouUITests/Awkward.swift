@@ -66,10 +66,10 @@ final class Awkward: Diner {
         press("Review")
         type("nice one", into: "Your review")
         press("Post review")
-        see("That didn't send.")
+        see("Your review didn't send")
         shoot("2-review kept")
         press("Try again")
-        see("That didn't send.")
+        see("Your review didn't send")
     }
 
     func testImpatientTaps() {
@@ -219,10 +219,10 @@ final class Awkward: Diner {
         press("Review")
         type("nice one", into: "Your review")
         press("Post review")
-        see("That didn't send.")
+        see("Your review didn't send")
         press("Try again")
         see("Redo review")
-        gone("That didn't send.")
+        gone("Your review didn't send")
     }
 
     func testLostAnswersNeverMakeASecondPersonOrDish() {
@@ -272,6 +272,61 @@ final class Awkward: Diner {
         type("SAMPLE", into: "Group code")
         press("Find my group")
         see("You're joining Maple Street")
+    }
+
+    func testAStuckCameraGivesTheButtonsBack() {
+        open(joined: true, with: ["-stuckcamera"])
+        press("Post a dish")
+        press("Take photo")
+        press("Take photo")
+        see("Hold still, one second")
+        see("The camera's still opening")
+        press("Take photo")
+        see("Looks good?")
+    }
+
+    func testStuckNotificationsGiveTheButtonsBack() {
+        open(joined: true, with: ["-stuckpush"])
+        press("You")
+        press("Notifications, Off")
+        press("Leave and delete everything")
+        press("Delete everything")
+        see("Still sending, one second")
+        press("Stay")
+        see("Notifications didn't turn on")
+        press("Snap your face again")
+        see("Snap your face")
+    }
+
+    func testAFailedReviewStaysWithItsDish() {
+        open(joined: true, with: ["-stumble"])
+        press("Review")
+        type("keep me", into: "Your review")
+        press("Post review")
+        see("Your review didn't send")
+        shoot("1-kept")
+        let second = app.buttons.matching(identifier: "Review").element(boundBy: 1)
+        scroll(to: second)
+        second.tap()
+        type("another one", into: "Your review")
+        press("Post review")
+        press("Not now")
+        see("another one")
+        app.swipeDown()
+        press("Try again")
+        gone("Your review didn't send")
+        press("All 4 reviews")
+        see("keep me")
+    }
+
+    func testAFailedReviewCanBeThrownAway() {
+        open(joined: true, with: ["-dropout"])
+        press("Review")
+        type("forget it", into: "Your review")
+        press("Post review")
+        see("Your review didn't send")
+        press("Throw away")
+        gone("Your review didn't send")
     }
 
     private func makeAChef() {

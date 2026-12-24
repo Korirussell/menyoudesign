@@ -26,11 +26,11 @@ extension AppState {
 
     func turnOnPush() {
         busyWith {
-            guard let token = await self.notifications?.turnOn() else {
+            guard let notifications = self.notifications else { return }
+            do { try await self.givePush(notifications.turnOn()) } catch let off as TurnedOff {
                 self.sheet = nil
-                return self.say("Notifications are off. Turn them on in iPhone Settings")
+                throw off
             }
-            try await self.givePush(token)
             self.sheet = nil
             await self.refreshQuietly()
             self.say("Notifications are on")
@@ -40,7 +40,7 @@ extension AppState {
     func keepPushFresh() {
         guard feed?.pushOn == true, kitchen is LiveKitchen else { return }
         Task {
-            guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized, let token = await notifications?.turnOn() else { return }
+            guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized, let token = try? await notifications?.turnOn() else { return }
             try? await givePush(token)
         }
     }
@@ -69,7 +69,7 @@ struct PushSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Want to know when friends answer?").font(.inter(20, .medium))
             Text("You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
-            Button("Turn on notifications") { app.turnOnPush() }.buttonStyle(.ink).disabled(app.busy).padding(.top, 18)
+            Button("Turn on notifications") { app.turnOnPush() }.buttonStyle(.ink).padding(.top, 18)
             Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
         }
     }

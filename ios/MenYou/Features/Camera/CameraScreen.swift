@@ -53,7 +53,7 @@ struct CameraScreen: View {
         .animation(.easeOut(duration: 0.25), value: fixing == nil)
         .task { source = app.lastSource; await open() }
         .onDisappear { camera.stop() }
-        .sheet(item: $decorating) { StickerSheet(dish: $0).fittedSheet() }
+        .sheet(item: $decorating) { StickerSheet(dish: $0).fittedSheet().overlay { ToastView(text: app.toast) } }
     }
 
     private var snapping: some View {
@@ -66,7 +66,7 @@ struct CameraScreen: View {
             .frame(width: CameraView.window.width, height: CameraView.window.height).clipShape(.rect(cornerRadius: 4)).shrinksToFit(CameraView.window).padding(.top, 13)
             Text("Center the dish · we cut it out for you").font(.inter(12.5)).foregroundStyle(Color.quiet).padding(.top, 16)
             Spacer()
-            Shutter(label: "Take photo") { snap() }.disabled(app.busy)
+            Shutter(label: "Take photo") { snap() }
             Spacer()
         }
     }
@@ -110,7 +110,7 @@ struct CameraScreen: View {
             .scrollDismissesKeyboard(.interactively)
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in withAnimation { reader.scrollTo("name", anchor: .bottom) } }
             }
-            Button(app.busy ? "Posting…" : "Post it") { post(shot) }.buttonStyle(.ink).disabled(app.busy).padding(.horizontal, 18).padding(.vertical, 12)
+            Button(app.busy ? "Posting…" : "Post it") { post(shot) }.buttonStyle(.ink).padding(.horizontal, 18).padding(.vertical, 12)
                 .overlay(alignment: .top) { Color.line.frame(height: 1) }
         }
     }
@@ -153,7 +153,7 @@ struct CameraScreen: View {
 
     private func photo() async -> UIImage? {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return SampleKitchen.photo }
+        if app.kitchen is SampleKitchen, !Camera.sticks { return SampleKitchen.photo }
         #endif
         return await camera.snap()
     }
@@ -166,7 +166,7 @@ struct CameraScreen: View {
     }
 
     private func snap() {
-        app.busyWith {
+        app.busyWith("Hold still, one second") {
             guard let photo = await photo() else { return app.say("The camera's still opening. Try again in a second") }
             camera.stop()
             postId = UUID().uuidString

@@ -15,7 +15,7 @@ final class SampleKitchen: Kitchen {
     private var newFace = ""
 
     static let key = "SAMPLEKEY123"
-    enum Signal { case good, slow, drops, none, loses }
+    enum Signal { case good, slow, drops, none, loses, stumbles }
     private let alone, full: Bool
     private var left = false
     private var joinIds: Set<String> = [], postIds: [String: String] = [:]
@@ -51,6 +51,7 @@ final class SampleKitchen: Kitchen {
 
     private func cook(_ what: String, _ body: [String: Any], files: [Upload]) async throws -> Data {
         if signal == .slow { try await Task.sleep(for: .seconds(4)) }
+        if signal == .stumbles, what == "review", lost.insert(what).inserted { throw Unreachable() }
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         if left, ["leave", "feed", "post"].contains(what) { throw Refused(reason: "unknown_chef") }
         switch what {

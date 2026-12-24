@@ -29,7 +29,7 @@ extension AppState {
         sheet = nil
         feed = nil
         dropOutgoing()
-        unsent = nil
+        drafts = []
         joining = Joining()
         tab = .feed
         screen = .code

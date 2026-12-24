@@ -36,7 +36,9 @@ struct MenYouApp: App {
             if !wishes.contains("-kept") { ChefKey.forgetJoin() }
             UserDefaults.standard.removeObject(forKey: AppState.asked)
             UserDefaults.standard.set(wishes.contains("-joined") && !wishes.contains("-alone"), forKey: AppState.offeredWidget)
-            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-slow") ? .slow : .good)
+            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-stumble") ? .stumbles : wishes.contains("-slow") ? .slow : .good)
+            Camera.sticks = wishes.contains("-stuckcamera")
+            Notifications.sticks = wishes.contains("-stuckpush")
             sample.hasCamera = !wishes.contains("-nocamera")
             if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
             return sample

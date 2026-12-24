@@ -23,11 +23,16 @@ struct Recording {
     }
 }
 
-struct ReviewDraft {
+struct ReviewDraft: Identifiable {
+    enum Fate { case sending, failed, retrying }
+    let id = UUID()
     var ask = "review", sent = "Your head's on their plate"
     let body: [String: Any]
     let files: [Upload]
     var known: Set<String>?
+    var fate = Fate.sending
+    var dish: String? { body["dish"] as? String }
+    var spot: [String?] { [dish, ask, body["review"] as? String] }
 }
 
 extension AppState {
@@ -97,7 +102,8 @@ extension AppState {
     }
 
     func beginHold(_ dish: Dish, for purpose: Recording.Purpose = .review) {
-        guard recording == nil, !busy else { return }
+        guard recording == nil else { return }
+        if let busyDoing { return say(busyDoing) }
         hush()
         guard recorder.allowed else {
             return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold to record" : "The mic is off. Allow it in Settings, or type it") }
@@ -167,7 +173,7 @@ extension AppState {
     }
 
     private func mine(like draft: ReviewDraft) -> Set<String> {
-        guard let me = feed?.me, let dish = feed?.dishes.first(where: { $0.id == draft.body["dish"] as? String }) else { return [] }
+        guard let me = feed?.me, let dish = feed?.dishes.first(where: { $0.id == draft.dish }) else { return [] }
         if draft.ask == "review" { return Set(dish.reviews.filter { $0.who == me }.map { ($0.recording ?? "") + ($0.words ?? "") }) }
         return Set(dish.reviews.first { $0.who == draft.body["review"] as? String }?.comebacks?.filter { $0.who == me }.map(\.id) ?? [])
     }
@@ -175,11 +181,13 @@ extension AppState {
     private func landed(_ draft: ReviewDraft) -> Bool { !mine(like: draft).subtracting(draft.known ?? []).isEmpty }
 
     func send(_ draft: ReviewDraft) {
-        unsent = nil
-        say("Sending…")
         let tried = draft.known != nil
         var draft = draft
         draft.known = draft.known ?? mine(like: draft)
+        draft.fate = tried ? .retrying : .sending
+        drafts.removeAll { $0.spot == draft.spot }
+        drafts.append(draft)
+        say("Sending…")
         var stay = UIBackgroundTaskIdentifier.invalid
         stay = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(stay) }
         Task {
@@ -187,17 +195,24 @@ extension AppState {
             if tried { await refreshQuietly() }
             if !tried || !landed(draft) {
                 do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
-                    if error is Refused { return say(error.localizedDescription) }
-                    await refreshQuietly()
-                    if !landed(draft) {
-                        unsent = draft
-                        return say(error.localizedDescription)
+                    if let refused = error as? Refused, refused.reason != "bad_file" { throwAway(draft) } else {
+                        await refreshQuietly()
+                        if landed(draft) { return arrived(draft) }
+                        if let i = drafts.firstIndex(where: { $0.id == draft.id }) { drafts[i].fate = .failed }
                     }
+                    return say(error.localizedDescription)
                 }
                 await refreshQuietly()
             }
-            say(draft.sent)
-            if draft.ask == "review" { offerPush() }
+            arrived(draft)
         }
     }
+
+    private func arrived(_ draft: ReviewDraft) {
+        throwAway(draft)
+        say(draft.sent)
+        if draft.ask == "review" { offerPush() }
+    }
+
+    func throwAway(_ draft: ReviewDraft) { drafts.removeAll { $0.id == draft.id } }
 }

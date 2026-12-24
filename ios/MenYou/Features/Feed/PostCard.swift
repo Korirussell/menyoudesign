@@ -25,6 +25,7 @@ struct PostCard: View {
             } else {
                 ReviewBar(dish: dish).padding(.top, 8)
             }
+            Unsent(dish: dish)
             Threads(dish: dish).padding(.top, 4)
         }
         .confirmationDialog(mine ? "Delete this dish and its reviews?" : "Report this dish? It's hidden for you, and Kori will see it.", isPresented: $asking, titleVisibility: .visible) {
