@@ -1,0 +1,92 @@
+const { SUPABASE_URL, SUPABASE_SECRET_KEY: KEY } = process.env;
+const FOLDERS = ["faces", "dishes", "reviews"], PAGE = 1000, DAY = 24 * 3600 * 1000, MB = 1e6;
+const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), target = rest.find((word) => !word.startsWith("--"));
+
+const HELP = `node tools/kitchen-admin.mjs <what>
+
+  sizes             how much space the files use
+  chefs <group>     who is in a group, with the id that remove needs
+  remove <id>       delete one person, their dishes, reviews and files
+  loose             delete files older than a day that nothing points to
+  wipe              delete every group, person, dish and file
+
+remove, loose and wipe only say what they would do until you add --yes.`;
+
+async function call(path, method = "GET", body) {
+  const headers = { apikey: KEY, "content-type": "application/json" };
+  if (KEY.startsWith("eyJ")) headers.authorization = `Bearer ${KEY}`;
+  const res = await fetch(SUPABASE_URL + path, { method, headers, body: body && JSON.stringify(body) }), text = await res.text();
+  if (!res.ok) throw new Error(`${method} ${path.split("?")[0]} answered ${res.status}`);
+  return text ? JSON.parse(text) : null;
+}
+
+async function everyPage(ask) {
+  const all = [];
+  for (let page; !page || page.length === PAGE;) all.push(...(page = await ask(all.length)));
+  return all;
+}
+
+const rows = (table, columns, order) => everyPage((offset) => call(`/rest/v1/${table}?select=${columns}&order=${order}&limit=${PAGE}&offset=${offset}`));
+
+async function files() {
+  const shelves = await Promise.all(FOLDERS.map(async (folder) => {
+    const found = await everyPage((offset) => call("/storage/v1/object/list/kitchen", "POST", { prefix: folder, limit: PAGE, offset, sortBy: { column: "name", order: "asc" } }));
+    return found.filter((file) => file.id).map((file) => ({ folder, path: `${folder}/${file.name}`, bytes: file.metadata?.size || 0, at: Date.parse(file.created_at) }));
+  }));
+  return shelves.flat();
+}
+
+async function throwOut(paths) {
+  for (let i = 0; i < paths.length; i += 100) await call("/storage/v1/object/kitchen", "DELETE", { prefixes: paths.slice(i, i + 100) });
+}
+
+async function pointedTo() {
+  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
+  return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).filter(Boolean));
+}
+
+const size = (list) => (list.reduce((sum, file) => sum + file.bytes, 0) / MB).toFixed(2) + " MB";
+const ending = () => sure ? "Done." : "Nothing was deleted. Add --yes to do it.";
+
+const JOBS = {
+  async sizes() {
+    const all = await files();
+    for (const folder of FOLDERS) {
+      const here = all.filter((file) => file.folder === folder);
+      console.log(`${folder}: ${here.length} files, ${size(here)}, ${here.length ? (here.reduce((sum, file) => sum + file.bytes, 0) / here.length / MB).toFixed(3) : 0} MB each on average`);
+    }
+    console.log(`all: ${all.length} files, ${size(all)} of 1000 MB`);
+  },
+  async chefs() {
+    if (!target) return console.log(HELP);
+    for (const chef of await call(`/rest/v1/members?select=id,name&order=agreed_at&group_code=eq.${encodeURIComponent(target.toUpperCase())}`)) console.log(chef.id, chef.name);
+  },
+  async remove() {
+    if (!target) return console.log(HELP);
+    const [chef] = await call(`/rest/v1/members?select=name,chef_key&id=eq.${encodeURIComponent(target)}`);
+    if (!chef) return console.log("Nobody has that id.");
+    const paths = await call("/rest/v1/rpc/files_of", "POST", { who: target });
+    if (sure) await throwOut(await call("/rest/v1/rpc/leave_test", "POST", { key: chef.chef_key }));
+    console.log(`${chef.name} and ${paths.length} files. ${ending()}`);
+  },
+  async loose() {
+    const all = await files(), needed = await pointedTo(), old = Date.now() - DAY;
+    const loose = all.filter((file) => file.at < old && !needed.has(file.path));
+    if (sure) await throwOut(loose.map((file) => file.path));
+    console.log(`${loose.length} loose files, ${size(loose)}. ${ending()}`);
+  },
+  async wipe() {
+    const [groups, members, all] = await Promise.all([rows("groups", "code", "code"), rows("members", "id", "id"), files()]);
+    if (sure) {
+      await call("/rest/v1/groups?code=not.is.null", "DELETE");
+      await throwOut((await files()).map((file) => file.path));
+    }
+    console.log(`${groups.length} groups, ${members.length} people and ${all.length} files on ${new URL(SUPABASE_URL).host}. ${ending()}`);
+  }
+};
+
+if (!JOBS[what] || !SUPABASE_URL || !KEY) {
+  console.log(HELP + "\n\nIt needs SUPABASE_URL and SUPABASE_SECRET_KEY.");
+  process.exit(1);
+}
+await JOBS[what]();
