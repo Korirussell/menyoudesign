@@ -40,6 +40,7 @@ export class Feed {
     this.restless = pace > SETTLED ? 0 : (this.restless || 0) + dt * 1000;
     for (const post of this.posts) {
       const middle = post.el.offsetTop + post.stage.offsetTop + post.stage.offsetHeight / 2, off = (middle - top) / tall - (app.look.middle || 0.46);
+      if (Math.abs(off) < 0.5) app.phone.dataset.front = post.el.dataset.tone;
       if (Math.abs(off) > ON_SCREEN) continue;
       if (Math.abs(off) > FAR) post.leave();
       else if (Math.abs(off) < NEAR && this.restless > REST_MS && !app.busy) post.arrive();

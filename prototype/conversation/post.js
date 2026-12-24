@@ -10,12 +10,19 @@ import { make } from "./dom.js";
 
 const STAGE = { w: 390, h: 400 };
 const SEATS = [-46, 134, 46, -134, 178, 2, -90], HOST_SEAT = { x: 195, y: 318, r: 0, s: 1.55 };
+const PRINTS = 14;
 const RIM = PLATE + 17, MUNCH = 1.2, MOUTH = 0.3, TALKING = 1.7, SPIEL = 2.75;
 const SIZES = [["nibble", 0.7, 0], ["chomp", 1, 260], ["devour", 1.5, 800]];
 const DOUBLE_TAP = 240, HOLD = 520;
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 class Left extends Error {}
+
+function printed(name, size) {
+  const el = make(`<div class="print ${size}" aria-hidden="true"></div>`);
+  el.append(...Array.from({ length: PRINTS }, () => Object.assign(document.createElement("b"), { textContent: name })));
+  return el;
+}
 
 export class Post {
   constructor(data, app) {
@@ -28,13 +35,14 @@ export class Post {
   build() {
     const { data, host, app } = this;
     this.el = make(`<article class="post"><header><span class="avatar"><span class="head still"></span></span><span class="by"><b></b><i></i></span></header><div class="stage"></div>
-      <h2></h2><p class="from"></p><div class="acts"><button type="button" class="act say"></button><button type="button" class="chomp" aria-label="Chomp"><span class="size"></span></button><button type="button" class="act hear"></button></div><p class="count" aria-live="polite"></p></article>`);
+      <h2><span></span></h2><p class="from"></p><div class="acts"><button type="button" class="act say"></button><button type="button" class="chomp" aria-label="Chomp"><span class="size"></span></button><button type="button" class="act hear"></button></div><p class="count" aria-live="polite"></p></article>`);
     const $ = (q) => this.el.querySelector(q);
     $(".avatar .head").innerHTML = headMarkup(host);
     $(".by b").textContent = host.name;
     $(".by i").textContent = data.at;
-    $("h2").textContent = data.name;
+    $("h2 span").textContent = data.name;
     $("h2").classList.toggle("long", data.name.length > 24);
+    if (app.look.print) this.el.prepend(printed(data.name, $("h2").className));
     $(".from").textContent = [data.homemade && "homemade", data.place].filter(Boolean).join(" · ");
     $(".from").hidden = !$(".from").textContent;
     this.avatar = $(".avatar");

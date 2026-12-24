@@ -37,6 +37,10 @@ Photo, then one screen: your head on the plate asks "What's the story?". Hold to
 
 Kori picked **Full table with Loud's giant names** (`table-loud`), and `conversation.html` wears it. One dish fills the screen on its own tablecloth and you flick to the next. The name sits on top in huge, tight, lowercase letters, over the top of a big plate. A name over 24 letters gets smaller type. The place and chomps sit bottom left, and mic, chomp and play share a see-through pill bottom right. Bubbles are black, the camera button is tomato, and in mocha the cloths go dark.
 
+## Versions being compared
+
+`tables.html` runs six versions of that look: Plain cloth, Picnic, Round table, Bright, Name below and Printed cloth. Names and options are in `tables.js`, styles in `tables.css`. The iPhone app waits until Kori picks one.
+
 ## The looks it was picked from
 
 `looks.html` runs the same mockup in six looks: Tea shop, Sketchbook, Loud, Sticker book, Spray and Full table. Names and options are in `looks.js`, styles in `looks.css` under `data-look`. Nothing about how posts work changes between them, except that Full table shows one dish per screen. They stay only for comparing.

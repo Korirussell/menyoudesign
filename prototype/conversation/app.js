@@ -8,6 +8,7 @@ import { markOf, MARK_NAMES, ICONS } from "./marks.js";
 import { headMarkup } from "./head.js";
 import { make } from "./dom.js";
 import { LOOKS } from "./looks.js";
+import { TABLES } from "./tables.js";
 
 const $ = (q) => document.querySelector(q);
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
@@ -20,7 +21,7 @@ let scale = 1, day = "full", sample = 0, toastTimer, comers = [];
 const app = {
   people: Object.fromEntries(days.people.map((p) => [p.id, p])),
   shapes: Object.fromEntries(cutouts.map((c) => [c.id, c])),
-  starters, look: LOOKS[document.documentElement.dataset.look] || {}, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
+  starters, phone: $("#phone"), look: LOOKS[document.documentElement.dataset.look] || {}, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
   nextSample: () => days.sampleLines[sample++ % days.sampleLines.length],
   toast(text) {
     const el = $("#toast");
@@ -120,8 +121,9 @@ function frame(t) {
 }
 
 const looks = $("#look-list");
+const choices = looks?.dataset.set === "tables" ? TABLES : LOOKS;
 function wear(name) {
-  const look = LOOKS[name];
+  const look = choices[name];
   app.look = look;
   document.documentElement.dataset.look = name;
   for (const b of looks.children) b.setAttribute("aria-pressed", b.dataset.name === name);
@@ -130,12 +132,12 @@ function wear(name) {
   setDay(day);
 }
 if (looks) {
-  looks.append(...Object.entries(LOOKS).map(([name, look]) => {
+  looks.append(...Object.entries(choices).map(([name, look]) => {
     const b = make(`<button type="button" data-name="${name}"><img src="assets/looks/${name}.webp" alt=""><span>${look.name}</span></button>`);
     b.onclick = () => { history.replaceState(null, "", `#${name}`); wear(name); };
     return b;
   }));
-  const asked = () => (LOOKS[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(LOOKS)[0]);
+  const asked = () => (choices[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(choices)[0]);
   addEventListener("hashchange", () => wear(asked()));
   wear(asked());
 } else setDay(day);
