@@ -2,7 +2,7 @@ import SwiftUI
 
 extension PlateStage {
     private static let hostDoor = Head.Pose(x: 36, y: -28, r: 0, s: 0.6), hostSeat = Head.Pose(x: 195, y: 318, r: 0, s: 1.55)
-    private static let talkingSize = 1.7, spielSize = 2.75
+    private static let talkingSize = 1.7, spielSize = 2.75, inView = 0.8
 
     private static let thump = UIImpactFeedbackGenerator(style: .heavy)
 
@@ -72,6 +72,7 @@ extension PlateStage {
         head.mouth(0)
         head.stack(Head.homeLayer)
         head.go(to: head.home)
+        cloth.clear(who)
     }
 
     private func spiel(_ story: Story, onItsOwn: Bool = false) async throws {
@@ -229,6 +230,7 @@ extension PlateStage {
         head.mouth(0)
         head.shake = 0
         let eating = isStillEating(who)
+        eating ? cloth.eat(who) : cloth.clear(who)
         head.stack(eating ? 5 : Head.homeLayer)
         head.go(to: eating ? atBite(dish.bites.firstIndex(of: who)!) : head.home)
     }
@@ -279,6 +281,7 @@ extension PlateStage {
             try? await pause(130)
             head.mouth(0)
             food.eat(slot, true)
+            cloth.eat(who)
             app.speaker.effect { Gibberish.crunch() }
             if isMe { Self.thump.impactOccurred() }
             food.kick(1.9 * scale)
@@ -288,6 +291,7 @@ extension PlateStage {
                 head.mouth(0.6)
                 try? await pause(95)
                 head.mouth(0)
+                cloth.bite(who)
                 if !still { crumbs.drop(from: spot, 2) }
             }
             try? await pause(160)
@@ -319,6 +323,8 @@ extension PlateStage {
 
     func tick(_ dt: Double, _ now: Double) {
         food.tick(dt, still: still)
+        cloth.tick(dt, still: still)
+        let seen = abs(offCentre ?? 1) < Self.inView
         if let (speech, head, began) = saying, let began {
             let ms = (CACurrentMediaTime() - began) * 1000
             head.mouth(speech.loud(at: ms))
@@ -327,6 +333,7 @@ extension PlateStage {
         }
         for (who, head) in heads where !head.layer.isHidden {
             let eats = phase != .cough && isStillEating(who) && !isTalking && !eating.contains(who)
+            if eats, seen { cloth.chew(who, dt) }
             if eats, !still {
                 let chew = sin(now * 14 + head.beat)
                 head.mouth(chew > 0 ? 0.4 + chew * 0.4 : 0)

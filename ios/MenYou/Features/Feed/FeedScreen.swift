@@ -47,7 +47,7 @@ struct FeedScreen: View {
         }
         .task(id: "\(feed.dishes.map { $0.id + "\($0.bites.count)" })\(app.pantry.images.count)\(app.pantry.outlines.count)\(scheme)") {
             try? await Task.sleep(for: Self.settles)
-            if !Task.isCancelled { await app.platePictures.draw(feed.dishes, for: app) }
+            if !Task.isCancelled { await app.platePictures.draw(feed.dishes, for: app, dark: scheme == .dark) }
             if !Task.isCancelled { await app.platePictures.setPlaces(for: feed.dishes, in: room, for: app, dark: scheme == .dark, sharpness: sharpness) }
         }
         .refreshable { await app.refreshQuietly() }

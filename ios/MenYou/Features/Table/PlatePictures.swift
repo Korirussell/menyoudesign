@@ -6,22 +6,23 @@ final class PlatePictures {
     nonisolated static let size = CGSize(width: PlateStage.size.width / 2, height: PlateStage.size.height / 2)
     nonisolated private static let sharpness = 3.0
     private struct Eater { let face: UIImage?, hat: CGImage?, bite: Bite }
-    private(set) var pictures: [String: (plate: UIImage, heads: UIImage)] = [:]
+    private(set) var pictures: [String: (plate: UIImage, heads: UIImage, stains: [(stain: Stain, picture: UIImage)])] = [:]
     private var tiles: [String: (look: String, picture: UIImage)] = [:]
     private(set) var isLaid = false
     private static let warmTiles = 10, breath = Duration.milliseconds(60)
     @ObservationIgnored private var drawn: [String: String] = [:]
 
-    func draw(_ dishes: [Dish], for app: AppState) async {
+    func draw(_ dishes: [Dish], for app: AppState, dark: Bool) async {
         for dish in dishes {
             guard let photo = app.pantry.images[dish.photo] else { continue }
-            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)"
+            let stains = app.feed?.isClean(dish) == true ? [] : dish.stains(for: app, cloth: app.feed?.cloth(of: dish.who) ?? Cloth.plain, dark: dark)
+            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(stains.hashValue)"
             guard drawn[dish.id] != look else { continue }
             let plate = PlateStage.picture(of: dish.plateStyle)
             let eaters = dish.bites.enumerated().map { slot, who in Eater(face: faces[slot].closed, hat: Head.hat(faces[slot].hat), bite: PlateStage.bite(slot, of: dish, by: who, app: app)) }
-            let picture = await Task.detached(priority: .utility) { Self.draw(photo, on: plate, fills: !dish.isCutout, eaters) }.value
+            let picture = await Task.detached(priority: .utility) { (Self.draw(photo, on: plate, fills: !dish.isCutout, eaters), stains.map { (stain: $0, picture: $0.drawn()) }) }.value
             guard !Task.isCancelled else { return }
-            pictures[dish.id] = picture
+            pictures[dish.id] = (picture.0.plate, picture.0.heads, picture.1)
             drawn[dish.id] = look
         }
     }

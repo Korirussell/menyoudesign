@@ -63,7 +63,9 @@ extension Room {
 
     func halfWide(for dish: Dish) -> Double { (size.width / 2 - Self.air) / scale(for: dish) }
 
-    func nameTop(of dish: Dish, scale: Double) -> Double { (size.height - Self.nameUp - GiantName.height(of: dish.name, in: nameWide) - middle.y) / scale }
+    func nameTop(of dish: Dish) -> Double { size.height - Self.nameUp - GiantName.height(of: dish.name, in: nameWide) }
+
+    func nameTop(of dish: Dish, scale: Double) -> Double { (nameTop(of: dish) - middle.y) / scale }
 
     func seating(for dish: Dish) -> Seating {
         let scale = scale(for: dish), up = (top + Self.headerAt - middle.y) / scale, nameTop = size.height - Self.nameUp - 100 * unit

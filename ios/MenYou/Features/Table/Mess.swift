@@ -26,29 +26,38 @@ final class Dice {
 }
 
 struct Stain: Identifiable, Hashable {
-    private static let places = [(338.0, 520.0, 27.0), (44, 176, 33), (40, 512, 30), (362, 214, 20), (330, 610, 36), (176, 531, 22), (22, 640, 34)]
+    private static let places = [(338.0, 520.0, 27.0), (44, 176, 33), (40, 508, 30), (362, 214, 20), (176, 531, 22), (374, 440, 24), (18, 440, 26), (252, 530, 20), (14, 244, 24), (296, 176, 22)]
+    private static let plate = CGPoint(x: 195, y: 338), rim = 190.0, overName = 1.25
     private static let crumbs: [UInt32] = [0xC98B45, 0xB97A3C, 0xA9682F], coffee: UInt32 = 0x8A5A35
     private static let reach = 2.5, sharpness = 2.0
-    let dish: String
-    let slot: Int
+    let dish, who: String
     let kind: MessKind
+    let place: Int
     let size: Double
     let sauce, cloth: UInt32
     let dark: Bool
-    var id: Int { slot }
+    var id: String { who }
 
-    private var place: (x: Double, y: Double, r: Double) {
-        let first = Int(Dice(dish)(0, Double(Self.places.count))), (x, y, r) = Self.places[(first + slot * 3) % Self.places.count], any = Dice("\(dish)\(slot)")
-        return (x + any(-7, 7), y + any(-7, 7), r * (0.5 + size * 0.38) * any(0.9, 1.1))
+    static func place(toward angle: Double, free: [Int]) -> Int {
+        let x = plate.x + cos(angle) * rim, y = plate.y + sin(angle) * rim
+        func far(_ i: Int) -> Double { hypot(places[i].0 - x, places[i].1 - y) }
+        return (free.isEmpty ? Array(places.indices) : free).min { far($0) < far($1) }!
     }
 
-    var spot: CGPoint { CGPoint(x: place.x, y: place.y) }
+    static var everyPlace: [Int] { Array(places.indices) }
+
+    private var r: Double { Self.places[place].2 * (0.5 + size * 0.38) * Dice("\(dish)\(who)")(0.9, 1.1) }
+
+    func spot(in room: Room, above name: Double) -> CGPoint {
+        let any = Dice("\(who)\(dish)"), at = room.spot(CGPoint(x: Self.places[place].0 + any(-7, 7), y: Self.places[place].1 + any(-7, 7)))
+        return CGPoint(x: at.x, y: min(at.y, name - r * Self.overName))
+    }
 
     func drawn() -> UIImage {
-        let r = place.r, half = r * Self.reach + 4, paper = UIGraphicsImageRendererFormat()
+        let r = r, half = r * Self.reach + 4, paper = UIGraphicsImageRendererFormat()
         paper.scale = Self.sharpness
         return UIGraphicsImageRenderer(size: CGSize(width: half * 2, height: half * 2), format: paper).image { page in
-            let pen = page.cgContext, any = Dice("\(dish)\(slot)\(kind)")
+            let pen = page.cgContext, any = Dice("\(dish)\(who)\(kind)")
             pen.translateBy(x: half, y: half)
             pen.setLineCap(.round)
             layer(pen, dark ? 0.3 : 0.36) { stain(pen, r, any) }
@@ -159,23 +168,15 @@ struct Stain: Identifiable, Hashable {
     }
 }
 
-struct Mess: View {
-    let stains: [Stain]
-    let room: Room
-    @State private var pictures: [Stain: UIImage] = [:]
-
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            Color.clear
-            ForEach(stains) { stain in
-                if let picture = pictures[stain] { Image(uiImage: picture).transition(.scale(scale: 0.1)).position(room.spot(stain.spot)) }
-            }
+extension Dish {
+    @MainActor func stains(for app: AppState, cloth: UInt32, dark: Bool) -> [Stain] {
+        guard let feed = app.feed, let sauce = app.pantry.outlines[photo]?.sauce ?? (isCutout ? nil : FoodOutline.gravy) else { return [] }
+        let food = isCutout ? Food.cutSize : Food.photoSize, hidden = feed.hidden ?? []
+        var free = Stain.everyPlace
+        return bites.enumerated().filter { !hidden.contains($0.element) }.map { slot, who in
+            let bite = PlateStage.bite(slot, of: self, by: who, app: app).spot, place = Stain.place(toward: atan2(bite.y - food.height / 2, bite.x - food.width / 2), free: free)
+            free.removeAll { $0 == place }
+            return Stain(dish: id, who: who, kind: feed.mess(of: who), place: place, size: self.bite(by: who).scale, sauce: sauce, cloth: cloth, dark: dark)
         }
-        .task(id: stains) {
-            let missing = stains.filter { pictures[$0] == nil }, first = pictures.isEmpty
-            let drawn = await Task.detached { missing.map { ($0, $0.drawn()) } }.value
-            withAnimation(first ? nil : .spring(duration: 0.4, bounce: 0.5)) { for (stain, picture) in drawn { pictures[stain] = picture } }
-        }
-        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }

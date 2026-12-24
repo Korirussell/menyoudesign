@@ -12,8 +12,7 @@ struct DishPage: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            Mess(stains: dish.stains(in: app.feed, sauce: app.pantry.outlines[dish.photo]?.sauce, cloth: cloth, dark: scheme == .dark), room: room)
-            PlateStageView(dish: dish, room: room, box: box)
+            PlateStageView(dish: dish, stains: dish.stains(for: app, cloth: cloth, dark: scheme == .dark), room: room, box: box)
                 .frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             TableSetting(dish: dish, room: room) { app.hush(); lifted = $0; app.lookingClose = true }
             header.padding(.top, room.top + 54)
@@ -61,11 +60,6 @@ extension Dish {
         if feed?.isClean(self) == true { return "clean plate · everyone chomped" }
         if n == 0 { return mine ? "no chomps yet" : "first chomp's yours" }
         return mine ? "\(n) friend\(n == 1 ? "" : "s") chomped" : "\(n) chomp\(n == 1 ? "" : "s")"
-    }
-
-    func stains(in feed: Feed?, sauce: UInt32?, cloth: UInt32, dark: Bool) -> [Stain] {
-        guard let feed, let sauce = sauce ?? (isCutout ? nil : FoodOutline.gravy) else { return [] }
-        return bites.enumerated().map { Stain(dish: id, slot: $0.offset, kind: feed.mess(of: $0.element), size: bite(by: $0.element).scale, sauce: sauce, cloth: cloth, dark: dark) }
     }
 }
 

@@ -106,12 +106,14 @@ private struct MiniDish: View {
     @Environment(\.colorScheme) private var scheme
     let dish: Dish
     let cloth: UInt32
-    private static let room = Room(size: CGSize(width: TableSize.width, height: TableSize.height), top: 47), middle = CGPoint(x: 195, y: 338)
+    private static let room = Room(size: CGSize(width: TableSize.width, height: TableSize.height), top: 47), middle = CGPoint(x: 195, y: 338), nameAt = 548.0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             Color.clear
-            Mess(stains: dish.stains(in: app.feed, sauce: app.pantry.outlines[dish.photo]?.sauce, cloth: cloth, dark: scheme == .dark), room: Self.room)
+            ForEach(app.platePictures.pictures[dish.id]?.stains ?? [], id: \.stain) { mess in
+                Image(uiImage: mess.picture).position(mess.stain.spot(in: Self.room, above: min(Self.nameAt, Self.room.nameTop(of: dish))))
+            }
             layer(app.platePictures.pictures[dish.id]?.plate)
             ForEach(dish.setting) { thing in
                 TableThing(thing: thing, picture: thing.photo.flatMap { app.pantry.images[$0] })
@@ -123,7 +125,7 @@ private struct MiniDish: View {
                 Text(dish.clock).font(Font(Archivo.cut(26, weight: 600))).opacity(0.75).fixedSize()
             }
             .offset(x: 10, y: 122)
-            GiantName(name: dish.name, width: 360).offset(x: 18, y: 548)
+            GiantName(name: dish.name, width: 360).offset(x: 18, y: Self.nameAt)
         }
         .dynamicTypeSize(.large)
     }

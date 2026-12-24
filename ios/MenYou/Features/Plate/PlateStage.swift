@@ -19,7 +19,7 @@ final class PlateStage: UIView {
     let bubble = SpeechBubble()
     let world = StillLayer(), people = StillLayer(), cast = Cast()
     let food: Food
-    let crumbs = Crumbs(middle: PlateStage.middle)
+    let crumbs = Crumbs(middle: PlateStage.middle), cloth = StainedCloth()
     var heads: [String: Head] = [:]
     let clean = StillLayer(), garnish = StillLayer()
     private let plate = StillLayer()
@@ -51,6 +51,7 @@ final class PlateStage: UIView {
             part.setAffineTransform(CGAffineTransform(scaleX: scale, y: scale))
             part.anchorPoint = CGPoint(x: Self.middle.x / Self.size.width, y: Self.middle.y / Self.size.height)
         }
+        layer.addSublayer(cloth.layer)
         layer.addSublayer(world)
         cast.stage = self
         cast.layer.addSublayer(people)
@@ -84,6 +85,7 @@ final class PlateStage: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         world.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        cloth.layer.position = world.position
     }
 
     private func setPlate() {
@@ -132,6 +134,7 @@ final class PlateStage: UIView {
                 food.eat(slot, true, now: true)
                 heads[who]?.jump(to: atBite(slot))
                 heads[who]?.stack(5)
+                if heads[who] != nil { cloth.eat(who, now: true) }
             }
             return
         }
@@ -231,6 +234,7 @@ struct PlateStageView: UIViewRepresentable {
     @Environment(AppState.self) private var app
     @Environment(\.displayScale) private var sharpness
     let dish: Dish
+    let stains: [Stain]
     let room: Room
     let box: StageBox
 
@@ -244,6 +248,7 @@ struct PlateStageView: UIViewRepresentable {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         stage.serve(dish)
+        stage.cloth.lay(stains, in: room, above: room.nameTop(of: dish))
         stage.setGarnish(dish.stickers ?? [])
         CATransaction.commit()
     }
