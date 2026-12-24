@@ -32,6 +32,10 @@ final class AppState {
     var cameraOpen = false
     var wholeTable = false
     let platePictures = PlatePictures()
+    let room = DiningRoom()
+    var front: String?
+    var hostOut: String?
+    var lookingClose = false
     var leavingTable = false
     var busyDoing: String?
     var busy: Bool { busyDoing != nil }
@@ -41,7 +45,7 @@ final class AppState {
     }
     var joining = Joining()
     var playing: Playing?
-    var chomping: Chomping?
+    var chomping: String?
     var recording: Recording?
     var sizing: String?
     var mouthFull: String?
@@ -96,6 +100,7 @@ final class AppState {
     }
 
     func hush() {
+        room.quiet()
         playTask?.cancel()
         speaker.stop()
         mouth.shut()

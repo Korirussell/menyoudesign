@@ -91,11 +91,12 @@ private struct MiniDish: View {
         ZStack(alignment: .topLeading) {
             Color.clear
             Mess(stains: dish.stains(in: app.feed, sauce: app.pantry.outlines[dish.photo]?.sauce, cloth: cloth, dark: scheme == .dark), room: Self.room)
-            plate.scaleEffect(dish.setting.isEmpty ? 1.02 : PlateStage.withThings).position(x: Self.middle.x, y: Self.middle.y + PlateStage.size.height / 2 - PlateStage.middle.y)
+            layer(app.platePictures.pictures[dish.id]?.plate)
             ForEach(dish.setting) { thing in
                 TableThing(thing: thing, picture: thing.photo.flatMap { app.pantry.images[$0] })
                     .rotationEffect(.degrees(thing.turn)).position(x: Self.middle.x + thing.x * TableThing.plateWidth, y: Self.middle.y + thing.y * TableThing.plateWidth)
             }
+            layer(app.platePictures.pictures[dish.id]?.heads)
             HStack(spacing: 12) {
                 ChefHead(face: app.face(dish.who), size: 58).rotationEffect(.degrees(-4))
                 Text(dish.clock).font(Font(Archivo.cut(26, weight: 600))).opacity(0.75).fixedSize()
@@ -106,7 +107,8 @@ private struct MiniDish: View {
         .dynamicTypeSize(.large)
     }
 
-    private var plate: some View {
-        Image(uiImage: app.platePictures.pictures[dish.id] ?? UIImage()).resizable().frame(width: PlateStage.size.width, height: PlateStage.size.height)
+    private func layer(_ picture: UIImage?) -> some View {
+        Image(uiImage: picture ?? UIImage()).resizable().frame(width: PlateStage.size.width, height: PlateStage.size.height)
+            .scaleEffect(dish.setting.isEmpty ? 1.02 : PlateStage.withThings).position(x: Self.middle.x, y: Self.middle.y + PlateStage.size.height / 2 - PlateStage.middle.y)
     }
 }

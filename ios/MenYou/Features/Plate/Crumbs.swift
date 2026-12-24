@@ -17,7 +17,7 @@ final class Crumbs {
         }.cgImage
     }
 
-    let plate = CALayer(), air = CALayer()
+    let plate = StillLayer(), air = StillLayer()
     private let middle: CGPoint
     private var lying: [Lying] = [], flying: [Flying] = [], coughed: [Coughed] = []
     var busy: Bool { !flying.isEmpty || !coughed.isEmpty }
@@ -25,7 +25,7 @@ final class Crumbs {
     init(middle: CGPoint) { self.middle = middle }
 
     private func crumb(_ r: Double, on layer: CALayer, _ x: Double, _ y: Double) -> CALayer {
-        let crumb = CALayer()
+        let crumb = StillLayer()
         crumb.contents = Self.pictures.randomElement()!
         crumb.bounds.size = CGSize(width: r * 2.4, height: r * 2)
         crumb.position = CGPoint(x: x, y: y)

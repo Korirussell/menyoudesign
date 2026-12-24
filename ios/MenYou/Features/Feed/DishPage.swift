@@ -7,6 +7,7 @@ struct DishPage: View {
     let cloth: UInt32
     let room: Room
     @State private var lifted: Setting?
+    @State private var box = StageBox()
     private static let side = 16.0
 
     private var mine: Bool { dish.who == app.feed?.me }
@@ -14,24 +15,26 @@ struct DishPage: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Mess(stains: dish.stains(in: app.feed, sauce: app.pantry.outlines[dish.photo]?.sauce, cloth: cloth, dark: scheme == .dark), room: room)
-            PlateStageView(dish: dish, scale: room.unit * (dish.setting.isEmpty ? PlateStage.alone : PlateStage.withThings))
+            PlateStageView(dish: dish, room: room, box: box)
                 .frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
                 .onTapGesture(count: 2) { if !mine { app.chomp(dish) } }
-            TableSetting(dish: dish, room: room) { lifted = $0 }
+                .onTapGesture { app.room.stage(dish.id)?.hearStory() }
+            TableSetting(dish: dish, room: room) { app.hush(); lifted = $0; app.lookingClose = true }
+            CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             header.padding(.top, room.top + 54)
             GiantName(name: dish.name, width: room.size.width - Self.side * 2 + 2)
                 .padding(.leading, Self.side).padding(.bottom, Room.nameUp)
                 .frame(maxHeight: .infinity, alignment: .bottom).allowsHitTesting(false)
             foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom)
             Unsent(dish: dish).padding(.horizontal, Self.side).padding(.top, room.top + 100)
-            if let lifted { Closer(thing: lifted, room: room) { self.lifted = nil } }
+            if let lifted { Closer(thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
         }
         .frame(width: room.size.width, height: room.size.height)
     }
 
     private var header: some View {
         HStack(spacing: 10) {
-            ChefHead(face: app.face(dish.who), size: 38)
+            ChefHead(face: app.face(dish.who), size: 38).opacity(app.hostOut == dish.id ? 0 : 1)
             VStack(alignment: .leading, spacing: 1) {
                 Text(app.name(of: dish.who)).font(.archivo(15, 700)).lineLimit(1)
                 Text(dish.clock).font(.archivo(13)).opacity(0.8)
@@ -76,14 +79,14 @@ struct Acts: View {
 
     private var mine: Bool { dish.who == app.feed?.me }
     private var chomped: Bool { dish.bites.contains(app.feed?.me ?? "") }
-    private var playing: Bool { app.playing?.dish == dish.id }
+    private var playing: Bool { app.room.talking == dish.id }
 
     var body: some View {
         HStack(spacing: 2) {
             if !mine { button(.mic, "Say something") { app.openReview(dish) } }
             Button { app.chomp(dish) } label: { Teeth(shut: mine || chomped).frame(width: 66, height: 66).frame(width: 78, height: 72) }
                 .accessibilityLabel(mine ? dish.tally(for: app.feed) : chomped ? "Chomped" : "Chomp").disabled(mine)
-            if !dish.reviews.isEmpty || dish.story != nil { button(playing ? .stop : .play, playing ? "Stop" : "Hear everyone") { playing ? app.hush() : app.playAll(dish) } }
+            if !dish.reviews.isEmpty || dish.story != nil { button(playing ? .stop : .play, playing ? "Stop" : "Hear everyone") { app.room.stage(dish.id)?.hearEveryone() } }
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 8).padding(.vertical, 4)

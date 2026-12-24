@@ -3,7 +3,6 @@ import SwiftUI
 struct FeedScreen: View {
     @Environment(AppState.self) private var app
     private static let settles = Duration.milliseconds(320), reach = 2
-    @State private var front: String?
     @State private var settled = 0
 
     var body: some View {
@@ -12,18 +11,19 @@ struct FeedScreen: View {
             ZStack(alignment: .top) {
                 if let feed = app.feed {
                     pages(feed, room)
-                    if app.wholeTable { WholeTable(dishes: feed.dishes, front: front, room: room) { front = $0 } }
+                    if app.wholeTable { WholeTable(dishes: feed.dishes, front: app.front, room: room) { app.front = $0 } }
                 } else { NoKitchen() }
                 top(room)
             }
             .ignoresSafeArea()
-            .simultaneousGesture(MagnifyGesture().onChanged { if $0.magnification < WholeTable.pinched, app.feed?.dishes.isEmpty == false { app.wholeTable = true } })
+            .simultaneousGesture(MagnifyGesture().onChanged { if $0.magnification < WholeTable.pinched, app.feed?.dishes.isEmpty == false, !app.wholeTable { app.hush(); app.wholeTable = true } })
         }
         .statusBarHidden(false)
     }
 
     private func pages(_ feed: Feed, _ room: Room) -> some View {
-        let now = feed.dishes.firstIndex { $0.id == front } ?? 0
+        @Bindable var app = app
+        let now = feed.dishes.firstIndex { $0.id == app.front } ?? 0
         return ScrollView {
             LazyVStack(spacing: 0) {
                 if feed.dishes.isEmpty { EmptyTable(alone: feed.members.count == 1, cloth: feed.cloth(of: feed.me)).frame(width: room.size.width, height: room.size.height) }
@@ -37,7 +37,7 @@ struct FeedScreen: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $front)
+        .scrollPosition(id: $app.front)
         .scrollIndicators(.hidden)
         .task(id: now) {
             if now != settled { try? await Task.sleep(for: Self.settles) }
@@ -53,10 +53,9 @@ struct FeedScreen: View {
         .onChange(of: app.scrollTo, initial: true) { _, dish in
             guard let dish else { return }
             app.wholeTable = false
-            withAnimation { front = dish }
+            withAnimation { app.front = dish }
             app.scrollTo = nil
         }
-        .onChange(of: front) { if app.playing != nil { app.hush() } }
     }
 
     private func top(_ room: Room) -> some View {

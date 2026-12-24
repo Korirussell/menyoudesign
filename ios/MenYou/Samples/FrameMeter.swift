@@ -17,6 +17,7 @@ final class FrameMeter: NSObject {
         if now - last > Self.late { slow.append(Int((now - last) * 1000)) }
         guard now - since > 1 else { return }
         print("METER \(frames) frames in \(Int((now - since) * 1000)) ms, late \(slow)")
+        fflush(stdout)
         (frames, slow, since) = (0, [], now)
     }
 }

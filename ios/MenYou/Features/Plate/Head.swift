@@ -9,13 +9,13 @@ final class Head {
     private static var hats: [Hat: CGImage] = [:]
 
     let who: String
-    let layer = CALayer()
-    private let shut = CALayer(), upper = CALayer(), jaw = CALayer(), hat = CALayer(), dots: CALayer
+    let layer = StillLayer()
+    private let shut = StillLayer(), upper = StillLayer(), jaw = StillLayer(), hat = StillLayer(), dots: CALayer
     private(set) var now: Pose
     private(set) var goal: Pose
     private var speed = Pose(s: 0)
     var home: Pose
-    var homeLayer = 1.0
+    static let homeLayer = 6.0
     var shake = 0.0
     let beat = Double.random(in: 0..<6)
 
@@ -61,7 +61,10 @@ final class Head {
     var unheard = false { didSet { dots.isHidden = !unheard } }
     func go(_ change: (inout Pose) -> Void) { change(&goal) }
     func go(to pose: Pose) { goal = pose }
-    func jump(to pose: Pose) { (now, goal, speed) = (pose, pose, Pose(s: 0)) }
+    func jump(to pose: Pose) {
+        (now, goal, speed) = (pose, pose, Pose(s: 0))
+        draw()
+    }
     func kick(r: Double = 0, s: Double = 0) { speed.r += r; speed.s += s }
     func stack(_ z: Double) { layer.zPosition = z }
 
@@ -109,7 +112,7 @@ final class Head {
     }()
 
     private static func badge() -> CALayer {
-        let badge = CALayer()
+        let badge = StillLayer()
         badge.contents = badgePicture
         badge.frame = CGRect(x: size.width - 17, y: 12, width: 25, height: 17)
         return badge

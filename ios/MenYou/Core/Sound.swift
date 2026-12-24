@@ -1,4 +1,5 @@
 import AVFoundation
+import QuartzCore
 
 enum Ears {
     private static let line = DispatchQueue(label: "ears")
@@ -42,6 +43,7 @@ enum Ears {
 final class Speaker {
     private var player: AVAudioPlayer?
     private var effect: AVAudioPlayer?
+    private var heard = false
 
     func play(_ sound: Data) { player = start(try? AVAudioPlayer(data: sound), evenOnSilent: true) }
 
@@ -53,6 +55,22 @@ final class Speaker {
 
     func playOver(_ sound: Data) { effect = start(try? AVAudioPlayer(data: sound), evenOnSilent: player != nil) }
 
+    func begin(_ sound: Speech.Sound, evenOnSilent: Bool) async -> Double? {
+        stop()
+        let ready = await Stand.start(evenOnSilent: evenOnSilent) {
+            switch sound {
+            case .made(let data): try? AVAudioPlayer(data: data)
+            case .taped(let file): try? AVAudioPlayer(contentsOf: file)
+            }
+        }
+        guard !Task.isCancelled else { ready.player?.stop(); return nil }
+        (player, heard) = (ready.player, evenOnSilent)
+        return ready.at
+    }
+
+    func effect(_ sound: @autoclosure @escaping @Sendable () -> Data) { effect(sound) }
+    func effect(_ sound: @escaping @Sendable () -> Data) { Stand.toss(sound, evenOnSilent: player?.isPlaying == true && heard) }
+
     func stop() {
         player?.stop()
         player = nil
@@ -62,6 +80,33 @@ final class Speaker {
         Ears.playing(evenOnSilent: evenOnSilent)
         player?.play()
         return player
+    }
+}
+
+private enum Stand {
+    struct Ready: @unchecked Sendable { let player: AVAudioPlayer?, at: Double }
+    private static let line = DispatchQueue(label: "sounds", qos: .userInitiated)
+    nonisolated(unsafe) private static var tossed: [AVAudioPlayer] = []
+
+    static func start(evenOnSilent: Bool, _ make: @escaping @Sendable () -> AVAudioPlayer?) async -> Ready {
+        await withCheckedContinuation { done in
+            line.async {
+                Ears.playing(evenOnSilent: evenOnSilent)
+                let player = make()
+                player?.play()
+                done.resume(returning: Ready(player: player, at: CACurrentMediaTime()))
+            }
+        }
+    }
+
+    static func toss(_ sound: @escaping @Sendable () -> Data, evenOnSilent: Bool) {
+        line.async {
+            Ears.playing(evenOnSilent: evenOnSilent)
+            tossed.removeAll { !$0.isPlaying }
+            guard let player = try? AVAudioPlayer(data: sound()) else { return }
+            tossed.append(player)
+            player.play()
+        }
     }
 }
 

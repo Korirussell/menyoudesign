@@ -24,7 +24,8 @@ enum Gibberish {
     private static let sounds: [(noisy: Bool, vowel: Character)] = [(false, "a"), (true, "i"), (false, "o"), (true, "e"), (false, "u"), (true, "a"), (true, "i"), (true, "o")]
     private static let formants: [Character: (Double, Double)] = ["a": (800, 1250), "i": (300, 2250), "o": (480, 880), "e": (470, 1900), "u": (340, 820)]
     private static let rise = [1.42, 1.24, 1.1]
-    private static var kits: [String: [[Float]]] = [:]
+    nonisolated(unsafe) private static var kits: [String: [[Float]]] = [:]
+    private static let shelf = NSLock()
 
     private struct Note {
         let at, length, pitch, bend, gain, loud: Double
@@ -34,7 +35,6 @@ enum Gibberish {
 
     static func hash(_ text: String) -> UInt32 { text.utf16.reduce(2166136261) { ($0 ^ UInt32($1)) &* 16777619 } }
 
-    @MainActor
     static func speak(_ words: String, as voice: GibberishVoice) -> (sound: Data, beats: [Beat], ms: Double) {
         let (notes, ms) = score(words, step: voice.stepMs), kit = kit(for: voice)
         var mix = [Float](repeating: 0, count: Int((ms + 400) / 1000 * rate))
@@ -45,7 +45,6 @@ enum Gibberish {
         return (Wave.file(mix, rate: rate), notes.map { Beat(at: $0.at, length: $0.length, loud: $0.loud, shout: $0.shout, hop: $0.hop) }, ms)
     }
 
-    @MainActor
     static func poke(_ voice: GibberishVoice) -> Data {
         var mix = [Float](repeating: 0, count: Int(0.3 * rate))
         add(kit(for: voice).randomElement()!, to: &mix, at: 0, speed: 1.15, longest: 0.2, gain: 0.7, bend: 1.3)
@@ -73,12 +72,11 @@ enum Gibberish {
         }
     }
 
-    @MainActor
     private static func kit(for voice: GibberishVoice) -> [[Float]] {
         let name = "\(Int(voice.pitch)):\(voice.seed)"
-        if let made = kits[name] { return made }
+        if let made = shelf.withLock({ kits[name] }) { return made }
         let made = sounds.enumerated().map { i, sound in synth(sound, pitch: voice.pitch, wobble: 1 + (Double((Int(voice.seed) + i * 7) % 9) - 4) * 0.015) }
-        kits[name] = made
+        shelf.withLock { kits[name] = made }
         return made
     }
 

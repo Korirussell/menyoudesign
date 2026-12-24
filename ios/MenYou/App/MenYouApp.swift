@@ -18,6 +18,15 @@ struct MenYouApp: App {
                     notifications.onTap = { app.openTappedDish() }
                     await app.openDoor()
                     #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-seats") {
+                        while app.feed == nil { try? await Task.sleep(for: .milliseconds(100)) }
+                        let result = SeatCheck.result(for: app)
+                        print(result)
+                        for _ in 0..<10 {
+                            app.say(result)
+                            try? await Task.sleep(for: .seconds(2))
+                        }
+                    }
                     if ProcessInfo.processInfo.arguments.contains("-meter") { FrameMeter.shared.start() }
                     if ProcessInfo.processInfo.arguments.contains("-ringing") {
                         while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }
@@ -42,6 +51,7 @@ struct MenYouApp: App {
             if !wishes.contains("-kept") {
                 ChefKey.forgetJoin()
                 Nudges.forget()
+                UserDefaults.standard.removeObject(forKey: "heard-lines")
                 if !wishes.contains("-newhere") { Nudges.mark(Nudges.offeredWidget) }
             }
             let sample = SampleKitchen(alone: wishes.contains("-alone"), pair: wishes.contains("-pair"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-stumble") ? .stumbles : wishes.contains("-slow") ? .slow : .good)

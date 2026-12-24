@@ -23,8 +23,8 @@ enum Reaction: CaseIterable {
 
 @Observable @MainActor
 final class Mouth {
-    static let quiet = 0.12
-    static let levelMs = 100.0
+    nonisolated static let quiet = 0.12
+    nonisolated static let levelMs = 100.0
 
     private(set) var open = false
     private(set) var loud = 0.0

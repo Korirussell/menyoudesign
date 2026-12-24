@@ -4,45 +4,78 @@ import SwiftUI
 final class PlateStage: UIView {
     nonisolated static let size = CGSize(width: 390, height: 400), middle = CGPoint(x: 195, y: 198)
     nonisolated static let munching = 1.2, mouthAt = 0.3
-    static let alone = 1.16, withThings = 0.94
-    static let seats = [-46.0, 134, 46, -134, 178, 2, -90], rim = 167.0
+    nonisolated static let alone = 1.16, withThings = 0.94
     private static let plateGrown = 300.0 / 256, stickerGrown = 300.0 / 256, plateSharpness = 3.6
     private static var plates: [PlateStyle: CGImage] = [:], stickers: [String: CGImage] = [:]
 
-    let dish: Dish
+    enum Phase { case munch, cough, look }
+    var dish: Dish
     let app: AppState
-    let world = CALayer()
+    let scale: Double
+    var phase = Phase.munch, isTalking = false, fresh = false
+    var eating: Set<String> = []
+    var script: Task<Void, Never>?, hostAway: Task<Void, Never>?
+    var saying: (speech: Speech, head: Head, began: Double?)?
+    let bubble = SpeechBubble()
+    let world = StillLayer(), people = StillLayer(), cast = Cast()
     let food: Food
     let crumbs = Crumbs(middle: PlateStage.middle)
     var heads: [String: Head] = [:]
-    private let plate = CALayer(), garnish = CALayer()
+    private let plate = StillLayer(), garnish = StillLayer()
+    private var garnished: [Sticker] = []
     private var worn: [String: UIImage?] = [:]
     private var served: UIImage?
     private let sharpness: Double
 
     var me: String { app.feed?.me ?? "" }
-    var fresh: Dish { app.feed?.dishes.first { $0.id == dish.id } ?? dish }
+    var screenHeight: Double { Double(window?.bounds.height ?? 1) }
+    var offCentre: Double? {
+        guard let window else { return nil }
+        return (convert(CGPoint(x: bounds.midX, y: bounds.midY), to: window).y - middleOnScreen) / window.bounds.height
+    }
+    private let room: Room
+    private var middleOnScreen: Double { room.middle.y }
+    private var seats: [String: Seat] = [:], seatedFor: [String]?
 
-    init(dish: Dish, app: AppState, scale: Double, sharpness: Double) {
+    init(dish: Dish, app: AppState, room: Room, sharpness: Double) {
         self.dish = dish
         self.app = app
+        self.room = room
+        scale = room.scale(for: dish)
         self.sharpness = sharpness * scale
         food = Food(fills: dish.plateStyle == .photo, middle: Self.middle, sharpness: sharpness * scale)
         super.init(frame: CGRect(origin: .zero, size: Self.size))
-        world.bounds.size = Self.size
-        world.setAffineTransform(CGAffineTransform(scaleX: scale, y: scale))
-        world.anchorPoint = CGPoint(x: Self.middle.x / Self.size.width, y: Self.middle.y / Self.size.height)
+        for part in [world, people] {
+            part.bounds.size = Self.size
+            part.setAffineTransform(CGAffineTransform(scaleX: scale, y: scale))
+            part.anchorPoint = CGPoint(x: Self.middle.x / Self.size.width, y: Self.middle.y / Self.size.height)
+        }
         layer.addSublayer(world)
+        cast.stage = self
+        cast.layer.addSublayer(people)
         setPlate()
         crumbs.plate.zPosition = 3
         food.layer.zPosition = 4
         garnish.zPosition = 4.5
         crumbs.air.zPosition = 9
-        for part in [plate, crumbs.plate, food.layer, garnish, crumbs.air] { world.addSublayer(part) }
+        for part in [plate, crumbs.plate, food.layer, garnish] { world.addSublayer(part) }
+        people.addSublayer(crumbs.air)
         crumbs.scatter(min(34, dish.bites.count * 7), seed: dish.id)
+        cast.addSubview(bubble)
     }
 
     required init?(coder: NSCoder) { fatalError() }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { return app.room.seat(self) }
+        if isTalking { app.speaker.stop() }
+        script?.cancel()
+        hostAway?.cancel()
+        if app.hostOut == dish.id { app.hostOut = nil }
+        if app.playing?.dish == dish.id { app.playing = nil }
+        app.room.clear(self)
+    }
 
     override func layoutSubviews() {
         super.layoutSubviews()
@@ -68,6 +101,8 @@ final class PlateStage: UIView {
     }
 
     func setGarnish(_ stickers: [Sticker]) {
+        guard stickers != garnished else { return }
+        garnished = stickers
         garnish.sublayers?.forEach { $0.removeFromSuperlayer() }
         for sticker in stickers where Sticker.all.contains(sticker.id) {
             if Self.stickers[sticker.id] == nil {
@@ -75,7 +110,7 @@ final class PlateStage: UIView {
                 maker.scale = 4
                 Self.stickers[sticker.id] = maker.cgImage
             }
-            let layer = CALayer(), x = sticker.x + Sticker.size / 2 - DishPicture.size.width / 2, y = sticker.y + Sticker.size / 2 - DishPicture.size.height / 2
+            let layer = StillLayer(), x = sticker.x + Sticker.size / 2 - DishPicture.size.width / 2, y = sticker.y + Sticker.size / 2 - DishPicture.size.height / 2
             layer.contents = Self.stickers[sticker.id]
             layer.bounds.size = CGSize(width: 60 * Self.stickerGrown, height: 60 * Self.stickerGrown)
             layer.position = CGPoint(x: Self.middle.x + x * Self.stickerGrown, y: Self.middle.y + y * Self.stickerGrown)
@@ -84,21 +119,46 @@ final class PlateStage: UIView {
         }
     }
 
-    func dress() {
+    func serve(_ now: Dish) {
+        let before = dish, seated = !heads.isEmpty || !food.bites.isEmpty
+        dish = now
+        dress()
+        if !seated {
+            for (slot, who) in dish.bites.enumerated() {
+                food.eat(slot, true, now: true)
+                heads[who]?.jump(to: atBite(slot))
+                heads[who]?.stack(5)
+            }
+            return
+        }
+        if now.bites.count < before.bites.count { food.trim(to: now.bites.count) }
+        for who in before.bites where !now.bites.contains(who) { dismiss(who) }
+        for (slot, who) in now.bites.enumerated() where !before.bites.contains(who) {
+            if phase == .munch { food.eat(slot, true); settle(who) } else { takeBite(slot, by: who) }
+        }
+        for who in now.swatted ?? [] where before.swatted?.contains(who) == false && phase == .look { shoo(who) }
+        if phase == .munch { for (slot, who) in dish.bites.enumerated() { heads[who]?.go(to: atBite(slot)) } }
+        showUnheard()
+    }
+
+    private func dismiss(_ who: String) {
+        guard !dish.guests(hidden: []).contains(who), let head = heads.removeValue(forKey: who) else { return settle(who) }
+        head.layer.removeFromSuperlayer()
+        worn[who] = nil
+    }
+
+    private func dress() {
         if let image = app.pantry.images[dish.photo], image !== served {
             served = image
             food.serve(image)
         }
-        let dish = fresh
-        for (slot, who) in dish.bites.enumerated() { food.mark(slot, mark(slot, by: who)) }
-        for who in dish.guests(hidden: app.feed?.hidden ?? []) where heads[who] == nil { seat(who) }
+        for (slot, who) in dish.bites.enumerated() { food.mark(slot, Self.bite(slot, of: dish, by: who, app: app)) }
+        reseat()
         for (who, head) in heads {
             let face = app.face(who)
             if worn[who] != face.closed { head.wear(face); worn[who] = face.closed }
         }
     }
-
-    func mark(_ slot: Int, by who: String) -> Bite { Self.bite(slot, of: fresh, by: who, app: app) }
 
     static func bite(_ slot: Int, of dish: Dish, by who: String, app: AppState) -> Bite {
         let scale = dish.bite(by: who).scale
@@ -106,8 +166,13 @@ final class PlateStage: UIView {
         return (app.pantry.outlines[dish.photo] ?? .rough).bite(slot, size: Food.cutSize.width, scale: scale * 1.19)
     }
 
+    func head(at point: CGPoint) -> Head? {
+        let spot = CGPoint(x: (point.x - bounds.midX) / scale + Self.middle.x, y: (point.y - bounds.midY) / scale + Self.middle.y)
+        return heads.values.filter { !$0.layer.isHidden && hypot($0.now.x - spot.x, $0.now.y - spot.y) < Head.size.width * 0.55 * $0.now.s }.max { $0.layer.zPosition < $1.layer.zPosition }
+    }
+
     func spot(_ slot: Int) -> (at: CGPoint, side: Double) {
-        let bite = food.bites[slot]?.bite ?? mark(slot, by: "")
+        let bite = food.bites[slot]?.bite ?? Self.bite(slot, of: dish, by: dish.bites.indices.contains(slot) ? dish.bites[slot] : "", app: app)
         return (CGPoint(x: bite.spot.x + Self.middle.x - food.size.width / 2, y: bite.spot.y + Self.middle.y - food.size.height / 2), bite.side)
     }
 
@@ -116,15 +181,27 @@ final class PlateStage: UIView {
         return Head.Pose(x: at.x + side * 9, y: at.y - Self.mouthAt * Head.size.width * Self.munching, r: side * 9, s: Self.munching)
     }
 
-    @discardableResult
-    func seat(_ who: String) -> Head {
-        let taken = heads.keys.filter { $0 != dish.who }.count, angle = Self.seats[taken % Self.seats.count] * .pi / 180
-        let head = Head(who: who, at: Head.Pose(x: Self.middle.x + cos(angle) * Self.rim, y: Self.middle.y + sin(angle) * Self.rim, r: cos(angle) * 18))
-        head.homeLayer = sin(angle) > 0.2 ? 6 : 1
-        head.stack(head.homeLayer)
-        heads[who] = head
-        world.addSublayer(head.layer)
-        return head
+    private func reseat() {
+        guard let feed = app.feed else { return }
+        let guests = dish.guests(hidden: feed.hidden ?? []).map { (who: $0, chair: feed.chair(of: $0)) }.sorted { $0.chair < $1.chair }
+        let plan = guests.map(\.who) + dish.setting.map { "\($0.kind) \($0.x) \($0.y)" }
+        guard plan != seatedFor else { return }
+        seatedFor = plan
+        let found = room.seating(for: dish).seats(for: guests, keeping: seats), middle = Self.middle
+        for (who, seat) in found where seats[who] != seat {
+            let home = Head.Pose(x: middle.x + seat.x, y: middle.y + seat.y, r: seat.x / Seating.rim * 18, s: seat.size)
+            if let head = heads[who] {
+                let resting = head.goal == head.home
+                head.home = home
+                if resting { head.go(to: home) }
+            } else {
+                let head = Head(who: who, at: home)
+                head.stack(Head.homeLayer)
+                heads[who] = head
+                people.addSublayer(head.layer)
+            }
+        }
+        seats = found
     }
 }
 
@@ -139,15 +216,66 @@ struct PlateStageView: UIViewRepresentable {
     @Environment(AppState.self) private var app
     @Environment(\.displayScale) private var sharpness
     let dish: Dish
-    let scale: Double
+    let room: Room
+    let box: StageBox
 
-    func makeUIView(context: Context) -> PlateStage { PlateStage(dish: dish, app: app, scale: scale, sharpness: sharpness) }
+    func makeUIView(context: Context) -> PlateStage {
+        let stage = PlateStage(dish: dish, app: app, room: room, sharpness: sharpness)
+        box.stage = stage
+        return stage
+    }
 
     func updateUIView(_ stage: PlateStage, context: Context) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        stage.dress()
+        stage.serve(dish)
         stage.setGarnish(dish.stickers ?? [])
         CATransaction.commit()
     }
+}
+
+final class StillLayer: CALayer {
+    override func action(forKey event: String) -> (any CAAction)? { nil }
+}
+
+@MainActor
+final class StageBox { weak var stage: PlateStage? }
+
+struct CastView: UIViewRepresentable {
+    let box: StageBox
+
+    func makeUIView(context: Context) -> CastHolder { CastHolder(box: box) }
+    func updateUIView(_ view: CastHolder, context: Context) {}
+}
+
+final class CastHolder: UIView {
+    private let box: StageBox
+
+    init(box: StageBox) {
+        self.box = box
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let cast = box.stage?.cast else { return }
+        if cast.superview != self { addSubview(cast) }
+        cast.frame = bounds
+        cast.arrange()
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        return hit === self ? nil : hit
+    }
+}
+
+final class Cast: UIView {
+    weak var stage: PlateStage?
+
+    func arrange() { stage?.people.position = CGPoint(x: bounds.midX, y: bounds.midY) }
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { stage?.head(at: point) != nil }
 }

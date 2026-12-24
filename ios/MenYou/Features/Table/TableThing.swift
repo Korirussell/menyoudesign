@@ -44,6 +44,7 @@ struct TableThing: View {
 
 extension TableThing {
     static let plateWidth = 300.0
+    static let sizes: [Setting.Kind: CGSize] = [.drink: CGSize(width: 66, height: 100), .receipt: CGSize(width: 74, height: 60), .place: CGSize(width: 84, height: 84), .photo: CGSize(width: 92, height: 112)]
 
     var name: String {
         switch thing.kind {

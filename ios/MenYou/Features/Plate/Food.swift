@@ -4,8 +4,9 @@ import UIKit
 final class Food {
     struct Mouthful { let bite: Bite; var gone = 0.0, goal = 0.0 }
     nonisolated static let cutSize = CGSize(width: 236, height: 236), photoSize = CGSize(width: 312, height: 254)
-    let layer = CALayer()
+    let layer = StillLayer()
     private(set) var bites: [Int: Mouthful] = [:]
+    var isServed: Bool { picture != nil }
     private var picture: CGImage?
     private var bounce = 0.0, speed = 0.0, drawn: [Double] = []
     private let fills: Bool
@@ -41,6 +42,8 @@ final class Food {
         bites[slot]?.goal = eaten ? 1 : 0
         if now { bites[slot]?.gone = eaten ? 1 : 0 }
     }
+
+    func trim(to count: Int) { bites = bites.filter { $0.key < count } }
 
     func kick(_ by: Double) { speed += by }
 
