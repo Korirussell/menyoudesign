@@ -52,7 +52,7 @@ One dish fills the screen on a tablecloth, with a fine weave Kori wants kept as 
 
 ## The mess
 
-Every chomp leaves a faint mark (`mess.js`) that stays, and bigger bites leave a bit more. A dish nobody chomped stays spotless. Each person has their own kind of mess (`mess` in the data), in the food's sauce colour: crumbs, a cup ring, finger smears, a splat, oil drops, fork lines or a tooth print.
+Stains belong to whoever is eating (`mess.js`). A faint mark shows up on the cloth while a person munches, and fades when they sit back down, so the cloth is clean once everyone is around the plate. It comes back, in the same spot, when they munch again. Your own chomp leaves one until you sit down. On your own dish, a friend's stain fades when you swat them off. In the whole table view everyone is munching, so the stains show. Bigger bites leave a bit more. Each person has their own kind of mess (`mess` in the data), in the food's sauce colour: crumbs, a cup ring, finger smears, a splat, oil drops, fork lines or a tooth print.
 
 ## Versions being compared
 

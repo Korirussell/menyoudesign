@@ -18,6 +18,7 @@ function placeFor(post, app) {
   eaten.append(make(plate(app.look.plate || data.plate)), food.el, ...data.chomps.map((who, slot) => new Head(app.people[who], post.atBite(slot)).el));
   eaten.querySelectorAll(".head").forEach((head) => { head.tabIndex = -1; });
   el.querySelector(".mini").prepend(post.mess.el.cloneNode(true));
+  el.querySelectorAll(".mess .away").forEach((stain) => stain.classList.remove("away"));
   el.querySelector(".mini").append(post.things.el.cloneNode(true));
   el.classList.toggle("has-setting", post.el.classList.contains("has-setting"));
   el.querySelectorAll(".thing").forEach((thing) => thing.replaceWith(Object.assign(document.createElement("span"), { className: thing.className, innerHTML: thing.innerHTML, style: thing.style.cssText })));

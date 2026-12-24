@@ -76,4 +76,6 @@ export class Mess {
     this.spots[slot] = g;
     this.el.append(g);
   }
+
+  show(slot, on) { this.spots[slot]?.classList.toggle("away", !on); }
 }

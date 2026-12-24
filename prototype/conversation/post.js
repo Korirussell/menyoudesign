@@ -155,8 +155,14 @@ export class Post {
     await wait(130);
     if (this.phase === "munch") return;
     head.mouth(0);
+    this.sit(who);
+  }
+
+  sit(who) {
+    const head = this.heads[who];
     head.layer(head.homeLayer);
     head.go(head.home);
+    this.mess?.show(this.data.chomps.indexOf(who), false);
   }
 
   async spiel(step = this.begin()) {
@@ -227,9 +233,8 @@ export class Post {
     const head = this.heads[who], slot = this.data.chomps.indexOf(who);
     head.mouth(0);
     head.shake = 0;
-    if (this.stillEating(who)) { head.layer(5); head.go(this.atBite(slot)); return; }
-    head.layer(head.homeLayer);
-    head.go(head.home);
+    if (this.stillEating(who)) { head.layer(5); head.go(this.atBite(slot)); this.mess?.show(slot, true); return; }
+    this.sit(who);
   }
 
   stillEating(who) { return this.data.chomps.includes(who) && (this.phase === "munch" || (this.mine && !this.swatted.has(who))); }
@@ -314,7 +319,7 @@ export class Post {
     this.markBox.classList.remove("biting");
     await wait(160);
     head.layer(head.homeLayer);
-    if (this.phase === "munch" || (this.mine && !isMe)) this.settle(who); else head.go(head.home);
+    if (this.phase === "munch" || (this.mine && !isMe)) this.settle(who); else this.sit(who);
     this.eating = false;
     this.show();
     if (isMe && first && !this.spoken) { this.sayButton.classList.add("full"); setTimeout(() => this.sayButton.classList.remove("full"), 3200); }

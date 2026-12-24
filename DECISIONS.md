@@ -15,6 +15,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-24 | The feed looks like a full table: one dish per screen on its own coloured tablecloth, plate kept, name below it in giant tight letters. This replaces the white page on the feed. |
 | 2026-12-24 | The tablecloth takes the poster's own colour, and its weave stays fine and quiet. |
 | 2026-12-24 | Every chomp leaves a quiet mess on the cloth that stays, and each person has their own kind. |
+| 2026-12-24 | Stains on the cloth belong to whoever is eating. They show up while a person munches and fade when that person sits back down, so the cloth is clean once everyone is around the plate. This changes the earlier call that the mess stays. |
 | 2026-12-24 | No drink on the side of the table, it's distracting. A drink can be the dish itself. Price, place and a taped photo stay. This changes the earlier call to let posters add their drink. |
 | 2026-12-24 | Posters can put real things on their table: the price or receipt, the place, a taped photo. All optional. No drawing on the cloth. Napkin notes maybe later. |
 | 2026-12-23 | The app asks about notifications after your first post, review or chomp, whichever comes first. Still only once. This changes the call to ask only after a first post. |
