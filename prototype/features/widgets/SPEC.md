@@ -34,7 +34,7 @@ Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
 ## On iPhone
 
 - The first build has the small size only. It shows friends' newest dish, never your own yet, so the chomp and review moments on your dish come later.
-- Under the plate: the cook's name, the dish's name and a **Chomp** button. Chomp takes a normal bite without opening the app. Nibble and devour stay in the app.
+- Under the plate: the cook's name, the dish's name and a **Chomp** button. Chomp takes a normal bite without opening the app. Nibble and devour stay in the app. On a drink the button says **Sip**, then "Sipped", there are no bite marks, and the clean plate is an empty glass.
 - After your chomp the bite mark shows and the button reads "Chomped". When the whole group has chomped, and that's at least 3 people besides the cook, it shows the clean plate.
 - Tap anywhere else → the app, at that dish.
 - No dishes: "Kitchen's quiet". Not in a group: "Open the app to join your group". Without a connection it keeps the last dish.

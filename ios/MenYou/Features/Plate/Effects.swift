@@ -6,6 +6,20 @@ enum Effects {
     static let swat = mix(0.2) { hiss(&$0, 0.12, 0.9, 1500); tone(&$0, 200, 60, 0.16, 0.3, .triangle) }
     static let click = mix(0.05) { hiss(&$0, 0.03, 0.5, 3200); tone(&$0, 1500, 900, 0.03, 0.1, .square) }
 
+    static let spit = mix(0.16) { hiss(&$0, 0.09, 0.4, 2300); tone(&$0, 700, 340, 0.1, 0.1, .sine) }
+
+    static func slurp(pulls: Int) -> Data {
+        let long = Double(pulls) * 0.19 + 0.08, turn = 2 * Double.pi / rate
+        var phase = 0.0, last = 0.0, low = 0.0
+        return Wave.file((0..<Int(long * rate)).map { i in
+            let t = Double(i) / rate, at = t / long, pull = (t / 0.19).truncatingRemainder(dividingBy: 1), bubble = 0.5 + 0.5 * sin(2 * .pi * (26 + 9 * sin(t * 31)) * t)
+            phase += (420 + 900 * at + 260 * pull) * turn
+            last += (Double.random(in: -1...1) - last) * 0.42
+            low += (last - low) * 0.06
+            return Float((last - low) * (0.25 + 0.75 * bubble) * 0.42 + sin(phase) * bubble * 0.07) * Float(min(1, t / 0.02) * min(1, (long - t) / 0.06) * (0.55 + 0.45 * sin(.pi * pull)))
+        }, rate: rate)
+    }
+
     static func cough(as who: String) -> Data {
         let low = GibberishVoice(of: who).pitch * 0.72
         return mix(0.3) {

@@ -1,12 +1,15 @@
-import UIKit
+import SwiftUI
 
 @MainActor
 final class Crumbs {
-    private struct Lying { let layer: CALayer; var x, y, vx, vy, turn: Double; let slip: Double }
+    private struct Lying { let layer: CALayer; var x, y, vx, vy, turn: Double; let slip: Double, number: Int }
     private struct Flying { let layer: CALayer; var x, y, vx, vy, life: Double; let lands: Bool }
     private struct Coughed { let layer: CALayer; let from, to: CGPoint; let bow, time: Double; var age: Double }
-    private static let most = 54, room = 141.0
-    private static let pictures = [UIColor(red: 0.85, green: 0.63, blue: 0.36, alpha: 1), UIColor(red: 0.79, green: 0.55, blue: 0.27, alpha: 1), UIColor(red: 0.9, green: 0.74, blue: 0.49, alpha: 1), UIColor(red: 0.73, green: 0.48, blue: 0.24, alpha: 1)].map { color in
+    private static let most = 54, room = 141.0, stays = 3, thins = 0.7
+    private var shown = 1.0, laid = 0
+    private static let dry = [UIColor(red: 0.85, green: 0.63, blue: 0.36, alpha: 1), UIColor(red: 0.79, green: 0.55, blue: 0.27, alpha: 1), UIColor(red: 0.9, green: 0.74, blue: 0.49, alpha: 1), UIColor(red: 0.73, green: 0.48, blue: 0.24, alpha: 1)].map(speck)
+
+    private static func speck(_ color: UIColor) -> CGImage? {
         UIGraphicsImageRenderer(size: CGSize(width: 24, height: 20)).image { page in
             let crumb = CGRect(x: 2, y: 2, width: 20, height: 15.2)
             color.setFill()
@@ -17,6 +20,17 @@ final class Crumbs {
         }.cgImage
     }
 
+    private static func drop(_ color: UIColor) -> CGImage? {
+        UIGraphicsImageRenderer(size: CGSize(width: 24, height: 20)).image { page in
+            let pen = page.cgContext
+            color.withAlphaComponent(0.85).setFill()
+            pen.fillEllipse(in: CGRect(x: 3, y: 1, width: 18, height: 18))
+            UIColor.white.withAlphaComponent(0.75).setFill()
+            pen.fillEllipse(in: CGRect(x: 7, y: 4, width: 5, height: 5))
+        }.cgImage
+    }
+
+    private var pictures = Crumbs.dry
     let plate = StillLayer(), air = StillLayer()
     private let middle: CGPoint
     private var lying: [Lying] = [], flying: [Flying] = [], coughed: [Coughed] = []
@@ -26,11 +40,16 @@ final class Crumbs {
 
     private func crumb(_ r: Double, on layer: CALayer, _ x: Double, _ y: Double) -> CALayer {
         let crumb = StillLayer()
-        crumb.contents = Self.pictures.randomElement()!
+        crumb.contents = pictures.randomElement()!
         crumb.bounds.size = CGSize(width: r * 2.4, height: r * 2)
         crumb.position = CGPoint(x: x, y: y)
         layer.addSublayer(crumb)
         return crumb
+    }
+
+    func pour(_ sauce: UInt32) {
+        pictures = [Self.drop(UIColor(Color(hex: sauce)))]
+        for one in lying { one.layer.contents = pictures[0] }
     }
 
     func scatter(_ count: Int, seed: String) {
@@ -45,7 +64,9 @@ final class Crumbs {
         if lying.count >= Self.most { lying.removeFirst().layer.removeFromSuperlayer() }
         let one = crumb(r, on: plate, x, y)
         one.setAffineTransform(CGAffineTransform(rotationAngle: turn))
-        lying.append(Lying(layer: one, x: x, y: y, vx: 0, vy: 0, turn: turn, slip: .random(in: 0.7...1.3)))
+        lying.append(Lying(layer: one, x: x, y: y, vx: 0, vy: 0, turn: turn, slip: .random(in: 0.7...1.3), number: laid))
+        if laid % Self.stays != 0 { one.opacity = Float(shown) }
+        laid += 1
     }
 
     func drop(from spot: CGPoint, _ count: Int = 1) {
@@ -70,7 +91,12 @@ final class Crumbs {
         }
     }
 
-    func tick(_ dt: Double, tilt: Double) {
+    func tick(_ dt: Double, tilt: Double, eating: Bool) {
+        let goal = eating ? 1.0 : 0
+        if shown != goal {
+            shown = goal > shown ? min(goal, shown + dt / Self.thins) : max(goal, shown - dt / Self.thins)
+            for one in lying where one.number % Self.stays != 0 { one.layer.opacity = Float(shown) }
+        }
         slide(dt, push: tilt * 1500)
         coughed = coughed.compactMap { crumb in
             var crumb = crumb

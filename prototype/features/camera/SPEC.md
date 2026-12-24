@@ -68,7 +68,7 @@ Three steps: photo, set the table, the story.
   - **Price:** type it, or snap the receipt. The phone reads the total and the place, asks "did I read that right?", and you can fix both. The receipt picture is never saved or sent.
   - **Place:** type where, or pick **homemade**.
   - **Photo:** take one now or pick one from your photos, with a short caption that starts as today's date. It's taped down like a polaroid. Only your group sees it: it stays out of share links and videos.
-- **A drink can be the dish:** snap it like any food. There's no drink on the side.
+- **A drink can be the dish:** snap it like any food. There's no drink on the side. A small **Food / Drink** switch sits above the name. The phone guesses it from the picture, picks food when it isn't sure, and you can change it. A drink gets sipped instead of chomped (`chomp/SPEC.md`).
 - **Drag a thing** to move it. **Tap it** and an **X** shows to take it off. A used button turns dark, and tapping it lets you redo that one.
 - **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It's told on the same cloth, and **Post it** is tomato. It plays when friends stop on your dish.
 - If the words in it aren't kind, nothing is lost: a typed one stays for you to change, and a spoken one can go without the written words or be said again.

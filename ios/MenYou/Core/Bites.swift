@@ -23,16 +23,19 @@ struct Bite {
 }
 
 struct FoodOutline {
+    struct Brim { let left, right, y: Double }
     private static let angles = [-38.0, 146, 34, -146, 90, -90, 0, 180].map { $0 * .pi / 180 }
     private static let slim = 0.72, sips = [(1, 0.06), (-1, 0.48), (1, 0.9), (-1, 0.02), (-1, 0.94), (1, 0.48), (-1, 0.25), (1, 0.27)], sipOut = 0.045
     static let gravy: UInt32 = 0xB5702E
     private let edges: [CGPoint], isTall: Bool
     let sauce: UInt32
+    let brim: Brim
 
     static let rough = FoodOutline()
     private init() {
         edges = Self.angles.map { CGPoint(x: 0.5 + 0.4 * cos($0), y: 0.5 + 0.4 * sin($0)) }
         isTall = false
+        brim = Brim(left: 0.3, right: 0.7, y: 0.25)
         sauce = Self.gravy
     }
 
@@ -48,6 +51,8 @@ struct FoodOutline {
         sauce = Self.sauce(from: dots)
         let rows = (0..<side).map { y in (0..<side).filter { dots[(y * side + $0) * 4 + 3] > 128 } }, filled = rows.indices.filter { !rows[$0].isEmpty }, widest = rows.map(\.count).max() ?? 0
         let wide = Double((rows.compactMap(\.last).max() ?? 0) - (rows.compactMap(\.first).min() ?? 0) + 1)
+        let top = filled.first { rows[$0].count * 2 > widest } ?? 0, wall = rows.isEmpty || filled.isEmpty ? 0..<1 : rows[top].first!..<rows[top].last! + 1
+        brim = Brim(left: Double(wall.lowerBound) / Double(side), right: Double(wall.upperBound) / Double(side), y: Double(top) / Double(side))
         isTall = !filled.isEmpty && wide < Double(filled.count) * Self.slim
         guard !isTall else {
             let glass = filled.filter { rows[$0].count * 2 > widest }

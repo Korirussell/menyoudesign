@@ -10,17 +10,17 @@ struct ChompMark: View {
     private var mine: Bool { dish.who == app.feed?.me }
     private var chomped: Bool { dish.bites.contains(app.feed?.me ?? "") }
 
-    private func size(after held: Double) -> BiteSize { held < Self.wakes ? .chomp : Self.after.last { held >= $0.wait }!.size }
+    private func size(after held: Double) -> BiteSize { held < Self.wakes ? dish.fare.quick : Self.after.last { held >= $0.wait }!.size }
 
     var body: some View {
         Button { app.chomp(dish, size: size(after: since.map { Date.now.timeIntervalSince($0) } ?? 0)) } label: {
             TimelineView(.animation(paused: since == nil)) { clock in
                 let held = since.map { clock.date.timeIntervalSince($0) } ?? 0, growing = held >= Self.wakes, size = size(after: held)
-                Teeth(shut: mine || chomped, biting: app.chomping == dish.id && !still)
+                mark
                     .frame(width: 66, height: 66).scaleEffect(growing ? 1 + min(Self.most, held / Self.growsFor) : 1).frame(width: 78, height: 72)
                     .overlay(alignment: .top) {
                         if growing {
-                            Text(size.rawValue).font(.archivo(14, 600)).foregroundStyle(.paper).fixedSize()
+                            Text(dish.fare.name(of: size)).font(.archivo(14, 600)).foregroundStyle(.paper).fixedSize()
                                 .padding(.horizontal, 11).padding(.vertical, 3).background(Color.ink, in: .rect(cornerRadius: 12)).offset(y: -44)
                         }
                     }
@@ -30,13 +30,18 @@ struct ChompMark: View {
         }
         .buttonStyle(Pressed { since = $0 && !mine && !chomped ? .now : nil })
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(mine ? dish.tally(for: app.feed) : chomped ? "Chomped" : "Chomp")
-        .accessibilityHint(mine || chomped ? "" : "Hold for a bigger bite")
+        .accessibilityLabel(mine ? dish.tally(for: app.feed) : (chomped ? dish.fare.bitten : dish.fare.bite).capitalized)
+        .accessibilityHint(mine || chomped ? "" : dish.isDrink ? "Hold for a bigger sip" : "Hold for a bigger bite")
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { app.chomp(dish) }
+        .accessibilityAction { app.chomp(dish, size: dish.fare.quick) }
         .accessibilityActions {
-            if !mine, !chomped { ForEach(BiteSize.allCases, id: \.self) { size in Button(size.name) { app.chomp(dish, size: size) } } }
+            if !mine, !chomped { ForEach(BiteSize.allCases, id: \.self) { size in Button(dish.fare.name(of: size).capitalized) { app.chomp(dish, size: size) } } }
         }
+    }
+
+    @ViewBuilder private var mark: some View {
+        let biting = app.chomping == dish.id && !still
+        if dish.isDrink { SipMouth(done: mine || chomped, sipping: biting) } else { Teeth(shut: mine || chomped, biting: biting) }
     }
 }
 

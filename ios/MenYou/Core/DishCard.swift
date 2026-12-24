@@ -8,13 +8,14 @@ struct DishPicture: View {
     var stickers: [Sticker] = []
     var bites: [Bite] = []
     var clean = false
+    var dregs: Color?
 
     var body: some View {
         ZStack {
             Color.card
             if clean {
                 Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
-                CleanPlate()
+                CleanPlate(dregs: dregs)
             } else if plate != .photo {
                 Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
                 PlateView(style: plate)

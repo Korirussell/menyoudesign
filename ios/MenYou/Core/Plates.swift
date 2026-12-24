@@ -140,6 +140,7 @@ private struct Scallops: Shape {
 }
 
 struct CleanPlate: View {
+    var dregs: Color?
     private static let sparkle = VectorPath("M20 2Q22 18 38 20Q22 22 20 38Q18 22 2 20Q18 18 20 2Z", in: CGSize(width: 40, height: 40))
 
     var body: some View {
@@ -147,7 +148,8 @@ struct CleanPlate: View {
             .overlay {
                 Circle().fill(Color(hex: 0xEDF4F8)).frame(width: 252, height: 252).blendMode(.multiply)
             }
-            .overlay { Text("clean plate").font(.hand(34)).foregroundStyle(Color.pen) }
+            .overlay { if let dregs { EmptyGlass(color: dregs).scaleEffect(0.95).offset(y: -20) } }
+            .overlay { Text(dregs == nil ? "clean plate" : "all gone").font(.hand(34)).foregroundStyle(Color.pen).offset(y: dregs == nil ? 0 : 76) }
             .overlay { sparkle(34).offset(x: 78, y: -70) }
             .overlay { sparkle(20).offset(x: 102, y: -38) }
             .overlay { sparkle(24).offset(x: -84, y: 66) }
@@ -156,5 +158,27 @@ struct CleanPlate: View {
     private func sparkle(_ size: Double) -> some View {
         Self.sparkle.fill(Color.mango).overlay { Self.sparkle.stroke(Color.pen, lineWidth: 1.2) }
             .frame(width: size, height: size)
+    }
+}
+
+struct EmptyGlass: View {
+    static let box = CGSize(width: 120, height: 150)
+    private static let glass = VectorPath("M12 6H108L95 140Q60 149 25 140Z", in: box), dregs = VectorPath("M23 121Q60 129 97 121L95 140Q60 149 25 140Z", in: box), shine = VectorPath("M24 20L33 112", in: box)
+    let color: Color
+
+    var body: some View {
+        ZStack {
+            Self.glass.fill(Color(hex: 0xEDF4F8).opacity(0.9))
+            Self.dregs.fill(color)
+            ice.rotationEffect(.degrees(-14)).offset(x: -13, y: 40)
+            ice.rotationEffect(.degrees(20)).offset(x: 18, y: 44)
+            Self.shine.stroke(.white, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            Self.glass.stroke(Color.pen, style: StrokeStyle(lineWidth: 2.4, lineJoin: .round))
+        }
+        .frame(width: Self.box.width, height: Self.box.height)
+    }
+
+    private var ice: some View {
+        RoundedRectangle(cornerRadius: 5).fill(.white.opacity(0.85)).overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(Color.pen, lineWidth: 1.6) }.frame(width: 25, height: 25)
     }
 }

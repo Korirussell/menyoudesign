@@ -93,6 +93,28 @@ enum BiteSize: String, Codable, CaseIterable {
     }
 }
 
+enum Fare: String, Codable, CaseIterable {
+    case food, drink
+
+    init(from decoder: any Decoder) throws { self = Fare(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .food }
+
+    var name: String { rawValue.capitalized }
+    var bite: String { self == .drink ? "sip" : "chomp" }
+    var bitten: String { self == .drink ? "sipped" : "chomped" }
+    var allGone: String { self == .drink ? "all gone · everyone sipped" : "clean plate · everyone chomped" }
+    var own: String { self == .drink ? "That's your own drink. Go drink it!" : "That's your own food. Go eat it!" }
+    var quick: BiteSize { self == .drink ? .nibble : .chomp }
+
+    func name(of size: BiteSize) -> String {
+        guard self == .drink else { return size.rawValue }
+        switch size {
+        case .nibble: return "sip"
+        case .chomp: return "gulp"
+        case .devour: return "chug"
+        }
+    }
+}
+
 struct Story: Codable {
     let kind: LineKind
     let words, recording: String?
@@ -138,10 +160,13 @@ struct Dish: Codable, Identifiable {
     var stickers: [Sticker]?
     var reviews: [Review]
     var story: Story?
+    var serving: Fare?
     @Lenient var setting: [Setting] = []
 
     var place: String? { setting.first { $0.kind == .place }?.name }
     var homemade: Bool { source == .cooked }
+    var fare: Fare { serving ?? .food }
+    var isDrink: Bool { fare == .drink }
 
     func bite(by who: String) -> BiteSize { biteSizes?[who] ?? .chomp }
     var munching: [String] { swatted.map { swatted in bites.filter { !swatted.contains($0) } } ?? [] }

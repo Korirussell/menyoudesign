@@ -5,8 +5,8 @@ extension AppState {
 
     func chomp(_ dish: Dish, size: BiteSize = .chomp) {
         guard let me = feed?.me, chomping == nil, let i = feed?.dishes.firstIndex(where: { $0.id == dish.id }) else { return }
-        if dish.who == me { return say("That's your own food. Go eat it!") }
-        if feed?.dishes[i].bites.contains(me) == true { return say("One chomp each · leave some for the others") }
+        if dish.who == me { return say(dish.fare.own) }
+        if feed?.dishes[i].bites.contains(me) == true { return say("One \(dish.fare.bite) each · leave some for the others") }
         hush()
         mouthFull = nil
         chomping = dish.id

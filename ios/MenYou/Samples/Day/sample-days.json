@@ -61,7 +61,7 @@
           [{ "who": "tre", "says": "the green salsa or the red one?" }, { "who": "noor", "says": "BOTH. always both" }],
           [{ "who": "sam", "says": "your steering wheel is never going to be the same" }]
         ] },
-      { "id": "f12", "who": "cam", "at": "3:40 PM", "name": "Iced tea, extra garden", "photo": "drink_iced_tea_cutout", "sauce": "#A8431C", "homemade": true, "plate": "porcelain",
+      { "id": "f12", "who": "cam", "at": "3:40 PM", "name": "Iced tea, extra garden", "photo": "drink_iced_tea_cutout", "serving": "drink", "sauce": "#A8431C", "homemade": true, "plate": "porcelain",
         "says": "the mint plant is bald now. it was worth it",
         "chomps": ["noor", "tre", "dee"],
         "table": [

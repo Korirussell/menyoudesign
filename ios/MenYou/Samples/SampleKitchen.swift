@@ -115,6 +115,7 @@ final class SampleKitchen: Kitchen {
                 faces[setting[i].photo!] = file.data
             }
             dishes[0].setting = setting
+            if !isOld { dishes[0].serving = (body["serving"] as? String).flatMap(Fare.init) }
             if let kind = (body["storyKind"] as? String).flatMap(LineKind.init) { dishes[0].story = Story(kind: kind, words: body["storyWords"] as? String, recording: keep(files.filter { $0.name == "story" }), levels: body["storyLevels"] as? [Double]) }
             postIds[ticket] = dishes[0].id
             return Data(#"{"id":"\#(dishes[0].id)"}"#.utf8)

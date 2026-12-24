@@ -4,13 +4,17 @@ import SwiftUI
 final class Head {
     struct Pose: Equatable { var x = 0.0, y = 0.0, r = 0.0, s = 1.0 }
     nonisolated static let size = CGSize(width: 64, height: 62), hatTilt = -8 * Double.pi / 180
-    private static let lips = 0.72, stiff = 210.0, damp = 19.0, longestStep = 1.0 / 40
+    nonisolated static let toLips = (0.72 - 0.5) * 62
+    private static let lips = 0.72, stiff = 210.0, damp = 19.0, longestStep = 1.0 / 40, jumps = 20.0
     nonisolated static let hatBox = CGRect(x: 10, y: -27, width: 46, height: 41.4)
     private static var hats: [Hat: CGImage] = [:]
 
     let who: String
     let layer = StillLayer()
     private let shut = StillLayer(), upper = StillLayer(), jaw = StillLayer(), hat = StillLayer(), dots: CALayer
+    private var closed, sucked: CGImage?
+    var drinks = false
+    private(set) var lips = CGPoint.zero
     private var cloud: CALayer?, reacting: Reaction?
     private(set) var now: Pose
     private(set) var goal: Pose
@@ -45,7 +49,9 @@ final class Head {
     }
 
     func wear(_ face: Face) {
-        shut.contents = face.closed?.cgImage
+        closed = face.closed?.cgImage
+        sucked = drinks ? closed.flatMap(Self.pinched) : nil
+        shut.contents = closed
         upper.contents = face.open?.cgImage
         jaw.contents = face.open?.cgImage
         hat.contents = Self.hat(face.hat)
@@ -94,7 +100,27 @@ final class Head {
     func kick(r: Double = 0, s: Double = 0) { speed.r += r; speed.s += s }
     func stack(_ z: Double) { layer.zPosition = z }
 
+    static func pinched(_ face: CGImage) -> CGImage? {
+        let paper = UIGraphicsImageRendererFormat(), rows = 62, tall = size.height / Double(rows)
+        paper.scale = 4
+        return UIGraphicsImageRenderer(size: size, format: paper).image { page in
+            for row in 0..<rows {
+                let y = Double(row) * tall, off = (Double(row) / Double(rows) - lips) / 0.13, w = size.width * (1 - 0.3 * exp(-off * off))
+                page.cgContext.saveGState()
+                page.cgContext.clip(to: CGRect(x: 0, y: y, width: size.width, height: tall))
+                UIImage(cgImage: face).draw(in: CGRect(x: (size.width - w) / 2, y: 0, width: w, height: size.height))
+                page.cgContext.restoreGState()
+            }
+        }.cgImage
+    }
+
+    func suck(_ on: Bool) {
+        mouth(0)
+        if on, let sucked { shut.contents = sucked }
+    }
+
     func mouth(_ loud: Double) {
+        if sucked != nil { shut.contents = closed }
         let open = loud > 0.08
         shut.isHidden = open
         upper.isHidden = !open
@@ -103,7 +129,15 @@ final class Head {
     }
 
     func tick(_ dt: Double, lean: Double = 0, sway: Double = 0, still: Bool = false) {
-        if still { now = goal } else {
+        if still {
+            if drinks, hypot(goal.x - now.x, goal.y - now.y) > Self.jumps {
+                let fade = CABasicAnimation(keyPath: "opacity")
+                fade.fromValue = 0
+                fade.duration = 0.35
+                layer.add(fade, forKey: "fade")
+            }
+            now = goal
+        } else {
             var left = dt
             while left > 0 {
                 let h = min(left, Self.longestStep)
@@ -124,7 +158,8 @@ final class Head {
 
     private func draw(lean: Double = 0, sway: Double = 0, jitter: Double = 0) {
         layer.position = CGPoint(x: now.x + sway + jitter, y: now.y + jitter)
-        let size = max(0.001, now.s)
+        let size = max(0.001, now.s), turn = (now.r + lean) * .pi / 180, down = Self.toLips * size
+        lips = CGPoint(x: layer.position.x - sin(turn) * down, y: layer.position.y + cos(turn) * down)
         layer.setAffineTransform(CGAffineTransform(rotationAngle: (now.r + lean) * .pi / 180).scaledBy(x: size, y: size))
     }
 

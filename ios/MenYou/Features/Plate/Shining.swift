@@ -2,14 +2,16 @@ import SwiftUI
 
 extension PlateStage {
     private static let fades = 0.45, glints = 0.9
-    private static let shiny = {
-        let maker = ImageRenderer(content: CleanPlate().compositingGroup().shadow(color: Color(hex: 0x280F00).opacity(0.22), radius: 5.5, y: 11).padding(44))
+    private static let shiny = polished(nil)
+
+    private static func polished(_ dregs: Color?) -> CGImage? {
+        let maker = ImageRenderer(content: CleanPlate(dregs: dregs).compositingGroup().shadow(color: Color(hex: 0x280F00).opacity(0.22), radius: 5.5, y: 11).padding(44))
         maker.scale = 3.6
         return maker.cgImage
-    }()
+    }
 
     func shine() {
-        guard phase == .look, !shined, !foodIsBack, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = Self.shiny else { return }
+        guard phase == .look, !shined, !foodIsBack, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = dish.isDrink ? Self.polished(Color(hex: app.pantry.outlines[dish.photo]?.sauce ?? FoodOutline.gravy)) : Self.shiny else { return }
         shined = true
         clean.contents = picture
         clean.bounds.size = CGSize(width: Double(picture.width) / 3.6 * 300 / 256, height: Double(picture.height) / 3.6 * 300 / 256)

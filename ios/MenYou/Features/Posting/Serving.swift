@@ -19,6 +19,9 @@ final class Serving {
     private(set) var shot: Shot
     var plate: PlateStyle
     var name = ""
+    private(set) var fare = Fare.food
+    @ObservationIgnored private var guessing: Task<Void, Never>?
+    @ObservationIgnored private var isPicked = false
     private(set) var setting: [Setting] = []
     private(set) var pictures: [Setting.Kind: UIImage] = [:]
     var story: Told?
@@ -38,8 +41,17 @@ final class Serving {
         pack()
     }
 
+    func pick(_ fare: Fare) {
+        isPicked = true
+        self.fare = fare
+    }
+
     private func pack() {
-        let cut = shot.cutout?.cgImage
+        let cut = shot.cutout?.cgImage, seen = cut ?? shot.photo.cgImage
+        guessing = Task {
+            let guess = await Fare.guess(from: seen)
+            if !isPicked { fare = guess }
+        }
         packed = Task(priority: .utility) { await SmallPNG.data(of: cut, longest: Self.cutSide) }
     }
 
@@ -69,9 +81,10 @@ final class Serving {
     func order(cookingOnly: Bool) async -> (body: [String: Any], files: [Upload])? {
         let cut = plate == .photo ? nil : await packed?.value
         guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.55) else { return nil }
+        await guessing?.value
         let homemade = cookingOnly || setting.contains { $0.kind == .place && $0.name == Setting.homemade }
         var files = [Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)], laid = setting
-        var body: [String: Any] = ["name": name.trimmingCharacters(in: .whitespacesAndNewlines), "source": (homemade ? FoodSource.cooked : .takeout).rawValue, "plate": plate.rawValue, "postId": postId]
+        var body: [String: Any] = ["name": name.trimmingCharacters(in: .whitespacesAndNewlines), "source": (homemade ? FoodSource.cooked : .takeout).rawValue, "plate": plate.rawValue, "serving": fare.rawValue, "postId": postId]
         if has(.photo) {
             if let taped = pictures[.photo]?.jpegData(compressionQuality: 0.6) { files.append(Upload(name: "taped", type: "image/jpeg", data: taped)) } else { laid.removeAll { $0.kind == .photo } }
         }

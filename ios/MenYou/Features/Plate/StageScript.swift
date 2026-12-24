@@ -20,6 +20,8 @@ extension PlateStage {
 
     func isStillEating(_ who: String) -> Bool { !shined && dish.bites.contains(who) && (phase == .munch || mine && who != me && dish.swatted?.contains(who) != true) }
 
+    func isAtTheFood(_ who: String) -> Bool { isStillEating(who) && isTheirTurn(who) }
+
     func arrive() {
         guard phase == .munch, food.isServed else { return }
         phase = .cough
@@ -30,6 +32,11 @@ extension PlateStage {
     private func coughUp() async throws {
         try await pause(160)
         let eaters = dish.bites.filter { heads[$0] != nil && (!mine || $0 == me || dish.swatted?.contains($0) == true) }
+        if dish.isDrink, !eaters.isEmpty {
+            for who in eaters where isTheirTurn(who) { heads[who]?.suck(true) }
+            app.speaker.effect { Effects.slurp(pulls: 3) }
+            try await pause(560)
+        }
         try await withThrowingTaskGroup(of: Void.self) { group in
             for (i, who) in eaters.enumerated() {
                 group.addTask { @MainActor in
@@ -56,6 +63,7 @@ extension PlateStage {
     private func spit(_ who: String) async throws {
         guard let slot = dish.bites.firstIndex(of: who), let head = heads[who] else { return }
         let (spot, side) = spot(slot)
+        guard !dish.isDrink else { return try await letGo(head) }
         head.mouth(0)
         head.shake = 5
         head.go { $0.s = Self.munching * 1.22; $0.r = 0 }
@@ -69,6 +77,21 @@ extension PlateStage {
         food.eat(slot, false)
         food.kick(0.7)
         try await pause(130)
+        head.mouth(0)
+        head.stack(Head.homeLayer)
+        head.go(to: head.home)
+        cloth.clear(who)
+    }
+
+    private func letGo(_ head: Head) async throws {
+        let who = head.who
+        if isTheirTurn(who) {
+            head.mouth(0.5)
+            app.speaker.effect(Effects.spit)
+            if !still { crumbs.burst(from: head.lips, 5, power: 0.5) }
+            straws.lift(who)
+            try await pause(110)
+        }
         head.mouth(0)
         head.stack(Head.homeLayer)
         head.go(to: head.home)
@@ -229,8 +252,9 @@ extension PlateStage {
         guard let head = heads[who] else { return }
         head.mouth(0)
         head.shake = 0
-        let eating = isStillEating(who)
+        let eating = isAtTheFood(who)
         eating ? cloth.eat(who) : cloth.clear(who)
+        if dish.isDrink { eating ? dip(who) : straws.lift(who) }
         head.stack(eating ? 5 : Head.homeLayer)
         head.go(to: eating ? atBite(dish.bites.firstIndex(of: who)!) : head.home)
     }
@@ -256,7 +280,7 @@ extension PlateStage {
                     try? await self.pause(120)
                     guard self.phase == .munch else { return }
                     self.food.eat(slot, true)
-                    if !self.still { self.crumbs.burst(from: self.spot(slot).at, 6, power: 0.6) }
+                    if !self.still, !self.dish.isDrink { self.crumbs.burst(from: self.spot(slot).at, 6, power: 0.6) }
                 }
             }
         }
@@ -273,6 +297,13 @@ extension PlateStage {
             head.jump(to: Head.Pose(x: Self.middle.x, y: Self.size.height + 90, r: 0, s: 0.5))
         }
         head.stack(12)
+        if dish.isDrink {
+            Task {
+                await takeSip(slot, by: who, still: still)
+                sitBackDown(who)
+            }
+            return
+        }
         head.mouth(1)
         head.go(to: Head.Pose(x: at.x + side * 60, y: at.y - 22, r: side * 24, s: at.s * big))
         Task {
@@ -295,11 +326,15 @@ extension PlateStage {
                 if !still { crumbs.drop(from: spot, 2) }
             }
             try? await pause(160)
-            eating.remove(who)
-            settle(who)
-            showUnheard()
-            shine()
+            sitBackDown(who)
         }
+    }
+
+    private func sitBackDown(_ who: String) {
+        eating.remove(who)
+        settle(who)
+        showUnheard()
+        shine()
     }
 
     func shoo(_ who: String) {
@@ -324,6 +359,7 @@ extension PlateStage {
     func tick(_ dt: Double, _ now: Double) {
         food.tick(dt, still: still)
         cloth.tick(dt, still: still)
+        takeTurns(now, still: still)
         let seen = abs(offCentre ?? 1) < Self.inView
         if let (speech, head, began) = saying, let began {
             let ms = (CACurrentMediaTime() - began) * 1000
@@ -332,17 +368,23 @@ extension PlateStage {
             if !still { head.react(speech.reactions.last { ms >= $0.at && ms < $0.at + Reaction.lasts }?.reaction) }
         }
         for (who, head) in heads where !head.layer.isHidden {
-            let eats = phase != .cough && isStillEating(who) && !isTalking && !eating.contains(who)
+            let eats = phase != .cough && isAtTheFood(who) && !isTalking && !eating.contains(who)
             if eats, seen { cloth.chew(who, dt) }
             if eats, !still {
                 let chew = sin(now * 14 + head.beat)
-                head.mouth(chew > 0 ? 0.4 + chew * 0.4 : 0)
-                if .random(in: 0..<1) < dt * 2.2 { crumbs.drop(from: CGPoint(x: head.now.x, y: head.now.y + 20)) }
+                if dish.isDrink {
+                    head.suck(sin(now * 9 + head.beat) > -0.35)
+                    if .random(in: 0..<1) < dt * 0.5 { crumbs.drop(from: head.lips) }
+                } else {
+                    head.mouth(chew > 0 ? 0.4 + chew * 0.4 : 0)
+                    if .random(in: 0..<1) < dt * 2.2 { crumbs.drop(from: CGPoint(x: head.now.x, y: head.now.y + 20)) }
+                }
             }
-            let tilt = app.room.tilt, lean = still ? 0 : tilt.turn * 0.85 + (eats ? sin(now * 14 + head.beat) * 3 : sin(now * 2.1 + head.beat) * 2.4)
+            let tilt = app.room.tilt, lean = still ? 0 : tilt.turn * 0.85 + (eats && !dish.isDrink ? sin(now * 14 + head.beat) * 3 : sin(now * 2.1 + head.beat) * 2.4)
             head.tick(dt, lean: lean, sway: who == dish.who ? 0 : kept(head, leaning: lean, swaying: still ? 0 : tilt.push * 26), still: still)
         }
-        crumbs.tick(dt, tilt: app.room.tilt.push)
+        straws.tick(dt, heads, still: still)
+        crumbs.tick(dt, tilt: app.room.tilt.push, eating: dish.isDrink || !eating.isEmpty || dish.bites.contains(where: isStillEating))
     }
 }
 

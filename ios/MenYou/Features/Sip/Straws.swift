@@ -1,0 +1,101 @@
+import SwiftUI
+
+@MainActor
+final class Straws {
+    private struct Straw { let above = Tube(), under = Tube(); var rim = CGPoint.zero, side = 1.0, dipped = 0.0, seen = 0.0, isIn = false }
+    private static let dips = 9.0, fades = 0.4
+    let layer = StillLayer()
+    private var straws: [String: Straw] = [:]
+
+    func dip(_ who: String, into rim: CGPoint, side: Double, color: CGColor) {
+        var straw = straws[who] ?? Straw()
+        if straws[who] == nil {
+            straw.under.layer.opacity = Float(Self.under)
+            for tube in [straw.under, straw.above] { layer.addSublayer(tube.layer) }
+        }
+        for tube in [straw.under, straw.above] { tube.color.strokeColor = color }
+        (straw.rim, straw.side, straw.isIn) = (rim, side, true)
+        straws[who] = straw
+    }
+
+    func lift(_ who: String) { straws[who]?.isIn = false }
+
+    func tick(_ dt: Double, _ heads: [String: Head], still: Bool) {
+        for (who, var straw) in straws where straw.isIn || straw.seen > 0 {
+            guard let head = heads[who] else {
+                for tube in [straw.under, straw.above] { tube.layer.removeFromSuperlayer() }
+                straws[who] = nil
+                continue
+            }
+            let goal = straw.isIn ? 1.0 : 0
+            straw.dipped = still ? 1 : straw.dipped + (goal - straw.dipped) * min(1, dt * Self.dips)
+            straw.seen = straw.isIn ? min(1, straw.seen + dt / 0.15) : max(0, straw.seen - dt / Self.fades)
+            let lips = head.lips, loose = CGPoint(x: lips.x - straw.side * 34, y: lips.y + 8), t = straw.dipped
+            let end = CGPoint(x: loose.x + (straw.rim.x - loose.x) * t, y: loose.y + (straw.rim.y - loose.y) * t)
+            straw.above.draw(Self.path(from: lips, to: end, bent: t))
+            straw.under.draw(Self.sunk(from: end, side: straw.side))
+            straw.above.layer.opacity = Float(straw.seen)
+            straw.under.layer.opacity = Float(max(0, t * 5 - 4) * Self.under * straw.seen)
+            straws[who] = straw
+        }
+    }
+
+    nonisolated static func path(from lips: CGPoint, to rim: CGPoint, bent: Double = 1) -> CGPath {
+        let knee = CGPoint(x: rim.x + (lips.x - rim.x) * 0.42, y: min(lips.y, rim.y) - 20 * bent), path = CGMutablePath()
+        func near(_ end: CGPoint) -> CGPoint { CGPoint(x: knee.x + (end.x - knee.x) * 0.3, y: knee.y + (end.y - knee.y) * 0.3) }
+        path.move(to: rim)
+        path.addLine(to: near(rim))
+        path.addQuadCurve(to: near(lips), control: knee)
+        path.addLine(to: lips)
+        return path
+    }
+
+    nonisolated static func sunk(from rim: CGPoint, side: Double) -> CGPath {
+        let path = CGMutablePath()
+        path.move(to: rim)
+        path.addLine(to: CGPoint(x: rim.x - side * 9, y: rim.y + 48))
+        return path
+    }
+
+    nonisolated static func draw(_ path: CGPath, _ color: CGColor, _ pen: CGContext, alpha: Double = 1) {
+        pen.saveGState()
+        pen.setAlpha(alpha)
+        pen.beginTransparencyLayer(auxiliaryInfo: nil)
+        pen.setLineCap(.butt)
+        pen.setLineJoin(.round)
+        for (ink, wide) in [(UIColor(Color.pen).cgColor, Tube.wide), (color, Tube.wide - 2.6)] {
+            pen.setStrokeColor(ink)
+            pen.setLineWidth(wide)
+            pen.addPath(path)
+            pen.strokePath()
+        }
+        pen.endTransparencyLayer()
+        pen.restoreGState()
+    }
+
+    nonisolated static let under = 0.4
+}
+
+final class Tube {
+    static let wide = 8.0
+    let layer = StillLayer(), color = CAShapeLayer()
+    private let edge = CAShapeLayer()
+
+    init() {
+        edge.strokeColor = UIColor(Color.pen).cgColor
+        edge.lineWidth = Self.wide
+        color.lineWidth = Self.wide - 2.6
+        for line in [edge, color] {
+            line.fillColor = nil
+            line.lineJoin = .round
+            line.actions = ["path": NSNull(), "strokeColor": NSNull()]
+            layer.addSublayer(line)
+        }
+        layer.opacity = 0
+    }
+
+    func draw(_ path: CGPath) {
+        edge.path = path
+        color.path = path
+    }
+}

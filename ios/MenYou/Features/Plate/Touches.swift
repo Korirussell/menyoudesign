@@ -18,7 +18,7 @@ extension PlateStage {
     }
 
     @objc private func tappedPlate() { shined ? bringFoodBack() : hearStory() }
-    @objc private func tappedTwice() { app.chomp(dish) }
+    @objc private func tappedTwice() { app.chomp(dish, size: dish.fare.quick) }
     @objc private func heldPlate(_ hold: UIGestureRecognizer) { if hold.state == .began { app.readWords(of: dish) } }
     @objc private func tappedHead(_ tap: UIGestureRecognizer) { if let head = head(at: tap.location(in: cast)) { poke(head.who) } }
 
@@ -39,15 +39,15 @@ extension PlateStage {
         if isTalking { return }
         heads[who]?.kick(r: 160, s: 9)
         app.speaker.effect { Gibberish.poke(GibberishVoice(of: who)) }
-        app.say(who == me ? "You chomped this one" : "\(app.name(of: who)) chomped, no words yet")
+        app.say(who == me ? "You \(dish.fare.bitten) this one" : "\(app.name(of: who)) \(dish.fare.bitten), no words yet")
     }
 
     func label(of who: String) -> String {
         let name = app.name(of: who)
         if mine, isStillEating(who) { return "Swat \(name) off your plate" }
         let spoke = dish.reviews.contains { $0.thread.contains { $0.who == who } }
-        if who == me { return spoke ? "Hear yourself" : "You chomped this" }
-        return spoke ? "Hear \(name)" : "\(name) chomped"
+        if who == me { return spoke ? "Hear yourself" : "You \(dish.fare.bitten) this" }
+        return spoke ? "Hear \(name)" : "\(name) \(dish.fare.bitten)"
     }
 }
 

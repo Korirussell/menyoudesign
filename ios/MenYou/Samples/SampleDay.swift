@@ -12,7 +12,7 @@ enum SampleDay: String, CaseIterable {
         struct Spot: Decodable { let x, y, r: Double }
         struct Thing: Decodable { let kind: Setting.Kind; let name, from, total, caption: String?; let who: [String]?; let at: Spot? }
         struct Said: Decodable { let who, says: String }
-        struct Post: Decodable { let id, who, at, name, photo: String; let homemade: Bool?; let says: String?; let chomps: [String]; let table: [[Said]]; let setting: [Thing]? }
+        struct Post: Decodable { let id, who, at, name, photo: String; let homemade: Bool?; let serving: Fare?; let says: String?; let chomps: [String]; let table: [[Said]]; let setting: [Thing]? }
         struct Day: Decodable { let group: String; let people: [String]?; let posts: [Post] }
         let people: [Person]
         let full, slow: Day
@@ -53,7 +53,7 @@ enum SampleDay: String, CaseIterable {
         let reviews = post.table.map { said in
             Review(who: Self.id(said[0].who), kind: .typed, words: said[0].says, recording: nil, levels: nil, comebacks: said.dropFirst().enumerated().map { Comeback(id: "\(post.id)-\(said[0].who)-\($0.offset)", who: Self.id($0.element.who), kind: .typed, words: $0.element.says, recording: nil, levels: nil) })
         }
-        return Dish(id: post.id, who: Self.id(post.who), name: post.name, photo: photo, at: Self.today(post.at), source: post.homemade == true ? .cooked : .takeout, daysAgo: 0, bites: post.chomps.map(Self.id), biteSizes: [:], swatted: [], plate: "porcelain", stickers: [], reviews: reviews, story: post.says.map { Story(kind: .typed, words: $0, recording: nil, levels: nil) }, setting: things)
+        return Dish(id: post.id, who: Self.id(post.who), name: post.name, photo: photo, at: Self.today(post.at), source: post.homemade == true ? .cooked : .takeout, daysAgo: 0, bites: post.chomps.map(Self.id), biteSizes: [:], swatted: [], plate: "porcelain", stickers: [], reviews: reviews, story: post.says.map { Story(kind: .typed, words: $0, recording: nil, levels: nil) }, serving: post.serving, setting: things)
     }
 
     private static func today(_ clock: String) -> String {

@@ -1,16 +1,19 @@
 import SwiftUI
 
-enum MessKind: Int, CaseIterable { case teeth, crumbs, ring, fingers, splat, oil, fork }
+enum MessKind: Int, CaseIterable {
+    case teeth, crumbs, ring, fingers, splat, oil, fork, drips, splash
+    static let eaten = 7, drunk: [MessKind] = [.drips, .ring, .splash]
+}
 
 extension Feed {
-    func mess(of who: String) -> MessKind {
+    func mess(of who: String, drunk: Bool) -> MessKind {
         var taken: [String: Int] = [:]
-        let kinds = MessKind.allCases.count
+        let kinds = MessKind.eaten
         for member in members {
             let first = Int(Gibberish.hash(member.id) % UInt32(kinds))
             taken[member.id] = (0..<kinds).map { (first + $0) % kinds }.first { !taken.values.contains($0) } ?? first
         }
-        return MessKind(rawValue: taken[who] ?? 0) ?? .crumbs
+        return drunk ? MessKind.drunk[(taken[who] ?? 0) % MessKind.drunk.count] : MessKind(rawValue: taken[who] ?? 0) ?? .crumbs
     }
 }
 
@@ -32,6 +35,7 @@ struct Stain: Identifiable, Hashable {
     private static let reach = 2.5, sharpness = 2.0
     let dish, who: String
     let kind: MessKind
+    let isWet: Bool
     let place: Int
     let size: Double
     let sauce, cloth: UInt32
@@ -60,8 +64,8 @@ struct Stain: Identifiable, Hashable {
             let pen = page.cgContext, any = Dice("\(dish)\(who)\(kind)")
             pen.translateBy(x: half, y: half)
             pen.setLineCap(.round)
-            layer(pen, dark ? 0.3 : 0.36) { stain(pen, r, any) }
-            layer(pen, 0.7) { for _ in 0..<Int((4 * size).rounded()) { speck(pen, any, r * 2.4, any(1.1, 2.3)) } }
+            layer(pen, dark ? 0.3 : isWet ? 0.46 : 0.36) { stain(pen, r, any) }
+            if !isWet { layer(pen, 0.7) { for _ in 0..<Int((4 * size).rounded()) { speck(pen, any, r * 2.4, any(1.1, 2.3)) } } }
         }
     }
 
@@ -75,7 +79,7 @@ struct Stain: Identifiable, Hashable {
     }
 
     private func soaked(_ color: UInt32) -> CGColor {
-        if dark { return UIColor(Color(hex: color)).cgColor }
+        if dark || isWet { return UIColor(Color(hex: color)).cgColor }
         func wet(_ shift: UInt32) -> UInt32 { (((color >> shift) & 255) * ((cloth >> shift) & 255) / 255) << shift }
         return UIColor(Color(hex: wet(16) | wet(8) | wet(0))).cgColor
     }
@@ -102,9 +106,25 @@ struct Stain: Identifiable, Hashable {
             pen.addPath(blob(any, r * 0.8))
             pen.fillPath()
             for _ in 0..<5 { pen.fillEllipse(in: dot(pen, any(0, 7), r * any(1.3, 1.8), any(1.2, r * 0.15))) }
+        case .drips:
+            turned(pen, any(-30, 30))
+            for i in 0..<5 {
+                let w = r * (0.3 - Double(i) * 0.045) * any(0.8, 1.15), x = -r + Double(i) * r * 0.5, y = any(-0.16, 0.16) * r
+                pen.fillEllipse(in: CGRect(x: x - w * 1.25, y: y - w, width: w * 2.5, height: w * 2))
+            }
+        case .splash:
+            pen.addPath(blob(any, r * 0.5))
+            pen.fillPath()
+            for i in 0..<9 {
+                pen.saveGState()
+                turned(pen, Double(i) * 40 + any(-12, 12))
+                let w = any(1.6, r * 0.13)
+                pen.fillEllipse(in: CGRect(x: r * any(0.85, 1.35), y: -w, width: w * any(2, 3.6), height: w * 2))
+                pen.restoreGState()
+            }
         case .ring:
             turned(pen, any(0, 360))
-            pen.setStrokeColor(soaked(Self.coffee))
+            pen.setStrokeColor(soaked(isWet ? sauce : Self.coffee))
             pen.setLineCap(.butt)
             pen.setLineWidth(3)
             pen.addArc(center: .zero, radius: r, startAngle: 0, endAngle: 2 * .pi * 0.78, clockwise: false)
@@ -174,9 +194,9 @@ extension Dish {
         let food = isCutout ? Food.cutSize : Food.photoSize, hidden = feed.hidden ?? []
         var free = Stain.everyPlace
         return bites.enumerated().filter { !hidden.contains($0.element) }.map { slot, who in
-            let bite = PlateStage.bite(slot, of: self, by: who, app: app).spot, place = Stain.place(toward: atan2(bite.y - food.height / 2, bite.x - food.width / 2), free: free)
+            let bite = isDrink ? CGPoint(x: food.width * (slot % 2 == 0 ? 0.8 : 0.2), y: food.height * (slot % 4 < 2 ? 0.2 : 0.8)) : PlateStage.bite(slot, of: self, by: who, app: app).spot, place = Stain.place(toward: atan2(bite.y - food.height / 2, bite.x - food.width / 2), free: free)
             free.removeAll { $0 == place }
-            return Stain(dish: id, who: who, kind: feed.mess(of: who), place: place, size: self.bite(by: who).scale, sauce: sauce, cloth: cloth, dark: dark)
+            return Stain(dish: id, who: who, kind: feed.mess(of: who, drunk: isDrink), isWet: isDrink, place: place, size: self.bite(by: who).scale, sauce: sauce, cloth: cloth, dark: dark)
         }
     }
 }

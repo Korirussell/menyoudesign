@@ -20,7 +20,7 @@ private struct PlatedView: View {
     var body: some View {
         VStack(spacing: 0) {
             GeometryReader { space in
-                DishPicture(image: plated.image, plate: dish.plateStyle, stickers: plated.clean ? [] : dish.stickers ?? [], bites: bites, clean: plated.clean)
+                DishPicture(image: plated.image, plate: dish.plateStyle, stickers: plated.clean ? [] : dish.stickers ?? [], bites: dish.isDrink ? [] : bites, clean: plated.clean, dregs: dish.isDrink ? Color(hex: outline.sauce) : nil)
                     .scaleEffect(space.size.width / DishPicture.size.width * (dish.isCutout || plated.clean ? 0.9 : 1))
                     .position(x: space.size.width / 2, y: space.size.height / 2)
             }
@@ -42,18 +42,20 @@ private struct PlatedView: View {
 
     @ViewBuilder private var chomp: some View {
         if plated.chomped || plated.clean {
-            Text("Chomped").font(.inter(11.5, .medium)).foregroundStyle(Color.quiet).fixedSize()
+            Text(dish.fare.bitten.capitalized).font(.inter(11.5, .medium)).foregroundStyle(Color.quiet).fixedSize()
         } else {
-            Button(intent: ChompIntent(dish: dish.id)) {
-                Text("Chomp").font(.inter(12, .medium)).foregroundStyle(.paper).fixedSize()
+            Button(intent: ChompIntent(dish: dish.id, size: dish.fare.quick)) {
+                Text(dish.fare.bite.capitalized).font(.inter(12, .medium)).foregroundStyle(.paper).fixedSize()
                     .padding(.horizontal, 12).frame(height: 32).background(Color.ink, in: .capsule)
             }
             .buttonStyle(.plain)
         }
     }
 
+    private var outline: FoodOutline { plated.image.map(FoodOutline.init) ?? .rough }
+
     private var bites: [Bite] {
-        let outline = plated.image.map(FoodOutline.init) ?? .rough
+        let outline = outline
         return dish.bites.enumerated().map { dish.mark($0, size: dish.bite(by: $1), on: outline) }
     }
 }

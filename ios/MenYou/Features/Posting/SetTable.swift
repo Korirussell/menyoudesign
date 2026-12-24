@@ -26,7 +26,7 @@ struct SetTable: View {
                 ForEach(serving.setting) { thing in
                     LaidThing(thing: thing, picture: serving.pictures[thing.kind], room: room, picked: picked == thing.kind) { picked = $0 ? thing.kind : nil } move: { serving.move(thing.kind, to: $0, $1) } off: { take(thing.kind) }
                 }
-                name.padding(.leading, Room.side).padding(.bottom, Room.nameUp).frame(maxHeight: .infinity, alignment: .bottom)
+                VStack(alignment: .leading, spacing: 2) { FareSwitch(serving: serving); name }.padding(.leading, Room.side).padding(.bottom, Room.nameUp).frame(maxHeight: .infinity, alignment: .bottom)
             }
             .offset(y: -lifted)
             top.padding(.top, room.top + 4)
