@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-24 | The chomp mark is a mouth with teeth: ink while open, snapping shut and turning tomato red once you chomp. It replaces the cookie icon and the pill button. |
 | 2026-12-24 | The feed works like a conversation. Friends munch as a dish scrolls in, cough it back up when it's in front of you, the poster's head says their piece, and they go back to munching as you leave. Being designed in `prototype/conversation`; the iPhone app changes only after Kori okays that mockup. |
 | 2026-12-24 | The poster is asked to say something on every post, and can skip it. This brings the caption back and changes the 2026-12-23 posting call. |
 | 2026-12-24 | The poster plays out loud when you scroll to their dish, unless the phone is on silent. |

@@ -16,7 +16,7 @@ A dish with nothing said skips step 3. Scrolling past fast skips steps 2 and 3.
 
 ## On a dish
 
-- **Chomp mark**, in the middle, with no pill around it. Tap for a chomp, hold for a bigger bite: nibble, chomp, devour. Double tap on the plate works too. Your bite stays until you scroll away.
+- **Chomp mark**, a mouth with teeth in the middle, with no pill around it. It snaps shut and turns red once you chomp. Tap for a chomp, hold for a bigger bite: nibble, chomp, devour. Double tap on the plate works too. Your bite stays until you scroll away.
 - **Mic** opens "Hold and say it": hold, pick a starter line, or type. It glows for 3 seconds after your first chomp.
 - **Play** runs the whole conversation in order, each head from its own seat.
 - **Tap a face** to hear it and the answers to it. A small "..." marks someone you haven't heard.
@@ -42,5 +42,4 @@ Photo, then one screen: your head on the plate asks "What's the story?". Hold to
 
 ## Open questions
 
-- Which chomp mark: teeth, bite or your own face?
 - Voice reviews need their words written out on the phone for the bubbles. Which languages?
