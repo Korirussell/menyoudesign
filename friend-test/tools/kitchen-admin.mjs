@@ -1,5 +1,5 @@
 const { SUPABASE_URL, SUPABASE_SECRET_KEY: KEY } = process.env;
-const FOLDERS = ["faces", "dishes", "reviews"], PAGE = 1000, DAY = 24 * 3600 * 1000, MB = 1e6;
+const FOLDERS = ["faces", "dishes", "reviews"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
 const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), target = rest.find((word) => !word.startsWith("--"));
 
 const HELP = `node tools/kitchen-admin.mjs <what>
@@ -7,10 +7,14 @@ const HELP = `node tools/kitchen-admin.mjs <what>
   sizes             how much space the files use
   chefs <group>     who is in a group, with the id that remove needs
   remove <id>       delete one person, their dishes, reviews and files
+  reports           what people reported and nobody has handled yet
+  takedown <id>     delete the dish, review or comeback in a report
+  handled <id>      cross a report off without deleting anything
+  alerts <id>       send "New report" notifications to this person
   loose             delete files older than a day that nothing points to
-  wipe              delete every group, person, dish and file
+  wipe              delete every group, person, dish, report and file
 
-remove, loose and wipe only say what they would do until you add --yes.`;
+remove, takedown, loose and wipe only say what they would do until you add --yes.`;
 
 async function call(path, method = "GET", body) {
   const headers = { apikey: KEY, "content-type": "application/json" };
@@ -45,6 +49,7 @@ async function pointedTo() {
   return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).filter(Boolean));
 }
 
+const openReport = async () => (await call(`/rest/v1/reports?select=id,about,who,who_name&id=eq.${encodeURIComponent(target)}`))[0];
 const size = (list) => (list.reduce((sum, file) => sum + file.bytes, 0) / MB).toFixed(2) + " MB";
 const ending = () => sure ? "Done." : "Nothing was deleted. Add --yes to do it.";
 
@@ -69,6 +74,32 @@ const JOBS = {
     if (sure) await throwOut(await call("/rest/v1/rpc/leave_test", "POST", { key: chef.chef_key }));
     console.log(`${chef.name} and ${paths.length} files. ${ending()}`);
   },
+  async reports() {
+    const open = await call("/rest/v1/reports?select=*&handled_at=is.null&order=made_at");
+    for (const it of open) {
+      const link = it.file && await call(`/storage/v1/object/sign/kitchen/${it.file}`, "POST", { expiresIn: HOUR_S }).catch(() => null);
+      console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who}) in ${it.group_code}`, it.words && `  "${it.words}"`, it.file && `  ${link ? `${SUPABASE_URL}/storage/v1${link.signedURL}` : "the file is gone"}`].filter(Boolean).join("\n"));
+    }
+    console.log(`${open.length} open reports.`);
+  },
+  async takedown() {
+    const it = target && await openReport();
+    if (!it) return console.log("There's no report with that id.");
+    if (it.about === "chef") return console.log(`That report is about a person. Use: remove ${it.who}`);
+    if (sure) await throwOut(await call("/rest/v1/rpc/take_down", "POST", { report: it.id }));
+    console.log(`The ${it.about} by ${it.who_name}. ${ending()}`);
+  },
+  async handled() {
+    const it = target && await openReport();
+    if (!it) return console.log("There's no report with that id.");
+    await call(`/rest/v1/reports?id=eq.${it.id}`, "PATCH", { handled_at: new Date() });
+    console.log("Crossed off.");
+  },
+  async alerts() {
+    if (!target) return console.log(HELP);
+    await call("/rest/v1/settings?only_row=is.true", "PATCH", { alerts_to: target });
+    console.log("Reports will notify that person, if their notifications are on.");
+  },
   async loose() {
     const all = await files(), needed = await pointedTo(), old = Date.now() - DAY;
     const loose = all.filter((file) => file.at < old && !needed.has(file.path));
@@ -79,6 +110,7 @@ const JOBS = {
     const [groups, members, all] = await Promise.all([rows("groups", "code", "code"), rows("members", "id", "id"), files()]);
     if (sure) {
       await call("/rest/v1/groups?code=not.is.null", "DELETE");
+      await call("/rest/v1/reports?id=not.is.null", "DELETE");
       await throwOut((await files()).map((file) => file.path));
     }
     console.log(`${groups.length} groups, ${members.length} people and ${all.length} files on ${new URL(SUPABASE_URL).host}. ${ending()}`);
