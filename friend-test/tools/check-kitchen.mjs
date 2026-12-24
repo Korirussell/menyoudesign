@@ -17,6 +17,7 @@ async function ask(what, body = {}, files = {}) {
 }
 const refused = async (reason, ...args) => assert.equal((await ask(...args)).error, reason);
 const join = (code, name) => ask("join", { code, name, hat: "classic", agreed: true }, { closed: picture(), open: picture() }).then((r) => (assert.ok(r.key, JSON.stringify(r)), r.key));
+const stored = (paths) => Number(query(`select count(*) from storage.objects where bucket_id = 'kitchen' and name in (${paths.map((p) => `'${p}'`)})`));
 const files = () => Number(query("select count(*) from storage.objects where bucket_id = 'kitchen'"));
 
 const checks = {
@@ -65,6 +66,47 @@ const checks = {
     await refused("bad_file", "post", { key, source: "cooked" });
     await refused("cooking_only", "post", { key, source: "takeout" }, { photo: picture() });
     for (let i = 0; i < 4; i++) assert.ok((await ask("post", { key, source: "cooked" }, { photo: picture() })).id);
+  },
+  async "joining twice with one ID makes one chef, even in a full group"() {
+    const code = query("select add_group('Check J', 'anything')"), joinId = crypto.randomUUID();
+    const knock = (name, id = joinId) => ask("join", { code, name, hat: "classic", agreed: true, joinId: id }, { closed: picture(), open: picture() });
+    const faces = () => JSON.parse(query(`select json_build_array(face_closed, face_open) from members where join_id = '${joinId}'`));
+    const [first, second] = await Promise.all([knock("Jo"), knock("Jo")]);
+    assert.ok(first.key);
+    assert.equal(first.key, second.key);
+    for (let i = 0; i < 7; i++) assert.ok(await join(code, "Friend " + i));
+    const old = faces();
+    assert.equal((await knock("Joey")).key, first.key);
+    assert.deepEqual([stored(old), stored(faces())], [0, 2]);
+    assert.equal((await knock("Late", crypto.randomUUID())).error, "group_full");
+    assert.equal((await knock("Odd", "not-an-id")).error, "bad_id");
+    const { members } = await ask("feed", { key: first.key });
+    assert.deepEqual([members.length, members.filter((m) => m.name.startsWith("Jo")).map((m) => m.name)], [8, ["Joey"]]);
+    assert.equal(query(`select count(*) from events e join members m on m.id = e.member_id where m.join_id = '${joinId}' and e.kind = 'joined'`), "1");
+  },
+  async "a join ID only opens its own group"() {
+    const [one, two] = [query("select add_group('Check K', 'anything')"), query("select add_group('Check L', 'anything')")], joinId = crypto.randomUUID();
+    const [here, there] = await Promise.all([one, two].map((code) => ask("join", { code, name: "Kit", hat: "classic", agreed: true, joinId }, { closed: picture(), open: picture() })));
+    assert.ok(here.key && there.key);
+    assert.notEqual(here.key, there.key);
+  },
+  async "posting twice with one ID makes one dish"() {
+    const code = query("select add_group('Check M', 'cooking')"), [mia, ned] = await Promise.all([join(code, "Mia"), join(code, "Ned")]), postId = crypto.randomUUID();
+    const serve = (key, name, more = {}) => ask("post", { key, name, source: "cooked", plate: "foil", postId, ...more }, { photo: picture() });
+    const [first, second] = await Promise.all([serve(mia, "Soup"), serve(mia, "Soup")]);
+    assert.ok(first.id);
+    assert.equal(first.id, second.id);
+    await ask("bite", { key: ned, dish: first.id });
+    const before = (await ask("feed", { key: ned })).dishes[0].photo;
+    assert.equal((await serve(mia, "Better soup", { plate: "diner" })).id, first.id);
+    const { dishes } = await ask("feed", { key: ned });
+    assert.deepEqual([dishes.length, dishes[0].name, dishes[0].plate, dishes[0].bites.length], [1, "Better soup", "diner", 1]);
+    assert.deepEqual([stored([before]), stored([dishes[0].photo])], [0, 1]);
+    assert.equal(query(`select count(*) from events where kind = 'posted' and dish_id = '${first.id}'`), "1");
+    await refused("cooking_only", "post", { key: mia, source: "takeout", postId }, { photo: picture() });
+    await refused("bad_id", "post", { key: mia, source: "cooked", postId: "nope" }, { photo: picture() });
+    assert.equal(stored([dishes[0].photo]), 1);
+    assert.notEqual((await serve(ned, "Ned's soup")).id, first.id);
   },
   async "bites have sizes, cooks swat once, and a finished plate is noted"() {
     const code = query("select add_group('Check G', 'anything')"), [ana, ben, cal] = await Promise.all([join(code, "Ana"), join(code, "Ben"), join(code, "Cal")]);
