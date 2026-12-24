@@ -288,7 +288,7 @@ const checks = {
     const { id: dish } = await ask("post", { key: cy, name: "Fat spicy noodles", source: "cooked" }, { photo: picture() });
     assert.ok(dish);
     for (const words of ["kys", "KILL YOURSELF", "k1ll yourself", "you're so fat", "you retard"]) assert.equal((await ask("review", { key: dot, dish, kind: "typed", words })).error, "bad_words", words);
-    for (const words of ["so spicy it's criminal", "grape shavings on trash", "fat dumplings, damn good", "this killed me"]) assert.ok((await ask("review", { key: dot, dish, kind: "typed", words })).ok, words);
+    for (const words of ["so spicy it's criminal", "grape shavings on trash", "your fat noodles win", "fat dumplings, damn good", "this killed me"]) assert.ok((await ask("review", { key: dot, dish, kind: "typed", words })).ok, words);
     await refused("bad_words", "post", { key: cy, name: "kys", source: "cooked" }, { photo: picture() });
     await refused("bad_words", "join", { code, name: "kys", hat: "classic", agreed: true }, { closed: picture(), open: picture() });
   },
