@@ -34,7 +34,7 @@ A dish with nothing said skips step 3. Scrolling past fast skips steps 2 and 3.
 - **Place:** typed, or "It's homemade", on a round coaster. No location access.
 - **Photo:** any photo, taped down as a polaroid. Only the group sees it, and it stays out of shared links and clips.
 
-A drink can be posted as the dish itself, never as a side.
+A drink can be posted as the dish itself, never as a side. Friends sip it instead of chomping it. That part is built in the iPhone app first and is not in this mockup yet, because Kori has not commented on its details (straws, sip sizes, the Food / Drink switch).
 
 Tapping a thing on a friend's table brings it up close.
 
