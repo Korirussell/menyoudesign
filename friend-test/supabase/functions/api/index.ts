@@ -2,14 +2,15 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 import { APPS, tellPhone } from "./apns.ts";
 
-const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const SECRET = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const supabase = createClient(Deno.env.get("SUPABASE_URL")!, SECRET, { auth: { persistSession: false } });
 const kitchen = supabase.storage.from("kitchen");
 const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
-const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "audio/mp4": "m4a", "audio/webm": "webm" };
+const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "audio/mp4": "m4a", "audio/webm": "webm" };
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
-const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"];
+const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240;
 
 class Refused extends Error {}
 
@@ -104,6 +105,17 @@ function retryId(id: unknown) {
   return id;
 }
 
+function loudness(levels: unknown) {
+  if (levels === undefined || levels === null) return null;
+  if (!Array.isArray(levels) || levels.length > MOST_LEVELS || !levels.every((l) => Number.isFinite(l) && l >= 0 && l <= 1)) throw new Refused("bad_levels");
+  return levels;
+}
+
+async function versionOf(feed: unknown) {
+  const print = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(feed)));
+  return [...new Uint8Array(print).slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 const file = (form: FormData, name: string) => form.get(name) as File | null;
 
 const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promise<unknown>> = {
@@ -117,10 +129,10 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await clear(replaced);
     return { key };
   },
-  feed: async ({ key }) => {
+  feed: async ({ key, have }) => {
     await pushKeys();
-    const feed = await sql("read_feed", { key });
-    return { ...feed, links: await links(feed) };
+    const feed = await sql("read_feed", { key }), version = await versionOf(feed);
+    return have === version ? { same: true, version } : { ...feed, version, links: await links(feed) };
   },
   past: async ({ key }) => {
     const dishes = await sql("past_dishes", { key });
@@ -148,19 +160,19 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   swat: ({ key, dish, who }) => sql("swat", { key, dish, who }),
   comeback: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
-    const words = (ask.words || "").trim().slice(0, 60), spoken = ask.kind === "voice";
+    const words = (ask.words || "").trim().slice(0, 60), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
     if (!spoken && words.length < 2) throw new Refused("too_short");
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
-    await clear(await keeping([recording], () => sql("add_comeback", { key: ask.key, dish: ask.dish, review_by: ask.review, kind: spoken ? "voice" : "typed", words: words || null, recording, levels: spoken ? ask.levels : null })));
+    await clear(await keeping([recording], () => sql("add_comeback", { key: ask.key, dish: ask.dish, review_by: ask.review, kind: spoken ? "voice" : "typed", words: words || null, recording, levels })));
     later(tell(ask, ask.dish, "told_comeback", site));
   },
   uncomeback: async ({ key, comeback }) => clear(await sql("remove_comeback", { key, comeback })),
   review: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
-    const words = (ask.words || "").trim(), spoken = ask.kind === "voice";
+    const words = (ask.words || "").trim(), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
     if (!spoken && words.length < 3) throw new Refused("too_short");
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
-    const replaced = await keeping([recording], () => sql("redo_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words: words.slice(0, 80) || null, recording, levels: spoken ? ask.levels : null }));
+    const replaced = await keeping([recording], () => sql("redo_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words: words.slice(0, 80) || null, recording, levels }));
     await clear(replaced);
     later(tell(ask, ask.dish, "told_review", site));
   },

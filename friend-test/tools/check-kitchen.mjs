@@ -185,6 +185,27 @@ const checks = {
     assert.ok((await ask("face", { key, hat: "classic" }, { closed: face, open: picture() })).ok);
     assert.equal(ours(), "1");
   },
+  async "loudness has to be a short list of numbers from 0 to 1"() {
+    const code = query("select add_group('Check P', 'anything')"), [quin, ray] = await Promise.all([join(code, "Quin"), join(code, "Ray")]);
+    const { id } = await ask("post", { key: quin, source: "cooked" }, { photo: picture() }), rayId = (await ask("feed", { key: ray })).me;
+    const say = (levels) => ask("review", { key: ray, dish: id, kind: "voice", levels }, { recording: sound() });
+    for (const bad of ["loud", ["loud"], [1.5], [-1], [null], { 0: 1 }, Array(241).fill(0.5)]) assert.equal((await say(bad)).error, "bad_levels");
+    assert.ok((await say(Array(200).fill(0.25))).ok);
+    await refused("bad_levels", "comeback", { key: quin, dish: id, review: rayId, kind: "voice", levels: [2] }, { recording: sound() });
+    assert.equal((await ask("feed", { key: quin })).dishes[0].reviews[0].levels.length, 200);
+  },
+  async "a feed that hasn't changed is a tiny answer"() {
+    const code = query("select add_group('Check Q', 'anything')"), [sam, tia] = await Promise.all([join(code, "Sam"), join(code, "Tia")]);
+    const { id } = await ask("post", { key: sam, source: "cooked" }, { photo: new File([new Uint8Array([1])], "p.heic", { type: "image/heic" }) });
+    const first = await ask("feed", { key: sam });
+    assert.match(first.dishes[0].photo, /\.heic$/);
+    assert.deepEqual(await ask("feed", { key: sam, have: first.version }), { ok: true, same: true, version: first.version });
+    assert.ok((await ask("feed", { key: tia, have: first.version })).dishes);
+    await ask("bite", { key: tia, dish: id });
+    const next = await ask("feed", { key: sam, have: first.version });
+    assert.notEqual(next.version, first.version);
+    assert.deepEqual([next.dishes[0].bites.length, Object.keys(next.links).length], [1, 5]);
+  },
   async "the admin script lists first, and removes only what it should"() {
     const code = query("select add_group('Check O', 'anything')"), [oli, pam] = await Promise.all([join(code, "Oli"), join(code, "Pam")]);
     const { id } = await ask("post", { key: pam, source: "cooked" }, { photo: picture() });
