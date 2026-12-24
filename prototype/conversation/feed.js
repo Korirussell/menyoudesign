@@ -15,15 +15,19 @@ export class Feed {
     this.el.replaceChildren();
     this.posts = day.posts.map((data) => new Post(structuredClone(data), this.app));
     this.el.append(...this.posts.map((p) => p.el), make(`<p class="end">You're all caught up<br><small>go eat something</small></p>`));
+    this.tone();
     this.el.scrollTop = 0;
     this.last = 0;
   }
+
+  tone() { this.posts.forEach((p, i) => { p.el.dataset.tone = (i + (this.posts[0].data.id === "mine" ? 4 : 0)) % 5; }); }
 
   addMine(data) {
     this.posts.forEach((p) => p.leave());
     const post = new Post(data, this.app);
     this.posts.unshift(post);
     this.el.prepend(post.el);
+    this.tone();
     this.el.scrollTop = 0;
     return post;
   }
@@ -35,7 +39,7 @@ export class Feed {
     this.last = top;
     this.restless = pace > SETTLED ? 0 : (this.restless || 0) + dt * 1000;
     for (const post of this.posts) {
-      const middle = post.el.offsetTop + 60 + 200, off = (middle - top) / tall - 0.46;
+      const middle = post.el.offsetTop + post.stage.offsetTop + post.stage.offsetHeight / 2, off = (middle - top) / tall - (app.look.middle || 0.46);
       if (Math.abs(off) > ON_SCREEN) continue;
       if (Math.abs(off) > FAR) post.leave();
       else if (Math.abs(off) < NEAR && this.restless > REST_MS && !app.busy) post.arrive();

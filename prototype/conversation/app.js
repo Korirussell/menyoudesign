@@ -7,6 +7,7 @@ import { setSilent } from "./sounds.js";
 import { markOf, MARK_NAMES, ICONS } from "./marks.js";
 import { headMarkup } from "./head.js";
 import { make } from "./dom.js";
+import { LOOKS } from "./looks.js";
 
 const $ = (q) => document.querySelector(q);
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
@@ -19,7 +20,7 @@ let scale = 1, day = "full", sample = 0, toastTimer, comers = [];
 const app = {
   people: Object.fromEntries(days.people.map((p) => [p.id, p])),
   shapes: Object.fromEntries(cutouts.map((c) => [c.id, c])),
-  starters, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
+  starters, look: {}, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
   nextSample: () => days.sampleLines[sample++ % days.sampleLines.length],
   toast(text) {
     const el = $("#toast");
@@ -31,7 +32,7 @@ const app = {
   say: (post) => sheets.say(post),
   words: (post) => sheets.words(post),
   mineMenu: (post) => sheets.mine(post),
-  reveal: (post) => feedBox.scrollTo({ top: post.el.offsetTop - 104, behavior: "smooth" }),
+  reveal: (post) => feedBox.scrollTo({ top: post.el.offsetTop - (app.look.reveal ?? 104), behavior: "smooth" }),
   safelyAdd: (post, says) => post.safely(post.add({ who: app.me.id, says })),
   posted(data) {
     const post = feed.addMine(data);
@@ -64,7 +65,7 @@ function setDay(name) {
 }
 
 function fit() {
-  const small = innerWidth < 760, tall = small ? innerHeight - 58 : innerHeight - 40;
+  const small = innerWidth < 760, tall = small ? innerHeight - 58 - ($("#looks")?.offsetHeight || 0) : innerHeight - 40;
   const h = small ? Math.max(800, tall / (innerWidth / PHONE.w)) : PHONE.h;
   scale = small ? Math.min(innerWidth / PHONE.w, tall / h) : Math.min(1, tall / PHONE.h);
   phone.style.setProperty("--h", `${h}px`);
@@ -74,6 +75,7 @@ function fit() {
 }
 
 function picker(box, options, now, pick) {
+  if (!box) return;
   box.replaceChildren(...options.map(([value, label]) => {
     const b = make(`<button type="button" aria-pressed="${value === now}">${label}</button>`);
     b.onclick = () => { for (const other of box.children) other.setAttribute("aria-pressed", other === b); pick(value); };
@@ -117,7 +119,27 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
+const looks = $("#look-list");
+function wear(name) {
+  const look = LOOKS[name];
+  app.look = look;
+  document.documentElement.dataset.look = name;
+  for (const b of looks.children) b.setAttribute("aria-pressed", b.dataset.name === name);
+  $("#look-name").textContent = look.name;
+  $("#look-why").textContent = look.why;
+  setDay(day);
+}
+if (looks) {
+  looks.append(...Object.entries(LOOKS).map(([name, look]) => {
+    const b = make(`<button type="button" data-name="${name}"><img src="assets/looks/${name}.webp" alt=""><span>${look.name}</span></button>`);
+    b.onclick = () => { history.replaceState(null, "", `#${name}`); wear(name); };
+    return b;
+  }));
+  const asked = () => (LOOKS[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(LOOKS)[0]);
+  addEventListener("hashchange", () => wear(asked()));
+  wear(asked());
+} else setDay(day);
+
 addEventListener("resize", fit);
 fit();
-setDay(day);
 requestAnimationFrame(frame);

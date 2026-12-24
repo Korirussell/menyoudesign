@@ -33,6 +33,10 @@ Photo, then one screen: your head on the plate asks "What's the story?". Hold to
 - **Lights off** is mocha (`#4A342A`), switched by pulling a bead chain with a wooden knob.
 - **Tilt** swings the chain, slides loose crumbs and leans the heads. The food and buttons stay still. Reduce Motion turns it off.
 
+## Looks to choose from
+
+`looks.html` runs the same mockup in six looks: Tea shop, Sketchbook, Loud, Sticker book, Spray and Full table. Names and options are in `looks.js`, styles in `looks.css` under `data-look`. Nothing about how posts work changes between them, except that Full table shows one dish per screen. Once one is picked, the others go away.
+
 ## Stand-ins
 
 - Holding to talk uses a sample line. Typed words are real.

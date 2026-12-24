@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="on">
+<head>
+<meta charset="utf-8">
+<title>MenYou looks</title>
+<meta name="claude:search" content="Six different visual styles for MenYou, a food app for friend groups, on one working phone mockup. Pick a style from the pictures, then scroll the feed, chomp, reply, post a dish and pull the chain for the dark version. Also: app style comparison, look and feel options, design directions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Bagel+Fat+One&family=Inter:wght@300;400;500;600&family=Nanum+Pen+Script&family=Nunito:wght@500;700;800&family=Outfit:wght@300;400;500&family=Rubik+Spray+Paint&family=Rubik:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="conversation/styles.css">
+<link rel="stylesheet" href="conversation/looks.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="scuff"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
+<main>
+  <div id="desk">
+    <div id="phone">
+      <div id="feed" tabindex="-1"></div>
+      <div id="top"><div class="clock">12:48</div><div class="logo">MenYou</div><div id="group"></div></div>
+      <div id="chain"><canvas></canvas><button type="button" aria-label="Pull for the lights"></button></div>
+      <nav id="dock"><button type="button" id="dock-feed" aria-label="Feed"></button><button type="button" id="dock-shoot" aria-label="Post a dish"></button><button type="button" id="dock-you" aria-label="You"></button></nav>
+      <div id="posting" inert></div>
+      <div id="sheets" inert></div>
+      <div id="toast" role="status"></div>
+      <button type="button" id="start"><b>MenYou</b><span>Tap to open, sound up</span></button>
+    </div>
+  </div>
+  <aside>
+    <section id="looks"><h1>Pick a look</h1><div id="look-list"></div></section>
+    <div class="about"><h2 id="look-name"></h2><p id="look-why"></p></div>
+    <fieldset><legend>Tilt the phone</legend><input id="tilt" type="range" min="-100" max="100" value="0" aria-label="Tilt the phone"></fieldset>
+    <fieldset><legend>Which day</legend><div class="pick" id="pick-day"></div></fieldset>
+    <fieldset><legend>Your phone</legend><div class="pick" id="pick-sound"></div></fieldset>
+    <p class="fine">The people and posts are made up. Holding to talk plays a sample line here; typing uses your own words.</p>
+    <details class="fine credits"><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>
+  </aside>
+</main>
+<script type="module" src="conversation/app.js"></script>
+</body>
+</html>

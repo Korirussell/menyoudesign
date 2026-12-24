@@ -38,10 +38,11 @@ export class Post {
     $(".from").hidden = !$(".from").textContent;
     this.avatar = $(".avatar");
     this.stage = $(".stage");
-    this.food = new Food(data.photo, app.shapes[data.photo]);
+    this.food = new Food(data.photo, app.shapes[data.photo], app.look);
     this.crumbs = new Crumbs(STAGE.w, STAGE.h);
     this.bubble = make(`<div class="bubble" aria-live="off"></div>`);
-    this.stage.append(make(plate(data.plate)), this.crumbs.plate, this.food.el, this.crumbs.air, this.bubble);
+    if (app.look.plate !== null) this.stage.append(make(plate(app.look.plate || data.plate)));
+    this.stage.append(this.crumbs.plate, this.food.el, this.crumbs.air, this.bubble);
     this.guests.forEach((who) => this.seat(who));
     data.chomps.forEach((who, slot) => { const b = this.food.bite(slot); b.gone = b.to = 1; this.heads[who].jump(this.atBite(slot)); this.heads[who].layer(5); });
     this.crumbs.scatter(Math.min(34, data.chomps.length * 7));
@@ -69,7 +70,7 @@ export class Post {
   }
 
   atBite(slot) {
-    const spot = biteSpot(this.food.shape, slot);
+    const spot = biteSpot(this.food.reach, slot);
     return { x: spot.x + spot.side * 9, y: spot.y - MOUTH * HEAD * MUNCH, r: spot.side * 9, s: MUNCH };
   }
 
@@ -115,7 +116,7 @@ export class Post {
   }
 
   async spit(who) {
-    const slot = this.data.chomps.indexOf(who), head = this.heads[who], spot = biteSpot(this.food.shape, slot);
+    const slot = this.data.chomps.indexOf(who), head = this.heads[who], spot = biteSpot(this.food.reach, slot);
     head.mouth(0);
     head.shake = 5;
     head.go({ s: MUNCH * 1.22, r: 0 });

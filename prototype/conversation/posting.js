@@ -13,7 +13,7 @@ export function openPosting(app, el) {
   let story = "";
   const snap = make(`<section class="snap"><button type="button" class="round close" aria-label="Close">${ICONS.close}</button><img src="assets/photos/${PHOTO}_photo.webp" alt="A croffle on a desk"><button type="button" class="shutter" aria-label="Take the photo"></button></section>`);
   const tell = make(`<section class="tell"><button type="button" class="round back" aria-label="Back">${ICONS.back}</button>
-    <div class="dish">${plate("diner")}<img class="cut" src="assets/photos/${PHOTO}_cutout.webp" alt="Your croffle"><button type="button" class="head still" aria-label="Hear it again">${headMarkup(app.me)}</button></div>
+    <div class="dish">${app.look.plate === null ? "" : plate(app.look.plate || "diner")}<img class="cut" src="assets/photos/${PHOTO}_cutout.webp" alt="Your croffle"><button type="button" class="head still" aria-label="Hear it again">${headMarkup(app.me)}</button></div>
     <p class="hint">What's the story?</p>
     <div class="telling"><button type="button" class="talk" aria-label="Hold to talk">${ICONS.mic}</button><button type="button" class="link" id="type-it">type it instead</button></div>
     <form hidden><input id="story-text" maxlength="90" placeholder="what's the story?" autocomplete="off" aria-label="Type the story"><button class="send" aria-label="Done">${ICONS.play}</button></form>
