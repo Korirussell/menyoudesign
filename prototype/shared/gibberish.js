@@ -22,6 +22,11 @@ export function audio() {
   return ctx;
 }
 
+export function setVolume(v) {
+  audio();
+  out.gain.value = v;
+}
+
 export function tapAudio() {
   const tap = audio().createMediaStreamDestination();
   out.connect(tap);
