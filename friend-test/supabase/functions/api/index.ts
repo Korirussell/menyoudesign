@@ -11,11 +11,13 @@ const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-he
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "audio/mp4": "m4a", "audio/webm": "webm" };
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
-const THINGS = ["dish", "review", "comeback", "chef"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
+const THINGS = ["dish", "review", "comeback", "chef", "photo"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
 const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300;
+const SETTING: Record<string, Record<string, number>> = { drink: {}, receipt: { total: 12, from: 24 }, place: { name: 24 }, photo: { caption: 24 } }, PICTURES: Record<string, string> = { drink: "drink", photo: "taped" };
 
 class Refused extends Error {}
 
+type Upload = [folder: string, file: File | null, family: string];
 type Ask = { do: string; key: string; [name: string]: any };
 
 async function sql(name: string, args: Record<string, unknown> = {}) {
@@ -50,13 +52,18 @@ async function keeping<T>(paths: (string | null)[], work: () => Promise<T>) {
   }
 }
 
-async function storeFaces(form: FormData) {
-  const closed = await store("faces", file(form, "closed"), "image/");
-  return [closed, await keeping([closed], () => store("faces", file(form, "open"), "image/"))];
+async function storeAll(wanted: Upload[]) {
+  const tries = await Promise.allSettled(wanted.map((one) => store(...one))), failed = tries.find((t) => t.status === "rejected");
+  const paths = tries.map((t) => t.status === "fulfilled" ? t.value : null);
+  if (!failed) return paths as string[];
+  await clear(paths);
+  throw (failed as PromiseRejectedResult).reason;
 }
 
+const storeFaces = (form: FormData) => storeAll([["faces", file(form, "closed"), "image/"], ["faces", file(form, "open"), "image/"]]);
+
 async function links({ members = [], dishes }: any) {
-  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
+  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -141,6 +148,17 @@ function said(kind: unknown, text: unknown, longest: number, shortest: number) {
   return { spoken, words: words.slice(0, spoken ? MOST_SPOKEN : longest) || null };
 }
 
+function setThings(given: unknown): any[] {
+  if (given === undefined || given === null) return [];
+  if (!Array.isArray(given) || new Set(given.map((t) => t?.kind)).size < given.length) throw new Refused("bad_setting");
+  return given.map((t) => {
+    if (!t || !Object.hasOwn(SETTING, t.kind) || ![t.x, t.y, t.turn].every(Number.isFinite)) throw new Refused("bad_setting");
+    const words = Object.fromEntries(Object.entries(SETTING[t.kind]).map(([name, most]) => [name, clean(String(t[name] || "").trim()).slice(0, most)]).filter(([, text]) => text));
+    if ((t.kind === "receipt" && !words.total) || (t.kind === "place" && !words.name)) throw new Refused("bad_setting");
+    return { kind: t.kind, x: t.x, y: t.y, turn: t.turn, ...words };
+  });
+}
+
 function thing({ key, about, dish, who, comeback }: Ask) {
   if (!THINGS.includes(about)) throw new Refused("unknown_thing");
   return { key, about, dish: givenId(dish), who: givenId(who), comeback: givenId(comeback) };
@@ -179,12 +197,12 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (ask.plate && !PLATES.includes(ask.plate)) throw new Refused("bad_plate");
     const post_id = givenId(ask.postId);
     clean(String(ask.name || ""));
-    const place = clean(String(ask.place || "").trim()).slice(0, 40) || null, kind = ask.storyKind || null;
+    const setting = setThings(ask.setting), pictured = setting.filter((t) => PICTURES[t.kind]), kind = ask.storyKind || null;
     if (kind && !["voice", "typed"].includes(kind)) throw new Refused("bad_story");
     const { spoken, words } = kind ? said(kind, ask.storyWords, 90, 2) : { spoken: false, words: null }, levels = spoken ? loudness(ask.storyLevels) : null;
-    const photo = await store("dishes", file(form, "photo"), "image/");
-    const recording = spoken ? await keeping([photo], () => store("stories", file(form, "story"), "audio/")) : null;
-    const { id, repeat, replaced } = await keeping([photo, recording], () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo, plate: ask.plate || null, post_id, place, story_kind: kind, story_words: words, story_recording: recording, story_levels: levels }));
+    const paths = await storeAll([["dishes", file(form, "photo"), "image/"], ...pictured.map((t): Upload => ["tables", file(form, PICTURES[t.kind]), "image/"]), ...(spoken ? [["stories", file(form, "story"), "audio/"] as Upload] : [])]);
+    pictured.forEach((t, i) => { t.photo = paths[i + 1]; });
+    const { id, repeat, replaced } = await keeping(paths, () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo: paths[0], plate: ask.plate || null, post_id, setting, story_kind: kind, story_words: words, story_recording: spoken ? paths.at(-1) : null, story_levels: levels }));
     await clear(replaced);
     if (!repeat) later(tell(ask, id, "told_post", site));
     return { id };
@@ -215,11 +233,12 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await clear(replaced);
     later(tell(ask, ask.dish, "told_review", site));
   },
-  unreview: async ({ key, dish }) => clear(await sql("remove_review", { key, dish })),
+  unreview: async ({ key, dish }) => clear(await sql("remove_review", { key, dish: givenId(dish) })),
   report: async (ask, _form, site) => later(ringAll(await sql("report", thing(ask)), NEW_REPORT, site)),
   hide: (ask) => sql("hide", thing(ask)),
   unhide: ({ key, who }) => sql("show_chef", { key, who: givenId(who) }),
   chompNotes: async ({ secret }) => { await sendChompNotes(secret); },
+  untape: async ({ key, dish }) => clear(await sql("remove_photo", { key, dish: givenId(dish) })),
   unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
   face: async (ask, form) => {
     await sql("who_is", { key: ask.key });

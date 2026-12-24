@@ -1,5 +1,5 @@
 const { SUPABASE_URL, SUPABASE_SECRET_KEY: KEY } = process.env;
-const FOLDERS = ["faces", "dishes", "reviews", "stories"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
+const FOLDERS = ["faces", "dishes", "reviews", "stories", "tables"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
 const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), target = rest.find((word) => !word.startsWith("--"));
 
 const HELP = `node tools/kitchen-admin.mjs <what>
@@ -8,7 +8,7 @@ const HELP = `node tools/kitchen-admin.mjs <what>
   chefs <group>     who is in a group, with the id that remove needs
   remove <id>       delete one person, their dishes, reviews and files
   reports           what people reported and nobody has handled yet
-  takedown <id>     delete the dish, review or comeback in a report
+  takedown <id>     delete the dish, group photo, review or comeback in a report
   handled <id>      cross a report off without deleting anything
   alerts <id>       send "New report" notifications to this person
   loose             delete files older than a day that nothing points to
@@ -45,8 +45,8 @@ async function throwOut(paths) {
 }
 
 async function pointedTo() {
-  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo,story_recording", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
-  return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).filter(Boolean));
+  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo,story_recording,setting", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
+  return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).flatMap((held) => Array.isArray(held) ? held.map((thing) => thing.photo) : held).filter(Boolean));
 }
 
 const openReport = async () => (await call(`/rest/v1/reports?select=id,about,who,who_name&id=eq.${encodeURIComponent(target)}`))[0];
@@ -77,7 +77,7 @@ const JOBS = {
   async reports() {
     const open = await call("/rest/v1/reports?select=*&handled_at=is.null&order=made_at");
     for (const it of open) {
-      const links = await Promise.all([it.file, it.sound].filter(Boolean).map((path) => call(`/storage/v1/object/sign/kitchen/${path}`, "POST", { expiresIn: HOUR_S }).then((link) => `  ${SUPABASE_URL}/storage/v1${link.signedURL}`, () => "  the file is gone")));
+      const links = await Promise.all([it.file, ...it.more].filter(Boolean).map((path) => call(`/storage/v1/object/sign/kitchen/${path}`, "POST", { expiresIn: HOUR_S }).then((link) => `  ${SUPABASE_URL}/storage/v1${link.signedURL}`, () => "  the file is gone")));
       console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who}) in ${it.group_code}`, it.words && `  "${it.words}"`, ...links].filter(Boolean).join("\n"));
     }
     console.log(`${open.length} open reports.`);
