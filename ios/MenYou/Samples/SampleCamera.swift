@@ -17,6 +17,30 @@ extension SampleKitchen {
         }
     }
 
+    static func photo(of kind: Setting.Kind) -> UIImage {
+        switch kind {
+        case .drink: UIImage(named: "sample-drink_matcha_cutout.webp")!
+        case .receipt: receipt
+        default: selfie(open: true)
+        }
+    }
+
+    private static var receipt: UIImage {
+        UIGraphicsImageRenderer(size: CGSize(width: 716, height: 880)).image { page in
+            UIColor.brown.setFill()
+            page.fill(CGRect(x: 0, y: 0, width: 716, height: 880))
+            UIColor.white.setFill()
+            page.fill(CGRect(x: 120, y: 60, width: 470, height: 760))
+            func write(_ words: String, _ size: Double, x: Double, y: Double) { (words as NSString).draw(at: CGPoint(x: x, y: y), withAttributes: [.font: UIFont.monospacedSystemFont(ofSize: size, weight: .medium), .foregroundColor: UIColor.black]) }
+            write("Juniper Cafe", 44, x: 190, y: 100)
+            for (i, row) in [("1 croffle", "7.50"), ("1 flat white", "5.25"), ("SUBTOTAL", "12.75"), ("TAX", "1.02"), ("TOTAL", "13.77"), ("CARD", "**** 4821")].enumerated() {
+                write(row.0, 28, x: 150, y: 230 + Double(i) * 75)
+                write(row.1, 28, x: 410, y: 230 + Double(i) * 75)
+            }
+            write("THANK YOU!", 28, x: 260, y: 730)
+        }
+    }
+
     static func selfie(open: Bool) -> UIImage { UIImage(named: open ? "sample-selfie-open.jpg" : "sample-selfie-closed.jpg")! }
 }
 #endif

@@ -37,6 +37,7 @@ final class AppState {
     var tab = Tab.feed
     var sheet: Sheet?
     var cameraOpen = false
+    var serving: Serving?
     var wholeTable = false
     let platePictures = PlatePictures()
     let room = DiningRoom()

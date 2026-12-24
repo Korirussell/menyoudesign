@@ -15,6 +15,7 @@ struct MoreButton: View {
         case .dish: return "Your dish"
         case .review: return "Delete your review? The comebacks under it go too."
         case .comeback: return "Delete your comeback?"
+        case .photo: return "Take the photo off the table?"
         }
     }
 

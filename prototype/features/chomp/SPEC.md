@@ -46,6 +46,6 @@ The haptic on the bite, the crunch volume, where exactly in the scroll they get 
 - **Caught munching:** friends who chomped are eating when the dish arrives. When it stops moving they cough the bites back up, the dish is whole again, and they go to their seats around the plate. The crumbs stay.
 - **The mess:** each friend leaves one kind of faint mess on the cloth (tooth marks, crumbs, a ring, fingerprints, a splat, oil or a fork print). It's always the same kind for the same person in a group, and it stays.
 - **Swat:** on your own dish friends keep munching. Tap one and they fly off for good. Once per friend per dish, and the chomp still counts. Tapping the teeth on your own dish says "That's your own food. Go eat it!".
-- **Clean plate:** when everyone in the group except the cook has chomped, and that's at least 3 people, the line at the bottom says "clean plate · everyone chomped".
+- **Clean plate:** when everyone in the group except the cook has chomped, and that's at least 3 people, the line at the bottom says "clean plate · everyone chomped". Once everyone sits down and the cook's story is over, the food gives way to an empty, shiny plate. Tap it to bring the food back; it's clean again next time you scroll to it.
 - With Reduce Motion on, heads move straight to their place and don't chew or sway, and no crumbs fly.
 - Not built yet: the silent count 30 minutes after posting.

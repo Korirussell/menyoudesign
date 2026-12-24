@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TalkButton: View {
     @Environment(AppState.self) private var app
-    let dish: Dish
+    let dish: Dish?
     let purpose: Recording.Purpose
     @GestureState private var held: CGFloat?
 

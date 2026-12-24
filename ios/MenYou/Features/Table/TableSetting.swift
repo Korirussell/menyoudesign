@@ -20,6 +20,7 @@ struct TableSetting: View {
 struct Closer: View {
     @Environment(AppState.self) private var app
     @Environment(\.accessibilityReduceMotion) private var still
+    let dish: Dish
     let thing: Setting
     let room: Room
     let putBack: () -> Void
@@ -31,13 +32,24 @@ struct Closer: View {
             Color(hex: 0x1E0E06).opacity(up ? 0.66 : 0)
             view.scaleEffect(up ? view.bigger * room.across : room.unit).rotationEffect(.degrees(up ? 0 : thing.turn))
                 .position(up ? CGPoint(x: room.size.width / 2, y: room.size.height * 0.45) : from)
-            if thing.kind == .photo { Text("Only your group can see this photo").font(.archivo(15)).foregroundStyle(.white).opacity(up ? 1 : 0).position(x: room.size.width / 2, y: room.size.height * 0.665) }
-        }
-        .contentShape(.rect)
-        .onTapGesture {
-            withAnimation(still ? nil : .easeOut(duration: 0.18)) { up = false } completion: { putBack() }
+            Color.clear.contentShape(.rect).onTapGesture(perform: lower)
+                .accessibilityElement().accessibilityLabel(view.name).accessibilityHint("Tap to put it back").accessibilityAddTraits([.isButton, .isModal])
+            if thing.kind == .photo {
+                VStack(spacing: 4) {
+                    Text("Only your group can see this photo").font(.archivo(15))
+                    Button(mine ? "Take it off the table" : "Ask to take this photo down") {
+                        lower()
+                        mine ? app.delete(.photo(dish)) : app.report(.photo(dish))
+                    }
+                    .font(.archivo(15, 700)).underline().frame(minHeight: 44).buttonStyle(.plain)
+                }
+                .foregroundStyle(.white).opacity(up ? 1 : 0).position(x: room.size.width / 2, y: room.size.height * 0.69)
+            }
         }
         .onAppear { withAnimation(still ? nil : .spring(duration: 0.32, bounce: 0.25)) { up = true } }
-        .accessibilityElement().accessibilityLabel(view.name).accessibilityHint("Tap to put it back").accessibilityAddTraits([.isButton, .isModal])
     }
+
+    private var mine: Bool { dish.who == app.feed?.me }
+
+    private func lower() { withAnimation(still ? nil : .easeOut(duration: 0.18)) { up = false } completion: { putBack() } }
 }

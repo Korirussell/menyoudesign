@@ -15,16 +15,14 @@ struct ChefHead: View {
     private static let lips = 0.72
     private var open: Bool { mouth?.open ?? wide }
     private var loud: Double { mouth?.loud ?? (wide ? 1 : 0) }
-    private var reaction: Reaction? { mouth?.reaction }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            features.brightness(reaction == .smoke ? -0.35 : 0).saturation(reaction == .smoke ? 0.5 : 1)
+            features
             HatView(color: face.hat.color)
                 .frame(width: size * 0.66, height: size * 0.594)
-                .modifier(HatPop(popping: reaction == .hat))
+                .rotationEffect(.degrees(-8))
                 .offset(x: size * 0.17, y: -size * 0.3)
-            if let reaction { ReactionView(reaction: reaction, size: size) }
         }
         .frame(width: size, height: size - 1, alignment: .topLeading)
         .animation(.linear(duration: 0.08)) { $0.rotationEffect(.degrees(open ? (mouth?.side ?? 1) * loud * 13 : 0), anchor: UnitPoint(x: 0.5, y: 0.9)) }
@@ -73,29 +71,6 @@ struct HatView: View {
     }
 }
 
-private struct HatPop: ViewModifier {
-    let popping: Bool
-    private struct Pose { var turn = -8.0, lift = 0.0 }
-
-    func body(content: Content) -> some View {
-        content.keyframeAnimator(initialValue: Pose(), trigger: popping) { hat, pose in
-            GeometryReader { space in hat.rotationEffect(.degrees(pose.turn)).offset(y: -pose.lift * space.size.height) }
-        } keyframes: { _ in
-            KeyframeTrack(\.turn) {
-                CubicKeyframe(popping ? 170 : -8, duration: 0.5)
-                CubicKeyframe(popping ? 352 : -8, duration: 0.5)
-                MoveKeyframe(-8)
-            }
-            KeyframeTrack(\.lift) {
-                CubicKeyframe(popping ? 0.95 : 0, duration: 0.5)
-                CubicKeyframe(0, duration: 0.5)
-                CubicKeyframe(popping ? 0.14 : 0, duration: 0.18)
-                CubicKeyframe(0, duration: 0.27)
-            }
-        }
-    }
-}
-
 private struct Hop: ViewModifier {
     let count: Int
 
@@ -117,53 +92,6 @@ private struct Shake: ViewModifier {
             let swing = on ? sin(clock.date.timeIntervalSinceReferenceDate * 2 * .pi / 0.12) * 0.03 : 0
             content.visualEffect { view, space in view.offset(x: swing * space.size.width) }
         }
-    }
-}
-
-private struct ReactionView: View {
-    let reaction: Reaction
-    let size: CGFloat
-    private static let box = CGSize(width: 100, height: 60)
-    private static let puffs = [("M22 34q-8-1-7-8 1-6 8-5 3-7 9-3 6 4 1 10 0 7-11 6z", -1.0), ("M78 34q8-1 7-8-1-6-8-5-3-7-9-3-6 4-1 10 0 7 11 6z", 1.0)].map { (VectorPath($0.0, in: box), $0.1) }
-    private static let wisps = ["M34 50q-8-8 0-16t0-16", "M50 46q-8-8 0-16t0-16", "M66 50q-8-8 0-16t0-16"].map { VectorPath($0, in: box) }
-    private static let hearts = [(20, 46), (50, 40), (80, 46)].map { VectorPath("M\($0.0) \($0.1)c-9-6-11-11-7-14 3-2 6 0 7 3 1-3 4-5 7-3 4 3 2 8-7 14z", in: box) }
-
-    var body: some View {
-        TimelineView(.animation) { clock in
-            let now = clock.date.timeIntervalSinceReferenceDate
-            switch reaction {
-            case .hat: EmptyView()
-            case .steam:
-                ZStack {
-                    ForEach(0..<4) { i in
-                        let (puff, way) = Self.puffs[i % 2], step = phase(now, every: 0.55, late: i > 1 ? 0.27 : 0)
-                        inked(puff, fill: .white, width: 1.8).offset(x: way * (step * 26 - 8) * size / 48, y: (2 - step * 18) * size / 48).opacity(step < 0.65 ? 1 : (1 - step) / 0.35)
-                    }
-                }
-                .frame(width: size * 2.1, height: size * 1.26).offset(x: -size * 0.55)
-            case .smoke:
-                ZStack {
-                    ForEach(0..<3) { i in rising(Self.wisps[i].stroke(Color(hex: 0x5A5A5A), style: StrokeStyle(lineWidth: 0.03 * size, lineCap: .round)), phase(now, every: 0.8, late: i == 1 ? 0.35 : 0)) }
-                }
-                .frame(width: size, height: size * 0.6).offset(y: -size * 0.62)
-            case .kiss:
-                ZStack {
-                    ForEach(0..<3) { i in rising(inked(Self.hearts[i], fill: Color(hex: 0xE8837A), width: 1.5), phase(now, every: 0.9, late: Double(i) * 0.25)) }
-                }
-                .frame(width: size * 1.2, height: size * 0.72).offset(x: -size * 0.1, y: -size * 0.3)
-            }
-        }
-        .allowsHitTesting(false)
-    }
-
-    private func phase(_ now: Double, every: Double, late: Double) -> Double { ((now - late) / every).truncatingRemainder(dividingBy: 1) }
-
-    private func inked(_ shape: VectorPath, fill: Color, width: Double) -> some View {
-        shape.fill(fill).overlay { shape.stroke(Color.pen, style: StrokeStyle(lineWidth: width * size / 48, lineCap: .round, lineJoin: .round)) }
-    }
-
-    private func rising(_ view: some View, _ step: Double) -> some View {
-        view.offset(y: (10 - 24 * step) * size / 100).opacity(step < 0.4 ? step / 0.4 : (1 - step) / 0.6)
     }
 }
 

@@ -18,7 +18,7 @@ extension PlateStage {
         script = Task { try? await work() }
     }
 
-    func isStillEating(_ who: String) -> Bool { dish.bites.contains(who) && (phase == .munch || mine && who != me && dish.swatted?.contains(who) != true) }
+    func isStillEating(_ who: String) -> Bool { !shined && dish.bites.contains(who) && (phase == .munch || mine && who != me && dish.swatted?.contains(who) != true) }
 
     func arrive() {
         guard phase == .munch, food.isServed else { return }
@@ -45,7 +45,10 @@ extension PlateStage {
         }
         phase = .look
         showUnheard()
-        guard let story = dish.story, !mine, !app.room.hasHeard(hostLine), !UIAccessibility.isVoiceOverRunning else { return }
+        guard let story = dish.story, !mine, !app.room.hasHeard(hostLine), !UIAccessibility.isVoiceOverRunning else {
+            try await pause(500)
+            return shine()
+        }
         try await pause(eaters.isEmpty ? 120 : 260)
         try await spiel(story, onItsOwn: true)
     }
@@ -75,10 +78,10 @@ extension PlateStage {
         app.room.hear(hostLine)
         setTalking(true)
         let head = bringHost()
-        head.go(to: Head.Pose(x: Self.middle.x, y: Self.middle.y + 8, r: -3, s: Self.spielSize))
+        head.go(to: Head.Pose(x: Self.middle.x, y: Self.middle.y - 14, r: -3, s: Self.spielSize))
         app.speaker.effect(Effects.pop)
         try await pause(330)
-        try await say(Spoken(who: dish.who, story: story), from: head, at: CGPoint(x: Self.middle.x, y: 340), onItsOwn: onItsOwn)
+        try await say(Spoken(who: dish.who, story: story), from: head, at: CGPoint(x: Self.middle.x, y: 325), onItsOwn: onItsOwn)
         try await pause(420)
         sendHost()
         setTalking(false)
@@ -135,6 +138,7 @@ extension PlateStage {
 
     private func hushBubble() {
         saying?.head.mouth(0)
+        saying?.head.react(nil)
         saying = nil
         bubble.vanish()
     }
@@ -211,6 +215,7 @@ extension PlateStage {
         app.room.talk(dish.id, on)
         if !on, app.playing?.dish == dish.id { app.playing = nil }
         showUnheard()
+        if !on { shine() }
     }
 
     func showUnheard() {
@@ -236,6 +241,8 @@ extension PlateStage {
         }
         phase = .munch
         fresh = false
+        foodIsBack = false
+        bringFoodBack(staying: false)
         setTalking(false)
         sendHost()
         for who in heads.keys where who != dish.who && !dish.bites.contains(who) { settle(who) }
@@ -287,6 +294,7 @@ extension PlateStage {
             eating.remove(who)
             settle(who)
             showUnheard()
+            shine()
         }
     }
 
@@ -309,6 +317,7 @@ extension PlateStage {
             let ms = (CACurrentMediaTime() - began) * 1000
             head.mouth(speech.loud(at: ms))
             bubble.show(speech.said(by: ms))
+            if !still { head.react(speech.reactions.last { ms >= $0.at && ms < $0.at + Reaction.lasts }?.reaction) }
         }
         for (who, head) in heads where !head.layer.isHidden {
             let eats = phase != .cough && isStillEating(who) && !isTalking && !eating.contains(who)

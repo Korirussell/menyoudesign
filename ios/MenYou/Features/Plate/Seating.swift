@@ -4,9 +4,9 @@ struct Seat: Equatable { var x, y, size: Double }
 
 struct Seating {
     struct Obstacle { let centre: CGPoint, half: CGSize, turn: Double, round: Bool }
-    static let angles = [-46.0, 134, 46, -134, 178, 2, -75, 90, 112, 68], rim = 167.0
+    static let lean = 9.0, angles = [-46.0, 134, 46, -134, 178, 2, -75, 90, 112, 68], rim = 167.0
     private static let radii = [167.0, 156, 145, 134, 123, 112], sizes = [1.0, 0.9, 0.8, 0.7]
-    private static let face = 29.0, hat = 17.0, hatUp = 37.0, elbow = 60.0, sliver = 3.0
+    private static let face = 29.0, hat = 17.0, hatUp = 37.0, elbow = 60.0, wide = 36.0, sliver = 3.0
     let things: [Obstacle]
     let bounds: CGRect
 
@@ -40,7 +40,7 @@ struct Seating {
 
     func fits(_ seat: Seat, among others: [Seat]) -> Bool {
         let face = Self.face * seat.size, top = seat.y - (Self.hatUp + Self.hat) * seat.size
-        guard seat.x - face >= bounds.minX, seat.x + face <= bounds.maxX, top >= bounds.minY, seat.y + face <= bounds.maxY else { return false }
+        guard abs(seat.x) + Self.wide * seat.size <= bounds.maxX, top >= bounds.minY, seat.y + face <= bounds.maxY else { return false }
         return covered(seat) <= Self.sliver && others.allSatisfy { hypot($0.x - seat.x, $0.y - seat.y) >= Self.elbow * max(seat.size, $0.size) }
     }
 

@@ -11,6 +11,7 @@ final class Head {
     let who: String
     let layer = StillLayer()
     private let shut = StillLayer(), upper = StillLayer(), jaw = StillLayer(), hat = StillLayer(), dots: CALayer
+    private var cloud: CALayer?, reacting: Reaction?
     private(set) var now: Pose
     private(set) var goal: Pose
     private var speed = Pose(s: 0)
@@ -58,7 +59,32 @@ final class Head {
         return hats[hat]
     }
 
+    func react(_ reaction: Reaction?) {
+        guard reaction != reacting else { return }
+        reacting = reaction
+        cloud?.removeFromSuperlayer()
+        cloud = reaction?.drawn()
+        if let cloud { layer.addSublayer(cloud) }
+        if reaction == .hat { popHat() }
+    }
+
+    private func popHat() {
+        let turn = CAKeyframeAnimation(keyPath: "transform.rotation.z"), lift = CAKeyframeAnimation(keyPath: "transform.translation.y"), pop = CAAnimationGroup()
+        turn.values = [Self.hatTilt, .pi * 0.95, Self.hatTilt + .pi * 2]
+        lift.values = [0, -36, 0, -6, 0]
+        lift.keyTimes = [0, 0.35, 0.7, 0.85, 1]
+        turn.keyTimes = [0, 0.35, 0.7]
+        for part in [turn, lift] { part.calculationMode = .cubic }
+        pop.animations = [turn, lift]
+        pop.duration = 1.4
+        hat.add(pop, forKey: "pop")
+    }
+
     var unheard = false { didSet { dots.isHidden = !unheard } }
+    func lookIn(from side: Double) {
+        dots.frame.origin.x = side > 0 ? -8 : Self.size.width - 17
+        dots.setAffineTransform(CGAffineTransform(scaleX: side > 0 ? -1 : 1, y: 1))
+    }
     func go(_ change: (inout Pose) -> Void) { change(&goal) }
     func go(to pose: Pose) { goal = pose }
     func jump(to pose: Pose) {

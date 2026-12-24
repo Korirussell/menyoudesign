@@ -2,7 +2,7 @@ import CoreGraphics
 
 struct BubblePlace {
     static let widths = [262.0, 320, 190]
-    private static let faceCost = 6.0, mouthCost = 4.0, hatCost = 0.5, nameCost = 1.6, thingCost = 0.6, farCost = 5.0, step = 12.0, edge = 6.0, overName = 60.0
+    private static let faceCost = 6.0, mouthCost = 4.0, hatCost = 4.0, nameCost = 1.6, thingCost = 0.6, farCost = 5.0, step = 12.0, edge = 6.0, overName = 60.0
     let faces: [Head.Pose], speaker: Head.Pose, things: [CGRect], bounds: CGRect, nameTop: Double
 
     init(seating: Seating, nameTop: Double, faces: [Head.Pose], speaker: Head.Pose) {

@@ -85,4 +85,4 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - **Silent mode:** the cook speaking on their own, crunches and pokes follow the ring switch. Anything you tap to hear always plays.
 - Typed words in any alphabet get the made-up voice, and each emoji gets one short sound and mouth movement.
 - Tapping or holding while something else is sending says "Still sending, one second", so no tap is ignored.
-- Steam, the hat pop, smoke and hearts don't play yet.
+- Steam, the hat pop, smoke and hearts play small, on the head that's talking. The face doesn't go sooty yet. None of them play with Reduce Motion on.

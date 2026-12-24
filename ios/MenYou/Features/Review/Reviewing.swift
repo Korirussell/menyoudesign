@@ -6,20 +6,26 @@ struct Playing: Equatable {
 
 struct Recording {
     static let cancelsAt = -90.0
-    enum Purpose { case review, comeback(to: String) }
-    let dish: Dish
+    enum Purpose { case review, comeback(to: String), story }
+    let dish: Dish?
     let purpose: Purpose
     var ms = 0.0, slide = 0.0
     var levels: [Double] = []
     var cancelling: Bool { slide < Self.cancelsAt }
-    var isComeback: Bool { if case .comeback = purpose { true } else { false } }
-    var shortest: Double { isComeback ? 500 : 2000 }
-    var longest: Double { isComeback ? 5000 : 20000 }
+    private var limits: (shortest: Double, longest: Double, tooShort: String, release: String) {
+        switch purpose {
+        case .review: (2000, 20000, "Hold a little longer · at least 2 seconds", "post")
+        case .comeback: (500, 5000, "Hold it while you talk", "send")
+        case .story: (1000, 15000, "Hold a little longer · at least 1 second", "keep it")
+        }
+    }
+    var shortest: Double { limits.shortest }
+    var longest: Double { limits.longest }
+    var tooShort: String { limits.tooShort }
 
     var hint: String {
         if cancelling { return "Release to cancel" }
-        if isComeback { return "Release to send · slide ← to cancel" }
-        return ms < shortest ? "Keep holding · min \(Int(shortest / 1000)) sec" : "Release to post · slide ← to cancel"
+        return ms < shortest && shortest >= 1000 ? "Keep holding · min \(Int(shortest / 1000)) sec" : "Release to \(limits.release) · slide ← to cancel"
     }
 }
 
@@ -55,7 +61,7 @@ extension AppState {
         sheet = .mine(dish)
     }
 
-    func beginHold(_ dish: Dish, for purpose: Recording.Purpose = .review) {
+    func beginHold(_ dish: Dish?, for purpose: Recording.Purpose = .review) {
         guard recording == nil else { return }
         if let busyDoing { return say(busyDoing) }
         hush()
@@ -112,26 +118,28 @@ extension AppState {
         recording = nil
         mouth.shut()
         let sound = recorder.stop()
-        if held.cancelling { return say("Review cancelled") }
-        if held.ms < held.shortest { return say(held.isComeback ? "Hold it while you talk" : "Hold a little longer · at least 2 seconds") }
+        if held.cancelling { return say("Cancelled") }
+        if held.ms < held.shortest { return say(held.tooShort) }
         guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
+        guard let dish = held.dish else { return tell(Serving.Told(kind: .voice, sound: sound, levels: held.levels, ms: held.ms)) }
         sheet = nil
         mouthFull = nil
         let files = [Upload(name: "recording", type: "audio/mp4", data: sound)]
         switch held.purpose {
         case .review:
-            let draft = ReviewDraft(body: ["dish": held.dish.id, "kind": "voice", "levels": held.levels], files: files)
-            offerUndo(Outgoing(dish: held.dish, draft: draft, levels: held.levels, ms: held.ms, replacing: held.dish.reviews.contains { $0.who == feed?.me }))
+            let draft = ReviewDraft(body: ["dish": dish.id, "kind": "voice", "levels": held.levels], files: files)
+            offerUndo(Outgoing(dish: dish, draft: draft, levels: held.levels, ms: held.ms, replacing: dish.reviews.contains { $0.who == feed?.me }))
             Task {
                 if let words = await Transcript.words(in: sound), outgoing?.draft.id == draft.id { outgoing?.draft.body["words"] = words }
             }
         case .comeback(let who):
-            var draft = comeback(to: who, on: held.dish, ["kind": "voice", "levels": held.levels], files)
+            var draft = comeback(to: who, on: dish, ["kind": "voice", "levels": held.levels], files)
             say("Sending…")
             Task {
                 draft.body["words"] = await Transcript.words(in: sound)
                 send(draft)
             }
+        case .story: break
         }
     }
 

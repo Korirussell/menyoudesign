@@ -23,7 +23,7 @@ struct DishPage: View {
             CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom)
             Unsent(dish: dish).padding(.horizontal, Self.side).padding(.top, room.top + 100)
-            if let lifted { Closer(thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
+            if let lifted { Closer(dish: dish, thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
         }
         .frame(width: room.size.width, height: room.size.height)
     }

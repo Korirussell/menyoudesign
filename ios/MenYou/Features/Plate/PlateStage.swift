@@ -12,7 +12,7 @@ final class PlateStage: UIView {
     var dish: Dish
     let app: AppState
     let scale: Double
-    var phase = Phase.munch, isTalking = false, fresh = false
+    var phase = Phase.munch, isTalking = false, fresh = false, shined = false, foodIsBack = false
     var eating: Set<String> = []
     var script: Task<Void, Never>?, hostAway: Task<Void, Never>?
     var saying: (speech: Speech, head: Head, began: Double?)?
@@ -21,7 +21,8 @@ final class PlateStage: UIView {
     let food: Food
     let crumbs = Crumbs(middle: PlateStage.middle)
     var heads: [String: Head] = [:]
-    private let plate = StillLayer(), garnish = StillLayer()
+    let clean = StillLayer(), garnish = StillLayer()
+    private let plate = StillLayer()
     private var garnished: [Sticker] = []
     private var worn: [String: UIImage?] = [:]
     private var served: UIImage?
@@ -57,8 +58,10 @@ final class PlateStage: UIView {
         crumbs.plate.zPosition = 3
         food.layer.zPosition = 4
         garnish.zPosition = 4.5
+        clean.zPosition = 5
+        clean.opacity = 0
         crumbs.air.zPosition = 9
-        for part in [plate, crumbs.plate, food.layer, garnish] { world.addSublayer(part) }
+        for part in [plate, crumbs.plate, food.layer, garnish, clean] { world.addSublayer(part) }
         people.addSublayer(crumbs.air)
         crumbs.scatter(min(34, dish.bites.count * 7), seed: dish.id)
         cast.addSubview(bubble)
@@ -133,6 +136,7 @@ final class PlateStage: UIView {
             return
         }
         if now.bites.count < before.bites.count { food.trim(to: now.bites.count) }
+        if shined, app.feed?.isClean(now) != true { bringFoodBack() }
         let guests = Set(now.guests(hidden: app.feed?.hidden ?? []))
         for who in heads.keys where who != now.who && !guests.contains(who) { dismiss(who) }
         for who in before.bites where !now.bites.contains(who) { settle(who) }
@@ -198,14 +202,16 @@ final class PlateStage: UIView {
         seatedFor = plan
         let found = room.seating(for: dish).seats(for: guests, keeping: seats), middle = Self.middle
         for (who, seat) in found where seats[who] != seat {
-            let home = Head.Pose(x: middle.x + seat.x, y: middle.y + seat.y, r: seat.x / Seating.rim * 18, s: seat.size)
+            let home = Head.Pose(x: middle.x + seat.x, y: middle.y + seat.y, r: seat.x / Seating.rim * Seating.lean, s: seat.size)
             if let head = heads[who] {
                 let resting = head.goal == head.home
                 head.home = home
+                head.lookIn(from: seat.x)
                 if resting { head.go(to: home) }
             } else {
                 let head = Head(who: who, at: home)
                 head.stack(Head.homeLayer)
+                head.lookIn(from: seat.x)
                 heads[who] = head
                 people.addSublayer(head.layer)
             }

@@ -106,10 +106,11 @@ struct TopBar: View {
 
 struct Shutter: View {
     let label: String
+    var color = Color.ink
     let press: () -> Void
 
     var body: some View {
-        Button(action: press) { Circle().fill(Color.ink).padding(7).overlay { Circle().strokeBorder(Color.ink, lineWidth: 2) }.frame(width: 76, height: 76) }
+        Button(action: press) { Circle().fill(color).padding(7).overlay { Circle().strokeBorder(color, lineWidth: 2) }.frame(width: 76, height: 76) }
             .accessibilityLabel(label)
     }
 }

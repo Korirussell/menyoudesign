@@ -159,6 +159,8 @@ struct CutMask: Equatable {
         return copy.withUnsafeMutableBytes { CGContext(data: $0.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue)?.makeImage() }
     }
 
+    var shape: CGSize? { box.map { CGSize(width: $0.width / max($0.width, $0.height), height: $0.height / max($0.width, $0.height)) } }
+
     func cutOut(of photo: CGImage, side: Int) -> CGImage? {
         guard let box, let paper = picture,
               let table = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }

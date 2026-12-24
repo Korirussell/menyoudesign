@@ -59,15 +59,29 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
 
 ## On iPhone
 
+Three steps: photo, set the table, the story.
+
 - No limit on dishes a day.
+- **Set the table** shows your dish on your own cloth, the way friends will see it. Back goes to the camera.
+- **The name** is typed right on the cloth, up to 32 letters. Empty shows "what is it?", and you can post without one.
+- **Four things can go on the table**, one of each at most, and you can skip them all:
+  - **Drink:** take a photo, the phone cuts it out. If it can't find one it says so and you can try again.
+  - **Price:** type it, or snap the receipt. The phone reads the total and the place, asks "did I read that right?", and you can fix both. The receipt picture is never saved or sent.
+  - **Place:** type where, or pick **homemade**.
+  - **Photo:** take one now or pick one from your photos, with a short caption that starts as today's date. It's taped down like a polaroid. Only your group sees it: it stays out of share links and videos.
+- **Drag a thing** to move it. **Tap it** and an **X** shows to take it off. A used button turns dark, and tapping it lets you redo that one.
+- **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It plays when friends stop on your dish.
+- If the words in it aren't kind, nothing is lost: a typed one stays for you to change, and a spoken one can go without the written words or be said again.
+- **Post it** keeps you there until the kitchen has it. Then the feed scrolls to your dish and says "On the menu! Stickers are under •••".
+- **Tapping a thing in the feed** brings it up close.
 - **Swipe the picture to change the plate** before posting: Porcelain, Paper plate, Diner, Cafeteria tray, Tin foil, Fancy (a cloche) and Just the photo. It starts on Porcelain. This replaces the Style button and the View and Background tabs.
 - If the cut-out fails there's only the photo, and the app says so. **Cut it out yourself** opens the same screen as Fix cut-out.
-- **Fix cut-out**, under the plate, opens the full photo with the removed parts dimmed:
+- **Fix cut-out**, at the top, opens the full photo with the removed parts dimmed:
   - **Tap a thing** adds or takes off a whole thing the phone found, like a cable or a second bowl.
   - **Erase** and **Bring back** are a brush with a size slider. The brush circle sits just above your finger so you can see it.
   - Two fingers zoom and move. **Undo** goes back up to 20 steps, **Start over** goes back to the phone's own cut-out.
   - **Done** drops loose scraps smaller than 2% of what's kept, then puts it on the plate you picked. The full photo is kept until you post.
-- **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
+- **Stickers come after posting:** "Add stickers" or "Change stickers" under ••• on your own dish. Up to 5, one of each. Drag to move, tap to take off.
 - A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.
 - If the camera doesn't answer in 5 seconds, it gives up and you can press the shutter again. Pressing it twice says "Hold still, one second".
 - Your plate shows as soon as the food itself is cut. Other things in the photo are cut right after, ready for **Tap a thing**.

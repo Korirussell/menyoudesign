@@ -1,19 +1,20 @@
 import Foundation
 
 enum Thing {
-    case dish(Dish), review(Dish, by: String), comeback(Dish, Comeback)
+    case dish(Dish), review(Dish, by: String), comeback(Dish, Comeback), photo(Dish)
 
     var kind: String {
         switch self {
         case .dish: "dish"
         case .review: "review"
         case .comeback: "comeback"
+        case .photo: "photo"
         }
     }
 
     var maker: String {
         switch self {
-        case .dish(let dish): dish.who
+        case .dish(let dish), .photo(let dish): dish.who
         case .review(_, let who): who
         case .comeback(_, let comeback): comeback.who
         }
@@ -21,7 +22,7 @@ enum Thing {
 
     var ask: [String: Any] {
         switch self {
-        case .dish(let dish): ["about": kind, "dish": dish.id]
+        case .dish(let dish), .photo(let dish): ["about": kind, "dish": dish.id]
         case .review(let dish, let who): ["about": kind, "dish": dish.id, "who": who]
         case .comeback(let dish, let comeback): ["about": kind, "dish": dish.id, "comeback": comeback.id]
         }
@@ -36,7 +37,7 @@ extension AppState {
                 try await self.kitchen.ask("note", ["kind": "reported", "dish": dish.id])
             }
             await self.refreshQuietly()
-            self.say("Reported and hidden · Kori will look")
+            if case .photo = thing { self.say("Asked · it's hidden for you now") } else { self.say("Reported and hidden · Kori will look") }
         }
     }
 
@@ -79,9 +80,14 @@ extension AppState {
             case .dish(let dish): try await self.kitchen.ask("unpost", ["dish": dish.id])
             case .review(let dish, _): try await self.kitchen.ask("unreview", ["dish": dish.id])
             case .comeback(_, let comeback): try await self.kitchen.ask("uncomeback", ["comeback": comeback.id])
+            case .photo(let dish): try await self.kitchen.ask("untape", ["dish": dish.id])
             }
             await self.refreshQuietly()
-            if case .review = thing { self.say("Taken back") } else { self.say("\(thing.kind.capitalized) deleted") }
+            switch thing {
+            case .review: self.say("Taken back")
+            case .photo: self.say("It's off the table")
+            default: self.say("\(thing.kind.capitalized) deleted")
+            }
         }
     }
 }

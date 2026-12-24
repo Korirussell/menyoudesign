@@ -69,7 +69,7 @@ final class SampleKitchen: Kitchen {
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         if left, ["leave", "feed", "post"].contains(what) { throw Refused(reason: "unknown_chef") }
         if isOld, ["report", "hide", "unhide", "unreview"].contains(what) { throw Refused(reason: "unknown_ask") }
-        if ["post", "review", "comeback", "join"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
+        if ["post", "review", "comeback", "join"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")\(body["storyWords"] ?? "")\(body["setting"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
         switch what {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
@@ -85,7 +85,7 @@ final class SampleKitchen: Kitchen {
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
-            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
+            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             let packer = JSONEncoder()
             packer.outputFormatting = .sortedKeys
@@ -99,6 +99,7 @@ final class SampleKitchen: Kitchen {
             if what == "hide" || body["about"] as? String != "chef" { hidden.insert(mark) }
         case "unhide": hidden.remove("chef:\(body["who"] ?? "")")
         case "note": if body["kind"] as? String == "reported" { hidden.insert("dish:\(body["dish"] ?? "")") }
+        case "untape": for i in dishes.indices where dishes[i].id == body["dish"] as? String { dishes[i].setting.removeAll { $0.kind == .photo } }
         case "unpost": dishes.removeAll { $0.id == body["dish"] as? String }
         case "unreview": for i in dishes.indices where dishes[i].id == body["dish"] as? String { dishes[i].reviews.removeAll { $0.who == "me" } }
         case "post":
@@ -107,6 +108,14 @@ final class SampleKitchen: Kitchen {
             let ending = files[0].type == "image/png" ? ".png" : ".jpg"
             dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending, plate: body["plate"] as? String), at: 0)
             faces[dishes[0].photo] = files[0].data
+            var setting = try JSONDecoder().decode([Setting].self, from: JSONSerialization.data(withJSONObject: body["setting"] ?? []))
+            for i in setting.indices {
+                guard let file = files.first(where: { $0.name == (setting[i].kind == .drink ? "drink" : setting[i].kind == .photo ? "taped" : "") }) else { continue }
+                setting[i].photo = "tables/\(UUID().uuidString)"
+                faces[setting[i].photo!] = file.data
+            }
+            dishes[0].setting = setting
+            if let kind = (body["storyKind"] as? String).flatMap(LineKind.init) { dishes[0].story = Story(kind: kind, words: body["storyWords"] as? String, recording: keep(files.filter { $0.name == "story" }), levels: body["storyLevels"] as? [Double]) }
             postIds[ticket] = dishes[0].id
             return Data(#"{"id":"\#(dishes[0].id)"}"#.utf8)
         case "garnish":
@@ -132,6 +141,7 @@ final class SampleKitchen: Kitchen {
 
     private func spot(_ body: [String: Any]) -> String {
         switch body["about"] as? String {
+        case "photo": "photo:\(body["dish"] ?? "")"
         case "dish": "dish:\(body["dish"] ?? "")"
         case "review": "review:\(body["dish"] ?? ""):\(body["who"] ?? "")"
         case "comeback": "comeback:\(body["comeback"] ?? "")"
@@ -143,6 +153,7 @@ final class SampleKitchen: Kitchen {
         func shown(_ who: String) -> Bool { !hidden.contains("chef:" + who) }
         return dishes.filter { shown($0.who) && !hidden.contains("dish:" + $0.id) }.map { dish in
             var dish = dish
+            if hidden.contains("photo:" + dish.id) { dish.setting.removeAll { $0.kind == .photo } }
             dish.reviews = dish.reviews.filter { shown($0.who) && !hidden.contains("review:\(dish.id):\($0.who)") }.map { review in
                 var review = review
                 review.comebacks = review.comebacks?.filter { shown($0.who) && !hidden.contains("comeback:" + $0.id) }

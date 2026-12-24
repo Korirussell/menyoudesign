@@ -56,6 +56,16 @@ enum CutOut {
         }.value
     }
 
+    static func snug(_ photo: UIImage, in kitchen: any Kitchen) async -> UIImage? {
+        #if DEBUG
+        if kitchen is SampleKitchen { return SampleKitchen.photo(of: .drink) }
+        #endif
+        let shot = await make(from: photo)
+        guard let whole = shot.cutout?.cgImage, let shape = shot.found?.shape else { return nil }
+        let side = Double(whole.width), spare = 1.03, size = CGSize(width: min(side, side * shape.width * spare), height: min(side, side * shape.height * spare))
+        return whole.cropping(to: CGRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height)).map { UIImage(cgImage: $0) }
+    }
+
     static func cut(_ photo: UIImage, along food: CGImage?) -> Shot {
         var shot = Shot(photo: photo)
         guard let picture = photo.cgImage, let fine = CutMask(food, longest: Int(longest)), fine.kept > 0 else { return shot }

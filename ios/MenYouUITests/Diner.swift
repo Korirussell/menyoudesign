@@ -84,7 +84,7 @@ class Diner: XCTestCase {
     }
 
     func type(_ words: String, into field: String) {
-        let box = app.textFields[field].firstMatch
+        let box = app.descendants(matching: .any).matching(NSPredicate(format: "(label == %@ OR placeholderValue == %@) AND (elementType == %d OR elementType == %d)", field, field, XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)).firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 20), "no field \(field)")
         box.tap()
         box.typeText(words)
@@ -92,6 +92,18 @@ class Diner: XCTestCase {
 
     func see(_ words: String) {
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch.waitForExistence(timeout: 20), "never saw \(words)")
+    }
+
+    func snapDish() {
+        press("Post a dish")
+        press("Take photo")
+        see("Porcelain · swipe to change")
+    }
+
+    func postIt() {
+        if app.keyboards.firstMatch.exists { app.keyboards.buttons["Done"].firstMatch.tap() }
+        press("Next")
+        press("Skip the story and post")
     }
 
     func swipePlate(from start: Double, to end: Double) {

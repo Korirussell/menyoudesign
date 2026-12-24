@@ -20,7 +20,7 @@ private struct PlatedView: View {
     var body: some View {
         VStack(spacing: 0) {
             GeometryReader { space in
-                DishPicture(image: plated.image, plate: dish.plateStyle, stickers: plated.clean ? [] : dish.stickers ?? [], bites: bites, clean: plated.clean, settled: true)
+                DishPicture(image: plated.image, plate: dish.plateStyle, stickers: plated.clean ? [] : dish.stickers ?? [], bites: bites, clean: plated.clean)
                     .scaleEffect(space.size.width / DishPicture.size.width * (dish.isCutout || plated.clean ? 0.9 : 1))
                     .position(x: space.size.width / 2, y: space.size.height / 2)
             }

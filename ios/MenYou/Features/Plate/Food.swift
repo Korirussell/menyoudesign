@@ -8,7 +8,7 @@ final class Food {
     private(set) var bites: [Int: Mouthful] = [:]
     var isServed: Bool { picture != nil }
     private var picture: CGImage?
-    private var bounce = 0.0, speed = 0.0, drawn: [Double] = []
+    private var bounce = 0.0, speed = 0.0, drawn: [Double]?
     private let fills: Bool
     private let sharpness: Double
     var size: CGSize { fills ? Self.photoSize : Self.cutSize }
@@ -28,7 +28,7 @@ final class Food {
         let size = size, fills = fills, scale = sharpness
         Task {
             picture = await Task.detached(priority: .userInitiated) { Self.plain(image, size: size, fills: fills, sharpness: scale) }.value.cgImage
-            drawn = []
+            drawn = nil
             draw()
         }
     }
