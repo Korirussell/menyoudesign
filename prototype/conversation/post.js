@@ -34,6 +34,7 @@ export class Post {
     $(".by b").textContent = host.name;
     $(".by i").textContent = data.at;
     $("h2").textContent = data.name;
+    $("h2").classList.toggle("long", data.name.length > 24);
     $(".from").textContent = [data.homemade && "homemade", data.place].filter(Boolean).join(" · ");
     $(".from").hidden = !$(".from").textContent;
     this.avatar = $(".avatar");

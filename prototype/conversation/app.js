@@ -20,7 +20,7 @@ let scale = 1, day = "full", sample = 0, toastTimer, comers = [];
 const app = {
   people: Object.fromEntries(days.people.map((p) => [p.id, p])),
   shapes: Object.fromEntries(cutouts.map((c) => [c.id, c])),
-  starters, look: {}, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
+  starters, look: LOOKS[document.documentElement.dataset.look] || {}, mark: "teeth", busy: true, sampleStory: days.sampleStories[0],
   nextSample: () => days.sampleLines[sample++ % days.sampleLines.length],
   toast(text) {
     const el = $("#toast");

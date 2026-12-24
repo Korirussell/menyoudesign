@@ -2,6 +2,18 @@
 
 The look is HEYTEA-like: a clean white page with thin ink drawing and a few crayon scribbles. If a new screen looks like a normal app with rounded grey cards, it's wrong.
 
+## The feed since 2026-12-24
+
+Kori picked a new look for the feed, and it wins over the rules below wherever they differ. It lives in `prototype/conversation.html`.
+
+- One dish fills the screen on a coloured cloth with a faint weave. Cloths repeat in this order: `#F0B9A4`, `#AFCFE8`, `#F4D888`, `#E6B8CC`, `#C5D5A8`. In mocha, 13% of the cloth goes over `#3A271E`.
+- Dish names are Archivo 900 at 88% width, 58px on an 84% line, letter spacing -0.058em, all lowercase. Over 24 letters they drop to 45px.
+- The other text is Archivo 500 to 700. The logo is lowercase, heavy and slanted.
+- Speech bubbles are black with white words, cream in mocha. The camera button is tomato `#FF4526`, `#F47A5E` in mocha.
+- The chomp, mic and play buttons share one see-through pill.
+
+Screens nobody has redrawn yet still follow the rules below.
+
 ## Rules
 
 1. **White first.** The background is `#FFFFFF`. Cards are `#F7F7F7` with a 4px radius, or no card at all. No gradients, no drop-shadow cards, no coloured screens.
