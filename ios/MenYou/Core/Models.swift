@@ -132,8 +132,16 @@ struct Feed: Codable {
     var dishes: [Dish]
     let links: [String: String]
     var hidden: [String]?
+    var version: String?
+
+    static func isSame(_ answer: Data) -> Bool {
+        struct Same: Decodable { let same: Bool }
+        return (try? JSONDecoder().decode(Same.self, from: answer))?.same == true
+    }
 
     var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) }
+
+    var recordings: [String] { dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) } }
 
     var newestFromFriends: Dish? { dishes.first { $0.who != me } }
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct Joining {
-    static let seats = 8
+    static let seats = 8, faceSide = 480
     var code = "", chefKey = "", name = "", room = ""
     var agreed = false
     var hat = Hat.classic
@@ -12,6 +12,7 @@ struct Joining {
 extension AppState {
     func openDoor() async {
         guard ChefKey.saved != nil else { return screen = .code }
+        serveLeftovers()
         await enterKitchen()
     }
 
@@ -46,7 +47,7 @@ extension AppState {
     func keepFace() {
         busyWith {
             let new = self.joining
-            guard let closed = new.closed?.pngData(), let open = new.open?.pngData() else { return }
+            guard let closed = await SmallPNG.data(of: new.closed?.cgImage, longest: Joining.faceSide), let open = await SmallPNG.data(of: new.open?.cgImage, longest: Joining.faceSide) else { return self.say("That face didn't save. Snap it again") }
             let faces = [Upload(name: "closed", type: "image/png", data: closed), Upload(name: "open", type: "image/png", data: open)]
             if new.changingFace {
                 try await self.kitchen.ask("face", ["hat": new.hat.rawValue], files: faces)

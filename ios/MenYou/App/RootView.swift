@@ -10,7 +10,7 @@ struct RootView: View {
         ZStack {
             Color.paper.ignoresSafeArea()
             switch app.screen {
-            case .opening: Color.paper
+            case .opening: OpeningScreen()
             case .code: CodeScreen()
             case .agree: AgreeScreen()
             case .name: NameScreen()
@@ -46,6 +46,13 @@ struct RootView: View {
             if news.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue { app.interrupted() }
         }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
+    }
+}
+
+private struct OpeningScreen: View {
+    var body: some View {
+        Muncher(face: .drawn(hat: .classic), size: 72)
+            .accessibilityElement().accessibilityLabel("Opening the kitchen")
     }
 }
 

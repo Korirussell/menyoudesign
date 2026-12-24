@@ -85,7 +85,13 @@ final class SampleKitchen: Kitchen {
         case "feed":
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
             let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
-            return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) }), hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) }))
+            var feed = Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) }), hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
+            let packer = JSONEncoder()
+            packer.outputFormatting = .sortedKeys
+            feed.hidden?.sort()
+            feed.version = String(try packer.encode(feed).hashValue)
+            if let version = feed.version, body["have"] as? String == version { return Data(#"{"same":true,"version":"\#(version)"}"#.utf8) }
+            return try packer.encode(feed)
         case "leave": left = true
         case "report", "hide":
             let mark = spot(body)

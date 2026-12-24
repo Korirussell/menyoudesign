@@ -54,6 +54,7 @@ final class AppState {
     @ObservationIgnored var undoTask: Task<Void, Never>?
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
+    @ObservationIgnored var served: Feed?
     @ObservationIgnored var leftAt: Date?
     @ObservationIgnored var nudging: Task<Void, Never>?
     @ObservationIgnored var nudged = false

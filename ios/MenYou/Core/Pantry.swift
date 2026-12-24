@@ -6,13 +6,35 @@ final class Pantry {
     private(set) var outlines: [String: FoodOutline] = [:]
     @ObservationIgnored private var links: [String: String] = [:]
     @ObservationIgnored private var loading: Set<String> = []
+    @ObservationIgnored private var linksEnd = Date.distantPast
     private static let shelf = URL.cachesDirectory.appending(path: "kitchen-files")
+    private static let menu = "feed", linksLast = 50 * 60.0
+
+    func keep(_ answer: Data) {
+        linksEnd = .now + Self.linksLast
+        try? FileManager.default.createDirectory(at: Self.shelf, withIntermediateDirectories: true)
+        try? answer.write(to: Self.shelf.appending(path: Self.menu), options: .atomic)
+    }
+
+    func lastFeed() -> Feed? {
+        let menu = Self.shelf.appending(path: Self.menu)
+        guard let answer = try? Data(contentsOf: menu), let feed = try? JSONDecoder().decode(Feed.self, from: answer) else { return nil }
+        let saved = (try? FileManager.default.attributesOfItem(atPath: menu.path()))?[.modificationDate] as? Date
+        linksEnd = (saved ?? .distantPast) + Self.linksLast
+        return feed
+    }
+
+    func needsLinks(for feed: Feed) -> Bool {
+        linksEnd < .now && (feed.files + feed.recordings).contains { !FileManager.default.fileExists(atPath: Self.spot(for: $0).path()) }
+    }
+
+    private static func spot(for path: String) -> URL { shelf.appending(path: path.replacing("/", with: "-")) }
 
     func stock(_ feed: Feed, from kitchen: any Kitchen) {
-        links = feed.links
+        links = linksEnd > .now ? feed.links : [:]
         let wanted = feed.files
         images = images.filter { wanted.contains($0.key) }
-        throwOut(keeping: Set(wanted + feed.dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }))
+        throwOut(keeping: Set(wanted + feed.recordings))
         for path in wanted where images[path] == nil && loading.insert(path).inserted {
             Task {
                 defer { loading.remove(path) }
@@ -24,7 +46,7 @@ final class Pantry {
     }
 
     func file(_ path: String, from kitchen: any Kitchen) async throws -> URL {
-        let kept = Self.shelf.appending(path: path.replacing("/", with: "-"))
+        let kept = Self.spot(for: path)
         if FileManager.default.fileExists(atPath: kept.path()) { return kept }
         guard let link = links[path] else { throw Unreachable() }
         let data = try await kitchen.file(link)
@@ -42,7 +64,7 @@ final class Pantry {
     static func clear() { try? FileManager.default.removeItem(at: shelf) }
 
     private func throwOut(keeping paths: Set<String>) {
-        let names = Set(paths.map { $0.replacing("/", with: "-") })
+        let names = Set(paths.map { $0.replacing("/", with: "-") } + [Self.menu])
         for old in (try? FileManager.default.contentsOfDirectory(at: Self.shelf, includingPropertiesForKeys: nil)) ?? [] where !names.contains(old.lastPathComponent) {
             try? FileManager.default.removeItem(at: old)
         }

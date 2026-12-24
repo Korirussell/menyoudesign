@@ -35,7 +35,7 @@ struct MenYouApp: App {
         #if DEBUG
         let wishes = ProcessInfo.processInfo.arguments
         if wishes.contains("-sample") {
-            Pantry.clear()
+            if !wishes.contains("-kept") { Pantry.clear() }
             if !wishes.contains("-kept") { UserDefaults.standard.set(!wishes.contains("-dark"), forKey: Lights.key) }
             ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
             if !wishes.contains("-kept") {

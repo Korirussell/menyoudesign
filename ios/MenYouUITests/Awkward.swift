@@ -274,6 +274,27 @@ final class Awkward: Diner {
         see("You're joining Maple Street")
     }
 
+    func testTheLastFeedShowsWhileTheServerIsSlow() {
+        open(joined: true)
+        sleep(2)
+        app.terminate()
+        app.launchArguments = ["-sample", "-joined", "-kept", "-slow"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Caramel Banana Croffle"].waitForExistence(timeout: 2.5))
+        shoot("1-last feed")
+        sleep(5)
+        press("You")
+        press("Leave and delete everything")
+        press("Delete everything")
+        see("What's your group code?")
+        app.terminate()
+        app.launch()
+        see("Opening the kitchen")
+        shoot("2-opening")
+        XCTAssertFalse(app.staticTexts["Caramel Banana Croffle"].exists)
+        see("Caramel Banana Croffle")
+    }
+
     func testAStuckCameraGivesTheButtonsBack() {
         open(joined: true, with: ["-stuckcamera"])
         press("Post a dish")

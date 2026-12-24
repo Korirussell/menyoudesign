@@ -54,3 +54,8 @@ Posts (author, dish, caption and its kind, image, view, background, stickers, la
 - With Reduce Motion on, the cord stays still and only the colours fade.
 - VoiceOver calls it "Lights", on or off.
 - The app starts with the lights on and remembers your choice. The widget follows the phone's own setting.
+
+## On iPhone: opening and downloads
+
+- The app opens on the last feed it saved, then swaps in the new one. With nothing saved, a small head chews while it loads. Deleting everything clears the saved feed.
+- The app and the widget tell the server which version of the feed they have. If nothing changed, the answer is one short line instead of the whole feed. Picture links last an hour, so the app asks for the whole feed again when something isn't on the phone and the links are older than 50 minutes.

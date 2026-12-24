@@ -24,7 +24,7 @@ struct CameraScreen: View {
     @State private var decorating: Dish?
     @State private var fixing: Shot?
     private enum Step { case snap, off, cutting(UIImage), ready(Shot), done(Shot) }
-    private static let longestName = 40
+    private static let longestName = 40, cutSide = 600
 
     var body: some View {
         ZStack {
@@ -180,8 +180,8 @@ struct CameraScreen: View {
 
     private func post(_ shot: Shot) {
         app.busyWith {
-            let cut = plate == .photo ? nil : shot.cutout?.pngData()
-            guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.8) else { return }
+            let cut = plate == .photo ? nil : await SmallPNG.data(of: shot.cutout?.cgImage, longest: Self.cutSide)
+            guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.55) else { return }
             let file = Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)
             let answer = try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue, "plate": plate.rawValue, "postId": postId], files: [file])
             struct Posted: Decodable { let id: String }

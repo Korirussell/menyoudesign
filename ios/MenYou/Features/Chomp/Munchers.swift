@@ -37,7 +37,7 @@ struct Munchers: View {
     }
 }
 
-private struct Muncher: View {
+struct Muncher: View {
     let face: Face
     let size: Double
     @Environment(\.accessibilityReduceMotion) private var still

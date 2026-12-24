@@ -29,6 +29,7 @@ extension AppState {
         pantry.empty()
         sheet = nil
         feed = nil
+        served = nil
         dropOutgoing()
         drafts = []
         joining = Joining()
@@ -38,9 +39,25 @@ extension AppState {
     }
 
     func refresh() async throws {
-        let fresh = try JSONDecoder().decode(Feed.self, from: await kitchen.ask("feed"))
-        pantry.stock(fresh, from: kitchen)
-        feed = fresh
+        let have = served.flatMap { pantry.needsLinks(for: $0) ? nil : $0.version }
+        let answer = try await kitchen.ask("feed", have.map { ["have": $0] } ?? [:])
+        if !Feed.isSame(answer) {
+            served = try JSONDecoder().decode(Feed.self, from: answer)
+            pantry.keep(answer)
+        }
+        serve()
+    }
+
+    private func serve() {
+        guard let served else { return }
+        pantry.stock(served, from: kitchen)
+        feed = served
+    }
+
+    func serveLeftovers() {
+        served = pantry.lastFeed()
+        serve()
+        if feed != nil { screen = .home }
     }
 
     func refreshQuietly() async { try? await refresh() }

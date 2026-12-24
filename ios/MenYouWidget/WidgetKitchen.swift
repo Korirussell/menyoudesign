@@ -16,19 +16,27 @@ enum WidgetKitchen {
             try? FileManager.default.removeItem(at: shelf)
             return .signedOut
         }
-        let menu = shelf.appending(path: "feed")
-        guard let data = (try? await kitchen.ask("feed")) ?? (try? Data(contentsOf: menu)), let feed = try? JSONDecoder().decode(Feed.self, from: data), let dish = feed.newestFromFriends else { return .quiet }
+        let menu = shelf.appending(path: "feed"), old = try? Data(contentsOf: menu)
+        let have = old.flatMap { try? JSONDecoder().decode(Feed.self, from: $0) }.flatMap { isPlated($0) ? $0.version : nil }
+        var answer = try? await kitchen.ask("feed", have.map { ["have": $0] } ?? [:])
+        if answer.map(Feed.isSame) != false { answer = old }
+        guard let answer, let feed = try? JSONDecoder().decode(Feed.self, from: answer) else { return .quiet }
+        try? FileManager.default.createDirectory(at: shelf, withIntermediateDirectories: true)
+        try? answer.write(to: menu, options: .atomic)
+        guard let dish = feed.newestFromFriends else { return .quiet }
         let image = await photo(of: dish, in: feed).flatMap(UIImage.init)?.shrunk(to: pictureSide)
-        try? data.write(to: menu, options: .atomic)
         return .dish(Plated(dish: dish, cook: feed.members.first { $0.id == dish.who }?.name ?? "", image: image, chomped: dish.bites.contains(feed.me), clean: feed.isClean(dish)))
+    }
+
+    private static func isPlated(_ feed: Feed) -> Bool {
+        feed.newestFromFriends.map { FileManager.default.fileExists(atPath: shelf.appending(path: $0.id).path()) } ?? true
     }
 
     private static func photo(of dish: Dish, in feed: Feed) async -> Data? {
         let kept = shelf.appending(path: dish.id)
         if let photo = try? Data(contentsOf: kept) { return photo }
         guard let link = feed.links[dish.photo], let photo = try? await kitchen.file(link) else { return nil }
-        try? FileManager.default.removeItem(at: shelf)
-        try? FileManager.default.createDirectory(at: shelf, withIntermediateDirectories: true)
+        for old in (try? FileManager.default.contentsOfDirectory(at: shelf, includingPropertiesForKeys: nil)) ?? [] where old.lastPathComponent != "feed" { try? FileManager.default.removeItem(at: old) }
         try? photo.write(to: kept, options: .atomic)
         return photo
     }
