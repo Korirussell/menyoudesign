@@ -12,7 +12,7 @@ const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 const THINGS = ["dish", "review", "comeback", "chef", "photo"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
-const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300;
+const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], SERVINGS = ["food", "drink"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300;
 const SETTING: Record<string, Record<string, number>> = { drink: {}, receipt: { total: 12, from: 24 }, place: { name: 24 }, photo: { caption: 24 } }, PICTURES: Record<string, string> = { drink: "drink", photo: "taped" };
 
 class Refused extends Error {}
@@ -77,16 +77,16 @@ async function pushKeys() {
   return await sql("keep_push_keys", { public_key: made.publicKey, private_key: made.privateKey });
 }
 
-const NEWS: Record<string, (from: string, plate: string) => { title: string; body: string }> = {
+const NEWS: Record<string, (from: string, plate: string, drink: boolean) => { title: string; body: string }> = {
   told_review: (from, plate) => ({ title: `${from} reviewed ${plate || "your dish"}`, body: "Their head is on your plate. Tap to hear it." }),
-  told_post: (from, plate) => ({ title: `${from} posted ${plate || "a dish"}`, body: "Take a bite before it's gone." }),
+  told_post: (from, plate, drink) => ({ title: `${from} posted ${plate || (drink ? "a drink" : "a dish")}`, body: `Take a ${drink ? "sip" : "bite"} before it's gone.` }),
   told_comeback: (from, plate) => ({ title: `${from} answered you`, body: plate ? `On ${plate}. Tap to hear it.` : "Tap to hear it." })
 };
 
 async function tell(ask: Ask, dish: string, about: string, site: string) {
   const { from, dish: plate, to } = await (about === "told_comeback" ? sql("tell_comeback", { key: ask.key, dish, review_by: ask.review }) : sql("tell_about", { key: ask.key, dish, about }));
   if (!to.length) return;
-  await ringAll(to, NEWS[about](from, plate), site, dish);
+  await ringAll(to, NEWS[about](from, plate, ask.serving === "drink"), site, dish);
 }
 
 async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
@@ -96,8 +96,10 @@ async function ringAll(to: any[], words: { title: string; body: string }, site: 
 
 async function sendChompNotes(secret: string) {
   const notes = await sql("chomp_notes", { secret: String(secret) });
-  await Promise.all(notes.flatMap(({ dish, name, friends, to }: any) => {
-    const words = { title: `${listed(friends)} chomped ${name || "your dish"}`, body: "Tap to see the bite marks." };
+  await Promise.all(notes.flatMap(({ dish, name, serving, friends, to }: any) => {
+    const words = serving === "drink"
+      ? { title: `${listed(friends)} sipped ${name || "your drink"}`, body: "Tap to see what's left." }
+      : { title: `${listed(friends)} chomped ${name || "your dish"}`, body: "Tap to see the bite marks." };
     return to.filter((ear: any) => ear.endpoint.startsWith(APPS)).map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish, true)));
   }));
 }
@@ -195,6 +197,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   post: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
     if (ask.plate && !PLATES.includes(ask.plate)) throw new Refused("bad_plate");
+    if (ask.serving && !SERVINGS.includes(ask.serving)) throw new Refused("bad_serving");
     const post_id = givenId(ask.postId);
     clean(String(ask.name || ""));
     const setting = setThings(ask.setting), pictured = setting.filter((t) => PICTURES[t.kind]), kind = ask.storyKind || null;
@@ -202,7 +205,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     const { spoken, words } = kind ? said(kind, ask.storyWords, 90, 2) : { spoken: false, words: null }, levels = spoken ? loudness(ask.storyLevels) : null;
     const paths = await storeAll([["dishes", file(form, "photo"), "image/"], ...pictured.map((t): Upload => ["tables", file(form, PICTURES[t.kind]), "image/"]), ...(spoken ? [["stories", file(form, "story"), "audio/"] as Upload] : [])]);
     pictured.forEach((t, i) => { t.photo = paths[i + 1]; });
-    const { id, repeat, replaced } = await keeping(paths, () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo: paths[0], plate: ask.plate || null, post_id, setting, story_kind: kind, story_words: words, story_recording: spoken ? paths.at(-1) : null, story_levels: levels }));
+    const { id, repeat, replaced } = await keeping(paths, () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo: paths[0], plate: ask.plate || null, post_id, setting, story_kind: kind, story_words: words, story_recording: spoken ? paths.at(-1) : null, story_levels: levels, serving: ask.serving || "food" }));
     await clear(replaced);
     if (!repeat) later(tell(ask, id, "told_post", site));
     return { id };

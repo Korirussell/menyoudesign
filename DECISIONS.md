@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-24 | A drink posted as the dish is sipped, not chomped. |
 | 2026-12-24 | Stains on the cloth belong to whoever is eating. They show up while a person munches and fade when that person sits back down, so the cloth is clean once everyone is around the plate. This changes the earlier call that the mess stays. |
 | 2026-12-24 | No drink on the side of the table, it's distracting. A drink can be the dish itself. Price, place and a taped photo stay. This changes the earlier call to let posters add their drink. |
 | 2026-12-23 | The app asks about notifications after your first post, review or chomp, whichever comes first. Still only once. This changes the call to ask only after a first post. |
