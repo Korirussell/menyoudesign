@@ -12,7 +12,7 @@ async function freshPass() {
   return token;
 }
 
-export async function tellPhone(endpoint: string, words: { title: string; body: string }, dish: string) {
+export async function tellPhone(endpoint: string, words: { title: string; body: string }, dish?: string) {
   if (!Deno.env.get("APNS_KEY")) return;
   const [, server, token] = endpoint.split(":"), host = server === "sandbox" ? "api.sandbox.push.apple.com" : "api.push.apple.com";
   const res = await fetch(`https://${host}/3/device/${token}`, {

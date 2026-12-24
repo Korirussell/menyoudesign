@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 import { APPS, tellPhone } from "./apns.ts";
+import { isBlocked } from "./blocked.ts";
 
 const SECRET = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, SECRET, { auth: { persistSession: false } });
@@ -8,8 +9,9 @@ const kitchen = supabase.storage.from("kitchen");
 const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "audio/mp4": "m4a", "audio/webm": "webm" };
-const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over"];
+const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
+const THINGS = ["dish", "review", "comeback", "chef"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
 const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240;
 
 class Refused extends Error {}
@@ -77,11 +79,15 @@ const NEWS: Record<string, (from: string, plate: string) => { title: string; bod
 async function tell(ask: Ask, dish: string, about: string, site: string) {
   const { from, dish: plate, to } = await (about === "told_comeback" ? sql("tell_comeback", { key: ask.key, dish, review_by: ask.review }) : sql("tell_about", { key: ask.key, dish, about }));
   if (!to.length) return;
-  const words = NEWS[about](from, plate), phones = to.filter((ear: any) => ear.endpoint.startsWith(APPS)), browsers = to.filter((ear: any) => !ear.endpoint.startsWith(APPS));
+  await ringAll(to, NEWS[about](from, plate), site, dish);
+}
+
+async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
+  const phones = to.filter((ear: any) => ear.endpoint.startsWith(APPS)), browsers = to.filter((ear: any) => !ear.endpoint.startsWith(APPS));
   await Promise.all([...phones.map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish))), tellBrowsers(browsers, words, dish, site)]);
 }
 
-async function tellBrowsers(ears: any[], words: object, dish: string, site: string) {
+async function tellBrowsers(ears: any[], words: object, dish: string | undefined, site: string) {
   if (!ears.length) return;
   const keys = await pushKeys(), vapidDetails = { subject: site, publicKey: keys.push_public, privateKey: keys.push_private };
   await Promise.all(ears.map((ear) => ring(ear, () => webpush.sendNotification(ear, JSON.stringify({ ...words, dish }), { vapidDetails, TTL: 12 * HOUR, timeout: 8000 }))));
@@ -99,7 +105,7 @@ function later(work: Promise<unknown>) {
   (globalThis as any).EdgeRuntime?.waitUntil(quiet);
 }
 
-function retryId(id: unknown) {
+function givenId(id: unknown) {
   if (id === undefined || id === null) return null;
   if (typeof id !== "string" || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) throw new Refused("bad_id");
   return id;
@@ -109,6 +115,16 @@ function loudness(levels: unknown) {
   if (levels === undefined || levels === null) return null;
   if (!Array.isArray(levels) || levels.length > MOST_LEVELS || !levels.every((l) => Number.isFinite(l) && l >= 0 && l <= 1)) throw new Refused("bad_levels");
   return levels;
+}
+
+function clean(words: string) {
+  if (isBlocked(words)) throw new Refused("bad_words");
+  return words;
+}
+
+function thing({ key, about, dish, who, comeback }: Ask) {
+  if (!THINGS.includes(about)) throw new Refused("unknown_thing");
+  return { key, about, dish: givenId(dish), who: givenId(who), comeback: givenId(comeback) };
 }
 
 async function versionOf(feed: unknown) {
@@ -122,7 +138,8 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   group: async ({ code }) => (await sql("group_info", { code })) || Promise.reject(new Refused("unknown_group")),
   join: async (ask, form) => {
     if (ask.agreed !== true) throw new Refused("must_agree");
-    const join_id = retryId(ask.joinId);
+    const join_id = givenId(ask.joinId);
+    clean(String(ask.name || ""));
     if (!(await sql("group_info", { code: ask.code }))) throw new Refused("unknown_group");
     const faces = await storeFaces(form);
     const { key, replaced } = await keeping(faces, () => sql("join_once", { code: ask.code, name: ask.name, hat: ask.hat, face_closed: faces[0], face_open: faces[1], join_id }));
@@ -141,7 +158,8 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   post: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
     if (ask.plate && !PLATES.includes(ask.plate)) throw new Refused("bad_plate");
-    const post_id = retryId(ask.postId);
+    const post_id = givenId(ask.postId);
+    clean(String(ask.name || ""));
     const photo = await store("dishes", file(form, "photo"), "image/");
     const { id, repeat, replaced } = await keeping([photo], () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo, plate: ask.plate || null, post_id }));
     await clear(replaced);
@@ -162,6 +180,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await sql("who_is", { key: ask.key });
     const words = (ask.words || "").trim().slice(0, 60), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
     if (!spoken && words.length < 2) throw new Refused("too_short");
+    if (!spoken) clean(words);
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
     await clear(await keeping([recording], () => sql("add_comeback", { key: ask.key, dish: ask.dish, review_by: ask.review, kind: spoken ? "voice" : "typed", words: words || null, recording, levels })));
     later(tell(ask, ask.dish, "told_comeback", site));
@@ -171,11 +190,16 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await sql("who_is", { key: ask.key });
     const words = (ask.words || "").trim(), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
     if (!spoken && words.length < 3) throw new Refused("too_short");
+    if (!spoken) clean(words);
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
     const replaced = await keeping([recording], () => sql("redo_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words: words.slice(0, 80) || null, recording, levels }));
     await clear(replaced);
     later(tell(ask, ask.dish, "told_review", site));
   },
+  unreview: async ({ key, dish }) => clear(await sql("remove_review", { key, dish })),
+  report: async (ask, _form, site) => later(ringAll(await sql("report", thing(ask)), NEW_REPORT, site)),
+  hide: (ask) => sql("hide", thing(ask)),
+  unhide: ({ key, who }) => sql("show_chef", { key, who: givenId(who) }),
   unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
   face: async (ask, form) => {
     await sql("who_is", { key: ask.key });
@@ -184,8 +208,10 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   },
   pushOn: ({ key, endpoint, keys }) => sql("set_push", { key, endpoint, keys }),
   pushOff: ({ key }) => sql("drop_push", { key }),
-  note: ({ key, kind, dish, detail }) => {
+  note: (ask, form, site) => {
+    const { key, kind, dish, detail } = ask;
     if (!NOTES.includes(kind)) throw new Refused("bad_note");
+    if (kind === "reported") return ANSWERS.report({ ...ask, about: "dish" }, form, site);
     return sql("note", { key, kind, dish: dish || null, detail: detail || null });
   },
   leave: async ({ key }) => {
