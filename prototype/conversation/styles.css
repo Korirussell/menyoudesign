@@ -17,7 +17,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 [hidden] { display: none !important; }
 
 main { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 88px); padding: 20px; }
-#desk { flex: none; }
+#desk { flex: none; position: sticky; top: 20px; align-self: flex-start; }
 #phone { width: 390px; height: var(--h, 844px); position: relative; overflow: hidden; background: var(--paper); border-radius: 46px; transform: scale(var(--scale, 1)) rotate(var(--turn, 0deg)); transform-origin: 0 0; box-shadow: 0 0 0 9px #111, 0 24px 60px rgba(0, 0, 0, .22); user-select: none; -webkit-user-select: none; transition: background .3s; }
 #desk { transform: rotate(var(--turn, 0deg)); }
 #phone { transform: scale(var(--scale, 1)); }
@@ -202,6 +202,7 @@ section.snap img { position: absolute; left: 0; top: 104px; width: 390px; height
 
 @media (max-width: 759px) {
   main { flex-direction: column; padding: 0; gap: 0; justify-content: flex-start; }
+  #desk { position: static; align-self: center; }
   #phone { border-radius: 0; box-shadow: none; }
   aside { width: 100%; padding: 26px 20px 40px; }
 }
