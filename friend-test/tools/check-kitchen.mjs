@@ -383,7 +383,7 @@ const checks = {
   },
   async "the cook gets one silent note, 30 minutes after posting, if anyone chomped"() {
     const code = query("select add_group('Check X', 'anything')"), [ivo, jan, kim] = await Promise.all([join(code, "Ivo"), join(code, "Jan"), join(code, "Kim")]);
-    const post = async () => (await ask("post", { key: ivo, name: "Curry", source: "cooked" }, { photo: picture() })).id, [eaten, lonely, fresh] = [await post(), await post(), await post()];
+    const post = async (serving) => (await ask("post", { key: ivo, name: "Curry", source: "cooked", serving }, { photo: picture() })).id, [eaten, lonely, fresh] = [await post("drink"), await post(), await post()];
     const me = (await ask("feed", { key: ivo })).me, told = () => query(`select string_agg(dish_id::text, ',') from events where member_id = '${me}' and kind = 'told_chomps'`), secret = query("select timer_secret from settings");
     query(`insert into push_subscriptions (endpoint, member_id, keys) values ('apns:sandbox:${me}', '${me}', '{}')`);
     for (const key of [jan, kim]) for (const dish of [eaten, fresh]) await ask("bite", { key, dish });
@@ -391,6 +391,8 @@ const checks = {
     await refused("unknown_ask", "chompNotes", { secret: "guess" });
     await refused("unknown_ask", "chompNotes");
     assert.equal(told(), "");
+    const [note] = JSON.parse(query("begin; select chomp_notes(timer_secret) from settings; rollback"));
+    assert.deepEqual([note.dish, note.serving, note.friends], [eaten, "drink", ["Jan", "Kim"]]);
     const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ do: "chompNotes", secret }) });
     assert.equal(res.status, 200);
     assert.equal(told(), eaten);
@@ -398,6 +400,16 @@ const checks = {
     assert.ok((await ask("chompNotes", { secret })).ok);
     assert.equal(told(), eaten);
     assert.equal(query(`select count(*) from dishes where id = '${fresh}' and noted_at is null`), "1");
+  },
+  async "a drink is marked as one, and anything else is food"() {
+    const code = query("select add_group('Check AB', 'anything')"), [tom, uli] = await Promise.all([join(code, "Tom"), join(code, "Uli")]), postId = crypto.randomUUID();
+    const serve = (more) => ask("post", { key: tom, name: "Iced latte", source: "takeout", ...more }, { photo: picture() }), servings = async () => (await ask("feed", { key: uli })).dishes.map((d) => d.serving).sort();
+    await refused("bad_serving", "post", { key: tom, source: "takeout", serving: "soup" }, { photo: picture() });
+    assert.ok((await serve({ serving: "drink", postId })).id);
+    await serve({});
+    assert.deepEqual([await servings(), (await ask("past", { key: tom })).dishes.map((d) => d.serving).sort()], [["drink", "food"], ["drink", "food"]]);
+    await serve({ serving: "food", postId });
+    assert.deepEqual(await servings(), ["food", "food"]);
   },
   async "the admin script lists first, and removes only what it should"() {
     const code = query("select add_group('Check O', 'anything')"), [oli, pam] = await Promise.all([join(code, "Oli"), join(code, "Pam")]);
