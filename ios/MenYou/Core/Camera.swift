@@ -3,9 +3,9 @@ import SwiftUI
 
 @MainActor
 final class Camera: NSObject {
-    nonisolated(unsafe) let session = AVCaptureSession()
+    lazy var session = AVCaptureSession()
     private let position: AVCaptureDevice.Position
-    private let output = AVCapturePhotoOutput()
+    private lazy var output = AVCapturePhotoOutput()
     private let queue = DispatchQueue(label: "camera")
     private var ready = false
     private let photo = Reply<UIImage>()
@@ -71,7 +71,7 @@ extension Camera: AVCapturePhotoCaptureDelegate {
 }
 
 struct CameraView: UIViewRepresentable {
-    static let window = CGSize(width: 358, height: 440)
+    nonisolated static let window = CGSize(width: 358, height: 440)
     let camera: Camera
 
     final class Preview: UIView {

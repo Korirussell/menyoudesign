@@ -23,6 +23,10 @@ struct CameraScreen: View {
     @State private var postId = ""
     @State private var decorating: Dish?
     @State private var fixing: Shot?
+    @State private var packed: Task<Data?, Never>?
+    #if DEBUG
+    @State private var watch = FreezeWatch()
+    #endif
     private enum Step { case snap, off, cutting(UIImage), ready(Shot), done(Shot) }
     private static let longestName = 40, cutSide = 600
 
@@ -42,7 +46,7 @@ struct CameraScreen: View {
                 FixCutOut(shot: shot) { fixed in
                     if let fixed {
                         if plate == .photo { plate = .porcelain }
-                        step = .ready(fixed)
+                        serve(fixed)
                     }
                     fixing = nil
                 }
@@ -53,6 +57,9 @@ struct CameraScreen: View {
         .animation(.easeOut(duration: 0.25), value: fixing == nil)
         .task { source = app.lastSource; await open() }
         .onDisappear { camera.stop() }
+        #if DEBUG
+        .onAppear { watch.start() }.onDisappear { watch.stop() }
+        #endif
         .sheet(item: $decorating) { StickerSheet(dish: $0).fittedSheet().overlay { ToastView(text: app.toast) } }
     }
 
@@ -148,6 +155,7 @@ struct CameraScreen: View {
         #if DEBUG
         if let sample = app.kitchen as? SampleKitchen, sample.hasCamera { return }
         #endif
+        CutOut.warmUp()
         if await !camera.start() { step = .off }
     }
 
@@ -155,12 +163,13 @@ struct CameraScreen: View {
         #if DEBUG
         if app.kitchen is SampleKitchen, !Camera.sticks { return SampleKitchen.photo }
         #endif
-        return await camera.snap()
+        guard let raw = await camera.snap() else { return nil }
+        return await CutOut.framed(raw)
     }
 
     private func cutOut(_ photo: UIImage) async -> Shot {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return CutOut.shot(photo, things: SampleKitchen.things) }
+        if app.kitchen is SampleKitchen { return await SampleKitchen.cut(photo) }
         #endif
         return await CutOut.make(from: photo)
     }
@@ -174,13 +183,18 @@ struct CameraScreen: View {
             let shot = await cutOut(photo)
             guard case .cutting = step else { return }
             plate = shot.cutout == nil ? .photo : .porcelain
-            withAnimation { step = .ready(shot) }
+            withAnimation { serve(shot) }
         }
+    }
+
+    private func serve(_ shot: Shot) {
+        step = .ready(shot)
+        packed = Task(priority: .utility) { await SmallPNG.data(of: shot.cutout?.cgImage, longest: Self.cutSide) }
     }
 
     private func post(_ shot: Shot) {
         app.busyWith {
-            let cut = plate == .photo ? nil : await SmallPNG.data(of: shot.cutout?.cgImage, longest: Self.cutSide)
+            let cut = plate == .photo ? nil : await packed?.value
             guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.55) else { return }
             let file = Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)
             let answer = try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue, "plate": plate.rawValue, "postId": postId], files: [file])

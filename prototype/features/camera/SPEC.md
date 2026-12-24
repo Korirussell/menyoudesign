@@ -70,5 +70,7 @@ Real cut-out quality and failure, shutter feel. Plate and Square views need the 
 - **Stickers come after posting:** "Add stickers" on the done screen, and "Add stickers" or "Change stickers" under your own dish. Up to 5, one of each. Drag to move, tap to take off.
 - A sticker's `x` and `y` are its top left corner on the 358×292 dish, 50 points wide, and `turn` is in degrees.
 - If the camera doesn't answer in 5 seconds, it gives up and you can press the shutter again. Pressing it twice says "Hold still, one second".
+- Your plate shows as soon as the food itself is cut. Other things in the photo are cut right after, ready for **Tap a thing**.
+- In **Fix cut-out** the stroke is drawn live under your finger and only cut into the picture when you lift it, so it keeps up. Done says "Cutting…" for a moment while it finishes.
 - Cut-outs are sent as PNGs with 256 colours, 600 pixels on the longest side: about 0.1 MB instead of 0.5. Faces are 480. Plain photos stay JPEG. HEIC would be smaller still, but Chrome can't show it, so the web app couldn't.
 - Every photo gets one ID, sent with the post. If the answer gets lost and you tap **Post it** again, the server finds that ID and updates the same dish. A new photo gets a new ID.

@@ -1,92 +1,157 @@
+import Accelerate
 import CoreGraphics
 import Foundation
 
 struct CutMask: Equatable {
+    static let longest = 600
     let width, height: Int
     private(set) var dots: [UInt8]
-    private static let softEdge = 3.0, scrap = 0.02
+    private(set) var kept = 0.0
+    private static let scrap = 0.02, solid = 128, faint = 64
 
-    init(width: Int, height: Int, dots: [UInt8]? = nil) {
+    static func == (a: CutMask, b: CutMask) -> Bool { a.width == b.width && a.height == b.height && memcmp(a.dots, b.dots, a.dots.count) == 0 }
+
+    init(width: Int, height: Int) {
         (self.width, self.height) = (width, height)
-        self.dots = dots ?? [UInt8](repeating: 0, count: width * height)
+        dots = [UInt8](repeating: 0, count: width * height)
     }
 
-    init?(_ picture: CGImage) {
-        let (w, h) = (picture.width, picture.height)
-        var dots = [UInt8](repeating: 0, count: w * h)
-        let drawn = dots.withUnsafeMutableBytes { space in
-            guard let table = CGContext(data: space.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return false }
-            table.draw(picture, in: CGRect(x: 0, y: 0, width: w, height: h))
-            return true
+    init?(_ picture: CGImage?, longest: Int = longest) {
+        guard let picture else { return nil }
+        let shrink = min(1, Double(longest) / Double(max(picture.width, picture.height)))
+        self.init(width: Int((Double(picture.width) * shrink).rounded()), height: Int((Double(picture.height) * shrink).rounded()))
+        draw { $0.draw(picture, in: $1) }
+        weigh()
+    }
+
+    func has(_ x: Int, _ y: Int) -> Bool { (0..<width).contains(x) && (0..<height).contains(y) && dots[y * width + x] >= Self.solid }
+
+    private mutating func draw(_ work: (CGContext, CGRect) -> Void) {
+        let (w, h) = (width, height)
+        dots.withUnsafeMutableBytes {
+            guard let table = CGContext(data: $0.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return }
+            table.interpolationQuality = .high
+            work(table, CGRect(x: 0, y: 0, width: w, height: h))
         }
-        guard drawn else { return nil }
-        self.init(width: w, height: h, dots: dots)
     }
 
-    var kept: Double {
-        let some = stride(from: 0, to: dots.count, by: 37)
-        return Double(some.count { dots[$0] > 127 }) / Double(max(1, dots.count / 37))
-    }
-    func has(_ x: Int, _ y: Int) -> Bool { (0..<width).contains(x) && (0..<height).contains(y) && dots[y * width + x] > 127 }
-
-    func share(of part: CGRect) -> Double {
-        var count = 0
-        for y in Int(part.minY * Double(height))..<Int(part.maxY * Double(height)) { for x in Int(part.minX * Double(width))..<Int(part.maxX * Double(width)) where dots[y * width + x] > 127 { count += 1 } }
-        return Double(count) / Double(max(1, dots.count))
+    private var solids: Int {
+        var counts = [vImagePixelCount](repeating: 0, count: 256), copy = dots
+        copy.withUnsafeMutableBytes {
+            var page = vImage_Buffer(data: $0.baseAddress, height: vImagePixelCount(height), width: vImagePixelCount(width), rowBytes: width)
+            vImageHistogramCalculation_Planar8(&page, &counts, vImage_Flags(kvImageNoFlags))
+        }
+        return Int(counts[Self.solid...].reduce(0, +))
     }
 
-    mutating func brush(from a: CGPoint, to b: CGPoint, radius: Double, adding: Bool) {
-        let far = radius + Self.softEdge, dx = b.x - a.x, dy = b.y - a.y, long = max(dx * dx + dy * dy, 0.0001)
-        let left = max(0, Int(min(a.x, b.x) - far)), right = min(width - 1, Int(max(a.x, b.x) + far)), top = max(0, Int(min(a.y, b.y) - far)), bottom = min(height - 1, Int(max(a.y, b.y) + far))
-        guard left <= right, top <= bottom else { return }
-        for y in top...bottom { for x in left...right {
-            let along = min(1, max(0, ((Double(x) - a.x) * dx + (Double(y) - a.y) * dy) / long))
-            let away = hypot(Double(x) - a.x - along * dx, Double(y) - a.y - along * dy)
-            let paint = UInt8(255 * min(1, max(0, (far - away) / Self.softEdge)))
-            let i = y * width + x
-            dots[i] = adding ? max(dots[i], paint) : min(dots[i], 255 - paint)
-        } }
+    private mutating func weigh() { kept = Double(solids) / Double(max(1, dots.count)) }
+
+    mutating func brush(along line: [CGPoint], radius: Double, adding: Bool) {
+        guard let first = line.first else { return }
+        draw { table, page in
+            table.translateBy(x: 0, y: page.height)
+            table.scaleBy(x: 1, y: -1)
+            table.setLineCap(.round)
+            table.setLineJoin(.round)
+            for (extra, strength) in [(2.0, 0.4), (0.6, 1)] {
+                table.setStrokeColor(gray: adding ? 1 : 0, alpha: strength)
+                table.setLineWidth(radius * 2 + extra)
+                table.addLines(between: line.count > 1 ? line : [first, CGPoint(x: first.x + 0.01, y: first.y)])
+                table.strokePath()
+            }
+        }
+        weigh()
     }
 
     mutating func toggle(_ thing: CutMask) {
-        let mine = thing.dots.indices.filter { thing.dots[$0] > 127 }, on = mine.count { dots[$0] > 127 }
-        let removing = on * 2 > mine.count
-        for i in dots.indices { dots[i] = removing ? min(dots[i], 255 - thing.dots[i]) : max(dots[i], thing.dots[i]) }
+        var shared = self
+        shared.blend(thing, .darken)
+        let removing = shared.solids * 2 > thing.solids
+        blend(removing ? thing.inverted : thing, removing ? .darken : .lighten)
+        weigh()
+    }
+
+    private mutating func blend(_ other: CutMask, _ mode: CGBlendMode) {
+        guard let picture = other.picture else { return }
+        draw {
+            $0.setBlendMode(mode)
+            $0.draw(picture, in: $1)
+        }
+    }
+
+    private var inverted: CutMask {
+        var other = self
+        other.draw {
+            $0.setBlendMode(.difference)
+            $0.setFillColor(gray: 1, alpha: 1)
+            $0.fill($1)
+        }
+        return other
     }
 
     func withoutScraps() -> CutMask {
-        var piece = [Int32](repeating: -1, count: dots.count), sizes: [Int] = []
-        for start in dots.indices where dots[start] > 127 && piece[start] < 0 {
-            var next = [start], size = 0
-            piece[start] = Int32(sizes.count)
-            while let i = next.popLast() {
-                size += 1
-                for n in neighbors(of: i) where dots[n] > 127 && piece[n] < 0 {
-                    piece[n] = Int32(sizes.count)
-                    next.append(n)
-                }
+        guard let small = CutMask(picture, longest: max(width, height) / 2) else { return self }
+        let (w, h) = (small.width, small.height)
+        var piece = [Int32](repeating: 0, count: w * h), sizes = [0], next: [Int] = []
+        small.dots.withUnsafeBufferPointer { dots in piece.withUnsafeMutableBufferPointer { piece in
+            func visit(_ i: Int) {
+                guard dots[i] > Self.faint, piece[i] == 0 else { return }
+                piece[i] = Int32(sizes.count)
+                next.append(i)
             }
-            sizes.append(size)
-        }
-        let smallest = Self.scrap * Double(sizes.reduce(0, +))
-        var tidy = CutMask(width: width, height: height), rim = dots.indices.filter { piece[$0] >= 0 && Double(sizes[Int(piece[$0])]) >= smallest }
-        for i in rim { tidy.dots[i] = dots[i] }
-        for _ in 0..<Int(Self.softEdge) {
-            rim = rim.flatMap { neighbors(of: $0) }.filter { tidy.dots[$0] == 0 && dots[$0] > 0 && piece[$0] < 0 }
-            for i in rim { tidy.dots[i] = dots[i] }
-        }
+            for start in 0..<w * h where dots[start] > Self.faint && piece[start] == 0 {
+                var size = 0
+                visit(start)
+                while let i = next.popLast() {
+                    size += 1
+                    let x = i % w
+                    if x > 0 { visit(i - 1) }
+                    if x < w - 1 { visit(i + 1) }
+                    if i >= w { visit(i - w) }
+                    if i < w * (h - 1) { visit(i + w) }
+                }
+                sizes.append(size)
+            }
+        } }
+        let smallest = Self.scrap * Double(sizes.reduce(0, +)), stays = sizes.map { $0 > 0 && Double($0) >= smallest }
+        guard stays.dropFirst().contains(false) else { return self }
+        var gate = CutMask(width: w, height: h)
+        for i in 0..<w * h where stays[Int(piece[i])] { gate.dots[i] = 255 }
+        gate.grow()
+        for i in 0..<w * h where piece[i] > 0 && !stays[Int(piece[i])] { gate.dots[i] = 0 }
+        var tidy = self
+        tidy.blend(gate, .darken)
+        tidy.weigh()
         return tidy
     }
 
-    private func neighbors(of i: Int) -> [Int] {
-        let x = i % width
-        return [x > 0 ? i - 1 : -1, x < width - 1 ? i + 1 : -1, i - width, i + width].filter { dots.indices.contains($0) }
+    private mutating func grow() {
+        var from = dots
+        let (w, h) = (width, height)
+        from.withUnsafeMutableBytes { old in dots.withUnsafeMutableBytes { new in
+            var a = vImage_Buffer(data: old.baseAddress, height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: w)
+            var b = vImage_Buffer(data: new.baseAddress, height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: w)
+            vImageMax_Planar8(&a, &b, nil, 0, 0, 3, 3, vImage_Flags(kvImageNoFlags))
+        } }
     }
 
-    var box: CGRect? {
-        var left = width, right = -1, top = height, bottom = -1
-        for y in 0..<height { for x in 0..<width where dots[y * width + x] > 20 { (left, right, top, bottom) = (min(left, x), max(right, x), min(top, y), max(bottom, y)) } }
-        return right < 0 ? nil : CGRect(x: left, y: top, width: right - left + 1, height: bottom - top + 1)
+    private var box: CGRect? {
+        let levels = vDSP.integerToFloatingPoint(dots, floatingPointType: Float.self)
+        return levels.withUnsafeBufferPointer { levels in
+            func peak(_ start: Int, _ step: Int, _ count: Int) -> Float {
+                var top: Float = 0
+                vDSP_maxv(levels.baseAddress! + start, step, &top, vDSP_Length(count))
+                return top
+            }
+            let rows = 0..<height, columns = 0..<width
+            guard let top = rows.first(where: { peak($0 * width, 1, width) > 20 }), let bottom = rows.last(where: { peak($0 * width, 1, width) > 20 }),
+                  let left = columns.first(where: { peak($0, width, height) > 20 }), let right = columns.last(where: { peak($0, width, height) > 20 }) else { return nil }
+            return CGRect(x: left, y: top, width: right - left + 1, height: bottom - top + 1)
+        }
+    }
+
+    private var picture: CGImage? {
+        CGDataProvider(data: Data(dots) as CFData).flatMap { CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: [], provider: $0, decode: nil, shouldInterpolate: true, intent: .defaultIntent) }
     }
 
     var stencil: CGImage? {
@@ -95,8 +160,7 @@ struct CutMask: Equatable {
     }
 
     func cutOut(of photo: CGImage, side: Int) -> CGImage? {
-        guard let box, let bytes = CGDataProvider(data: Data(dots) as CFData),
-              let paper = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: [], provider: bytes, decode: nil, shouldInterpolate: true, intent: .defaultIntent),
+        guard let box, let paper = picture,
               let table = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         let half = Double(side) / 2, scale = Double(side) / max(box.width, box.height)
         let whole = CGRect(x: half - box.midX * scale, y: half - (Double(height) - box.midY) * scale, width: Double(width) * scale, height: Double(height) * scale)
