@@ -311,6 +311,12 @@ extension PlateStage {
         if !still { head.kick(r: head.now.x < Self.middle.x ? -1500 : 1500) }
     }
 
+    private func kept(_ head: Head, leaning lean: Double, swaying sway: Double) -> Double {
+        let hat = sin((head.now.r + lean) * .pi / 180) * 37, room = room.halfWide(for: dish), x = head.now.x - Self.middle.x + sway
+        let right = room - max(32, 25 + hat) * head.now.s, left = max(32, 25 - hat) * head.now.s - room
+        return sway + max(left, min(right, x)) - x
+    }
+
     func tick(_ dt: Double, _ now: Double) {
         food.tick(dt, still: still)
         if let (speech, head, began) = saying, let began {
@@ -326,9 +332,10 @@ extension PlateStage {
                 head.mouth(chew > 0 ? 0.4 + chew * 0.4 : 0)
                 if .random(in: 0..<1) < dt * 2.2 { crumbs.drop(from: CGPoint(x: head.now.x, y: head.now.y + 20)) }
             }
-            head.tick(dt, lean: still ? 0 : eats ? sin(now * 14 + head.beat) * 3 : sin(now * 2.1 + head.beat) * 2.4, still: still)
+            let tilt = app.room.tilt, lean = still ? 0 : tilt.turn * 0.85 + (eats ? sin(now * 14 + head.beat) * 3 : sin(now * 2.1 + head.beat) * 2.4)
+            head.tick(dt, lean: lean, sway: who == dish.who ? 0 : kept(head, leaning: lean, swaying: still ? 0 : tilt.push * 26), still: still)
         }
-        crumbs.tick(dt, tilt: 0)
+        crumbs.tick(dt, tilt: app.room.tilt.push)
     }
 }
 

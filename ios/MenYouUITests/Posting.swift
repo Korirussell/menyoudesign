@@ -5,6 +5,9 @@ final class Posting: Diner {
 
     private func setEverything() {
         press("Add drink")
+        XCTAssertTrue(app.buttons["Never mind"].waitForExistence(timeout: 20))
+        XCTAssertGreaterThan(app.buttons["Never mind"].frame.minY, 50, "the X is behind the status bar")
+        shoot("snap drink")
         press("Take the photo")
         XCTAssertTrue(laid("drink").waitForExistence(timeout: 20))
         press("Add price")

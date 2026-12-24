@@ -2,6 +2,8 @@ import SwiftUI
 
 struct FeedScreen: View {
     @Environment(AppState.self) private var app
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var sharpness
     private static let settles = Duration.milliseconds(320), reach = 2
     @State private var settled = 0
 
@@ -11,7 +13,7 @@ struct FeedScreen: View {
             ZStack(alignment: .top) {
                 if let feed = app.feed {
                     pages(feed, room)
-                    if app.wholeTable { WholeTable(dishes: feed.dishes, front: app.front, room: room) { app.front = $0 } }
+                    if app.wholeTable || app.platePictures.isLaid { WholeTable(open: app.wholeTable, dishes: feed.dishes, front: app.front, room: room) { app.front = $0 } }
                 } else { NoKitchen() }
                 top(room)
             }
@@ -43,9 +45,10 @@ struct FeedScreen: View {
             if now != settled { try? await Task.sleep(for: Self.settles) }
             if !Task.isCancelled { settled = now }
         }
-        .task(id: "\(feed.dishes.map { $0.id + "\($0.bites.count)" })\(app.pantry.images.count)\(app.pantry.outlines.count)") {
+        .task(id: "\(feed.dishes.map { $0.id + "\($0.bites.count)" })\(app.pantry.images.count)\(app.pantry.outlines.count)\(scheme)") {
             try? await Task.sleep(for: Self.settles)
             if !Task.isCancelled { await app.platePictures.draw(feed.dishes, for: app) }
+            if !Task.isCancelled { await app.platePictures.setPlaces(for: feed.dishes, in: room, for: app, dark: scheme == .dark, sharpness: sharpness) }
         }
         .refreshable { await app.refreshQuietly() }
         .scrollDisabled(app.wholeTable)
@@ -67,7 +70,7 @@ struct FeedScreen: View {
         .padding(.leading, 18).padding(.trailing, 74).padding(.top, room.top + 5).padding(.bottom, 12)
         .background { if app.wholeTable { LinearGradient(stops: [.init(color: .paper, location: 0.84), .init(color: .paper.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom) } }
         .allowsHitTesting(false)
-        .overlay(alignment: .topTrailing) { PullCord().padding(.trailing, 14).padding(.top, room.top) }
+        .overlay(alignment: .topTrailing) { PullCord().frame(width: PullCord.size.width, height: PullCord.size.height).offset(x: PullCord.past) }
     }
 }
 

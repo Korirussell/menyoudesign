@@ -61,6 +61,8 @@ extension Room {
 
     func scale(for dish: Dish) -> Double { unit * (dish.setting.isEmpty ? PlateStage.alone : PlateStage.withThings) }
 
+    func halfWide(for dish: Dish) -> Double { (size.width / 2 - Self.air) / scale(for: dish) }
+
     func nameTop(of dish: Dish, scale: Double) -> Double { (size.height - Self.nameUp - GiantName.height(of: dish.name, in: nameWide) - middle.y) / scale }
 
     func seating(for dish: Dish) -> Seating {
@@ -71,7 +73,7 @@ extension Room {
         }
         let header = CGSize(width: Self.headerWide / scale, height: Self.headerTall / scale)
         things.append(Seating.Obstacle(centre: CGPoint(x: -middle.x / scale + header.width / 2, y: up + header.height / 2), half: CGSize(width: header.width / 2, height: header.height / 2), turn: 0, round: false))
-        let wide = (size.width / 2 - Self.air) / scale
+        let wide = halfWide(for: dish)
         return Seating(things: things, bounds: CGRect(x: -wide, y: up - 6, width: wide * 2, height: (nameTop - middle.y) / scale - up + 6))
     }
 }

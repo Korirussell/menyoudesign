@@ -66,6 +66,7 @@ extension AppState {
         if phase != .active { dropHold() }
         if phase == .background {
             leftAt = .now
+            room.tilt.sense(false)
             hush()
             sendOutgoing()
         } else if phase == .active, let left = leftAt {

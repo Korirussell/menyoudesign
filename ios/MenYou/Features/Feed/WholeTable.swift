@@ -3,10 +3,12 @@ import SwiftUI
 struct WholeTable: View {
     @Environment(AppState.self) private var app
     @Environment(\.accessibilityReduceMotion) private var still
+    @Environment(\.colorScheme) private var scheme
     static let pinched = 0.82, spread = 1.2
-    private static let tall = 283.0, sky = 50.0, plateAt = CGPoint(x: 195, y: 338), zoomTime = 0.46
+    private static let plateAt = CGPoint(x: 195, y: 338), zoomTime = 0.46, cloth = "whole table"
 
     private final class Spots { var plates: [String: CGPoint] = [:] }
+    let open: Bool
     let dishes: [Dish]
     let front: String?
     let room: Room
@@ -28,15 +30,17 @@ struct WholeTable: View {
                         Button { hide(dish.id) } label: { place(dish) }.buttonStyle(.plain)
                             .accessibilityLabel("\(dish.name), by \(app.name(of: dish.who))")
                             .onGeometryChange(for: CGPoint.self) { box in
-                                let frame = box.frame(in: .global)
-                                return CGPoint(x: frame.minX + Self.plateAt.x * half, y: frame.minY + (Self.plateAt.y - Self.sky) * half)
+                                let frame = box.frame(in: .named(Self.cloth))
+                                return CGPoint(x: frame.minX + Self.plateAt.x * half, y: frame.minY + (Self.plateAt.y - PlaceSetting.sky) * half)
                             } action: { spots.plates[dish.id] = $0 }
                     }
                 }
                 .padding(.top, room.top + 51).padding(.bottom, 118)
             }
             .scrollIndicators(.hidden)
-            .onAppear {
+            .coordinateSpace(.named(Self.cloth))
+            .onChange(of: open, initial: true) {
+                guard open else { return put() }
                 let dish = front ?? dishes.first?.id
                 reader.scrollTo(dish, anchor: .center)
                 DispatchQueue.main.async {
@@ -50,10 +54,14 @@ struct WholeTable: View {
         .scaleEffect(zoom, anchor: .topLeading)
         .offset(x: near ? room.middle.x - target.x * zoom : 0, y: near ? room.middle.y - target.y * zoom : 0)
         .opacity(ready && !(leaving && near) ? 1 : 0)
+        .allowsHitTesting(open)
+        .accessibilityHidden(!open)
         .simultaneousGesture(MagnifyGesture().onChanged { if $0.magnification > Self.spread { hide(closest(to: $0.startLocation)) } })
         .onChange(of: app.leavingTable) { if app.leavingTable { hide(closest(to: room.middle)) } }
         .accessibilityAction(.escape) { hide(closest(to: room.middle)) }
     }
+
+    private func put() { (near, ready, leaving) = (true, false, false) }
 
     private func closest(to spot: CGPoint) -> String? {
         spots.plates.min { hypot($0.value.x - spot.x, $0.value.y - spot.y) < hypot($1.value.x - spot.x, $1.value.y - spot.y) }?.key
@@ -68,9 +76,22 @@ struct WholeTable: View {
         withAnimation(.linear(duration: 0.14).delay(still ? 0 : 0.32)) { leaving = true }
     }
 
-    private func place(_ dish: Dish) -> some View {
-        let cloth = app.feed?.cloth(of: dish.who) ?? Cloth.plain
-        return Cloth(color: cloth)
+    @ViewBuilder private func place(_ dish: Dish) -> some View {
+        if let picture = app.platePictures.tile(of: dish, app: app, dark: scheme == .dark) {
+            Image(uiImage: picture).resizable().frame(width: room.size.width / 2, height: PlaceSetting.tall * room.across).contentShape(.rect)
+        } else { PlaceSetting(dish: dish, room: room) }
+    }
+}
+
+struct PlaceSetting: View {
+    @Environment(AppState.self) private var app
+    static let tall = 283.0, sky = 50.0
+    let dish: Dish
+    let room: Room
+
+    var body: some View {
+        let cloth = app.feed?.cloth(of: dish.who) ?? Cloth.plain, half = 0.5 * room.across
+        Cloth(color: cloth)
             .overlay(alignment: .topLeading) {
                 MiniDish(dish: dish, cloth: cloth).frame(width: TableSize.width, height: TableSize.height, alignment: .topLeading)
                     .scaleEffect(half, anchor: .topLeading).offset(y: -Self.sky * room.across)

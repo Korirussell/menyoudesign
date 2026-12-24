@@ -25,4 +25,23 @@ final class Smooth: Diner {
         sleep(1)
         shoot("drink")
     }
+
+    func testPinchingToTheWholeTableAndBack() {
+        open(joined: true, with: ["-fullday"])
+        sleep(12)
+        app.pinch(withScale: 0.4, velocity: -2)
+        XCTAssertTrue(app.buttons["Back to one dish"].waitForExistence(timeout: 5), "pinching in did nothing")
+        sleep(1)
+        shoot("pinched in")
+        app.pinch(withScale: 2.2, velocity: 2)
+        XCTAssertTrue(app.buttons["See the whole table"].waitForExistence(timeout: 5), "pinching out did nothing")
+        sleep(1)
+        shoot("pinched out")
+        press("See the whole table")
+        sleep(1)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'ramen'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["See the whole table"].waitForExistence(timeout: 5), "tapping a tile did nothing")
+        sleep(1)
+        shoot("picked ramen")
+    }
 }

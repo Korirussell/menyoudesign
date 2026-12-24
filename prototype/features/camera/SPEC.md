@@ -70,7 +70,7 @@ Three steps: photo, set the table, the story.
   - **Place:** type where, or pick **homemade**.
   - **Photo:** take one now or pick one from your photos, with a short caption that starts as today's date. It's taped down like a polaroid. Only your group sees it: it stays out of share links and videos.
 - **Drag a thing** to move it. **Tap it** and an **X** shows to take it off. A used button turns dark, and tapping it lets you redo that one.
-- **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It plays when friends stop on your dish.
+- **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It's told on the same cloth, and **Post it** is tomato. It plays when friends stop on your dish.
 - If the words in it aren't kind, nothing is lost: a typed one stays for you to change, and a spoken one can go without the written words or be said again.
 - **Post it** keeps you there until the kitchen has it. Then the feed scrolls to your dish and says "On the menu! Stickers are under •••".
 - **Tapping a thing in the feed** brings it up close.

@@ -28,13 +28,14 @@ struct Closer: View {
 
     var body: some View {
         let view = TableThing(thing: thing, picture: thing.photo.flatMap { app.pantry.images[$0] }), from = room.spot(thing)
+        let photo = thing.kind == .photo, middle = room.size.height * (photo ? 0.385 : 0.45), under = middle + TableThing.sizes[thing.kind]!.height / 2 * view.bigger * room.across
         ZStack {
-            Color(hex: 0x1E0E06).opacity(up ? 0.66 : 0)
+            Color(hex: 0x1E0E06).opacity(up ? photo ? 0.8 : 0.66 : 0)
             view.scaleEffect(up ? view.bigger * room.across : room.unit).rotationEffect(.degrees(up ? 0 : thing.turn))
-                .position(up ? CGPoint(x: room.size.width / 2, y: room.size.height * 0.45) : from)
+                .position(up ? CGPoint(x: room.size.width / 2, y: middle) : from)
             Color.clear.contentShape(.rect).onTapGesture(perform: lower)
                 .accessibilityElement().accessibilityLabel(view.name).accessibilityHint("Tap to put it back").accessibilityAddTraits([.isButton, .isModal])
-            if thing.kind == .photo {
+            if photo {
                 VStack(spacing: 4) {
                     Text("Only your group can see this photo").font(.archivo(15))
                     Button(mine ? "Take it off the table" : "Ask to take this photo down") {
@@ -43,7 +44,7 @@ struct Closer: View {
                     }
                     .font(.archivo(15, 700)).underline().frame(minHeight: 44).buttonStyle(.plain)
                 }
-                .foregroundStyle(.white).opacity(up ? 1 : 0).position(x: room.size.width / 2, y: room.size.height * 0.69)
+                .foregroundStyle(.white).opacity(up ? 1 : 0).position(x: room.size.width / 2, y: under + 46)
             }
         }
         .onAppear { withAnimation(still ? nil : .spring(duration: 0.32, bounce: 0.25)) { up = true } }

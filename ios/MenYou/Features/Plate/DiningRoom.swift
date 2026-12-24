@@ -7,6 +7,8 @@ final class DiningRoom: NSObject {
     private static let heardKey = "heard-lines"
     private(set) var talking: String?
     @ObservationIgnored private let stages = NSHashTable<PlateStage>.weakObjects()
+    @ObservationIgnored private weak var chain: BeadChain?
+    @ObservationIgnored let tilt = Tilt()
     @ObservationIgnored private var clock: CADisplayLink?
     @ObservationIgnored private var last = 0.0
     @ObservationIgnored private var restless = 0.0
@@ -17,6 +19,15 @@ final class DiningRoom: NSObject {
 
     func seat(_ stage: PlateStage) {
         stages.add(stage)
+        wake()
+    }
+
+    func hang(_ chain: BeadChain) {
+        self.chain = chain
+        wake()
+    }
+
+    private func wake() {
         guard clock == nil else { return }
         last = 0
         clock = CADisplayLink(target: self, selector: #selector(tick))
@@ -26,10 +37,17 @@ final class DiningRoom: NSObject {
     func clear(_ stage: PlateStage) {
         stages.remove(stage)
         if talking == stage.dish.id { talking = nil }
-        guard stages.allObjects.isEmpty else { return }
+        rest()
+    }
+
+    private func rest() {
+        guard stages.allObjects.isEmpty, chain == nil else { return }
+        tilt.sense(false)
         clock?.invalidate()
         clock = nil
     }
+
+    var isBusy: Bool { talking != nil || restless < Self.restMs * 3 }
 
     func quiet() { for stage in stages.allObjects where stage.isTalking { stage.stop() } }
 
@@ -55,13 +73,17 @@ final class DiningRoom: NSObject {
         last = now
         let shown = stages.allObjects.compactMap { stage in stage.offCentre.map { (stage: stage, off: $0) } }.filter { abs($0.off) < Self.onScreen }
         settle(shown.min { abs($0.off) < abs($1.off) }, dt)
+        tilt.sense(chain?.app?.watchingTheFeed == true)
+        tilt.tick(dt)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        chain?.tick(dt, push: tilt.push)
         for (stage, off) in shown {
             if abs(off) > Self.far { stage.leave() } else if abs(off) < Self.near, restless > Self.restMs, stage.app.watchingTheFeed { stage.arrive() }
             stage.tick(dt, now)
         }
         CATransaction.commit()
+        rest()
     }
 
     private func settle(_ front: (stage: PlateStage, off: Double)?, _ dt: Double) {

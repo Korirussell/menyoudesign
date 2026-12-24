@@ -27,6 +27,7 @@ struct MenYouApp: App {
                             try? await Task.sleep(for: .seconds(2))
                         }
                     }
+                    Tilt.pretend = UserDefaults.standard.double(forKey: "lean")
                     if ProcessInfo.processInfo.arguments.contains("-meter") { FrameMeter.shared.start() }
                     if ProcessInfo.processInfo.arguments.contains("-ringing") {
                         while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }

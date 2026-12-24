@@ -7,6 +7,9 @@ final class PlatePictures {
     nonisolated private static let sharpness = 3.0
     private struct Eater { let face: UIImage?, hat: CGImage?, bite: Bite }
     private(set) var pictures: [String: (plate: UIImage, heads: UIImage)] = [:]
+    private var tiles: [String: (look: String, picture: UIImage)] = [:]
+    private(set) var isLaid = false
+    private static let warmTiles = 10, breath = Duration.milliseconds(60)
     @ObservationIgnored private var drawn: [String: String] = [:]
 
     func draw(_ dishes: [Dish], for app: AppState) async {
@@ -21,6 +24,28 @@ final class PlatePictures {
             pictures[dish.id] = picture
             drawn[dish.id] = look
         }
+    }
+
+    private func tileLook(of dish: Dish, app: AppState, dark: Bool) -> String {
+        let loaded = dish.setting.map { $0.photo.map { app.pantry.images[$0] != nil } ?? true }
+        return "\(drawn[dish.id] ?? "")\(dish.name)\(dish.clock)\(dish.setting)\(loaded)\(app.face(dish.who).closed != nil)\(dark)"
+    }
+
+    func tile(of dish: Dish, app: AppState, dark: Bool) -> UIImage? {
+        tiles[dish.id].flatMap { $0.look == tileLook(of: dish, app: app, dark: dark) ? $0.picture : nil }
+    }
+
+    func setPlaces(for dishes: [Dish], in room: Room, for app: AppState, dark: Bool, sharpness: Double) async {
+        let near = dishes.prefix(Self.warmTiles)
+        tiles = tiles.filter { tile in near.contains { $0.id == tile.key } }
+        for dish in near where pictures[dish.id] != nil && tile(of: dish, app: app, dark: dark) == nil {
+            repeat { try? await Task.sleep(for: Self.breath) } while !Task.isCancelled && app.room.isBusy
+            guard !Task.isCancelled else { return }
+            let maker = ImageRenderer(content: PlaceSetting(dish: dish, room: room).environment(app).environment(\.colorScheme, dark ? .dark : .light))
+            maker.scale = sharpness
+            if let picture = maker.uiImage { tiles[dish.id] = (tileLook(of: dish, app: app, dark: dark), picture) }
+        }
+        isLaid = true
     }
 
     nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ eaters: [Eater]) -> (plate: UIImage, heads: UIImage) {

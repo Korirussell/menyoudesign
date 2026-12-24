@@ -3,6 +3,7 @@ import SwiftUI
 struct SnapThing: View {
     @Environment(AppState.self) private var app
     let kind: Setting.Kind
+    let top: Double
     let done: (UIImage?) -> Void
     @State private var camera = Camera(.back)
     @State private var selfie = false
@@ -35,8 +36,9 @@ struct SnapThing: View {
                     if kind == .receipt { Text("Read on your phone. The picture isn't kept or sent.").font(.archivo(14)).opacity(0.7) }
                 }
                 Spacer()
-                if !off { Shutter(label: "Take the photo", color: .white) { snap() }.padding(.bottom, 30) }
+                if !off { Shutter(label: "Take the photo", color: .white) { snap() }.padding(.bottom, 64) }
             }
+            .padding(.top, top)
             .foregroundStyle(.white).buttonStyle(.plain)
         }
         .task(id: selfie) { await open() }

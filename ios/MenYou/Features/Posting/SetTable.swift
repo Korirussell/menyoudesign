@@ -41,7 +41,7 @@ struct SetTable: View {
         .overlay {
             if let adding { TableSheet(close: { self.adding = nil }) { sheet(for: adding) }.id(adding) }
         }
-        .overlay { if let kind = snapping { SnapThing(kind: kind) { snapping = nil; if let photo = $0 { bring(kind, photo) } } } }
+        .overlay { if let kind = snapping { SnapThing(kind: kind, top: room.top) { snapping = nil; if let photo = $0 { bring(kind, photo) } } } }
     }
 
     private var top: some View {

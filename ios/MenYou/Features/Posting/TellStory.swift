@@ -29,13 +29,13 @@ struct TellStory: View {
             if app.recording == nil {
                 if told { link("Say it again") { typing = false; words = ""; app.forgetStory() } }
                 Button { app.post(serving) } label: {
-                    Text(app.busy ? "Posting…" : told ? "Post it" : "Skip the story and post").font(.archivo(17, 700)).foregroundStyle(told ? .paper : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
-                        .background(Color.ink.opacity(told ? 1 : 0.09), in: .capsule).contentShape(.capsule)
+                    Text(app.busy ? "Posting…" : told ? "Post it" : "Skip the story and post").font(.archivo(18, 800)).tracking(-0.4).foregroundStyle(told ? .white : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
+                        .background(told ? Color.tomato : .ink.opacity(0.09), in: .capsule).contentShape(.capsule)
                 }
             } else { Text(app.recording?.hint ?? "").font(.archivo(15)).foregroundStyle(Color.soft).frame(minHeight: 56) }
         }
         .buttonStyle(.plain).padding(.horizontal, 18).padding(.top, 4).padding(.bottom, 12)
-        .background(Color.paper.ignoresSafeArea())
+        .background(Cloth(color: app.feed?.cloth(of: app.feed?.me ?? "") ?? Cloth.plain).ignoresSafeArea())
         .onDisappear { app.dropHold(); app.hush() }
         .confirmationDialog("Some of the written words can't go up", isPresented: $serving.unkind, titleVisibility: .visible) {
             Button("Send my voice without the words") { serving.story?.words = nil; app.post(serving) }
