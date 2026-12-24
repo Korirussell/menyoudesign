@@ -196,8 +196,28 @@ final class CoreLoop: Diner {
         app.swipeUp(velocity: 300)
         app.buttons.matching(identifier: "Chomp").allElementsBoundByIndex.last!.tap()
         see("Clean plate · everyone chomped")
-        sleep(3)
+        gone("talk with your mouth full")
         shoot("3-clean")
+        press("Not now")
+        sleep(1)
+        let plate = app.staticTexts["clean plate"].firstMatch
+        XCTAssertTrue(plate.isHittable)
+        plate.tap()
+        gone("clean plate")
+        sleep(1)
+        shoot("4-food back")
+    }
+
+    func testAPairKeepsTheFood() {
+        open(joined: true, with: ["-pair"])
+        press("Chomp")
+        see("Chomped")
+        XCTAssertFalse(app.staticTexts["clean plate"].exists)
+        gone("talk with your mouth full")
+        if app.buttons["Not now"].firstMatch.waitForExistence(timeout: 5) { press("Not now") }
+        scroll(to: app.buttons["Swat Ben off your plate"])
+        XCTAssertFalse(app.staticTexts["clean plate"].exists)
+        shoot("1-pair")
     }
 
     func testFriendsGoBackAndForth() {

@@ -22,12 +22,23 @@ final class SampleKitchen: Kitchen {
     private let signal: Signal
     private var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
-    init(alone: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
+    init(alone: Bool = false, pair: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
         self.alone = alone
         self.full = full
         self.signal = signal
         if alone { dishes = [] }
+        if pair { sitTwo() }
         if crowd { fillTheRoom() }
+    }
+
+    private func sitTwo() {
+        people = Array(people.prefix(2))
+        let two = people.map(\.0)
+        dishes = dishes.filter { two.contains($0.who) }
+        for i in dishes.indices {
+            dishes[i].bites.removeAll { !two.contains($0) }
+            dishes[i].reviews.removeAll { !two.contains($0.who) }
+        }
     }
 
     private func fillTheRoom() {

@@ -43,5 +43,5 @@ The haptic on the bite, the crunch volume, where exactly in the scroll they get 
 - **Bite sizes:** hold Chomp for 0.4 seconds and Nibble, Chomp and Devour appear above it. The bite mark and your head are smaller or bigger to match. A tap or a double-tap on the dish is a plain chomp.
 - **Mouth full:** right after your chomp, "talk with your mouth full" shows for 3 seconds with one starter line, **Hold to talk** and **Aa**. It stays while you're recording. If the mic question comes up and you tap Allow, it stays 8 more seconds so you can use it. It is skipped if you already reviewed.
 - **Swat:** on your own dish, up to 4 friends keep munching at their bite marks. Tap one and they fly off for good. Once per friend per dish, and the chomp still counts.
-- **Clean plate:** when everyone in the group except the cook has chomped, the food is gone and the plate shines. The app works this out from the chomps.
+- **Clean plate:** when everyone in the group except the cook has chomped, and that's at least 3 people, the food is gone and the plate shines. Tap it to bring the food, bites and munching heads back, and tap again to clean it. In smaller groups the food and heads always stay. The app works this out from the chomps.
 - Not built yet: friends munching on other people's dishes, crumbs under the dish, and the silent count 30 minutes after posting.

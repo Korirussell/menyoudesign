@@ -76,11 +76,13 @@ struct PostCard: View {
 struct DishStage: View {
     @Environment(AppState.self) private var app
     let dish: Dish
+    @State private var foodBack = false
 
     private var playing: Playing? { app.playing?.dish == dish.id ? app.playing : nil }
     private var chomping: Chomping? { app.chomping?.dish == dish.id ? app.chomping : nil }
     private var mine: Bool { dish.who == app.feed?.me }
-    private var clean: Bool { chomping == nil && app.feed?.isClean(dish) == true }
+    private var finished: Bool { chomping == nil && app.feed?.isClean(dish) == true }
+    private var clean: Bool { finished && !foodBack }
 
     var body: some View {
         Color.clear.aspectRatio(DishPicture.size.width / DishPicture.size.height, contentMode: .fit)
@@ -91,7 +93,10 @@ struct DishStage: View {
             }
             .clipShape(.rect(cornerRadius: 4))
             .contentShape(.rect)
-            .onTapGesture(count: 2) { if !mine { app.chomp(dish) } }
+            .onTapGesture(count: finished ? 1 : 2) {
+                if finished { withAnimation(.easeInOut(duration: 0.3)) { foodBack.toggle() } } else if !mine { app.chomp(dish) }
+            }
+            .accessibilityActions { if finished { Button(foodBack ? "Clean the plate" : "Bring the food back") { foodBack.toggle() } } }
     }
 
     private var stage: some View {

@@ -136,9 +136,11 @@ struct Feed: Codable {
 
     var newestFromFriends: Dish? { dishes.first { $0.who != me } }
 
+    private static let crowd = 3
+
     func isClean(_ dish: Dish) -> Bool {
         let friends = members.map(\.id).filter { $0 != dish.who }
-        return !friends.isEmpty && friends.allSatisfy(dish.bites.contains)
+        return friends.count >= Self.crowd && friends.allSatisfy(dish.bites.contains)
     }
 
     var ruleWords: String {

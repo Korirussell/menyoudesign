@@ -43,7 +43,7 @@ struct MenYouApp: App {
                 Nudges.forget()
                 if !wishes.contains("-newhere") { Nudges.mark(Nudges.offeredWidget) }
             }
-            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-stumble") ? .stumbles : wishes.contains("-slow") ? .slow : .good)
+            let sample = SampleKitchen(alone: wishes.contains("-alone"), pair: wishes.contains("-pair"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-stumble") ? .stumbles : wishes.contains("-slow") ? .slow : .good)
             Camera.sticks = wishes.contains("-stuckcamera")
             Notifications.sticks = wishes.contains("-stuckpush")
             sample.hasCamera = !wishes.contains("-nocamera")
