@@ -5,8 +5,7 @@ extension AppState {
 
     func enterKitchen() async {
         do { try await refresh() } catch let error as Refused where error.reason == "unknown_chef" {
-            ChefKey.saved = nil
-            return screen = .code
+            return backToTheDoor()
         } catch { say(error.localizedDescription) }
         screen = .home
         Ears.warmUp()
@@ -20,6 +19,21 @@ extension AppState {
                 if leftAt == nil { await refreshQuietly() }
             }
         }
+    }
+
+    func backToTheDoor() {
+        ChefKey.saved = nil
+        watching?.cancel()
+        hush()
+        pantry.empty()
+        sheet = nil
+        feed = nil
+        dropOutgoing()
+        unsent = nil
+        joining = Joining()
+        tab = .feed
+        screen = .code
+        updateWidget()
     }
 
     func refresh() async throws {

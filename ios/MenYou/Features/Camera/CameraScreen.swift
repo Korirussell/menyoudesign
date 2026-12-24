@@ -20,7 +20,7 @@ struct CameraScreen: View {
     @State private var source = FoodSource.cooked
     @State private var plate = PlateStyle.porcelain
     @State private var posted: String?
-    @State private var known: Set<String>?
+    @State private var postId = ""
     @State private var decorating: Dish?
     @State private var fixing: Shot?
     private enum Step { case snap, off, cutting(UIImage), ready(Shot), done(Shot) }
@@ -169,7 +169,7 @@ struct CameraScreen: View {
         app.busyWith {
             guard let photo = await photo() else { return app.say("The camera's still opening. Try again in a second") }
             camera.stop()
-            known = nil
+            postId = UUID().uuidString
             step = .cutting(photo)
             let shot = await cutOut(photo)
             guard case .cutting = step else { return }
@@ -178,27 +178,14 @@ struct CameraScreen: View {
         }
     }
 
-    private var mine: Set<String> { Set(app.feed?.dishes.filter { $0.who == app.feed?.me }.map(\.id) ?? []) }
-    private var landed: String? { mine.subtracting(known ?? mine).first }
-
     private func post(_ shot: Shot) {
         app.busyWith {
             let cut = plate == .photo ? nil : shot.cutout?.pngData()
             guard let data = cut ?? shot.photo.jpegData(compressionQuality: 0.8) else { return }
             let file = Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)
-            if known == nil { known = mine } else { await app.refreshQuietly() }
-            if let there = landed { posted = there } else {
-                do {
-                    let answer = try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue, "plate": plate.rawValue], files: [file])
-                    struct Posted: Decodable { let id: String }
-                    posted = try? JSONDecoder().decode(Posted.self, from: answer).id
-                } catch {
-                    if error is Refused { throw error }
-                    await app.refreshQuietly()
-                    guard let there = landed else { throw error }
-                    posted = there
-                }
-            }
+            let answer = try await app.kitchen.ask("post", ["name": name.trimmingCharacters(in: .whitespaces), "source": source.rawValue, "plate": plate.rawValue, "postId": postId], files: [file])
+            struct Posted: Decodable { let id: String }
+            posted = try? JSONDecoder().decode(Posted.self, from: answer).id
             withAnimation { step = .done(shot) }
             await app.refreshQuietly()
         }

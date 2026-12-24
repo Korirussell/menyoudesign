@@ -3,18 +3,8 @@ import SwiftUI
 extension AppState {
     func leaveTest() {
         busyWith {
-            try await self.kitchen.ask("leave")
-            ChefKey.saved = nil
-            self.watching?.cancel()
-            self.hush()
-            self.pantry.empty()
-            self.sheet = nil
-            self.feed = nil
-            self.dropOutgoing()
-            self.unsent = nil
-            self.joining = Joining()
-            self.tab = .feed
-            self.screen = .code
+            do { try await self.kitchen.ask("leave") } catch let error as Refused where error.reason == "unknown_chef" {}
+            self.backToTheDoor()
         }
     }
 }

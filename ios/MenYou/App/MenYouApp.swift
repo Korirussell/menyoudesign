@@ -33,9 +33,10 @@ struct MenYouApp: App {
             Pantry.clear()
             if !wishes.contains("-kept") { UserDefaults.standard.set(!wishes.contains("-dark"), forKey: Lights.key) }
             ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
+            if !wishes.contains("-kept") { ChefKey.forgetJoin() }
             UserDefaults.standard.removeObject(forKey: AppState.asked)
             UserDefaults.standard.set(wishes.contains("-joined") && !wishes.contains("-alone"), forKey: AppState.offeredWidget)
-            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-slow") ? .slow : .good)
+            let sample = SampleKitchen(alone: wishes.contains("-alone"), crowd: wishes.contains("-crowd"), full: wishes.contains("-full"), signal: wishes.contains("-offline") ? .none : wishes.contains("-dropout") ? .drops : wishes.contains("-lostanswer") ? .loses : wishes.contains("-slow") ? .slow : .good)
             sample.hasCamera = !wishes.contains("-nocamera")
             if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
             return sample

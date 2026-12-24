@@ -2,20 +2,41 @@ import Foundation
 import Security
 
 enum ChefKey {
-    private static let slot: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.korirussell.menyou", kSecAttrAccount: "chef-key"]
+    private static func slot(_ name: String) -> [CFString: Any] { [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.korirussell.menyou", kSecAttrAccount: name] }
+
+    private static func read(_ name: String) -> String? {
+        var found: CFTypeRef?
+        SecItemCopyMatching(slot(name).merging([kSecReturnData: true]) { $1 } as CFDictionary, &found)
+        return (found as? Data).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    private static func write(_ words: String?, as name: String) {
+        SecItemDelete(slot(name) as CFDictionary)
+        guard let words else { return }
+        SecItemAdd(slot(name).merging([kSecValueData: Data(words.utf8), kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlock]) { $1 } as CFDictionary, nil)
+    }
 
     static var saved: String? {
-        get {
-            var found: CFTypeRef?
-            SecItemCopyMatching(slot.merging([kSecReturnData: true]) { $1 } as CFDictionary, &found)
-            return (found as? Data).map { String(decoding: $0, as: UTF8.self) }
-        }
+        get { read("chef-key") }
         set {
-            SecItemDelete(slot as CFDictionary)
-            guard let newValue else { return }
-            SecItemAdd(slot.merging([kSecValueData: Data(newValue.utf8), kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlock]) { $1 } as CFDictionary, nil)
+            write(newValue, as: "chef-key")
+            if newValue != nil { forgetJoin() }
         }
     }
+
+    static func startedJoin(_ group: String) -> String? {
+        guard let started = read("join-id")?.split(separator: " "), started.count == 2, started[0] == group else { return nil }
+        return String(started[1])
+    }
+
+    static func joinId(for group: String) -> String {
+        if let started = startedJoin(group) { return started }
+        let new = UUID().uuidString
+        write(group + " " + new, as: "join-id")
+        return new
+    }
+
+    static func forgetJoin() { write(nil, as: "join-id") }
 
     static func tidy(_ text: String) -> String { text.uppercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) } }
 }

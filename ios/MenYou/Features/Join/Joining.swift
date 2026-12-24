@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct Joining {
+    static let seats = 8
     var code = "", chefKey = "", name = "", room = ""
     var agreed = false
     var hat = Hat.classic
@@ -16,9 +17,12 @@ extension AppState {
 
     func findGroup() {
         busyWith {
-            let answer = try await self.kitchen.ask("group", ["code": ChefKey.tidy(self.joining.code)], files: [], key: nil)
-            struct Room: Decodable { let name: String }
-            self.joining.room = try JSONDecoder().decode(Room.self, from: answer).name
+            let code = ChefKey.tidy(self.joining.code)
+            let answer = try await self.kitchen.ask("group", ["code": code], files: [], key: nil)
+            struct Room: Decodable { let name: String, size: Int }
+            let room = try JSONDecoder().decode(Room.self, from: answer)
+            if room.size >= Joining.seats, ChefKey.startedJoin(code) == nil { throw Refused(reason: "group_full") }
+            self.joining.room = room.name
             self.screen = .agree
         }
     }
@@ -47,12 +51,22 @@ extension AppState {
             if new.changingFace {
                 try await self.kitchen.ask("face", ["hat": new.hat.rawValue], files: faces)
             } else {
-                let answer = try await self.kitchen.ask("join", ["code": ChefKey.tidy(new.code), "name": new.name.trimmingCharacters(in: .whitespaces), "hat": new.hat.rawValue, "agreed": true], files: faces, key: nil)
-                struct Joined: Decodable { let key: String }
-                ChefKey.saved = try JSONDecoder().decode(Joined.self, from: answer).key
+                try await self.join(as: new, faces)
             }
             self.joining = Joining()
             await self.enterKitchen()
+        }
+    }
+
+    private func join(as new: Joining, _ faces: [Upload]) async throws {
+        let code = ChefKey.tidy(new.code)
+        do {
+            let answer = try await kitchen.ask("join", ["code": code, "name": new.name.trimmingCharacters(in: .whitespaces), "hat": new.hat.rawValue, "agreed": true, "joinId": ChefKey.joinId(for: code)], files: faces, key: nil)
+            struct Joined: Decodable { let key: String }
+            ChefKey.saved = try JSONDecoder().decode(Joined.self, from: answer).key
+        } catch let error as Refused where ["group_full", "unknown_group"].contains(error.reason) {
+            ChefKey.forgetJoin()
+            throw error
         }
     }
 }

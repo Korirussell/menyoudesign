@@ -20,3 +20,8 @@ Sheet: "Delete your account?", what gets deleted, "It can't be undone." **Delete
 ## Demo only
 
 The Demo group does not ship.
+
+## On iPhone
+
+- **Delete everything** can be tapped again if the answer got lost. If your chef is already gone, that counts as done.
+- Going back to the code screen, by leaving or because your chef key no longer works, also clears the photos saved on the phone.

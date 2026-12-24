@@ -225,6 +225,67 @@ final class Awkward: Diner {
         gone("That didn't send.")
     }
 
+    func testLostAnswersNeverMakeASecondPersonOrDish() {
+        open(with: ["-lostanswer"])
+        makeAChef()
+        press("That's my chef")
+        see("No connection. Try again")
+        shoot("1-join lost")
+        press("That's my chef")
+        press("Not now")
+        if app.buttons["Not now"].firstMatch.waitForExistence(timeout: 5) { press("Not now") }
+        press("Post a dish")
+        press("Take photo")
+        press("Post it")
+        see("No connection. Try again")
+        press("Post it")
+        see("Now on 4 friends' feeds")
+        shoot("2-one of me")
+        press("Back to feed")
+        sleep(2)
+        XCTAssertEqual(app.buttons.matching(identifier: "Delete this dish").count, 1)
+        press("You")
+        press("Leave and delete everything")
+        press("Delete everything")
+        see("No connection. Try again")
+        press("Delete everything")
+        see("What's your group code?")
+        shoot("3-out")
+    }
+
+    func testAFullGroupStopsYouAtTheDoor() {
+        open(with: ["-full"])
+        type("SAMPLE", into: "Group code")
+        press("Find my group")
+        see("That group is full")
+        XCTAssertFalse(app.buttons["Next: your name"].exists)
+        shoot("1-full")
+    }
+
+    func testAHalfDoneJoinSurvivesForceQuitting() {
+        open(with: ["-lostanswer"])
+        makeAChef()
+        press("That's my chef")
+        see("No connection. Try again")
+        app.terminate()
+        open(with: ["-full", "-kept"])
+        type("SAMPLE", into: "Group code")
+        press("Find my group")
+        see("You're joining Maple Street")
+    }
+
+    private func makeAChef() {
+        type("SAMPLE", into: "Group code")
+        press("Find my group")
+        press("I'm 18 or older and I agree")
+        press("Next: your name")
+        type("Ana", into: "Your name")
+        press("Next: your face")
+        press("Snap 1 of 2: mouth closed")
+        press("Snap 2 of 2: mouth open")
+        see("hello, chef")
+    }
+
     private func refuseIfAsked() {
         let no = home.alerts.buttons["Don\u{2019}t Allow"]
         if no.waitForExistence(timeout: 5) { no.tap() }

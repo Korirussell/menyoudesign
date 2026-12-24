@@ -16,12 +16,15 @@ final class SampleKitchen: Kitchen {
 
     static let key = "SAMPLEKEY123"
     enum Signal { case good, slow, drops, none, loses }
-    private let alone: Bool
+    private let alone, full: Bool
+    private var left = false
+    private var joinIds: Set<String> = [], postIds: [String: String] = [:]
     private let signal: Signal
     private var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
-    init(alone: Bool = false, crowd: Bool = false, signal: Signal = .good) {
+    init(alone: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
         self.alone = alone
+        self.full = full
         self.signal = signal
         if alone { dishes = [] }
         if crowd { fillTheRoom() }
@@ -37,30 +40,26 @@ final class SampleKitchen: Kitchen {
         dishes += (7...20).map { Self.dish("d\($0)", everyone[$0 % everyone.count], "Leftover number \($0)", .cooked, days: 1 + $0 / 8, bites: [], reviews: [], plate: PlateStyle.allCases[$0 % 6].rawValue) }
     }
 
-    private var lost: String?
+    private var lost: Set<String> = []
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         let answer = try await cook(what, body, files: files)
-        guard signal == .loses else { return answer }
-        if what == "feed", lost == "answer" {
-            lost = "both"
-            throw Unreachable()
-        }
-        if ["post", "review", "comeback"].contains(what), lost == nil {
-            lost = "answer"
-            throw Unreachable()
-        }
+        let losable = what == "feed" ? !lost.isDisjoint(with: ["review", "comeback"]) : ["join", "post", "leave", "review", "comeback"].contains(what)
+        if signal == .loses, losable, lost.insert(what).inserted { throw Unreachable() }
         return answer
     }
 
     private func cook(_ what: String, _ body: [String: Any], files: [Upload]) async throws -> Data {
         if signal == .slow { try await Task.sleep(for: .seconds(4)) }
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
+        if left, ["leave", "feed", "post"].contains(what) { throw Refused(reason: "unknown_chef") }
         switch what {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
-            return Data(#"{"name":"Maple Street"}"#.utf8)
+            return Data(#"{"name":"Maple Street","size":\#(full ? 8 : 4)}"#.utf8)
         case "join":
+            left = false
+            if joinIds.insert(body["joinId"] as? String ?? "").inserted, joinIds.count > 1 { people.append(("twin", "Ana again", .classic)) }
             for file in files { faces["faces/me-" + file.name] = file.data }
             return Data(#"{"key":"\#(Self.key)"}"#.utf8)
         case "face":
@@ -71,10 +70,14 @@ final class SampleKitchen: Kitchen {
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
             let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
             return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
+        case "leave": left = true
         case "post":
+            let ticket = body["postId"] as? String ?? ""
+            if let there = postIds[ticket], let i = dishes.firstIndex(where: { $0.id == there }) { dishes.remove(at: i) }
             let ending = files[0].type == "image/png" ? ".png" : ".jpg"
             dishes.insert(Self.dish("d\(dishes.count + 1)", "me", body["name"] as? String ?? "", FoodSource(rawValue: body["source"] as? String ?? "") ?? .cooked, days: 0, bites: [], reviews: [], ending: ending, plate: body["plate"] as? String), at: 0)
             faces[dishes[0].photo] = files[0].data
+            postIds[ticket] = dishes[0].id
             return Data(#"{"id":"\#(dishes[0].id)"}"#.utf8)
         case "garnish":
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
