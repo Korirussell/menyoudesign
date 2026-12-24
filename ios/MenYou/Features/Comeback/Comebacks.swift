@@ -15,7 +15,7 @@ extension AppState {
 
     func openComeback(_ dish: Dish, to who: String) {
         hush()
-        sheet = .comeback(dish, who)
+        sheet = .say(dish, to: who, words: "")
     }
 
     func sendComeback(_ words: String, to who: String, on dish: Dish) {

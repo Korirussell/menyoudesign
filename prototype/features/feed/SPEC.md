@@ -59,3 +59,11 @@ Posts (author, dish, caption and its kind, image, view, background, stickers, la
 
 - The app opens on the last feed it saved, then swaps in the new one. With nothing saved, a small head chews while it loads. Deleting everything clears the saved feed.
 - The app and the widget tell the server which version of the feed they have. If nothing changed, the answer is one short line instead of the whole feed. Picture links last an hour, so the app asks for the whole feed again when something isn't on the phone and the links are older than 50 minutes.
+
+## On iPhone: full-screen tables
+
+- One dish fills the screen on its cook's tablecloth, and you swipe up to the next. The cloth's colour comes from the cook's hat colour.
+- The plate is in the middle, friends' faces sit around it, and the dish's name is in big letters at the bottom, with chomps counted under it.
+- Things the cook put on the table (a drink, a receipt, a place, a taped photo) lie around the plate. Tap one to see it up close. Seats and speech bubbles stay clear of them.
+- When a dish stops in the middle, whoever is eating coughs and sits down, and then the cook tells the story once, with their head on the plate. It doesn't start on its own with VoiceOver on.
+- With Reduce Motion on, faces and bites change place without moving, and no crumbs fly.

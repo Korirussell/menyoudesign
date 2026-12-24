@@ -6,12 +6,19 @@ final class AppState {
     enum Screen { case opening, code, agree, name, face, home }
     enum Tab { case feed, you }
     enum Sheet: Identifiable {
-        case review(Dish, String), stickers(Dish), comeback(Dish, String), push, addWidget, leave
+        case say(Dish, to: String?, words: String), words(Dish), mine(Dish), stickers(Dish), push, addWidget, leave
+        var onTheTable: Bool {
+            switch self {
+            case .say, .words, .mine: true
+            default: false
+            }
+        }
         var id: String {
             switch self {
-            case .review(let dish, _): "review" + dish.id
+            case .say(let dish, let to, _): "say" + dish.id + (to ?? "")
+            case .words(let dish): "words" + dish.id
+            case .mine(let dish): "mine" + dish.id
             case .stickers(let dish): "stickers" + dish.id
-            case .comeback(let dish, let who): "comeback" + dish.id + who
             case .push: "push"
             case .addWidget: "addWidget"
             case .leave: "leave"
@@ -47,12 +54,10 @@ final class AppState {
     var playing: Playing?
     var chomping: String?
     var recording: Recording?
-    var sizing: String?
     var mouthFull: String?
-    var mouthFullUntil = Date.now
-    var swats = 0
     var outgoing: Outgoing?
     var drafts: [ReviewDraft] = []
+    var unkind: ReviewDraft?
     var scrollTo: String?
     var linkedDish: String?
 

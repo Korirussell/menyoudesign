@@ -43,15 +43,44 @@ class Diner: XCTestCase {
 
     func tapWidget(x: Double, y: Double) { icon.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap() }
 
-    func press(_ name: String) {
-        let button = app.buttons[name].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 20), "no button \(name)")
-        button.tap()
+    var plate: XCUICoordinate { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.43)) }
+
+    func quiet() {
+        _ = app.buttons["Stop"].firstMatch.waitForExistence(timeout: 5)
+        XCTAssertTrue(app.buttons["Stop"].firstMatch.waitForNonExistence(timeout: 30), "still talking")
+    }
+
+    func skipNudge() { if app.buttons["Not now"].firstMatch.waitForExistence(timeout: 8) { app.buttons["Not now"].firstMatch.tap() } }
+
+    func shown(_ name: String) -> XCUIElement {
+        let all = app.buttons.matching(identifier: name)
+        XCTAssertTrue(all.firstMatch.waitForExistence(timeout: 20), "no button \(name)")
+        return all.allElementsBoundByIndex.first(where: \.isHittable) ?? all.firstMatch
+    }
+
+    func press(_ name: String) { shown(name).tap() }
+
+    func readWords() {
+        quiet()
+        plate.press(forDuration: 0.8)
+        see("everything said")
+    }
+
+    func close() {
+        app.buttons["Close"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap()
+        XCTAssertTrue(app.buttons["Close"].firstMatch.waitForNonExistence(timeout: 5), "the sheet stayed")
+    }
+
+    func review(_ words: String) {
+        press("Say something")
+        type(words, into: "Your review")
+        press("Send")
     }
 
     func allowIfAsked() {
         let allow = home.alerts.buttons["Allow"]
-        if allow.waitForExistence(timeout: 5) { allow.tap() }
+        if allow.waitForExistence(timeout: 4) { allow.tap() }
+        if allow.waitForExistence(timeout: 1) { allow.tap() }
     }
 
     func type(_ words: String, into field: String) {

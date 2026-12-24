@@ -2,7 +2,7 @@ import SwiftUI
 
 struct Outgoing {
     let dish: Dish
-    let draft: ReviewDraft
+    var draft: ReviewDraft
     let levels: [Double]
     let ms: Double
     let replacing: Bool

@@ -2,7 +2,7 @@ import SwiftUI
 
 extension PlateStage {
     private static let hostDoor = Head.Pose(x: 36, y: -28, r: 0, s: 0.6), hostSeat = Head.Pose(x: 195, y: 318, r: 0, s: 1.55)
-    private static let talkingSize = 1.7, spielSize = 2.75, bubbleEdge = 24.0
+    private static let talkingSize = 1.7, spielSize = 2.75
 
     private static let thump = UIImpactFeedbackGenerator(style: .heavy)
 
@@ -72,13 +72,13 @@ extension PlateStage {
     }
 
     private func spiel(_ story: Story, onItsOwn: Bool = false) async throws {
+        app.room.hear(hostLine)
         setTalking(true)
         let head = bringHost()
         head.go(to: Head.Pose(x: Self.middle.x, y: Self.middle.y + 8, r: -3, s: Self.spielSize))
         app.speaker.effect(Effects.pop)
         try await pause(330)
         try await say(Spoken(who: dish.who, story: story), from: head, at: CGPoint(x: Self.middle.x, y: 340), onItsOwn: onItsOwn)
-        app.room.hear(hostLine)
         try await pause(420)
         sendHost()
         setTalking(false)
@@ -121,8 +121,10 @@ extension PlateStage {
         }
         try Task.checkCancellation()
         bubble.fill(speech.words, who: app.name(of: line.who))
-        let half = bubble.bounds.width / 2 * scale, edge = Self.bubbleEdge * scale * 0.4, x = bounds.midX + (spot.x - Self.middle.x) * scale
-        bubble.center = CGPoint(x: min(bounds.width - half - edge, max(half + edge, x)), y: bounds.midY + (spot.y - Self.middle.y) * scale)
+        let others = heads.values.filter { $0 !== head && !$0.layer.isHidden && $0.who != dish.who }.map(\.goal)
+        let place = BubblePlace(seating: room.seating(for: dish), nameTop: room.nameTop(of: dish, scale: scale), faces: others, speaker: head.goal).best(of: BubblePlace.widths.map(bubble.size), near: spot)
+        bubble.take(place.size)
+        bubble.center = CGPoint(x: bounds.midX + (place.centre.x - Self.middle.x) * scale, y: bounds.midY + (place.centre.y - Self.middle.y) * scale)
         app.playing = Playing(dish: dish.id, who: line.who, words: line.words ?? "")
         bubble.appear(scale: scale)
         saying = (speech, head, await app.speaker.begin(speech.sound, evenOnSilent: !onItsOwn))
@@ -137,8 +139,8 @@ extension PlateStage {
         bubble.vanish()
     }
 
-    private func exchange(_ review: Review) async throws {
-        for line in review.thread {
+    private func exchange(_ review: Review, only newest: (any Line)? = nil) async throws {
+        for line in newest.map({ [$0] }) ?? review.thread {
             guard let head = line.who == dish.who ? bringHost() : heads[line.who] else { continue }
             let host = line.who == dish.who, home = head.home
             let at = host ? Self.hostSeat : Head.Pose(x: home.x + (Self.middle.x - home.x) * 0.24, y: home.y + (Self.middle.y - home.y) * 0.24, r: home.r * 0.3, s: Self.talkingSize)
@@ -162,6 +164,14 @@ extension PlateStage {
     func hearStory() {
         if isTalking { return stop() }
         if dish.story != nil { play([], storyFirst: true) }
+    }
+
+    func say(mine line: any Line, in review: Review) {
+        begin {
+            self.setTalking(true)
+            try await self.exchange(review, only: line)
+            self.setTalking(false)
+        }
     }
 
     func play(_ reviews: [Review], storyFirst: Bool = false) {

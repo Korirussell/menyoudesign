@@ -70,13 +70,19 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 
 ## On iPhone
 
-- A friend's dish has two buttons, **Chomp** and **Review**. After you review, the second says **Redo review**.
-- **Review** opens one sheet with everything: the preview, three starter lines with **More lines**, the text field with **Hear it** and **Post review**, and **Hold to talk**. While you hold, the waveform and timer take the place of the text field and the lines stay up to read out loud.
-- The line set comes from the dish's name, because the app doesn't guess the food yet.
-- A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. The dish shows your new review once it's out. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
-- **A review that didn't send stays with its dish**, under the buttons: "Your review didn't send", with **Throw away** and **Try again**. Comebacks do the same. You can review other dishes meanwhile, and a new review of the same dish takes its place. Force quitting the app loses it.
+- The feed shows no list of reviews. Friends sit around the plate, and a small mark sits on anyone you haven't heard yet.
+- **Tap a face** to hear what they said, comebacks included. **Play** at the bottom plays the cook's story first if you haven't heard it, then everyone in order. It turns into **Stop**.
+- **The bubble** is black with white words, cream with dark words when the lights are off. Words that haven't been said yet are faint. It looks for open space so it doesn't cover a face, a thing on the table or the dish's name.
+- **Hold the plate** to read everything said, with **Comeback**, report and hide next to each line.
+- **The mic** opens one sheet: your own head on top, **Hold to talk**, three starter lines and a text field. Tapping a starter line sends it.
+- **Hold your own face** for Hear it, Say it again and Take it back.
+- After sending, your head says it on the plate.
+- A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
+- **Written-down words:** the phone turns a voice review into words for the bubble. Only Apple's on-device version is used, so the recording is never sent to Apple. It asks once, right after the mic question. If you say no, or the phone can't do your language on its own, the bubble shows no words.
+- If the written-down words aren't kind enough for the server, you can send your voice without the words or record it again.
+- **A review that didn't send stays with its dish**: "Your review didn't send", with **Throw away** and **Try again**. Comebacks do the same. Force quitting the app loses it.
 - **A call stops a recording** and says "A call stopped it · hold to try again". Leaving the app says "Stopped when you left · hold to try again". Nothing half-recorded is sent.
-- **Silent mode:** crunches and pokes follow the ring switch. A review you tap to hear always plays, and so do pokes while it's playing, so they can't mute it.
+- **Silent mode:** the cook speaking on their own, crunches and pokes follow the ring switch. Anything you tap to hear always plays.
 - Typed words in any alphabet get the made-up voice, and each emoji gets one short sound and mouth movement.
 - Tapping or holding while something else is sending says "Still sending, one second", so no tap is ignored.
-- Not built yet: starter lines in the feed itself.
+- Steam, the hat pop, smoke and hearts don't play yet.

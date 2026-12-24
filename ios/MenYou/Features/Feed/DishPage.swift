@@ -8,23 +8,19 @@ struct DishPage: View {
     let room: Room
     @State private var lifted: Setting?
     @State private var box = StageBox()
-    private static let side = 16.0
-
-    private var mine: Bool { dish.who == app.feed?.me }
+    private static let side = Room.side
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             Mess(stains: dish.stains(in: app.feed, sauce: app.pantry.outlines[dish.photo]?.sauce, cloth: cloth, dark: scheme == .dark), room: room)
             PlateStageView(dish: dish, room: room, box: box)
                 .frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
-                .onTapGesture(count: 2) { if !mine { app.chomp(dish) } }
-                .onTapGesture { app.room.stage(dish.id)?.hearStory() }
             TableSetting(dish: dish, room: room) { app.hush(); lifted = $0; app.lookingClose = true }
-            CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             header.padding(.top, room.top + 54)
-            GiantName(name: dish.name, width: room.size.width - Self.side * 2 + 2)
+            GiantName(name: dish.name, width: room.nameWide)
                 .padding(.leading, Self.side).padding(.bottom, Room.nameUp)
                 .frame(maxHeight: .infinity, alignment: .bottom).allowsHitTesting(false)
+            CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom)
             Unsent(dish: dish).padding(.horizontal, Self.side).padding(.top, room.top + 100)
             if let lifted { Closer(thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
@@ -78,14 +74,16 @@ struct Acts: View {
     let dish: Dish
 
     private var mine: Bool { dish.who == app.feed?.me }
-    private var chomped: Bool { dish.bites.contains(app.feed?.me ?? "") }
+    private var spoke: Bool { dish.reviews.contains { $0.who == app.feed?.me } }
     private var playing: Bool { app.room.talking == dish.id }
 
     var body: some View {
         HStack(spacing: 2) {
-            if !mine { button(.mic, "Say something") { app.openReview(dish) } }
-            Button { app.chomp(dish) } label: { Teeth(shut: mine || chomped).frame(width: 66, height: 66).frame(width: 78, height: 72) }
-                .accessibilityLabel(mine ? dish.tally(for: app.feed) : chomped ? "Chomped" : "Chomp").disabled(mine)
+            if !mine {
+                button(.mic, spoke ? "Say it again" : "Say something") { app.openReview(dish) }
+                    .modifier(FullMouth(on: app.mouthFull == dish.id))
+            }
+            ChompMark(dish: dish)
             if !dish.reviews.isEmpty || dish.story != nil { button(playing ? .stop : .play, playing ? "Stop" : "Hear everyone") { app.room.stage(dish.id)?.hearEveryone() } }
         }
         .buttonStyle(.plain)
@@ -98,5 +96,15 @@ struct Acts: View {
 
     private func button(_ icon: Icon, _ name: String, _ tap: @escaping () -> Void) -> some View {
         Button(action: tap) { icon.frame(width: 24, height: 24).frame(width: 50, height: 50).contentShape(.circle) }.accessibilityLabel(name)
+    }
+}
+
+private struct FullMouth: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var still
+    let on: Bool
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(on ? Color.pen : .ink).background(on ? Color.mango : .clear, in: .circle)
+            .phaseAnimator(on && !still ? [false, true] : [false]) { mic, up in mic.scaleEffect(up ? 1.14 : 1).rotationEffect(.degrees(up ? -8 : 0)) } animation: { _ in .easeInOut(duration: 0.5) }
     }
 }

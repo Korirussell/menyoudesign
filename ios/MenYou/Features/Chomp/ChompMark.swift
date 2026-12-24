@@ -1,0 +1,46 @@
+import SwiftUI
+
+struct ChompMark: View {
+    @Environment(AppState.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var still
+    let dish: Dish
+    @State private var since: Date?
+    private static let wakes = 0.2, after: [(size: BiteSize, wait: Double)] = [(.nibble, 0), (.chomp, 0.26), (.devour, 0.8)], growsFor = 1.7, most = 0.6
+
+    private var mine: Bool { dish.who == app.feed?.me }
+    private var chomped: Bool { dish.bites.contains(app.feed?.me ?? "") }
+
+    private func size(after held: Double) -> BiteSize { held < Self.wakes ? .chomp : Self.after.last { held >= $0.wait }!.size }
+
+    var body: some View {
+        Button { app.chomp(dish, size: size(after: since.map { Date.now.timeIntervalSince($0) } ?? 0)) } label: {
+            TimelineView(.animation(paused: since == nil)) { clock in
+                let held = since.map { clock.date.timeIntervalSince($0) } ?? 0, growing = held >= Self.wakes, size = size(after: held)
+                Teeth(shut: mine || chomped, biting: app.chomping == dish.id && !still)
+                    .frame(width: 66, height: 66).scaleEffect(growing ? 1 + min(Self.most, held / Self.growsFor) : 1).frame(width: 78, height: 72)
+                    .overlay(alignment: .top) {
+                        if growing {
+                            Text(size.rawValue).font(.archivo(14, 600)).foregroundStyle(.paper).fixedSize()
+                                .padding(.horizontal, 11).padding(.vertical, 3).background(Color.ink, in: .rect(cornerRadius: 12)).offset(y: -44)
+                        }
+                    }
+                    .sensoryFeedback(.impact(weight: .medium), trigger: size) { _, _ in growing }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(Pressed { since = $0 && !mine && !chomped ? .now : nil })
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(mine ? dish.tally(for: app.feed) : chomped ? "Chomped" : "Chomp")
+        .accessibilityHint(mine || chomped ? "" : "Hold for a bigger bite")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { app.chomp(dish) }
+        .accessibilityActions {
+            if !mine, !chomped { ForEach(BiteSize.allCases, id: \.self) { size in Button(size.name) { app.chomp(dish, size: size) } } }
+        }
+    }
+}
+
+private struct Pressed: ButtonStyle {
+    let tell: (Bool) -> Void
+    func makeBody(configuration: Configuration) -> some View { configuration.label.onChange(of: configuration.isPressed) { _, now in tell(now) } }
+}

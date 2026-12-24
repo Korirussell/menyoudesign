@@ -40,8 +40,12 @@ The haptic on the bite, the crunch volume, where exactly in the scroll they get 
 
 ## On iPhone
 
-- **Bite sizes:** hold Chomp for 0.4 seconds and Nibble, Chomp and Devour appear above it. The bite mark and your head are smaller or bigger to match. A tap or a double-tap on the dish is a plain chomp.
-- **Mouth full:** right after your chomp, "talk with your mouth full" shows for 3 seconds with one starter line, **Hold to talk** and **Aa**. It stays while you're recording. If the mic question comes up and you tap Allow, it stays 8 more seconds so you can use it. It is skipped if you already reviewed.
-- **Swat:** on your own dish, up to 4 friends keep munching at their bite marks. Tap one and they fly off for good. Once per friend per dish, and the chomp still counts.
-- **Clean plate:** when everyone in the group except the cook has chomped, and that's at least 3 people, the food is gone and the plate shines. Tap it to bring the food, bites and munching heads back, and tap again to clean it. A small "tap to peek" sits on the plate until the first tap, then never shows again. In smaller groups the food and heads always stay. The app works this out from the chomps.
-- Not built yet: friends munching on other people's dishes, crumbs under the dish, and the silent count 30 minutes after posting.
+- **The teeth** in the middle of the bottom row are the chomp button. Tap them or double-tap the plate for a chomp. Once you've chomped they stay shut.
+- **Bite sizes:** hold the teeth and they grow: nibble, then chomp, then devour. Let go at the size you want. The bite and your head match it.
+- **Mouth full:** after your chomp the mic glows mango for about 3 seconds. It is skipped if you already reviewed.
+- **Caught munching:** friends who chomped are eating when the dish arrives. When it stops moving they cough the bites back up, the dish is whole again, and they go to their seats around the plate. The crumbs stay.
+- **The mess:** each friend leaves one kind of faint mess on the cloth (tooth marks, crumbs, a ring, fingerprints, a splat, oil or a fork print). It's always the same kind for the same person in a group, and it stays.
+- **Swat:** on your own dish friends keep munching. Tap one and they fly off for good. Once per friend per dish, and the chomp still counts. Tapping the teeth on your own dish says "That's your own food. Go eat it!".
+- **Clean plate:** when everyone in the group except the cook has chomped, and that's at least 3 people, the line at the bottom says "clean plate · everyone chomped".
+- With Reduce Motion on, heads move straight to their place and don't chew or sway, and no crumbs fly.
+- Not built yet: the silent count 30 minutes after posting.

@@ -10,14 +10,14 @@ final class Moderation: Diner {
 
     func testReportingEachKindHidesIt() {
         open(joined: true)
+        readWords()
         choose("Report this comeback", from: "Report or hide Ben's comeback")
         see("Reported and hidden")
         gone("you asked for it")
         choose("Report this review", from: "Report or hide Cam's review")
         gone("ok this is SO spicy")
-        app.swipeDown(velocity: .fast)
-        app.swipeDown(velocity: .fast)
-        app.buttons["Report or hide Ben's dish"].firstMatch.tap()
+        close()
+        press("Report or hide Ben's dish")
         sleep(1)
         shoot("1-menu")
         press("Report Ben")
@@ -29,9 +29,10 @@ final class Moderation: Diner {
 
     func testHidingAPersonAndBringingThemBack() {
         open(joined: true)
+        readWords()
         choose("Hide this review", from: "Report or hide Dee's review")
         gone("who taught you")
-        app.swipeDown(velocity: .fast)
+        close()
         choose("Hide Ben", from: "Report or hide Ben's dish")
         see("Ben is hidden")
         gone("Caramel Banana Croffle")
@@ -43,29 +44,34 @@ final class Moderation: Diner {
         press("Bring back Ben")
         gone("Hidden people")
         press("Feed")
+        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
         see("Caramel Banana Croffle")
+        readWords()
         see("you asked for it")
     }
 
     func testDeletingYourVoiceReview() {
         open(joined: true, with: ["-pair"])
-        press("Review")
+        press("Say something")
         hold("Hold to talk", for: 1)
         allowIfAsked()
         hold("Hold to talk", for: 3)
-        see("Redo review")
+        see("Say it again")
         press("Not now")
-        choose("Delete it", from: "Delete your review")
-        see("Review deleted")
-        gone("Redo review")
+        quiet()
+        app.buttons["Hear yourself"].firstMatch.press(forDuration: 0.8)
+        press("Take it back")
+        see("Taken back")
+        gone("Say it again")
     }
 
     func testAnOlderServerNeverPretends() {
         open(joined: true, with: ["-oldserver"])
+        readWords()
         choose("Report this review", from: "Report or hide Cam's review")
         see("That doesn't work yet")
         see("ok this is SO spicy")
-        app.swipeDown(velocity: .fast)
+        close()
         choose("Report this dish", from: "Report or hide Ben's dish")
         see("Reported and hidden")
         gone("Caramel Banana Croffle")
@@ -73,9 +79,7 @@ final class Moderation: Diner {
 
     func testUnkindWordsComeBackToYou() {
         open(joined: true)
-        press("Review")
-        type("so rude", into: "Your review")
-        press("Post review")
+        review("so rude")
         see("Let's keep it kind")
         XCTAssertEqual(app.textFields["Your review"].value as? String, "so rude")
     }

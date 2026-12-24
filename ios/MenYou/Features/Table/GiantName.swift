@@ -8,6 +8,11 @@ struct GiantName: View {
 
     static func lineHeight(_ size: Double) -> Double { size * leading }
 
+    static func height(of name: String, in width: Double) -> Double {
+        let (lines, size) = lay(name.lowercased(), in: width)
+        return Double(lines.count) * lineHeight(size)
+    }
+
     var body: some View {
         let (lines, size) = Self.lay(name.lowercased(), in: width)
         VStack(alignment: .leading, spacing: 0) {

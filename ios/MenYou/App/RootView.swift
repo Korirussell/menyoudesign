@@ -17,25 +17,31 @@ struct RootView: View {
             case .face: FaceScreen()
             case .home: HomeScreen()
             }
-            if app.sheet == nil, let recording = app.recording { RecordingScreen(recording: recording).transition(.opacity) }
-            if app.sheet == nil { ToastView(text: app.toast) }
+            Group {
+                switch app.sheet {
+                case .say(let dish, let to, let words): TableSheet(headroom: SaySheet.headroom, close: closeSheet) { SaySheet(dish: dish, to: to, words: words) }
+                case .words(let dish): TableSheet(close: closeSheet) { EverythingSaid(dish: dish) }
+                case .mine(let dish): TableSheet(close: closeSheet) { MyReview(dish: dish) }
+                default: EmptyView()
+                }
+            }
+            .id(app.sheet?.id)
+            if app.sheet?.onTheTable != false { ToastView(text: app.toast) }
         }
         .foregroundStyle(Color.ink)
         .font(.inter(15))
-        .sheet(item: $app.sheet) { sheet in
+        .sheet(item: Binding { app.sheet.flatMap { $0.onTheTable ? nil : $0 } } set: { if $0 == nil, app.sheet?.onTheTable == false { app.sheet = nil } }) { sheet in
             Group {
                 switch sheet {
-                case .review(let dish, let words): ReviewSheet(dish: dish, words: words)
-                case .stickers(let dish): StickerSheet(dish: dish)
-                case .comeback(let dish, let who): ComebackSheet(dish: dish, who: who)
-                case .push: PushSheet()
-                case .addWidget: AddWidgetSheet()
-                case .leave: LeaveSheet()
+                case .say, .words, .mine: EmptyView()
+                case .stickers(let dish): StickerSheet(dish: dish).fittedSheet()
+                case .push: PushSheet().fittedSheet()
+                case .addWidget: AddWidgetSheet().fittedSheet()
+                case .leave: LeaveSheet().fittedSheet()
                 }
             }
             .environment(app)
             .foregroundStyle(Color.ink)
-            .fittedSheet()
             .overlay { ToastView(text: app.toast) }
         }
         .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
@@ -47,6 +53,8 @@ struct RootView: View {
         }
         .onChange(of: phase) { _, now in app.phaseChanged(to: now) }
     }
+
+    private func closeSheet() { app.sheet = nil }
 }
 
 private struct OpeningScreen: View {
@@ -71,5 +79,6 @@ struct HomeScreen: View {
             .frame(maxHeight: .infinity, alignment: .bottom)
             .ignoresSafeArea()
         }
+        .modifier(Unkind())
     }
 }

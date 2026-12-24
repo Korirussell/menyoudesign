@@ -33,7 +33,7 @@ final class PlateStage: UIView {
         guard let window else { return nil }
         return (convert(CGPoint(x: bounds.midX, y: bounds.midY), to: window).y - middleOnScreen) / window.bounds.height
     }
-    private let room: Room
+    let room: Room
     private var middleOnScreen: Double { room.middle.y }
     private var seats: [String: Seat] = [:], seatedFor: [String]?
 
@@ -62,6 +62,7 @@ final class PlateStage: UIView {
         people.addSublayer(crumbs.air)
         crumbs.scatter(min(34, dish.bites.count * 7), seed: dish.id)
         cast.addSubview(bubble)
+        listen()
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -132,7 +133,9 @@ final class PlateStage: UIView {
             return
         }
         if now.bites.count < before.bites.count { food.trim(to: now.bites.count) }
-        for who in before.bites where !now.bites.contains(who) { dismiss(who) }
+        let guests = Set(now.guests(hidden: app.feed?.hidden ?? []))
+        for who in heads.keys where who != now.who && !guests.contains(who) { dismiss(who) }
+        for who in before.bites where !now.bites.contains(who) { settle(who) }
         for (slot, who) in now.bites.enumerated() where !before.bites.contains(who) {
             if phase == .munch { food.eat(slot, true); settle(who) } else { takeBite(slot, by: who) }
         }
@@ -142,8 +145,7 @@ final class PlateStage: UIView {
     }
 
     private func dismiss(_ who: String) {
-        guard !dish.guests(hidden: []).contains(who), let head = heads.removeValue(forKey: who) else { return settle(who) }
-        head.layer.removeFromSuperlayer()
+        heads.removeValue(forKey: who)?.layer.removeFromSuperlayer()
         worn[who] = nil
     }
 
@@ -169,6 +171,13 @@ final class PlateStage: UIView {
     func head(at point: CGPoint) -> Head? {
         let spot = CGPoint(x: (point.x - bounds.midX) / scale + Self.middle.x, y: (point.y - bounds.midY) / scale + Self.middle.y)
         return heads.values.filter { !$0.layer.isHidden && hypot($0.now.x - spot.x, $0.now.y - spot.y) < Head.size.width * 0.55 * $0.now.s }.max { $0.layer.zPosition < $1.layer.zPosition }
+    }
+
+    func frameOnScreen(of who: String) -> CGRect {
+        guard let head = heads[who], cast.window != nil else { return .zero }
+        let side = Head.size.width * 0.9 * scale * head.now.s
+        let box = CGRect(x: cast.bounds.midX + (head.now.x - Self.middle.x) * scale - side / 2, y: cast.bounds.midY + (head.now.y - Self.middle.y) * scale - side / 2, width: side, height: side)
+        return UIAccessibility.convertToScreenCoordinates(box, in: cast)
     }
 
     func spot(_ slot: Int) -> (at: CGPoint, side: Double) {
@@ -274,6 +283,17 @@ final class CastHolder: UIView {
 
 final class Cast: UIView {
     weak var stage: PlateStage?
+    private var guests: [String: Guest] = [:]
+
+    override var accessibilityElements: [Any]? {
+        get {
+            guard let stage, abs(stage.offCentre ?? 1) < 0.5 else { return [] }
+            let seated = stage.heads.filter { $0.key != stage.dish.who && !$0.value.layer.isHidden }.keys.sorted()
+            for who in seated where guests[who] == nil { guests[who] = Guest(who: who, stage: stage) }
+            return (stage.bubble.alpha > 0 ? [stage.bubble] : []) + seated.compactMap { guests[$0] }
+        }
+        set {}
+    }
 
     func arrange() { stage?.people.position = CGPoint(x: bounds.midX, y: bounds.midY) }
 

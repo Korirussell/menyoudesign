@@ -81,7 +81,7 @@ extension AppState {
             case .comeback(_, let comeback): try await self.kitchen.ask("uncomeback", ["comeback": comeback.id])
             }
             await self.refreshQuietly()
-            self.say("\(thing.kind.capitalized) deleted")
+            if case .review = thing { self.say("Taken back") } else { self.say("\(thing.kind.capitalized) deleted") }
         }
     }
 }

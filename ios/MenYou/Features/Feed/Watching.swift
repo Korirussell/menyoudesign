@@ -92,7 +92,7 @@ extension AppState {
     var handsFull: Bool {
         if screen != .home || cameraOpen || recording != nil { return true }
         switch sheet {
-        case .review, .comeback, .stickers: return true
+        case .say, .stickers: return true
         default: return false
         }
     }

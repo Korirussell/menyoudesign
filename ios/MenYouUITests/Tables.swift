@@ -11,9 +11,14 @@ final class Tables: Diner {
     func testTheCookSpeaksFirstButOnlyOnce() {
         open(joined: true, with: ["-fullday"])
         XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 10), "Ben never spoke")
-        XCTAssertTrue(app.buttons["Hear everyone"].waitForExistence(timeout: 20))
+        quiet()
         app.swipeUp(velocity: .fast)
+        usleep(600_000)
         app.swipeDown(velocity: .fast)
-        XCTAssertFalse(app.buttons["Stop"].waitForExistence(timeout: 4), "Ben said it twice")
+        sleep(1)
+        XCTAssertTrue(app.buttons["Hear Tre"].isHittable, "not back at Ben's")
+        let again = app.buttons["Stop"].waitForExistence(timeout: 4)
+        shoot("back at ben's")
+        XCTAssertFalse(again, "Ben said it twice")
     }
 }

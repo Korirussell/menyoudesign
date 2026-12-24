@@ -27,6 +27,7 @@ Without a mic yours is a demo line. The friend you answered comes back once, 4.5
 
 ## On iPhone
 
-- Reviews show as lines under a dish's two buttons, the first two and then "All N reviews", each with its comebacks tucked under it. Tap a line to play from there.
-- The sheet has the text field and **Hold to talk · 5 sec** together, so there's no Aa switch.
+- Comebacks live in "everything said": hold the plate, then **Comeback** under a review. The sheet has **Hold to talk**, up to 5 seconds, and a text field.
+- They play right after the review they answer, each from its own face.
+- Once yours is the last line it says **Change comeback**, and the sheet offers to take it back.
 - Not built yet: the cook's reactions.

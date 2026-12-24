@@ -61,6 +61,8 @@ extension Room {
 
     func scale(for dish: Dish) -> Double { unit * (dish.setting.isEmpty ? PlateStage.alone : PlateStage.withThings) }
 
+    func nameTop(of dish: Dish, scale: Double) -> Double { (size.height - Self.nameUp - GiantName.height(of: dish.name, in: nameWide) - middle.y) / scale }
+
     func seating(for dish: Dish) -> Seating {
         let scale = scale(for: dish), up = (top + Self.headerAt - middle.y) / scale, nameTop = size.height - Self.nameUp - 100 * unit
         var things = dish.setting.map { thing in

@@ -12,7 +12,7 @@ struct MoreButton: View {
     private var question: String {
         guard mine else { return "Reports go to Kori. Nobody in the group is told." }
         switch thing {
-        case .dish: return "Delete this dish and its reviews?"
+        case .dish: return "Your dish"
         case .review: return "Delete your review? The comebacks under it go too."
         case .comeback: return "Delete your comeback?"
         }
@@ -22,10 +22,13 @@ struct MoreButton: View {
         Button { asking = true } label: {
             Image("icon-more").foregroundStyle(Color.faint).frame(width: size, height: size).contentShape(.rect)
         }
-        .accessibilityLabel(mine ? "Delete \(thing.kind == "dish" ? "this" : "your") \(thing.kind)" : "Report or hide \(maker)'s \(thing.kind)")
+        .accessibilityLabel(mine ? thing.kind == "dish" ? "Your dish" : "Delete your \(thing.kind)" : "Report or hide \(maker)'s \(thing.kind)")
         .confirmationDialog(question, isPresented: $asking, titleVisibility: .visible) {
             if mine {
-                Button("Delete it", role: .destructive) { app.delete(thing) }
+                if case .dish(let dish) = thing {
+                    Button(dish.stickers?.isEmpty == false ? "Change stickers" : "Add stickers") { app.sheet = .stickers(dish) }
+                    Button("Delete this dish and its reviews", role: .destructive) { app.delete(thing) }
+                } else { Button("Delete it", role: .destructive) { app.delete(thing) } }
             } else {
                 Button("Report this \(thing.kind)", role: .destructive) { app.report(thing) }
                 Button("Hide this \(thing.kind)") { app.hide(thing) }
