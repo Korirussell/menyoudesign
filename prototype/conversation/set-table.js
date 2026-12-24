@@ -75,7 +75,6 @@ export function setTable(app, { photo, back, next }) {
   };
 
   const ways = {
-    drink: ["Drink", ICONS.cup, () => camera(`<img src="assets/photos/drink_latte_photo.webp" alt="A latte">`, "Snap your drink", () => put({ kind: "drink", photo: "drink_latte" }))],
     receipt: ["Price", ICONS.bill, () => ask("How much was it?", "$14", 9, (total) => put({ kind: "receipt", total: /^\d/.test(total) ? `$${total}` : total }), { label: "Snap the receipt instead", act: () => camera(`<div class="paper-shot"><div><b>${BILL.from}</b><i>1 croffle<s>7.50</s></i><i>1 flat white<s>5.25</s></i><u>TOTAL<s>${BILL.total}</s></u><i>CARD<s>•••• 4821</s></i><i>THANK YOU!</i></div></div>`, "Snap the receipt", () => { put({ kind: "receipt", ...BILL }); app.toast("Kept only the place and the total"); }) })],
     place: ["Place", ICONS.pin, () => ask("Where's it from?", "type the place", 24, (words) => put({ kind: "place", name: words }), { label: "It's homemade", act: () => put({ kind: "place", name: "homemade" }) })],
     photo: ["Photo", ICONS.picture, () => {

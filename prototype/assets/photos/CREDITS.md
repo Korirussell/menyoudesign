@@ -38,8 +38,3 @@ The demo food photos are other people's snapshots from Flickr, found through Goo
 | `tacos_home_cutout.webp` | [Asianish Tuna Fajita](https://www.flickr.com/photos/gimpbully/4915128324) | [gimpbully](https://www.flickr.com/people/gimpbully/) |
 | `tacos_paper_cutout.webp` | [Awesome tacos from Cocuyos](https://www.flickr.com/photos/bexwalton/17832733372) | [Bex Walton](https://www.flickr.com/people/bexwalton/) |
 | `tacos_truck_cutout.webp` | [Roasted Yam & Black Bean Tacos from a food truck in Vancouver - SweetOnVeg.com](https://www.flickr.com/photos/sweetonveg/7303656094) | [Jennifer](https://www.flickr.com/people/sweetonveg/) |
-| `drink_orange_cutout.webp` | [IMG_7058](https://www.flickr.com/photos/dbgg1979/4034890388) | [dbgg1979](https://www.flickr.com/people/dbgg1979/) |
-| `drink_matcha_cutout.webp` | [Avocado Shake](https://www.flickr.com/photos/ajturner/2881277421) | [Andrew Turner](https://www.flickr.com/people/ajturner/) |
-| `drink_bear_latte_cutout.webp` | [Coffee art](https://www.flickr.com/photos/akent/15726780117) | [Adam Kent](https://www.flickr.com/people/akent/) |
-| `drink_iced_tea_cutout.webp` | [Sweet Mint Tea](https://www.flickr.com/photos/briannalehman/3638590673) | [brianna.lehman](https://www.flickr.com/people/briannalehman/) |
-| `drink_latte_cutout.webp`, `drink_latte_photo.webp` | [Flat White @ Central Working](https://www.flickr.com/photos/mcmurrak/6282481199) | [Kirk McMurray](https://www.flickr.com/people/mcmurrak/) |

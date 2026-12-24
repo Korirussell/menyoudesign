@@ -2,13 +2,12 @@ import { make } from "./dom.js";
 import { faceOf } from "./head.js";
 import { ICONS } from "./marks.js";
 
-const SHIRTS = ["#E8837A", "#86B3DE", "#F7DA92", "#8FBF9A", "#EFA3BD"], BIGGER = { drink: 2.5, receipt: 2.5, place: 2.3, photo: 2.7 };
+const SHIRTS = ["#E8837A", "#86B3DE", "#F7DA92", "#8FBF9A", "#EFA3BD"], BIGGER = { receipt: 2.5, place: 2.3, photo: 2.7 };
 
-export const PLACES = { drink: { x: 340, y: 202, r: 5 }, receipt: { x: 47, y: 470, r: -8 }, place: { x: 338, y: 474, r: 9 }, photo: { x: 58, y: 212, r: -9 } };
-export const NAMES = { drink: "drink", receipt: "bill", place: "place", photo: "photo" };
+export const PLACES = { receipt: { x: 47, y: 470, r: -8 }, place: { x: 338, y: 474, r: 9 }, photo: { x: 58, y: 212, r: -9 } };
+export const NAMES = { receipt: "bill", place: "place", photo: "photo" };
 
 const KINDS = {
-  drink: ({ photo }) => make(`<span class="real"><img src="assets/photos/${photo}_cutout.webp" alt="" draggable="false"></span>`),
   receipt({ from, total }) {
     const el = make(`<span class="slip"><b></b><u></u></span>`);
     el.querySelector("b").textContent = from || "it was";
@@ -18,7 +17,7 @@ const KINDS = {
   place({ name }) {
     const el = make(`<span class="coaster">${name === "homemade" ? ICONS.house : ICONS.pin}<b></b></span>`);
     el.querySelector("b").textContent = name;
-    el.classList.toggle("wordy", name.length > 13);
+    el.classList.toggle("wordy", name.length > 13 || name.split(" ").some((word) => word.length > 7));
     return el;
   },
   photo({ who, food, caption = "" }, people) {

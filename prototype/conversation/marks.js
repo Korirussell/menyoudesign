@@ -23,7 +23,6 @@ export const ICONS = {
   feed: icon('<path d="M4 7h16M4 12h16M4 17h10"/>'),
   table: icon('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'),
   house: icon('<path d="M4 11l8-7 8 7M6.5 9.5V19h11V9.5M10 19v-5h4v5"/>'),
-  cup: icon('<path d="M6 8h12l-1.4 12H7.4Z M5 8h14M12.5 8l1.5-5h3"/>'),
   bill: icon('<path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z M9.5 8.5h5M9.5 12.5h5"/>'),
   picture: icon('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 15.5h16M8.5 12.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="8" r="1.6"/>'),
   close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),

@@ -38,4 +38,4 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Struggle meal night | Whether 6 pm lands at dinner, and how the buzz feels when the whole group gets it at once. |
 | Review link | The story picture with Instagram's link sticker on it, and typing a review inside Instagram's own browser. |
 | Widgets | Whether a bite mark shows up soon enough without a notification. |
-| Posting | Dragging things around the table with a thumb, how well a drink cuts out, and reading the total off a creased receipt. |
+| Posting | Dragging things around the table with a thumb, and reading the total off a creased receipt. |

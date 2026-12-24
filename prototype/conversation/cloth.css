@@ -50,8 +50,6 @@
 .mini .thing { pointer-events: none; }
 .thing > *, .closer > * { filter: drop-shadow(0 4px 3px rgba(40, 15, 0, .25)); }
 
-.real { display: grid; width: 88px; height: 100px; place-items: center; }
-.real img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .slip { display: grid; justify-items: center; gap: 1px; width: 74px; padding: 9px 5px 13px; background: #FFF; color: #1A1A1A; clip-path: polygon(0 0, 100% 0, 100% 91%, 92% 100%, 83% 91%, 75% 100%, 67% 91%, 58% 100%, 50% 91%, 42% 100%, 33% 91%, 25% 100%, 17% 91%, 8% 100%, 0 91%); }
 .slip b { font: 500 9px/1.2 ui-monospace, Menlo, monospace; letter-spacing: -.05em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slip u { text-decoration: none; font: 900 21px/1 Archivo, sans-serif; letter-spacing: -.05em; }
@@ -79,7 +77,7 @@
 .set-table.busy-table .eaten { transform: scale(.94); }
 .set-table textarea.called { height: 104px; top: auto; bottom: 194px; padding: 0; border: 0; background: none; outline: 0; resize: none; color: inherit; caret-color: var(--tomato); overflow: hidden; border-radius: 0; font-family: inherit; }
 .set-table textarea::placeholder { color: rgba(26, 26, 26, .34); }
-.adds { position: absolute; left: 16px; right: 16px; bottom: 114px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.adds { position: absolute; left: 16px; right: 16px; bottom: 114px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .adds button { display: grid; justify-items: center; align-content: center; gap: 2px; height: 66px; border-radius: 20px; background: rgba(255, 255, 255, .6); font-size: 14px; font-weight: 600; }
 .adds svg { width: 25px; height: 25px; }
 .adds [aria-pressed=true] { background: #1A1A1A; color: #FFF; }
