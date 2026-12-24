@@ -18,12 +18,13 @@ extension AppState {
 struct Munchers: View {
     @Environment(AppState.self) private var app
     let dish: Dish
+    let hidden: [String]
     let bite: (String) -> Bite
     private static let most = 4, size = 62.0
 
     var body: some View {
         ZStack {
-            ForEach(dish.munching.prefix(Self.most), id: \.self) { who in
+            ForEach(dish.munching.filter { !hidden.contains($0) }.prefix(Self.most), id: \.self) { who in
                 let bite = bite(who)
                 Button { app.swat(who, off: dish) } label: { Muncher(face: app.face(who), size: Self.size) }
                     .accessibilityLabel("Swat \(app.name(of: who)) off your plate")

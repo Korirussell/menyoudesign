@@ -1,0 +1,87 @@
+import Foundation
+
+enum Thing {
+    case dish(Dish), review(Dish, by: String), comeback(Dish, Comeback)
+
+    var kind: String {
+        switch self {
+        case .dish: "dish"
+        case .review: "review"
+        case .comeback: "comeback"
+        }
+    }
+
+    var maker: String {
+        switch self {
+        case .dish(let dish): dish.who
+        case .review(_, let who): who
+        case .comeback(_, let comeback): comeback.who
+        }
+    }
+
+    var ask: [String: Any] {
+        switch self {
+        case .dish(let dish): ["about": kind, "dish": dish.id]
+        case .review(let dish, let who): ["about": kind, "dish": dish.id, "who": who]
+        case .comeback(let dish, let comeback): ["about": kind, "dish": dish.id, "comeback": comeback.id]
+        }
+    }
+}
+
+extension AppState {
+    func report(_ thing: Thing) {
+        busyWith {
+            do { try await self.kitchen.ask("report", thing.ask) } catch let error as Refused where error.reason == "unknown_ask" {
+                guard case .dish(let dish) = thing else { throw error }
+                try await self.kitchen.ask("note", ["kind": "reported", "dish": dish.id])
+            }
+            await self.refreshQuietly()
+            self.say("Reported and hidden · Kori will look")
+        }
+    }
+
+    func hide(_ thing: Thing) {
+        busyWith {
+            try await self.kitchen.ask("hide", thing.ask)
+            await self.refreshQuietly()
+            self.say("Hidden · nobody is told")
+        }
+    }
+
+    func report(chef who: String) {
+        busyWith {
+            try await self.kitchen.ask("report", ["about": "chef", "who": who])
+            self.say("Reported · you can hide \(self.name(of: who)) too")
+        }
+    }
+
+    func hide(chef who: String) {
+        let name = name(of: who)
+        busyWith {
+            try await self.kitchen.ask("hide", ["about": "chef", "who": who])
+            await self.refreshQuietly()
+            self.say("\(name) is hidden · bring them back in You")
+        }
+    }
+
+    func bringBack(chef who: String) {
+        let name = name(of: who)
+        busyWith {
+            try await self.kitchen.ask("unhide", ["who": who])
+            await self.refreshQuietly()
+            self.say("\(name) is back")
+        }
+    }
+
+    func delete(_ thing: Thing) {
+        busyWith {
+            switch thing {
+            case .dish(let dish): try await self.kitchen.ask("unpost", ["dish": dish.id])
+            case .review(let dish, _): try await self.kitchen.ask("unreview", ["dish": dish.id])
+            case .comeback(_, let comeback): try await self.kitchen.ask("uncomeback", ["comeback": comeback.id])
+            }
+            await self.refreshQuietly()
+            self.say("\(thing.kind.capitalized) deleted")
+        }
+    }
+}

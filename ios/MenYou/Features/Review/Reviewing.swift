@@ -207,7 +207,10 @@ extension AppState {
             if tried { await refreshQuietly() }
             if !tried || !landed(draft) {
                 do { try await kitchen.ask(draft.ask, draft.body, files: draft.files) } catch {
-                    if let refused = error as? Refused, refused.reason != "bad_file" { throwAway(draft) } else {
+                    if let refused = error as? Refused, refused.reason != "bad_file" {
+                        throwAway(draft)
+                        if refused.reason == "bad_words" { await reword(draft) }
+                    } else {
                         await refreshQuietly()
                         if landed(draft) { return arrived(draft) }
                         if let i = drafts.firstIndex(where: { $0.id == draft.id }) { drafts[i].fate = .failed }
@@ -218,6 +221,12 @@ extension AppState {
             }
             arrived(draft)
         }
+    }
+
+    private func reword(_ draft: ReviewDraft) async {
+        guard draft.ask == "review", screen == .home, sheet == nil, !cameraOpen, recording == nil, let words = draft.body["words"] as? String, let dish = feed?.dishes.first(where: { $0.id == draft.dish }) else { return }
+        openReview(dish, with: words)
+        try? await Task.sleep(for: .milliseconds(500))
     }
 
     private func arrived(_ draft: ReviewDraft) {

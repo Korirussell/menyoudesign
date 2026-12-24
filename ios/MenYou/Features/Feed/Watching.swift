@@ -99,13 +99,4 @@ extension AppState {
             scrollTo = dish
         }
     }
-
-    func remove(_ dish: Dish) {
-        busyWith {
-            let mine = dish.who == self.feed?.me
-            if mine { try await self.kitchen.ask("unpost", ["dish": dish.id]) } else { try await self.kitchen.ask("note", ["kind": "reported", "dish": dish.id]) }
-            try await self.refresh()
-            self.say(mine ? "Dish deleted" : "Reported and hidden")
-        }
-    }
 }

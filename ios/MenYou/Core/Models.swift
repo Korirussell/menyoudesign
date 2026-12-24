@@ -131,6 +131,7 @@ struct Feed: Codable {
     let members: [Member]
     var dishes: [Dish]
     let links: [String: String]
+    var hidden: [String]?
 
     var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) }
 

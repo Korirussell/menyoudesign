@@ -23,3 +23,13 @@ From settings. Each blocked person with **Unblock**. Empty: "Nobody's blocked. B
 ## Open questions
 
 Report from a restaurant (no dish) shows the same reasons but has nothing to hide yet. Decide what reporting a whole restaurant does.
+
+## On iPhone
+
+- **⋯** sits on every dish, review and comeback. On someone else's: **Report this dish**, **Hide this dish**, **Report Ben** and **Hide Ben**. There's no list of reasons to pick from yet.
+- **Reporting a dish, review or comeback** also hides it for you. Reporting a person doesn't, so the app says you can hide them too. Reports go to Kori.
+- **Hiding a person** hides their dishes, reviews, comebacks and munching heads from you. Their bite marks stay. It only changes what you see: they still see you, and nobody is told.
+- **Hidden people** in the You tab lists them with **Bring back**. Single hidden dishes and reviews can't be brought back yet.
+- On your own things **⋯** offers **Delete it**. Deleting a review says its comebacks go too.
+- Words the server blocks get "Let's keep it kind. Try other words". A typed review opens again with your words in it.
+- If the server doesn't know an action yet, it says "That doesn't work yet. Text Kori instead". Reporting a dish falls back to the older way.

@@ -11,7 +11,11 @@ struct Threads: View {
             ForEach(dish.reviews.prefix(all ? .max : Self.few), id: \.who) { review in
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array(review.thread.enumerated()), id: \.offset) { i, line in
-                        LineRow(line: line, size: i == 0 ? 30 : 24) { app.play(dish, review, from: i) }.padding(.leading, i == 0 ? 0 : 40)
+                        HStack(spacing: 4) {
+                            LineRow(line: line, size: i == 0 ? 30 : 24) { app.play(dish, review, from: i) }
+                            MoreButton(thing: (line as? Comeback).map { .comeback(dish, $0) } ?? .review(dish, by: review.who), size: 36)
+                        }
+                        .padding(.leading, i == 0 ? 0 : 40)
                     }
                     if let me = app.feed?.me, review.canAnswer(me) {
                         Button(review.mine(me) == nil ? "Comeback" : "Change comeback") { app.openComeback(dish, to: review.who) }

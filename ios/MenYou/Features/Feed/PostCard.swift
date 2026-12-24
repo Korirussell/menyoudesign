@@ -3,7 +3,6 @@ import SwiftUI
 struct PostCard: View {
     @Environment(AppState.self) private var app
     let dish: Dish
-    @State private var asking = false
 
     private var mine: Bool { dish.who == app.feed?.me }
     private var playing: Bool { app.playing?.dish == dish.id }
@@ -28,9 +27,6 @@ struct PostCard: View {
             Unsent(dish: dish)
             Threads(dish: dish).padding(.top, 4)
         }
-        .confirmationDialog(mine ? "Delete this dish and its reviews?" : "Report this dish? It's hidden for you, and Kori will see it.", isPresented: $asking, titleVisibility: .visible) {
-            Button(mine ? "Delete this dish" : "Report this dish", role: .destructive) { app.remove(dish) }
-        }
     }
 
     private var header: some View {
@@ -41,8 +37,7 @@ struct PostCard: View {
                 Text(dish.ago).font(.inter(11.5)).foregroundStyle(Color.quiet)
             }
             Spacer()
-            Button { asking = true } label: { Image("icon-more").foregroundStyle(Color.faint).frame(width: 44, height: 44).contentShape(.rect) }
-                .accessibilityLabel(mine ? "Delete this dish" : "Report this dish")
+            MoreButton(thing: .dish(dish))
         }
         .padding(.top, 20).padding(.bottom, 10)
     }
@@ -102,7 +97,7 @@ struct DishStage: View {
     private var stage: some View {
         ZStack(alignment: .topLeading) {
             DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.bites.indices.map(biteOnFood), clean: clean, peeking: AnyView(Crowd(dish: dish, talker: playing?.who, behind: clean || dish.isCutout && !dish.plateStyle.hidesTheCrowd)))
-            if mine, !clean { Munchers(dish: dish) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
+            if mine, !clean { Munchers(dish: dish, hidden: app.feed?.hidden ?? []) { who in biteOnCard(dish.bites.firstIndex(of: who) ?? 0) } }
             if let chomping { ChompingHead(chomping: chomping, face: app.face(chomping.who), bite: biteOnCard(chomping.slot)) }
             if let playing {
                 ChefHead(face: app.face(playing.who), size: 90, mouth: app.mouth)

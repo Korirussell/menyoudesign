@@ -17,6 +17,8 @@ final class SampleKitchen: Kitchen {
     static let key = "SAMPLEKEY123"
     enum Signal { case good, slow, drops, none, loses, stumbles }
     private let alone, full: Bool
+    var isOld = false
+    private var hidden: Set<String> = []
     private var left = false
     private var joinIds: Set<String> = [], postIds: [String: String] = [:]
     private let signal: Signal
@@ -65,6 +67,8 @@ final class SampleKitchen: Kitchen {
         if signal == .stumbles, what == "review", lost.insert(what).inserted { throw Unreachable() }
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         if left, ["leave", "feed", "post"].contains(what) { throw Refused(reason: "unknown_chef") }
+        if isOld, ["report", "hide", "unhide", "unreview"].contains(what) { throw Refused(reason: "unknown_ask") }
+        if ["post", "review", "comeback", "join"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
         switch what {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
@@ -80,9 +84,16 @@ final class SampleKitchen: Kitchen {
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
-            let files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
-            return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) })))
+            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
+            return try JSONEncoder().encode(Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) }), hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) }))
         case "leave": left = true
+        case "report", "hide":
+            let mark = spot(body)
+            if what == "hide" || body["about"] as? String != "chef" { hidden.insert(mark) }
+        case "unhide": hidden.remove("chef:\(body["who"] ?? "")")
+        case "note": if body["kind"] as? String == "reported" { hidden.insert("dish:\(body["dish"] ?? "")") }
+        case "unpost": dishes.removeAll { $0.id == body["dish"] as? String }
+        case "unreview": for i in dishes.indices where dishes[i].id == body["dish"] as? String { dishes[i].reviews.removeAll { $0.who == "me" } }
         case "post":
             let ticket = body["postId"] as? String ?? ""
             if let there = postIds[ticket], let i = dishes.firstIndex(where: { $0.id == there }) { dishes.remove(at: i) }
@@ -110,6 +121,28 @@ final class SampleKitchen: Kitchen {
         default: break
         }
         return Data("{}".utf8)
+    }
+
+    private func spot(_ body: [String: Any]) -> String {
+        switch body["about"] as? String {
+        case "dish": "dish:\(body["dish"] ?? "")"
+        case "review": "review:\(body["dish"] ?? ""):\(body["who"] ?? "")"
+        case "comeback": "comeback:\(body["comeback"] ?? "")"
+        default: "chef:\(body["who"] ?? "")"
+        }
+    }
+
+    private var seen: [Dish] {
+        func shown(_ who: String) -> Bool { !hidden.contains("chef:" + who) }
+        return dishes.filter { shown($0.who) && !hidden.contains("dish:" + $0.id) }.map { dish in
+            var dish = dish
+            dish.reviews = dish.reviews.filter { shown($0.who) && !hidden.contains("review:\(dish.id):\($0.who)") }.map { review in
+                var review = review
+                review.comebacks = review.comebacks?.filter { shown($0.who) && !hidden.contains("comeback:" + $0.id) }
+                return review
+            }
+            return dish
+        }
     }
 
     private func keep(_ files: [Upload]) -> String? {
