@@ -132,7 +132,7 @@ aside .pick button { min-height: 44px; }
 [data-look=spray] .from { font-weight: 500; font-size: 15px; }
 [data-look=spray] .act { background: none; border: 3px solid var(--ink); border-radius: 46% 54% 50% 50% / 55% 47% 53% 45%; }
 [data-look=spray] .act.full { background: var(--ink); color: var(--paper); }
-[data-look=spray] .post h2 { margin-top: -8px; }
+[data-look=spray] .post h2 { margin-top: -20px; }
 [data-look=spray] .chomp .mark { width: 78px; height: 78px; }
 [data-look=spray] .acts { margin-top: 0; }
 [data-look=spray] .chomp .mark > svg { filter: url(#scuff); }
