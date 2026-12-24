@@ -88,6 +88,17 @@ node tools/kitchen-admin.mjs sizes
 | Remove one person and all their files | `remove <id>` |
 | Delete everyone and everything, on April 1 | `wipe` |
 
+## The 30-minute note
+
+Every 5 minutes the database looks for dishes that are 30 minutes old and have a chomp, then asks the function to send the cook one silent note. It only rings when `door` is set, so a local copy never rings the live project. In the Supabase SQL editor:
+
+```
+update settings set door = 'https://shztjiprabaprzioqhrt.supabase.co/functions/v1/api';
+update settings set door = null;
+```
+
+The first line turns it on, and the second turns it off.
+
 ## Run it on a computer
 
 With Docker and the Supabase CLI, from this folder:
