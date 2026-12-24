@@ -9,13 +9,7 @@ struct SnapThing: View {
     @State private var selfie = false
     @State private var off = false
 
-    private var words: String {
-        switch kind {
-        case .drink: "Snap your drink"
-        case .receipt: "Snap the receipt"
-        default: "Snap your table"
-        }
-    }
+    private var words: String { kind == .receipt ? "Snap the receipt" : "Snap your table" }
 
     var body: some View {
         ZStack {

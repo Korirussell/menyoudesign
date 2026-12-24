@@ -6,7 +6,6 @@ struct TableThing: View {
 
     var body: some View {
         switch thing.kind {
-        case .drink: Image(uiImage: picture ?? UIImage()).resizable().scaledToFit().frame(width: 88, height: 100)
         case .receipt: slip
         case .place: coaster
         case .photo: polaroid
@@ -23,10 +22,10 @@ struct TableThing: View {
     }
 
     private var coaster: some View {
-        let name = thing.name ?? "", home = name == Setting.homemade
+        let name = thing.name ?? "", home = name == Setting.homemade, long = name.count > 13 || name.split(separator: " ").contains { $0.count > 7 }
         return VStack(spacing: 1) {
             (home ? Icon.house : .pin).frame(width: 17, height: 17)
-            Text(name.lowercased()).font(Font(Archivo.cut(name.count > 13 ? 12.5 : 14, weight: 800))).tracking(-0.56).lineSpacing(-3).minimumScaleFactor(0.6).multilineTextAlignment(.center).lineLimit(3).frame(maxWidth: 66)
+            Text(name.lowercased()).font(Font(Archivo.cut(long ? 12.5 : 14, weight: 800))).tracking(-0.56).lineSpacing(-3).minimumScaleFactor(0.6).multilineTextAlignment(.center).lineLimit(3).frame(maxWidth: 66)
         }
         .foregroundStyle(Color.pen).padding(6).frame(width: 84, height: 84)
         .background { Circle().fill(Color(hex: 0xFFF9EC)).overlay { Circle().inset(by: 4.75).stroke(Color.pen, lineWidth: 1.5) } }
@@ -44,11 +43,10 @@ struct TableThing: View {
 
 extension TableThing {
     static let plateWidth = 300.0
-    static let sizes: [Setting.Kind: CGSize] = [.drink: CGSize(width: 66, height: 100), .receipt: CGSize(width: 74, height: 60), .place: CGSize(width: 84, height: 84), .photo: CGSize(width: 92, height: 112)]
+    static let sizes: [Setting.Kind: CGSize] = [.receipt: CGSize(width: 74, height: 60), .place: CGSize(width: 84, height: 84), .photo: CGSize(width: 92, height: 112)]
 
     var name: String {
         switch thing.kind {
-        case .drink: "drink"
         case .receipt: "receipt, \([thing.from, thing.total].compactMap { $0 }.joined(separator: ", "))"
         case .place: "place, \(thing.name ?? "")"
         case .photo: "photo\(thing.caption.map { ", " + $0 } ?? "")"
@@ -57,7 +55,7 @@ extension TableThing {
 
     var bigger: Double {
         switch thing.kind {
-        case .drink, .receipt: 2.5
+        case .receipt: 2.5
         case .place: 2.3
         case .photo: 2.7
         }

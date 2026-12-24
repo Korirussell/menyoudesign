@@ -74,7 +74,6 @@ struct SetTable: View {
     private var foot: some View {
         VStack(spacing: 18) {
             HStack(spacing: 8) {
-                add(.drink, "Drink", .cup) { snapping = .drink }
                 add(.receipt, "Price", .bill) { adding = .price }
                 add(.place, "Place", .pin) { adding = .place }
                 add(.photo, "Photo", .picture) { caption = Date.now.formatted(.dateTime.month(.abbreviated).day()).lowercased(); adding = .photo }
@@ -126,9 +125,6 @@ struct SetTable: View {
     private func bring(_ kind: Setting.Kind, _ photo: UIImage) {
         app.busyWith("One second") {
             switch kind {
-            case .drink:
-                guard let cup = await CutOut.snug(photo, in: app.kitchen) else { return app.say("Couldn't cut that out. Try again a bit closer") }
-                laid(.drink, picture: cup) { _ in }
             case .receipt:
                 read = await Receipt.read(photo)
                 adding = .receipt

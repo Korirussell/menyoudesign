@@ -24,13 +24,15 @@ struct Bite {
 
 struct FoodOutline {
     private static let angles = [-38.0, 146, 34, -146, 90, -90, 0, 180].map { $0 * .pi / 180 }
+    private static let slim = 0.72, sips = [(1, 0.06), (-1, 0.48), (1, 0.9), (-1, 0.02), (-1, 0.94), (1, 0.48), (-1, 0.25), (1, 0.27)], sipOut = 0.045
     static let gravy: UInt32 = 0xB5702E
-    private let edges: [CGPoint]
+    private let edges: [CGPoint], isTall: Bool
     let sauce: UInt32
 
     static let rough = FoodOutline()
     private init() {
         edges = Self.angles.map { CGPoint(x: 0.5 + 0.4 * cos($0), y: 0.5 + 0.4 * sin($0)) }
+        isTall = false
         sauce = Self.gravy
     }
 
@@ -39,9 +41,22 @@ struct FoodOutline {
         var dots = [UInt8](repeating: 0, count: side * side * 4)
         dots.withUnsafeMutableBytes { memory in
             let page = CGContext(data: memory.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
-            if let picture = image.cgImage { page?.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side)) }
+            guard let picture = image.cgImage else { return }
+            let fit = Double(side) / Double(max(picture.width, picture.height)), w = Double(picture.width) * fit, h = Double(picture.height) * fit
+            page?.draw(picture, in: CGRect(x: (Double(side) - w) / 2, y: (Double(side) - h) / 2, width: w, height: h))
         }
         sauce = Self.sauce(from: dots)
+        let rows = (0..<side).map { y in (0..<side).filter { dots[(y * side + $0) * 4 + 3] > 128 } }, filled = rows.indices.filter { !rows[$0].isEmpty }, widest = rows.map(\.count).max() ?? 0
+        let wide = Double((rows.compactMap(\.last).max() ?? 0) - (rows.compactMap(\.first).min() ?? 0) + 1)
+        isTall = !filled.isEmpty && wide < Double(filled.count) * Self.slim
+        guard !isTall else {
+            let glass = filled.filter { rows[$0].count * 2 > widest }
+            edges = Self.sips.map { way, down in
+                let y = glass[Int(Double(glass.count - 1) * down)], x = way > 0 ? rows[y].last! + 1 : rows[y].first!
+                return CGPoint(x: Double(x) / Double(side) + Double(way) * Self.sipOut, y: Double(y) / Double(side))
+            }
+            return
+        }
         edges = Self.angles.map { angle in
             let reach = Swift.stride(from: 0.7, to: 0.1, by: -0.01).first { r in
                 let x = Int((0.5 + r * cos(angle)) * Double(side)), y = Int((0.5 + r * sin(angle)) * Double(side))
@@ -66,7 +81,7 @@ struct FoodOutline {
     }
 
     func bite(_ slot: Int, size: Double, scale: Double) -> Bite {
-        let i = slot % edges.count, angle = Self.angles[i]
+        let i = slot % edges.count, angle = isTall ? Self.sips[i].0 > 0 ? 0 : .pi : Self.angles[i]
         return Bite(spot: CGPoint(x: edges[i].x * size, y: edges[i].y * size), side: cos(angle) < 0 ? -1 : 1, along: angle + .pi / 2, radius: 16 * scale)
     }
 }

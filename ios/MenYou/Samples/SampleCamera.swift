@@ -18,11 +18,7 @@ extension SampleKitchen {
     }
 
     static func photo(of kind: Setting.Kind) -> UIImage {
-        switch kind {
-        case .drink: UIImage(named: "sample-drink_matcha_cutout.webp")!
-        case .receipt: receipt
-        default: selfie(open: true)
-        }
+        kind == .receipt ? receipt : selfie(open: true)
     }
 
     private static var receipt: UIImage {

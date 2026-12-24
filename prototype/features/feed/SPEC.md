@@ -70,6 +70,7 @@ Posts (author, dish, caption and its kind, image, view, background, stickers, la
 
 - One dish fills the screen on its cook's tablecloth, and you swipe up to the next. The cloth's colour comes from the cook's hat colour.
 - The plate is in the middle, friends' faces sit around it, and the dish's name is in big letters at the bottom, with chomps counted under it.
-- Things the cook put on the table (a drink, a receipt, a place, a taped photo) lie around the plate. Tap one to see it up close. Seats and speech bubbles stay clear of them.
+- Things the cook put on the table (a receipt, a place, a taped photo) lie around the plate. Tap one to see it up close. Seats and speech bubbles stay clear of them.
+- On a tall drink, bites and heads go down both sides of the glass, so you can still see it.
 - When a dish stops in the middle, whoever is eating coughs and sits down, and then the cook tells the story once, with their head on the plate. It doesn't start on its own with VoiceOver on.
 - With Reduce Motion on, faces and bites change place without moving, and no crumbs fly.

@@ -5,12 +5,12 @@ enum SampleDay: String, CaseIterable {
     case full, slow
     private static let hats: [String: Hat] = ["you": .classic, "ben": .mango, "cam": .blueberry, "dee": .tomato, "tre": .matcha, "noor": .tomato, "sam": .pepper]
     private static let plate = CGPoint(x: 195, y: 338)
-    private static let places: [Setting.Kind: (Double, Double, Double)] = [.drink: (340, 202, 5), .receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
+    private static let places: [Setting.Kind: (Double, Double, Double)] = [.receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
 
     private struct Book: Decodable {
         struct Person: Decodable { let id, name: String; let face: String? }
         struct Spot: Decodable { let x, y, r: Double }
-        struct Thing: Decodable { let kind: Setting.Kind; let photo, name, from, total, caption: String?; let who: [String]?; let at: Spot? }
+        struct Thing: Decodable { let kind: Setting.Kind; let name, from, total, caption: String?; let who: [String]?; let at: Spot? }
         struct Said: Decodable { let who, says: String }
         struct Post: Decodable { let id, who, at, name, photo: String; let homemade: Bool?; let says: String?; let chomps: [String]; let table: [[Said]]; let setting: [Thing]? }
         struct Day: Decodable { let group: String; let people: [String]?; let posts: [Post] }
@@ -44,10 +44,7 @@ enum SampleDay: String, CaseIterable {
         let things = (post.setting ?? []).map { thing in
             let spot = thing.at.map { ($0.x, $0.y, $0.r) } ?? Self.places[thing.kind]!
             var set = Setting(kind: thing.kind, x: (spot.0 - Self.plate.x) / TableThing.plateWidth, y: (spot.1 - Self.plate.y) / TableThing.plateWidth, turn: spot.2, total: thing.total, from: thing.from, name: thing.name, caption: thing.caption)
-            if let drink = thing.photo {
-                set.photo = "drinks/\(drink).png"
-                kitchen.faces[set.photo!] = Self.file(drink + "_cutout")
-            } else if let who = thing.who {
+            if let who = thing.who {
                 set.photo = "taped/\(post.id).jpg"
                 kitchen.faces[set.photo!] = Self.groupPhoto(who.map { kitchen.faces["faces/\(Self.id($0))-\(["open", "closed"].randomElement()!)"]! })
             }

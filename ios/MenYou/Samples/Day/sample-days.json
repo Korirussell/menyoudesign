@@ -24,9 +24,9 @@
   ],
   "full": {
     "group": "Maple Street",
-    "note": "7 friends, 11 dishes",
+    "note": "7 friends, 12 dishes",
     "posts": [
-      { "id": "f1", "setting": [{"kind": "drink", "photo": "drink_iced_tea"}], "who": "ben", "at": "12:41 AM", "name": "Midnight smash burger", "photo": "burger_box_cutout", "sauce": "#C2461F", "homemade": true, "plate": "diner",
+      { "id": "f1", "who": "ben", "at": "12:41 AM", "name": "Midnight smash burger", "photo": "burger_box_cutout", "sauce": "#C2461F", "homemade": true, "plate": "diner",
         "says": "I was going to bed. then I remembered we had cheese. so here we are!",
         "chomps": ["cam", "dee", "tre"],
         "table": [
@@ -40,7 +40,7 @@
           [{ "who": "noor", "says": "the strawberries are lined up like a class photo" }, { "who": "dee", "says": "I used a RULER" }],
           [{ "who": "sam", "says": "how is there still any left?" }, { "who": "dee", "says": "because I hid it from you, Sam" }, { "who": "sam", "says": "fair. very fair" }]
         ] },
-      { "id": "f3", "setting": [{"kind": "place", "name": "Kizuna Ramen"}, {"kind": "receipt", "from": "Kizuna", "total": "$18.50"}, {"kind": "drink", "photo": "drink_matcha"}, {"kind": "photo", "who": ["tre", "ben", "noor"], "caption": "we ordered two"}], "who": "tre", "at": "8:20 PM", "name": "Garlic ramen", "photo": "ramen_garlic_cutout", "sauce": "#A9672C", "place": "Kizuna Ramen", "plate": "paper",
+      { "id": "f3", "setting": [{"kind": "place", "name": "Kizuna Ramen"}, {"kind": "receipt", "from": "Kizuna", "total": "$18.50"}, {"kind": "photo", "who": ["tre", "ben", "noor"], "caption": "we ordered two"}], "who": "tre", "at": "8:20 PM", "name": "Garlic ramen", "photo": "ramen_garlic_cutout", "sauce": "#A9672C", "place": "Kizuna Ramen", "plate": "paper",
         "says": "forty minute line. forty! and I would do it again tomorrow",
         "chomps": ["cam", "sam", "ben", "dee", "noor"],
         "table": [
@@ -61,13 +61,20 @@
           [{ "who": "tre", "says": "the green salsa or the red one?" }, { "who": "noor", "says": "BOTH. always both" }],
           [{ "who": "sam", "says": "your steering wheel is never going to be the same" }]
         ] },
+      { "id": "f12", "who": "cam", "at": "3:40 PM", "name": "Iced tea, extra garden", "photo": "drink_iced_tea_cutout", "sauce": "#A8431C", "homemade": true, "plate": "porcelain",
+        "says": "the mint plant is bald now. it was worth it",
+        "chomps": ["noor", "tre", "dee"],
+        "table": [
+          [{ "who": "noor", "says": "is that a drink or a houseplant?" }, { "who": "cam", "says": "it's a drink with a view" }],
+          [{ "who": "tre", "says": "I just bit a glass for you" }]
+        ] },
       { "id": "f6", "who": "cam", "at": "2:15 PM", "name": "Kimchi noodles", "photo": "ramen_kimchi_cutout", "sauce": "#CF4A1C", "homemade": true, "plate": "porcelain",
         "says": "ok it's a packet. but I put an EGG in it, so it's cooking",
         "chomps": ["ben", "dee"],
         "table": [
           [{ "who": "ben", "says": "that's cooking. I'll allow it" }, { "who": "dee", "says": "the judge has spoken" }, { "who": "cam", "says": "thank you, your honor" }]
         ] },
-      { "id": "f7", "setting": [{"kind": "place", "name": "campus food court"}, {"kind": "drink", "photo": "drink_orange"}], "who": "sam", "at": "1:02 PM", "name": "Taco salad", "photo": "taco_salad_cutout", "sauce": "#8E3B2A", "place": "campus food court", "plate": "tray",
+      { "id": "f7", "setting": [{"kind": "place", "name": "campus food court"}], "who": "sam", "at": "1:02 PM", "name": "Taco salad", "photo": "taco_salad_cutout", "sauce": "#8E3B2A", "place": "campus food court", "plate": "tray",
         "says": "I said I'd eat a salad this week. there's a taco on it. it counts!",
         "chomps": ["noor"],
         "table": [
@@ -80,7 +87,7 @@
           [{ "who": "dee", "says": "does your auntie want another nephew?" }, { "who": "tre", "says": "she already asks about you" }],
           [{ "who": "cam", "says": "ten out of ten and I only saw the photo" }]
         ] },
-      { "id": "f9", "setting": [{"kind": "place", "name": "Juniper Cafe"}, {"kind": "drink", "photo": "drink_bear_latte", "at": {"x": 334, "y": 208, "r": -6}}, {"kind": "receipt", "from": "Juniper", "total": "$13"}], "who": "dee", "at": "10:20 AM", "name": "Carrot cake for breakfast", "photo": "cake_carrot_cutout", "sauce": "#B9682B", "place": "Juniper Cafe", "plate": "porcelain",
+      { "id": "f9", "setting": [{"kind": "place", "name": "Juniper Cafe"}, {"kind": "receipt", "from": "Juniper", "total": "$13"}], "who": "dee", "at": "10:20 AM", "name": "Carrot cake for breakfast", "photo": "cake_carrot_cutout", "sauce": "#B9682B", "place": "Juniper Cafe", "plate": "porcelain",
         "says": "carrots are a vegetable. this is a balanced breakfast",
         "chomps": ["sam", "ben"],
         "table": [

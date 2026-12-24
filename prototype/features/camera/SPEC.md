@@ -64,11 +64,11 @@ Three steps: photo, set the table, the story.
 - No limit on dishes a day.
 - **Set the table** shows your dish on your own cloth, the way friends will see it. Back goes to the camera.
 - **The name** is typed right on the cloth, up to 32 letters. Empty shows "what is it?", and you can post without one.
-- **Four things can go on the table**, one of each at most, and you can skip them all:
-  - **Drink:** take a photo, the phone cuts it out. If it can't find one it says so and you can try again.
+- **Three things can go on the table**, one of each at most, and you can skip them all:
   - **Price:** type it, or snap the receipt. The phone reads the total and the place, asks "did I read that right?", and you can fix both. The receipt picture is never saved or sent.
   - **Place:** type where, or pick **homemade**.
   - **Photo:** take one now or pick one from your photos, with a short caption that starts as today's date. It's taped down like a polaroid. Only your group sees it: it stays out of share links and videos.
+- **A drink can be the dish:** snap it like any food. There's no drink on the side.
 - **Drag a thing** to move it. **Tap it** and an **X** shows to take it off. A used button turns dark, and tapping it lets you redo that one.
 - **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It's told on the same cloth, and **Post it** is tomato. It plays when friends stop on your dish.
 - If the words in it aren't kind, nothing is lost: a typed one stays for you to change, and a spoken one can go without the written words or be said again.

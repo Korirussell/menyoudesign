@@ -3,9 +3,9 @@ import SwiftUI
 @Observable @MainActor
 final class Serving {
     nonisolated static let longestName = 32, longestStory = 90, shortestStory = 2, longestPlace = 24, longestTotal = 12, longestCaption = 24
-    private static let cutSide = 600, drinkSide = 420, tapedSide = 700.0, middle = CGPoint(x: 195, y: 338)
+    private static let cutSide = 600, tapedSide = 700.0, middle = CGPoint(x: 195, y: 338)
     private static let reach = (left: -161.0, right: 161.0, up: -210.0, down: 182.0)
-    private static let spots: [Setting.Kind: (x: Double, y: Double, turn: Double)] = [.drink: (340, 202, 5), .receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
+    private static let spots: [Setting.Kind: (x: Double, y: Double, turn: Double)] = [.receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
 
     struct Told {
         let kind: LineKind
@@ -72,9 +72,6 @@ final class Serving {
         let homemade = cookingOnly || setting.contains { $0.kind == .place && $0.name == Setting.homemade }
         var files = [Upload(name: "photo", type: cut == nil ? "image/jpeg" : "image/png", data: data)], laid = setting
         var body: [String: Any] = ["name": name.trimmingCharacters(in: .whitespacesAndNewlines), "source": (homemade ? FoodSource.cooked : .takeout).rawValue, "plate": plate.rawValue, "postId": postId]
-        if has(.drink) {
-            if let drink = await SmallPNG.data(of: pictures[.drink]?.cgImage, longest: Self.drinkSide) { files.append(Upload(name: "drink", type: "image/png", data: drink)) } else { laid.removeAll { $0.kind == .drink } }
-        }
         if has(.photo) {
             if let taped = pictures[.photo]?.jpegData(compressionQuality: 0.6) { files.append(Upload(name: "taped", type: "image/jpeg", data: taped)) } else { laid.removeAll { $0.kind == .photo } }
         }

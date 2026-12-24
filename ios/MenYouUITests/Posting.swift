@@ -4,14 +4,11 @@ final class Posting: Diner {
     private func laid(_ kind: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: "laid \(kind)").firstMatch }
 
     private func setEverything() {
-        press("Add drink")
-        XCTAssertTrue(app.buttons["Never mind"].waitForExistence(timeout: 20))
-        XCTAssertGreaterThan(app.buttons["Never mind"].frame.minY, 50, "the X is behind the status bar")
-        shoot("snap drink")
-        press("Take the photo")
-        XCTAssertTrue(laid("drink").waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Add drink"].exists)
         press("Add price")
         press("Snap the receipt instead")
+        XCTAssertTrue(app.buttons["Never mind"].waitForExistence(timeout: 20))
+        XCTAssertGreaterThan(app.buttons["Never mind"].frame.minY, 50, "the X is behind the status bar")
         press("Take the photo")
         see("did I read that right?")
         XCTAssertEqual(app.textFields["Total"].firstMatch.value as? String, "$13.77")
@@ -56,7 +53,7 @@ final class Posting: Diner {
         sleep(1)
         shoot("post-6-feed")
         XCTAssertTrue(app.buttons["Hear everyone"].firstMatch.exists)
-        for thing in ["See the drink closer", "See the receipt, Juniper Cafe, $13.77 closer", "See the place, homemade closer"] { XCTAssertTrue(app.buttons[thing].firstMatch.exists, thing) }
+        for thing in ["See the receipt, Juniper Cafe, $13.77 closer", "See the place, homemade closer"] { XCTAssertTrue(app.buttons[thing].firstMatch.exists, thing) }
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'See the photo'")).firstMatch.tap()
         see("Only your group can see this photo")
         sleep(1)

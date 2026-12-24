@@ -100,7 +100,7 @@ struct Story: Codable {
 }
 
 struct Setting: Codable, Identifiable {
-    enum Kind: String, Codable, CaseIterable { case drink, receipt, place, photo }
+    enum Kind: String, Codable, CaseIterable { case receipt, place, photo }
     static let homemade = "homemade"
     let kind: Kind
     var x, y, turn: Double

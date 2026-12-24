@@ -21,9 +21,7 @@ final class Smooth: Diner {
         sleep(1)
         shoot("closer")
         press("photo, we ordered two")
-        press("See the drink closer")
-        sleep(1)
-        shoot("drink")
+        XCTAssertFalse(app.buttons["See the drink closer"].exists)
     }
 
     func testPinchingToTheWholeTableAndBack() {

@@ -110,7 +110,7 @@ final class SampleKitchen: Kitchen {
             faces[dishes[0].photo] = files[0].data
             var setting = try JSONDecoder().decode([Setting].self, from: JSONSerialization.data(withJSONObject: body["setting"] ?? []))
             for i in setting.indices {
-                guard let file = files.first(where: { $0.name == (setting[i].kind == .drink ? "drink" : setting[i].kind == .photo ? "taped" : "") }) else { continue }
+                guard let file = files.first(where: { setting[i].kind == .photo && $0.name == "taped" }) else { continue }
                 setting[i].photo = "tables/\(UUID().uuidString)"
                 faces[setting[i].photo!] = file.data
             }
