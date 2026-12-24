@@ -17,7 +17,7 @@ struct MiniHome: View {
                 apps(now)
                 if step == 0 { Touch(now: now).offset(x: 58, y: 96) }
                 if step == 1 { edit(now).transition(.opacity) }
-                if step == 2, let dish { widget(dish).transition(.scale(scale: 0.6).combined(with: .opacity)).offset(x: 22, y: 33) }
+                if step == 2 { widget.transition(.scale(scale: 0.6).combined(with: .opacity)).offset(x: 22, y: 33) }
             }
         }
         .frame(height: 212).clipShape(.rect(cornerRadius: 4)).dynamicTypeSize(.large)
@@ -50,18 +50,31 @@ struct MiniHome: View {
         }
     }
 
-    private func widget(_ dish: Dish) -> some View {
+    private var widget: some View {
+        Group { if let dish { fresh(dish) } else { quiet } }
+            .frame(width: Self.widget, height: Self.widget).background(Color.card).clipShape(.rect(cornerRadius: 22))
+    }
+
+    private var quiet: some View {
+        VStack(spacing: 4) {
+            Image(.chefClosed).resizable().scaledToFit().frame(height: 48)
+            Text("Kitchen's quiet").font(.hand(20))
+            Text("Friends' new dishes land here").font(.inter(10)).foregroundStyle(Color.quiet).multilineTextAlignment(.center)
+        }
+        .padding(10)
+    }
+
+    private func fresh(_ dish: Dish) -> some View {
         VStack(spacing: 0) {
             DishPicture(image: app.pantry.images[dish.photo], plate: dish.plateStyle, stickers: dish.stickers ?? [])
                 .scaleEffect(Self.widget / DishPicture.size.width * 0.92).frame(width: Self.widget, height: Self.widget - 36).clipped()
             HStack(spacing: 6) {
                 ChefHead(face: app.face(dish.who), size: 17)
-                Text(dish.who == app.feed?.me ? "waiting for a chomp" : app.name(of: dish.who)).font(.inter(11, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(app.name(of: dish.who)).font(.inter(11, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 10).frame(height: 36).background(.paper)
         }
-        .frame(width: Self.widget, height: Self.widget).background(Color.card).clipShape(.rect(cornerRadius: 22))
     }
 }
 

@@ -15,7 +15,7 @@ final class SampleKitchen: Kitchen {
     private var newFace = ""
 
     static let key = "SAMPLEKEY123"
-    enum Signal { case good, slow, drops, none }
+    enum Signal { case good, slow, drops, none, loses }
     private let alone: Bool
     private let signal: Signal
     private var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
@@ -37,7 +37,23 @@ final class SampleKitchen: Kitchen {
         dishes += (7...20).map { Self.dish("d\($0)", everyone[$0 % everyone.count], "Leftover number \($0)", .cooked, days: 1 + $0 / 8, bites: [], reviews: [], plate: PlateStyle.allCases[$0 % 6].rawValue) }
     }
 
+    private var lost: String?
+
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+        let answer = try await cook(what, body, files: files)
+        guard signal == .loses else { return answer }
+        if what == "feed", lost == "answer" {
+            lost = "both"
+            throw Unreachable()
+        }
+        if ["post", "review", "comeback"].contains(what), lost == nil {
+            lost = "answer"
+            throw Unreachable()
+        }
+        return answer
+    }
+
+    private func cook(_ what: String, _ body: [String: Any], files: [Upload]) async throws -> Data {
         if signal == .slow { try await Task.sleep(for: .seconds(4)) }
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         switch what {

@@ -45,7 +45,7 @@ final class CoreLoop: Diner {
         type("Lonely croffle", into: "Dish name")
         press("Post it")
         press("Back to feed")
-        see("See who chomps it, right on your home screen")
+        see("When a friend posts, it lands on your home screen")
         shoot("1-widget")
         press("Not now")
         see("Want to know when friends answer?")
