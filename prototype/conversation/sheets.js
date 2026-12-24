@@ -13,6 +13,7 @@ export class Sheets {
 
   open(body, name) {
     this.back = document.activeElement;
+    this.wasBusy = this.app.busy;
     this.el.replaceChildren(body);
     body.setAttribute("role", "dialog");
     body.setAttribute("aria-label", name);
@@ -24,7 +25,8 @@ export class Sheets {
   close() {
     this.el.classList.remove("on");
     this.el.inert = true;
-    this.app.busy = false;
+    if (this.wasBusy !== undefined) this.app.busy = this.wasBusy;
+    this.wasBusy = undefined;
     this.back?.focus?.({ preventScroll: true });
   }
 

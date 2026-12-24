@@ -26,7 +26,16 @@ A dish with nothing said skips step 3. Scrolling past fast skips steps 2 and 3.
 
 ## Posting
 
-Photo, then one screen: your head on the plate asks "What's the story?". Hold to talk, type, or skip. Then the name, an optional Homemade tag and an optional typed place. No location access.
+1. **Photo.** The dish lands on your own cloth.
+2. **Set the table** (`set-table.js`). Type the name right on the cloth, then add real things if you want: Drink, Price, Place, Photo. Each lands in its own corner. Drag to move it, tap it once for the ✕, tap again to take it off. Next works with nothing added.
+3. **The story.** Your head on the plate asks "What's the story?". Hold to talk, type, or skip.
+
+- **Drink:** a second photo, cut out like the dish.
+- **Price:** type it, or snap the receipt. Only the place and the total are kept, on a small slip. The receipt photo is thrown away.
+- **Place:** typed, or "It's homemade", on a round coaster. No location access.
+- **Photo:** any photo, taped down as a polaroid. Only the group sees it, and it stays out of shared links and clips.
+
+Tapping a thing on a friend's table brings it up close.
 
 ## The phone itself
 
@@ -40,14 +49,9 @@ One dish fills the screen on a tablecloth, with a fine weave Kori wants kept as 
 - **The cloth's colour is the poster's** (`cloth` on each person in the data), close to their chef hat.
 - **The whole table:** pinch out, or tap the four squares, to see today's dishes side by side as one long patchwork cloth. Tap a plate, or pinch in on it, to drop back in.
 
-## Cloth ideas being compared
+## The mess
 
-Each has a switch next to the phone. Nothing here is settled.
-
-- **It gets messy** (`mess.js`): every chomp leaves a stain in the food's own sauce colour, a cup ring or a smear, plus crumbs. It stays, and bigger bites leave more. A dish nobody chomped stays spotless.
-- **Friends leave things** (`things.js`, `leaving.js`): tap the bare cloth for a crayon, a napkin note, hot sauce or a fork. Tap a thing to see who left it.
-- **The poster sets the table:** a drink, a side, the receipt or another photo, picked while posting. The plate gets a little smaller to make room.
-- **Weave:** fine (Kori's pick), clearer, graph paper.
+Every chomp leaves a faint mark (`mess.js`) that stays, and bigger bites leave a bit more. A dish nobody chomped stays spotless. Each person has their own kind of mess (`mess` in the data), in the food's sauce colour: crumbs, a cup ring, finger smears, a splat, oil drops, fork lines or a tooth print.
 
 ## Versions being compared
 
@@ -60,10 +64,12 @@ Each has a switch next to the phone. Nothing here is settled.
 ## Stand-ins
 
 - Holding to talk uses a sample line. Typed words are real.
-- The camera always takes the croffle, and three friends answer it.
+- The camera always takes the croffle, the latte and the same receipt, and three friends answer it.
 - Tilt comes from a slider, or from the phone's own sensor where the browser allows it.
+- Group photos are drawn from the chef heads.
 - Mock days live in `data/conversation-days.json`.
 
 ## Open questions
 
+- Claude's proposals, waiting for Kori: the receipt photo is never kept, group photos stay inside the group, and anyone in a photo can ask for it to come down (not mocked up).
 - Voice reviews need their words written out on the phone for the bubbles. Which languages?

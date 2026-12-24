@@ -69,10 +69,9 @@ export class Post {
   layCloth() {
     this.el.style.setProperty("--cloth", this.host.cloth);
     this.mess = new Mess(this.data.id, this.data.sauce);
-    this.data.chomps.forEach((_, slot) => this.mess.leave(slot));
+    this.data.chomps.forEach((who, slot) => this.mess.leave(slot, this.app.people[who].mess));
     this.things = new Things(this);
     this.el.prepend(this.mess.el, this.things.el);
-    this.el.addEventListener("click", (e) => { if (!e.target.closest("button, .stage, .pad")) this.app.touchCloth(this, e); });
   }
 
   get guests() { return [...new Set([...this.data.chomps, ...this.table.flat().map((l) => l.who)])].filter((who) => who !== this.data.who); }
@@ -309,7 +308,7 @@ export class Post {
     navigator.vibrate?.(18);
     this.food.kick(1.9 * size);
     this.crumbs.burst(bite, Math.round(16 * size), 0.8 + size * 0.35);
-    this.mess?.leave(slot, size, true);
+    this.mess?.leave(slot, this.app.people[who].mess, size, true);
     this.show();
     for (let i = 0; i < 3; i++) { await wait(105); head.mouth(0.6); await wait(95); head.mouth(0); this.crumbs.drop(bite, 2); }
     this.markBox.classList.remove("biting");

@@ -19,7 +19,7 @@ function placeFor(post, app) {
   eaten.querySelectorAll(".head").forEach((head) => { head.tabIndex = -1; });
   el.querySelector(".mini").prepend(post.mess.el.cloneNode(true));
   el.querySelector(".mini").append(post.things.el.cloneNode(true));
-  for (const name of ["has-setting", "has-left"]) el.classList.toggle(name, post.el.classList.contains(name));
+  el.classList.toggle("has-setting", post.el.classList.contains("has-setting"));
   el.querySelectorAll(".thing").forEach((thing) => thing.replaceWith(Object.assign(document.createElement("span"), { className: thing.className, innerHTML: thing.innerHTML, style: thing.style.cssText })));
   el.querySelector(".who").append(new Head(post.host, { x: 38, y: 54, s: 0.9, r: -4 }).el, make(`<i>${data.at}</i>`));
   called.textContent = data.name;

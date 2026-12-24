@@ -7,7 +7,6 @@ import { setSilent } from "./sounds.js";
 import { markOf, MARK_NAMES, ICONS } from "./marks.js";
 import { headMarkup } from "./head.js";
 import { WholeTable } from "./whole-table.js";
-import { leaveSomething } from "./leaving.js";
 import { make } from "./dom.js";
 import { LOOKS } from "./looks.js";
 import { TABLES } from "./tables.js";
@@ -33,12 +32,6 @@ const app = {
     toastTimer = setTimeout(() => el.classList.remove("on"), 1900);
   },
   say: (post) => sheets.say(post),
-  touchCloth(post, e) {
-    if (document.documentElement.dataset.things !== "on" || app.busy) return;
-    const box = phone.getBoundingClientRect();
-    post.stop();
-    leaveSomething(app, post, { x: (e.clientX - box.left) / scale, y: (e.clientY - box.top) / scale });
-  },
   openSheet: (body, name) => sheets.open(body, name),
   closeSheet: () => sheets.close(),
   words: (post) => sheets.words(post),
@@ -100,13 +93,6 @@ picker($("#pick-day"), [["full", "Full day"], ["slow", "Slow day"]], day, setDay
 picker($("#pick-mark"), Object.keys(MARK_NAMES).map((k) => [k, `${markOf(k, app.me)}<span>${MARK_NAMES[k]}</span>`]), app.mark, (mark) => { app.mark = mark; feed.posts.forEach((p) => p.show()); });
 picker($("#pick-sound"), [["on", "Ringer on"], ["off", "On silent"]], "on", (v) => setSilent(v === "off"));
 
-for (const box of document.querySelectorAll("[data-turns]")) box.onclick = () => {
-  const on = box.getAttribute("aria-pressed") !== "true", { dataset } = document.documentElement;
-  box.setAttribute("aria-pressed", on);
-  dataset[box.dataset.turns] = on ? "on" : "off";
-};
-picker($("#pick-weave"), [["fine", "Fine"], ["clear", "Clearer"], ["graph", "Graph paper"]], "fine", (weave) => { document.documentElement.dataset.weave = weave; });
-
 const wheel = $("#tilt");
 wheel.addEventListener("input", () => lean((wheel.value / 100) * MOST_LEAN));
 const level = () => { wheel.value = 0; lean(0); };
@@ -146,7 +132,7 @@ function frame(t) {
 }
 
 const looks = $("#look-list");
-const choices = looks?.dataset.set === "tables" ? TABLES : LOOKS;
+const choices = looks?.dataset.set === "tables" ? TABLES : Object.fromEntries(Object.entries(LOOKS).filter(([, look]) => !look.mess));
 function wear(name) {
   const look = choices[name];
   app.look = look;

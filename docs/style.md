@@ -9,6 +9,7 @@ Kori picked a new look for the feed, and it wins over the rules below wherever t
 - One dish fills the screen on a coloured cloth with a faint weave. Each person has their own cloth colour, close to their hat. In mocha, 24% of the cloth goes over `#3A271E`.
 - Dish names are Archivo 900 at 88% width, 56px on an 84% line, letter spacing -0.058em, all lowercase. Over 24 letters they drop to 45px.
 - The name sits below the plate.
+- Things on the cloth look real: a cut-out drink, a white paper slip, a round coaster, a taped polaroid. Each starts in its own corner of the plate. Mess is the sauce colour at 36%, 30% in mocha.
 - The other text is Archivo 500 to 700. The logo is lowercase, heavy and slanted.
 - Speech bubbles are black with white words, cream in mocha. The camera button is tomato `#FF4526`, `#F47A5E` in mocha.
 - The chomp, mic and play buttons share one see-through pill.
