@@ -1,0 +1,117 @@
+import SwiftUI
+
+@MainActor
+final class Head {
+    struct Pose: Equatable { var x = 0.0, y = 0.0, r = 0.0, s = 1.0 }
+    nonisolated static let size = CGSize(width: 64, height: 62), hatTilt = -8 * Double.pi / 180
+    private static let lips = 0.72, stiff = 210.0, damp = 19.0, longestStep = 1.0 / 40
+    nonisolated static let hatBox = CGRect(x: 10, y: -27, width: 46, height: 41.4)
+    private static var hats: [Hat: CGImage] = [:]
+
+    let who: String
+    let layer = CALayer()
+    private let shut = CALayer(), upper = CALayer(), jaw = CALayer(), hat = CALayer(), dots: CALayer
+    private(set) var now: Pose
+    private(set) var goal: Pose
+    private var speed = Pose(s: 0)
+    var home: Pose
+    var homeLayer = 1.0
+    var shake = 0.0
+    let beat = Double.random(in: 0..<6)
+
+    init(who: String, at pose: Pose) {
+        self.who = who
+        now = pose
+        goal = pose
+        home = pose
+        dots = Self.badge()
+        let size = Self.size
+        layer.bounds.size = size
+        shut.frame = CGRect(origin: .zero, size: size)
+        upper.frame = CGRect(x: 0, y: 0, width: size.width, height: size.height * Self.lips)
+        upper.contentsRect = CGRect(x: 0, y: 0, width: 1, height: Self.lips)
+        jaw.anchorPoint = CGPoint(x: 0.5, y: 0)
+        jaw.bounds.size = CGSize(width: size.width, height: size.height * (1 - Self.lips))
+        jaw.position = CGPoint(x: size.width / 2, y: size.height * Self.lips)
+        jaw.contentsRect = CGRect(x: 0, y: Self.lips, width: 1, height: 1 - Self.lips)
+        hat.frame = Self.hatBox
+        hat.setAffineTransform(CGAffineTransform(rotationAngle: Self.hatTilt))
+        for part in [shut, upper, jaw, hat, dots] { layer.addSublayer(part) }
+        upper.isHidden = true
+        jaw.isHidden = true
+        dots.isHidden = true
+        draw()
+    }
+
+    func wear(_ face: Face) {
+        shut.contents = face.closed?.cgImage
+        upper.contents = face.open?.cgImage
+        jaw.contents = face.open?.cgImage
+        hat.contents = Self.hat(face.hat)
+    }
+
+    static func hat(_ hat: Hat) -> CGImage? {
+        if let made = hats[hat] { return made }
+        let maker = ImageRenderer(content: HatView(color: hat.color).frame(width: hatBox.width, height: hatBox.height))
+        maker.scale = 8
+        hats[hat] = maker.cgImage
+        return hats[hat]
+    }
+
+    var unheard = false { didSet { dots.isHidden = !unheard } }
+    func go(_ change: (inout Pose) -> Void) { change(&goal) }
+    func go(to pose: Pose) { goal = pose }
+    func jump(to pose: Pose) { (now, goal, speed) = (pose, pose, Pose(s: 0)) }
+    func kick(r: Double = 0, s: Double = 0) { speed.r += r; speed.s += s }
+    func stack(_ z: Double) { layer.zPosition = z }
+
+    func mouth(_ loud: Double) {
+        let open = loud > 0.08
+        shut.isHidden = open
+        upper.isHidden = !open
+        jaw.isHidden = !open
+        if open { jaw.setAffineTransform(CGAffineTransform(scaleX: 1, y: 0.75 + loud * 0.65)) }
+    }
+
+    func tick(_ dt: Double, lean: Double = 0, sway: Double = 0, still: Bool = false) {
+        if still { now = goal } else {
+            var left = dt
+            while left > 0 {
+                let h = min(left, Self.longestStep)
+                spring(&now.x, goal.x, &speed.x, h)
+                spring(&now.y, goal.y, &speed.y, h)
+                spring(&now.r, goal.r, &speed.r, h)
+                spring(&now.s, goal.s, &speed.s, h)
+                left -= Self.longestStep
+            }
+        }
+        draw(lean: lean, sway: sway, jitter: still ? 0 : .random(in: -0.5...0.5) * shake)
+    }
+
+    private func spring(_ at: inout Double, _ goal: Double, _ speed: inout Double, _ h: Double) {
+        speed += ((goal - at) * Self.stiff - speed * Self.damp) * h
+        at += speed * h
+    }
+
+    private func draw(lean: Double = 0, sway: Double = 0, jitter: Double = 0) {
+        layer.position = CGPoint(x: now.x + sway + jitter, y: now.y + jitter)
+        let size = max(0.001, now.s)
+        layer.setAffineTransform(CGAffineTransform(rotationAngle: (now.r + lean) * .pi / 180).scaledBy(x: size, y: size))
+    }
+
+    private static let badgePicture = {
+        let bubble = Text("•••").font(.system(size: 8, weight: .bold)).tracking(1).foregroundStyle(Color.pen).frame(width: 25, height: 17)
+            .background(.white, in: .rect(cornerRadii: .init(topLeading: 9, bottomLeading: 2, bottomTrailing: 9, topTrailing: 9)))
+            .overlay { UnevenRoundedRectangle(cornerRadii: .init(topLeading: 9, bottomLeading: 2, bottomTrailing: 9, topTrailing: 9)).strokeBorder(Color.pen, lineWidth: 1.3) }
+        let maker = ImageRenderer(content: bubble)
+        maker.scale = 4
+        return maker.cgImage
+    }()
+
+    private static func badge() -> CALayer {
+        let badge = CALayer()
+        badge.contents = badgePicture
+        badge.frame = CGRect(x: size.width - 17, y: 12, width: 25, height: 17)
+        return badge
+    }
+}

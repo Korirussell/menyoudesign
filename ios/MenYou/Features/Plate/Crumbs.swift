@@ -1,0 +1,120 @@
+import UIKit
+
+@MainActor
+final class Crumbs {
+    private struct Lying { let layer: CALayer; var x, y, vx, vy, turn: Double; let slip: Double }
+    private struct Flying { let layer: CALayer; var x, y, vx, vy, life: Double; let lands: Bool }
+    private struct Coughed { let layer: CALayer; let from, to: CGPoint; let bow, time: Double; var age: Double }
+    private static let most = 54, room = 141.0
+    private static let pictures = [UIColor(red: 0.85, green: 0.63, blue: 0.36, alpha: 1), UIColor(red: 0.79, green: 0.55, blue: 0.27, alpha: 1), UIColor(red: 0.9, green: 0.74, blue: 0.49, alpha: 1), UIColor(red: 0.73, green: 0.48, blue: 0.24, alpha: 1)].map { color in
+        UIGraphicsImageRenderer(size: CGSize(width: 24, height: 20)).image { page in
+            let crumb = CGRect(x: 2, y: 2, width: 20, height: 15.2)
+            color.setFill()
+            page.cgContext.fillEllipse(in: crumb)
+            UIColor(white: 0.1, alpha: 1).setStroke()
+            page.cgContext.setLineWidth(2.4)
+            page.cgContext.strokeEllipse(in: crumb)
+        }.cgImage
+    }
+
+    let plate = CALayer(), air = CALayer()
+    private let middle: CGPoint
+    private var lying: [Lying] = [], flying: [Flying] = [], coughed: [Coughed] = []
+    var busy: Bool { !flying.isEmpty || !coughed.isEmpty }
+
+    init(middle: CGPoint) { self.middle = middle }
+
+    private func crumb(_ r: Double, on layer: CALayer, _ x: Double, _ y: Double) -> CALayer {
+        let crumb = CALayer()
+        crumb.contents = Self.pictures.randomElement()!
+        crumb.bounds.size = CGSize(width: r * 2.4, height: r * 2)
+        crumb.position = CGPoint(x: x, y: y)
+        layer.addSublayer(crumb)
+        return crumb
+    }
+
+    func scatter(_ count: Int, seed: String) {
+        let any = Dice(seed)
+        for _ in 0..<count {
+            let a = any(0, 7), far = any(Self.room * 0.72, Self.room)
+            lie(middle.x + cos(a) * far, middle.y + sin(a) * far, any(2, 4.4), turn: any(0, 3))
+        }
+    }
+
+    private func lie(_ x: Double, _ y: Double, _ r: Double, turn: Double = .random(in: 0..<3)) {
+        if lying.count >= Self.most { lying.removeFirst().layer.removeFromSuperlayer() }
+        let one = crumb(r, on: plate, x, y)
+        one.setAffineTransform(CGAffineTransform(rotationAngle: turn))
+        lying.append(Lying(layer: one, x: x, y: y, vx: 0, vy: 0, turn: turn, slip: .random(in: 0.7...1.3)))
+    }
+
+    func drop(from spot: CGPoint, _ count: Int = 1) {
+        for _ in 0..<count {
+            let x = spot.x + .random(in: -12...12), y = spot.y + .random(in: -4...8)
+            flying.append(Flying(layer: crumb(.random(in: 2...4.6), on: air, x, y), x: x, y: y, vx: .random(in: -26...26), vy: .random(in: -30...20), life: .random(in: 0.45...0.9), lands: true))
+        }
+    }
+
+    func burst(from spot: CGPoint, _ count: Int, power: Double = 1) {
+        for i in 0..<count {
+            let a = Double.random(in: 0..<6.3), v = Double.random(in: 60...260) * power
+            flying.append(Flying(layer: crumb(.random(in: 2...6), on: air, spot.x, spot.y), x: spot.x, y: spot.y, vx: cos(a) * v, vy: sin(a) * v - 90 * power, life: .random(in: 0.5...0.95), lands: i % 2 == 0))
+        }
+    }
+
+    func spray(from: CGPoint, to: CGPoint, _ count: Int) {
+        for i in 0..<count {
+            let one = crumb(.random(in: 3...8.5), on: air, from.x, from.y)
+            one.isHidden = true
+            coughed.append(Coughed(layer: one, from: from, to: CGPoint(x: to.x + .random(in: -20...20), y: to.y + .random(in: -20...20)), bow: .random(in: 0...34), time: .random(in: 0.22...0.36), age: -Double(i) * 0.014))
+        }
+    }
+
+    func tick(_ dt: Double, tilt: Double) {
+        slide(dt, push: tilt * 1500)
+        coughed = coughed.compactMap { crumb in
+            var crumb = crumb
+            crumb.age += dt
+            let t = max(0, crumb.age / crumb.time)
+            guard t < 1 else { crumb.layer.removeFromSuperlayer(); return nil }
+            crumb.layer.isHidden = t == 0
+            crumb.layer.position = CGPoint(x: crumb.from.x + (crumb.to.x - crumb.from.x) * t, y: crumb.from.y + (crumb.to.y - crumb.from.y) * t - sin(t * .pi) * crumb.bow)
+            return crumb
+        }
+        flying = flying.compactMap { crumb in
+            var crumb = crumb
+            crumb.life -= dt
+            crumb.vx += tilt * 700 * dt
+            crumb.vy += 620 * dt
+            crumb.x += crumb.vx * dt
+            crumb.y += crumb.vy * dt
+            crumb.layer.position = CGPoint(x: crumb.x, y: crumb.y)
+            if crumb.life > 0 { return crumb }
+            crumb.layer.removeFromSuperlayer()
+            if crumb.lands, hypot(crumb.x - middle.x, crumb.y - middle.y) < Self.room { lie(crumb.x, crumb.y, min(crumb.layer.bounds.height / 2, 4.2)) }
+            return nil
+        }
+    }
+
+    private func slide(_ dt: Double, push: Double) {
+        for i in lying.indices where abs(push) > 95 || hypot(lying[i].vx, lying[i].vy) > 4 {
+            var crumb = lying[i]
+            let drag = exp(-3.2 * dt)
+            crumb.vx = (crumb.vx + push * crumb.slip * dt) * drag
+            crumb.vy = (crumb.vy + abs(push) * 0.35 * dt) * drag
+            crumb.x += crumb.vx * dt
+            crumb.y += crumb.vy * dt
+            crumb.turn += crumb.vx * dt * 0.05
+            let dx = crumb.x - middle.x, dy = crumb.y - middle.y, far = hypot(dx, dy)
+            if far > Self.room {
+                let nx = dx / far, ny = dy / far, out = crumb.vx * nx + crumb.vy * ny
+                crumb.x = middle.x + nx * Self.room
+                crumb.y = middle.y + ny * Self.room
+                if out > 0 { crumb.vx -= out * nx * 1.25; crumb.vy -= out * ny * 1.25 }
+            }
+            crumb.layer.position = CGPoint(x: crumb.x, y: crumb.y)
+            crumb.layer.setAffineTransform(CGAffineTransform(rotationAngle: crumb.turn))
+            lying[i] = crumb
+        }
+    }
+}

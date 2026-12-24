@@ -93,6 +93,40 @@ enum BiteSize: String, Codable, CaseIterable {
     }
 }
 
+struct Story: Codable {
+    let kind: LineKind
+    let words, recording: String?
+    let levels: [Double]?
+}
+
+struct Setting: Codable, Identifiable {
+    enum Kind: String, Codable, CaseIterable { case drink, receipt, place, photo }
+    static let homemade = "homemade"
+    let kind: Kind
+    var x, y, turn: Double
+    var photo, total, from, name, caption: String?
+    var id: Kind { kind }
+}
+
+@propertyWrapper
+struct Lenient<Value: Codable>: Codable {
+    private struct Maybe: Codable {
+        let value: Value?
+        init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
+        func encode(to encoder: any Encoder) throws { try value?.encode(to: encoder) }
+    }
+    var wrappedValue: [Value]
+    init(wrappedValue: [Value]) { self.wrappedValue = wrappedValue }
+    init(from decoder: any Decoder) throws { wrappedValue = try [Maybe](from: decoder).compactMap(\.value) }
+    func encode(to encoder: any Encoder) throws { try wrappedValue.encode(to: encoder) }
+}
+
+extension KeyedDecodingContainer {
+    func decode<Value>(_: Lenient<Value>.Type, forKey key: Key) throws -> Lenient<Value> {
+        try decodeIfPresent(Lenient<Value>.self, forKey: key) ?? Lenient(wrappedValue: [])
+    }
+}
+
 struct Dish: Codable, Identifiable {
     let id, who, name, photo, at: String
     let source: FoodSource
@@ -103,6 +137,11 @@ struct Dish: Codable, Identifiable {
     let plate: String?
     var stickers: [Sticker]?
     var reviews: [Review]
+    var story: Story?
+    @Lenient var setting: [Setting] = []
+
+    var place: String? { setting.first { $0.kind == .place }?.name }
+    var homemade: Bool { source == .cooked }
 
     func bite(by who: String) -> BiteSize { biteSizes?[who] ?? .chomp }
     var munching: [String] { swatted.map { swatted in bites.filter { !swatted.contains($0) } } ?? [] }
@@ -114,8 +153,15 @@ struct Dish: Codable, Identifiable {
 
     var isCutout: Bool { photo.hasSuffix(".png") }
 
+    private var date: Date? { try? Date(at.replacing(/\.\d+/, with: ""), strategy: .iso8601) }
+
+    var clock: String {
+        guard let date, daysAgo <= 0 else { return ago }
+        return 0..<60 ~= Date.now.timeIntervalSince(date) ? "just now" : date.formatted(date: .omitted, time: .shortened)
+    }
+
     var ago: String {
-        guard let date = try? Date(at.replacing(/\.\d+/, with: ""), strategy: .iso8601) else { return "" }
+        guard let date else { return "" }
         let minutes = Int(Date.now.timeIntervalSince(date) / 60)
         if minutes < 1 { return "now" }
         if minutes < 60 { return "\(minutes) min" }
@@ -139,9 +185,9 @@ struct Feed: Codable {
         return (try? JSONDecoder().decode(Same.self, from: answer))?.same == true
     }
 
-    var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) }
+    var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.flatMap { [$0.photo] + $0.setting.compactMap(\.photo) } }
 
-    var recordings: [String] { dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) } }
+    var recordings: [String] { dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } } }
 
     var newestFromFriends: Dish? { dishes.first { $0.who != me } }
 

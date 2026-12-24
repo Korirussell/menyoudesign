@@ -1,0 +1,112 @@
+{
+  "me": "you",
+  "people": [
+    { "id": "you", "name": "you", "face": "kori", "hat": "#FFFFFF", "cloth": "#EFE3CF", "mess": "teeth", "voice": { "pitch": 4, "speed": 5 } },
+    { "id": "ben", "name": "Ben", "face": "adil", "hat": "#F7DA92", "cloth": "#F4D888", "mess": "crumbs", "voice": { "pitch": 2, "speed": 5 } },
+    { "id": "cam", "name": "Cam", "face": "mahdy", "hat": "#86B3DE", "cloth": "#AFCFE8", "mess": "ring", "voice": { "pitch": 3, "speed": 7 } },
+    { "id": "dee", "name": "Dee", "face": "jennah", "hat": "#EFA3BD", "cloth": "#F0B4CB", "mess": "fingers", "voice": { "pitch": 7, "speed": 6 } },
+    { "id": "tre", "name": "Tre", "doodle": { "skin": "#B9784F", "hair": "#2B211C", "cut": "curls", "glasses": false, "beard": true }, "hat": "#C6E0BE", "cloth": "#C5D5A8", "mess": "splat", "voice": { "pitch": 1, "speed": 5 } },
+    { "id": "noor", "name": "Noor", "doodle": { "skin": "#E3B48C", "hair": "#3A2A22", "cut": "long", "glasses": true }, "hat": "#E8837A", "cloth": "#F0B09A", "mess": "oil", "voice": { "pitch": 8, "speed": 7 } },
+    { "id": "sam", "name": "Sam", "doodle": { "skin": "#F6D7BD", "hair": "#C8703A", "cut": "fringe", "glasses": false, "freckles": true }, "hat": "#5A5A5A", "cloth": "#CBC6C0", "mess": "fork", "voice": { "pitch": 5, "speed": 6 } }
+  ],
+  "sampleLines": [
+    "ok I need the recipe or I'm moving in with you",
+    "that looks unreal, who even are you right now",
+    "I can smell this through the phone"
+  ],
+  "sampleStories": [
+    "ok so I burnt the first one, we don't talk about it, but THIS one is a ten"
+  ],
+  "arrivals": [
+    { "who": "dee", "after": 2600, "chomp": true, "says": "wait wait wait. you made THAT??" },
+    { "who": "cam", "after": 7600, "chomp": true },
+    { "who": "ben", "after": 9800, "chomp": true, "says": "save me one, I'm outside. not joking!" }
+  ],
+  "full": {
+    "group": "Maple Street",
+    "note": "7 friends, 11 dishes",
+    "posts": [
+      { "id": "f1", "setting": [{"kind": "drink", "photo": "drink_iced_tea"}], "who": "ben", "at": "12:41 AM", "name": "Midnight smash burger", "photo": "burger_box_cutout", "sauce": "#C2461F", "homemade": true, "plate": "diner",
+        "says": "I was going to bed. then I remembered we had cheese. so here we are!",
+        "chomps": ["cam", "dee", "tre"],
+        "table": [
+          [{ "who": "cam", "says": "the cheese is doing a backflip off the side" }, { "who": "ben", "says": "it's called structure, Cam" }, { "who": "dee", "says": "structure?? it's a landslide!" }],
+          [{ "who": "tre", "says": "are you still up? I have fries..." }, { "who": "ben", "says": "COME OVER" }]
+        ] },
+      { "id": "f2", "who": "dee", "at": "9:58 PM", "name": "Strawberry cake, day two", "photo": "cake_strawberry_cutout", "sauce": "#D8344A", "homemade": true, "plate": "porcelain",
+        "says": "it's better on day two. I said what I said. come get a slice before I finish it",
+        "chomps": ["ben", "noor", "sam", "cam"],
+        "table": [
+          [{ "who": "noor", "says": "the strawberries are lined up like a class photo" }, { "who": "dee", "says": "I used a RULER" }],
+          [{ "who": "sam", "says": "how is there still any left?" }, { "who": "dee", "says": "because I hid it from you, Sam" }, { "who": "sam", "says": "fair. very fair" }]
+        ] },
+      { "id": "f3", "setting": [{"kind": "place", "name": "Kizuna Ramen"}, {"kind": "receipt", "from": "Kizuna", "total": "$18.50"}, {"kind": "drink", "photo": "drink_matcha"}, {"kind": "photo", "who": ["tre", "ben", "noor"], "caption": "we ordered two"}], "who": "tre", "at": "8:20 PM", "name": "Garlic ramen", "photo": "ramen_garlic_cutout", "sauce": "#A9672C", "place": "Kizuna Ramen", "plate": "paper",
+        "says": "forty minute line. forty! and I would do it again tomorrow",
+        "chomps": ["cam", "sam", "ben", "dee", "noor"],
+        "table": [
+          [{ "who": "ben", "says": "two eggs? who do you know in there" }, { "who": "tre", "says": "you just ask nicely..." }],
+          [{ "who": "noor", "says": "you went WITHOUT me?" }, { "who": "tre", "says": "you said you were studying!" }, { "who": "noor", "says": "I was studying the menu" }]
+        ] },
+      { "id": "f4", "setting": [{"kind": "place", "name": "homemade"}], "who": "you", "at": "7:35 PM", "name": "Pesto and way too much cheese", "photo": "pasta_pesto_cutout", "sauce": "#5E8C2E", "homemade": true, "plate": "porcelain",
+        "says": "the cheese lid fell off and I decided it was a choice",
+        "chomps": ["dee", "ben", "cam"],
+        "table": [
+          [{ "who": "dee", "says": "that is a snow day and I support it" }, { "who": "you", "says": "thank you, finally, some respect" }],
+          [{ "who": "cam", "says": "where's the pasta?" }, { "who": "you", "says": "under there. somewhere..." }]
+        ] },
+      { "id": "f5", "setting": [{"kind": "place", "name": "the truck on 5th"}, {"kind": "receipt", "total": "$9"}], "who": "noor", "at": "6:10 PM", "name": "Tacos in the car", "photo": "tacos_paper_cutout", "sauce": "#B5451F", "place": "the truck on 5th", "plate": "tray",
+        "says": "I'm parked. the windows are fogged. nobody talk to me for ten minutes",
+        "chomps": ["tre", "ben", "sam"],
+        "table": [
+          [{ "who": "tre", "says": "the green salsa or the red one?" }, { "who": "noor", "says": "BOTH. always both" }],
+          [{ "who": "sam", "says": "your steering wheel is never going to be the same" }]
+        ] },
+      { "id": "f6", "who": "cam", "at": "2:15 PM", "name": "Kimchi noodles", "photo": "ramen_kimchi_cutout", "sauce": "#CF4A1C", "homemade": true, "plate": "porcelain",
+        "says": "ok it's a packet. but I put an EGG in it, so it's cooking",
+        "chomps": ["ben", "dee"],
+        "table": [
+          [{ "who": "ben", "says": "that's cooking. I'll allow it" }, { "who": "dee", "says": "the judge has spoken" }, { "who": "cam", "says": "thank you, your honor" }]
+        ] },
+      { "id": "f7", "setting": [{"kind": "place", "name": "campus food court"}, {"kind": "drink", "photo": "drink_orange"}], "who": "sam", "at": "1:02 PM", "name": "Taco salad", "photo": "taco_salad_cutout", "sauce": "#8E3B2A", "place": "campus food court", "plate": "tray",
+        "says": "I said I'd eat a salad this week. there's a taco on it. it counts!",
+        "chomps": ["noor"],
+        "table": [
+          [{ "who": "noor", "says": "a salad wearing a taco as a hat" }, { "who": "sam", "says": "fashion" }]
+        ] },
+      { "id": "f8", "setting": [{"kind": "place", "name": "my auntie's"}, {"kind": "photo", "who": ["tre", "cam", "dee", "sam"], "caption": "auntie took this"}], "who": "tre", "at": "11:48 AM", "name": "Fried dumplings", "photo": "dumplings_fried_cutout", "sauce": "#7A4A22", "place": "my auntie's", "plate": "diner",
+        "says": "auntie said take some home. I ate them in the driveway",
+        "chomps": ["dee", "cam", "noor", "sam", "ben"],
+        "table": [
+          [{ "who": "dee", "says": "does your auntie want another nephew?" }, { "who": "tre", "says": "she already asks about you" }],
+          [{ "who": "cam", "says": "ten out of ten and I only saw the photo" }]
+        ] },
+      { "id": "f9", "setting": [{"kind": "place", "name": "Juniper Cafe"}, {"kind": "drink", "photo": "drink_bear_latte", "at": {"x": 334, "y": 208, "r": -6}}, {"kind": "receipt", "from": "Juniper", "total": "$13"}], "who": "dee", "at": "10:20 AM", "name": "Carrot cake for breakfast", "photo": "cake_carrot_cutout", "sauce": "#B9682B", "place": "Juniper Cafe", "plate": "porcelain",
+        "says": "carrots are a vegetable. this is a balanced breakfast",
+        "chomps": ["sam", "ben"],
+        "table": [
+          [{ "who": "sam", "says": "I'm telling my doctor about this" }]
+        ] },
+      { "id": "f10", "who": "ben", "at": "9:05 AM", "name": "Pancakes, first try", "photo": "pancakes_ugly_cutout", "sauce": "#B8742A", "homemade": true, "plate": "paper",
+        "says": "one is a circle. one is... Ohio?",
+        "chomps": ["cam", "tre", "noor"],
+        "table": [
+          [{ "who": "cam", "says": "that is DEFINITELY Ohio" }, { "who": "tre", "says": "I'd eat Ohio" }, { "who": "ben", "says": "nobody has ever said that before" }]
+        ] },
+      { "id": "f11", "who": "noor", "at": "8:12 AM", "name": "Leftover butter noodles", "photo": "pasta_butter_cutout", "sauce": "#C99A3A", "homemade": true, "plate": "diner",
+        "chomps": ["sam"], "table": [] }
+    ]
+  },
+  "slow": {
+    "group": "The Apartment",
+    "note": "3 friends, 2 dishes",
+    "people": ["you", "ben", "dee"],
+    "posts": [
+      { "id": "s1", "who": "dee", "at": "7:44 PM", "name": "Banana pancakes for dinner", "photo": "pancakes_banana_cutout", "sauce": "#A9641F", "homemade": true, "plate": "diner",
+        "says": "there was nothing else in the fridge. just bananas and a dream",
+        "chomps": ["ben"],
+        "table": [[{ "who": "ben", "says": "that's a better dinner than mine" }, { "who": "dee", "says": "what did you have?" }, { "who": "ben", "says": "cereal..." }]] },
+      { "id": "s2", "setting": [{"kind": "place", "name": "the diner by work"}, {"kind": "receipt", "total": "$16"}], "who": "ben", "at": "1:10 PM", "name": "Lunch burger", "photo": "burger_fries_cutout", "sauce": "#C2391F", "place": "the diner by work", "plate": "porcelain",
+        "chomps": [], "table": [] }
+    ]
+  }
+}

@@ -24,10 +24,15 @@ struct Bite {
 
 struct FoodOutline {
     private static let angles = [-38.0, 146, 34, -146, 90, -90, 0, 180].map { $0 * .pi / 180 }
+    static let gravy: UInt32 = 0xB5702E
     private let edges: [CGPoint]
+    let sauce: UInt32
 
     static let rough = FoodOutline()
-    private init() { edges = Self.angles.map { CGPoint(x: 0.5 + 0.4 * cos($0), y: 0.5 + 0.4 * sin($0)) } }
+    private init() {
+        edges = Self.angles.map { CGPoint(x: 0.5 + 0.4 * cos($0), y: 0.5 + 0.4 * sin($0)) }
+        sauce = Self.gravy
+    }
 
     init(of image: UIImage) {
         let side = 64
@@ -36,6 +41,7 @@ struct FoodOutline {
             let page = CGContext(data: memory.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
             if let picture = image.cgImage { page?.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side)) }
         }
+        sauce = Self.sauce(from: dots)
         edges = Self.angles.map { angle in
             let reach = Swift.stride(from: 0.7, to: 0.1, by: -0.01).first { r in
                 let x = Int((0.5 + r * cos(angle)) * Double(side)), y = Int((0.5 + r * sin(angle)) * Double(side))
@@ -43,6 +49,20 @@ struct FoodOutline {
             } ?? 0.35
             return CGPoint(x: 0.5 + reach * cos(angle), y: 0.5 + reach * sin(angle))
         }
+    }
+
+    private static func sauce(from dots: [UInt8]) -> UInt32 {
+        var sum = (r: 0.0, g: 0.0, b: 0.0), weight = 0.0
+        for i in Swift.stride(from: 0, to: dots.count, by: 4) where dots[i + 3] > 200 {
+            let (r, g, b) = (Double(dots[i]), Double(dots[i + 1]), Double(dots[i + 2])), high = max(r, g, b), rich = high > 40 ? (high - min(r, g, b)) / high : 0
+            guard rich > 0.45 else { continue }
+            let w = rich * rich * rich
+            sum = (sum.r + r * w, sum.g + g * w, sum.b + b * w)
+            weight += w
+        }
+        guard weight > 5 else { return gravy }
+        let high = max(sum.r, sum.g, sum.b), dim = min(1, 190 / (high / weight)) / weight
+        return UInt32(sum.r * dim) << 16 | UInt32(sum.g * dim) << 8 | UInt32(sum.b * dim)
     }
 
     func bite(_ slot: Int, size: Double, scale: Double) -> Bite {

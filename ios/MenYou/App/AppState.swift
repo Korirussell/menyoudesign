@@ -30,6 +30,9 @@ final class AppState {
     var tab = Tab.feed
     var sheet: Sheet?
     var cameraOpen = false
+    var wholeTable = false
+    let platePictures = PlatePictures()
+    var leavingTable = false
     var busyDoing: String?
     var busy: Bool { busyDoing != nil }
     var toast = ""

@@ -2,85 +2,102 @@ import SwiftUI
 
 struct FeedScreen: View {
     @Environment(AppState.self) private var app
+    private static let settles = Duration.milliseconds(320), reach = 2
+    @State private var front: String?
+    @State private var settled = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("MenYou").font(.hand(36))
-                Spacer()
-                Text(app.feed?.group ?? "").font(.inter(13)).foregroundStyle(Color.quiet).lineLimit(1)
+        GeometryReader { space in
+            let room = Room(size: CGSize(width: space.size.width, height: space.size.height + space.safeAreaInsets.top + space.safeAreaInsets.bottom), top: space.safeAreaInsets.top)
+            ZStack(alignment: .top) {
+                if let feed = app.feed {
+                    pages(feed, room)
+                    if app.wholeTable { WholeTable(dishes: feed.dishes, front: front, room: room) { front = $0 } }
+                } else { NoKitchen() }
+                top(room)
             }
-            .padding(.leading, 16).padding(.trailing, 46).padding(.top, 6).padding(.bottom, 8)
-            .background(Color.paper).overlay(alignment: .bottom) { Color.line.frame(height: 1) }
-            .overlay(alignment: .topTrailing) { PullCord().padding(.trailing, 2) }
-            .zIndex(1)
-            if let feed = app.feed { dishes(feed) } else { unreachable }
+            .ignoresSafeArea()
+            .simultaneousGesture(MagnifyGesture().onChanged { if $0.magnification < WholeTable.pinched, app.feed?.dishes.isEmpty == false { app.wholeTable = true } })
         }
+        .statusBarHidden(false)
     }
 
-    private func dishes(_ feed: Feed) -> some View {
-        let today = feed.dishes.filter { $0.daysAgo <= 0 }, leftovers = feed.dishes.filter { $0.daysAgo > 0 }
-        return ScrollViewReader { reader in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    if feed.cookingOnly { Text(feed.ruleWords).font(.inter(12.5)).foregroundStyle(Color.quiet).dashedBox() }
-                    if feed.members.count == 1 { alone }
-                    if today.isEmpty { Text("Nothing on the table yet today · yours could be the first").font(.inter(12.5)).foregroundStyle(Color.quiet).dashedBox() }
-                    ForEach(today) { PostCard(dish: $0).id($0.id) }
-                    if !today.isEmpty { caughtUp }
-                    if !leftovers.isEmpty {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text("leftovers").font(.hand(30))
-                            Text("from the last 3 days · still good").font(.inter(12)).foregroundStyle(Color.quiet)
-                        }
-                        .padding(.top, 16)
-                        ForEach(leftovers) { PostCard(dish: $0).id($0.id) }
-                    }
+    private func pages(_ feed: Feed, _ room: Room) -> some View {
+        let now = feed.dishes.firstIndex { $0.id == front } ?? 0
+        return ScrollView {
+            LazyVStack(spacing: 0) {
+                if feed.dishes.isEmpty { EmptyTable(alone: feed.members.count == 1, cloth: feed.cloth(of: feed.me)).frame(width: room.size.width, height: room.size.height) }
+                ForEach(Array(feed.dishes.enumerated()), id: \.element.id) { i, dish in
+                    let cloth = feed.cloth(of: dish.who)
+                    Cloth(color: cloth)
+                        .overlay { if i == now || abs(i - settled) <= Self.reach { DishPage(dish: dish, cloth: cloth, room: room) } }
+                        .frame(width: room.size.width, height: room.size.height).clipped()
                 }
-                .padding(.horizontal, 16).padding(.bottom, 40)
             }
-            .refreshable { await app.refreshQuietly() }
-            .onChange(of: app.scrollTo, initial: true) { _, dish in
-                guard let dish else { return }
-                withAnimation { reader.scrollTo(dish, anchor: .top) }
-                app.scrollTo = nil
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $front)
+        .scrollIndicators(.hidden)
+        .task(id: now) {
+            if now != settled { try? await Task.sleep(for: Self.settles) }
+            if !Task.isCancelled { settled = now }
+        }
+        .task(id: "\(feed.dishes.map { $0.id + "\($0.bites.count)" })\(app.pantry.images.count)\(app.pantry.outlines.count)") {
+            try? await Task.sleep(for: Self.settles)
+            if !Task.isCancelled { await app.platePictures.draw(feed.dishes, for: app) }
+        }
+        .refreshable { await app.refreshQuietly() }
+        .scrollDisabled(app.wholeTable)
+        .accessibilityHidden(app.wholeTable)
+        .onChange(of: app.scrollTo, initial: true) { _, dish in
+            guard let dish else { return }
+            app.wholeTable = false
+            withAnimation { front = dish }
+            app.scrollTo = nil
+        }
+        .onChange(of: front) { if app.playing != nil { app.hush() } }
+    }
+
+    private func top(_ room: Room) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text("menyou").font(Font(Archivo.cut(30, weight: 900))).italic().tracking(-2.1).fixedSize()
+            Spacer()
+            Text(app.feed?.group ?? "").font(.archivo(13)).lineLimit(1)
+        }
+        .padding(.leading, 18).padding(.trailing, 74).padding(.top, room.top + 5).padding(.bottom, 12)
+        .background { if app.wholeTable { LinearGradient(stops: [.init(color: .paper, location: 0.84), .init(color: .paper.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom) } }
+        .allowsHitTesting(false)
+        .overlay(alignment: .topTrailing) { PullCord().padding(.trailing, 14).padding(.top, room.top) }
+    }
+}
+
+private struct EmptyTable: View {
+    let alone: Bool
+    let cloth: UInt32
+
+    var body: some View {
+        Cloth(color: cloth).overlay {
+            VStack(alignment: .leading, spacing: 14) {
+                GiantName(name: alone ? "Next up: your friends' dishes" : "Nothing on the table yet", width: 330)
+                Text(alone ? "Invite one friend and their food lands here." : "Yours could be the first.").font(.archivo(16))
+                if alone { InviteButton().padding(.top, 10) }
             }
+            .frame(width: 330, alignment: .leading)
         }
     }
+}
 
-    private var alone: some View {
-        VStack(spacing: 4) {
-            Text("Next up: your friends' dishes").font(.inter(16, .medium))
-            Text("Invite one friend and their food lands here.").font(.inter(12.5)).foregroundStyle(Color.quiet)
-            InviteButton().padding(.top, 10)
-        }
-        .frame(maxWidth: .infinity).dashedBox()
-    }
+private struct NoKitchen: View {
+    @Environment(AppState.self) private var app
 
-    private var caughtUp: some View {
-        HStack(spacing: 12) {
-            Color.line.frame(height: 1)
-            Text("You're all caught up").font(.inter(12)).foregroundStyle(Color.quiet).fixedSize()
-            Color.line.frame(height: 1)
-        }
-        .padding(.top, 30).padding(.bottom, 10)
-    }
-
-    private var unreachable: some View {
+    var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Text("Couldn't reach the kitchen").font(.inter(22, .medium))
+            Text("Couldn't reach the kitchen").font(.archivo(22, 700))
             Button("Try again") { app.busyWith { try await app.refresh() } }.buttonStyle(.ink)
             Spacer()
         }
         .padding(.horizontal, 40)
-    }
-}
-
-extension View {
-    func dashedBox() -> some View {
-        frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(14)
-            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.edge, style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])) }
-            .padding(.top, 14)
     }
 }

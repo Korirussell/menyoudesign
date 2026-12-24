@@ -39,10 +39,13 @@ struct SettingsScreen: View {
                 Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
                 InviteButton().padding(.top, 24)
                 HiddenPeople()
+                #if DEBUG
+                if app.kitchen is SampleKitchen { SampleDaySwitch() }
+                #endif
                 row("Leave and delete everything", "") { app.sheet = .leave }.padding(.top, 20)
                 ContactLines(asking: "Something broken, or something not okay? Write to Kori.").padding(.top, 16)
             }
-            .padding(.horizontal, 18).padding(.bottom, 40)
+            .padding(.horizontal, 18).padding(.bottom, 110)
         }
     }
 

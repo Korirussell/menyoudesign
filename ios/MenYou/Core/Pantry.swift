@@ -8,7 +8,7 @@ final class Pantry {
     @ObservationIgnored private var loading: Set<String> = []
     @ObservationIgnored private var linksEnd = Date.distantPast
     private static let shelf = URL.cachesDirectory.appending(path: "kitchen-files")
-    private static let menu = "feed", linksLast = 50 * 60.0
+    private static let menu = "feed", linksLast = 50 * 60.0, largest = 1000.0
 
     func keep(_ answer: Data) {
         linksEnd = .now + Self.linksLast
@@ -38,11 +38,17 @@ final class Pantry {
         for path in wanted where images[path] == nil && loading.insert(path).inserted {
             Task {
                 defer { loading.remove(path) }
-                guard let data = try? await Data(contentsOf: file(path, from: kitchen)), let image = await UIImage(data: data)?.byPreparingForDisplay() else { return }
+                guard let data = try? await Data(contentsOf: file(path, from: kitchen)), let image = await Self.ready(data) else { return }
                 if path.hasSuffix(".png"), path.hasPrefix("dishes/") { outlines[path] = await Task.detached { FoodOutline(of: image) }.value }
                 images[path] = image
             }
         }
+    }
+
+    private static func ready(_ data: Data) async -> UIImage? {
+        guard let image = UIImage(data: data) else { return nil }
+        let longest = max(image.size.width, image.size.height) * image.scale, fit = min(1, largest / longest)
+        return await fit < 1 ? image.byPreparingThumbnail(ofSize: CGSize(width: image.size.width * fit, height: image.size.height * fit)) : image.byPreparingForDisplay()
     }
 
     func file(_ path: String, from kitchen: any Kitchen) async throws -> URL {

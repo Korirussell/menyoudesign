@@ -4,7 +4,7 @@ import UIKit
 final class SampleKitchen: Kitchen {
     static let photo = picture("sample-photo")
     static let cutout = picture("sample-cutout")
-    private var dishes: [Dish] = [
+    var dishes: [Dish] = [
         dish("d1", "ben", "Caramel Banana Croffle", .cooked, days: 0, bites: ["cam"], reviews: [typed("cam", "ok this is SO spicy, 10/10", [Comeback(id: "c1", who: "ben", kind: .typed, words: "you asked for it", recording: nil, levels: nil)]), typed("dee", "chef's kiss! who taught you??"), typed("eli", "a little burnt... still good")], plate: "diner", stickers: [Sticker(id: "sparkle", x: 290, y: 226, turn: 12)]),
         dish("d2", "cam", "Croffle, the photo", .dorm, days: 0, bites: [], reviews: []),
         dish("d3", "me", "Last night's croffle", .takeout, days: 1, bites: ["ben", "cam"], reviews: []),
@@ -22,7 +22,8 @@ final class SampleKitchen: Kitchen {
     private var left = false
     private var joinIds: Set<String> = [], postIds: [String: String] = [:]
     private let signal: Signal
-    private var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
+    var group = "Maple Street"
+    var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
     init(alone: Bool = false, pair: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
         self.alone = alone
@@ -72,7 +73,7 @@ final class SampleKitchen: Kitchen {
         switch what {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
-            return Data(#"{"name":"Maple Street","size":\#(full ? 8 : 4)}"#.utf8)
+            return Data(#"{"name":"\#(group)","size":\#(full ? 8 : 4)}"#.utf8)
         case "join":
             left = false
             if joinIds.insert(body["joinId"] as? String ?? "").inserted, joinIds.count > 1 { people.append(("twin", "Ana again", .classic)) }
@@ -84,8 +85,8 @@ final class SampleKitchen: Kitchen {
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
-            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
-            var feed = Feed(me: "me", group: "Maple Street", code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(uniqueKeysWithValues: files.map { ($0, $0) }), hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
+            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) }
+            var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             let packer = JSONEncoder()
             packer.outputFormatting = .sortedKeys
             feed.hidden?.sort()

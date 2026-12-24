@@ -18,6 +18,7 @@ struct MenYouApp: App {
                     notifications.onTap = { app.openTappedDish() }
                     await app.openDoor()
                     #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-meter") { FrameMeter.shared.start() }
                     if ProcessInfo.processInfo.arguments.contains("-ringing") {
                         while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }
                         NotificationCenter.default.post(name: AVAudioSession.interruptionNotification, object: nil, userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue])
@@ -49,6 +50,8 @@ struct MenYouApp: App {
             sample.isOld = wishes.contains("-oldserver")
             sample.hasCamera = !wishes.contains("-nocamera")
             if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
+            if wishes.contains("-fullday") { SampleDay.full.lay(on: sample) }
+            if wishes.contains("-slowday") { SampleDay.slow.lay(on: sample) }
             return sample
         }
         #endif

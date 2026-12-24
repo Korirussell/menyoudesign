@@ -1,0 +1,55 @@
+import SwiftUI
+
+@MainActor
+@Observable
+final class PlatePictures {
+    nonisolated static let size = CGSize(width: PlateStage.size.width / 2, height: PlateStage.size.height / 2)
+    nonisolated private static let sharpness = 3.0
+    private struct Eater { let face: UIImage?, hat: CGImage?, bite: Bite }
+    private(set) var pictures: [String: UIImage] = [:]
+    @ObservationIgnored private var drawn: [String: String] = [:]
+
+    func draw(_ dishes: [Dish], for app: AppState) async {
+        for dish in dishes {
+            guard let photo = app.pantry.images[dish.photo] else { continue }
+            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)"
+            guard drawn[dish.id] != look else { continue }
+            let plate = PlateStage.picture(of: dish.plateStyle)
+            let eaters = dish.bites.enumerated().map { slot, who in Eater(face: faces[slot].closed, hat: Head.hat(faces[slot].hat), bite: PlateStage.bite(slot, of: dish, by: who, app: app)) }
+            let picture = await Task.detached(priority: .utility) { Self.draw(photo, on: plate, fills: !dish.isCutout, eaters) }.value
+            guard !Task.isCancelled else { return }
+            pictures[dish.id] = picture
+            drawn[dish.id] = look
+        }
+    }
+
+    nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ eaters: [Eater]) -> UIImage {
+        let paper = UIGraphicsImageRendererFormat()
+        paper.scale = sharpness
+        let middle = PlateStage.middle, size = fills ? Food.photoSize : Food.cutSize
+        let food = Food.picture(Food.plain(photo, size: size, fills: fills, sharpness: 2), nibbles: eaters.flatMap(\.bite.nibbles), size: size, sharpness: 2)
+        return UIGraphicsImageRenderer(size: Self.size, format: paper).image { page in
+            let pen = page.cgContext
+            pen.scaleBy(x: 0.5, y: 0.5)
+            func put(_ image: UIImage, _ box: CGRect) { image.draw(in: box) }
+            if let plate { put(UIImage(cgImage: plate.image), CGRect(x: middle.x - plate.size.width / 2, y: middle.y - plate.size.height / 2, width: plate.size.width, height: plate.size.height)) }
+            put(food, CGRect(x: middle.x - size.width / 2, y: middle.y - size.height / 2, width: size.width, height: size.height))
+            for eater in eaters {
+                let side = eater.bite.side, head = Head.size
+                pen.saveGState()
+                pen.translateBy(x: middle.x - size.width / 2 + eater.bite.spot.x + side * 9, y: middle.y - size.height / 2 + eater.bite.spot.y - PlateStage.mouthAt * head.width * PlateStage.munching)
+                pen.rotate(by: side * 9 * .pi / 180)
+                pen.scaleBy(x: PlateStage.munching, y: PlateStage.munching)
+                pen.translateBy(x: -head.width / 2, y: -head.height / 2)
+                if let face = eater.face { put(face, CGRect(origin: .zero, size: head)) }
+                if let hat = eater.hat {
+                    let box = Head.hatBox
+                    pen.translateBy(x: box.midX, y: box.midY)
+                    pen.rotate(by: Head.hatTilt)
+                    put(UIImage(cgImage: hat), CGRect(x: -box.width / 2, y: -box.height / 2, width: box.width, height: box.height))
+                }
+                pen.restoreGState()
+            }
+        }
+    }
+}

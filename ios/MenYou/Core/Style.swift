@@ -2,20 +2,21 @@ import SwiftUI
 
 extension Color {
     init(hex: UInt32) { self.init(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255) }
-    private init(light: UInt32, dark: UInt32) { self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) }) }
+    init(light: UInt32, dark: UInt32) { self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) }) }
 
-    static let paper = Color(light: 0xFFFFFF, dark: 0x171411)
-    static let ink = Color(light: 0x1A1A1A, dark: 0xF3EDE4)
-    static let soft = Color(light: 0x555555, dark: 0xC2B9AD)
-    static let quiet = Color(light: 0x8A8A8A, dark: 0xA39A8E)
-    static let faint = Color(light: 0x9A9A9A, dark: 0x91887D)
-    static let pale = Color(light: 0xB0B0B0, dark: 0x7A7268)
-    static let edge = Color(light: 0xD8D8D8, dark: 0x4B443D)
-    static let line = Color(light: 0xEFEFEF, dark: 0x2D2823)
-    static let card = Color(light: 0xF7F7F7, dark: 0x221E1A)
+    static let paper = Color(light: 0xFFFFFF, dark: 0x4A342A)
+    static let ink = Color(light: 0x1A1A1A, dark: 0xFBF1E4)
+    static let soft = Color(light: 0x555555, dark: 0xE3D2C1)
+    static let quiet = Color(light: 0x757575, dark: 0xCDB7A4)
+    static let faint = Color(light: 0x9A9A9A, dark: 0xB9A08C)
+    static let pale = Color(light: 0xB0B0B0, dark: 0xA08674)
+    static let edge = Color(light: 0xD8D8D8, dark: 0x7A5E4F)
+    static let line = Color(light: 0xEFEFEF, dark: 0x5E4538)
+    static let card = Color(light: 0xF7F7F7, dark: 0x553D32)
     static let sheet = Color(light: 0xF7F7F7, dark: 0xE9E2D8)
     static let pen = Color(hex: 0x1A1A1A)
     static let mango = Color(hex: 0xF7DA92)
+    static let tomato = Color(light: 0xFF4526, dark: 0xF47A5E)
 }
 
 extension ShapeStyle where Self == Color {
