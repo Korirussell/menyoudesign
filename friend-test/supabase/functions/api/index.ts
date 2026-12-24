@@ -35,7 +35,7 @@ async function clear(paths: (string | null)[]) {
   const real = paths.filter(Boolean) as string[];
   if (!real.length) return;
   const { error } = await kitchen.remove(real);
-  if (error) throw error;
+  if (error) console.error(`${real.length} files left for kitchen-admin loose`);
 }
 
 async function keeping<T>(paths: (string | null)[], work: () => Promise<T>) {
@@ -45,6 +45,11 @@ async function keeping<T>(paths: (string | null)[], work: () => Promise<T>) {
     await clear(paths);
     throw e;
   }
+}
+
+async function storeFaces(form: FormData) {
+  const closed = await store("faces", file(form, "closed"), "image/");
+  return [closed, await keeping([closed], () => store("faces", file(form, "open"), "image/"))];
 }
 
 async function links({ members = [], dishes }: any) {
@@ -107,7 +112,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (ask.agreed !== true) throw new Refused("must_agree");
     const join_id = retryId(ask.joinId);
     if (!(await sql("group_info", { code: ask.code }))) throw new Refused("unknown_group");
-    const faces = [await store("faces", file(form, "closed"), "image/"), await store("faces", file(form, "open"), "image/")];
+    const faces = await storeFaces(form);
     const { key, replaced } = await keeping(faces, () => sql("join_once", { code: ask.code, name: ask.name, hat: ask.hat, face_closed: faces[0], face_open: faces[1], join_id }));
     await clear(replaced);
     return { key };
@@ -162,7 +167,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
   face: async (ask, form) => {
     await sql("who_is", { key: ask.key });
-    const faces = [await store("faces", file(form, "closed"), "image/"), await store("faces", file(form, "open"), "image/")];
+    const faces = await storeFaces(form);
     await clear(await keeping(faces, () => sql("change_face", { key: ask.key, hat: ask.hat, face_closed: faces[0], face_open: faces[1] })));
   },
   pushOn: ({ key, endpoint, keys }) => sql("set_push", { key, endpoint, keys }),
@@ -171,7 +176,10 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (!NOTES.includes(kind)) throw new Refused("bad_note");
     return sql("note", { key, kind, dish: dish || null, detail: detail || null });
   },
-  leave: async ({ key }) => clear(await sql("leave_test", { key }))
+  leave: async ({ key }) => {
+    const alreadyGone = (e: unknown) => { if (e instanceof Refused && e.message === "unknown_chef") return []; throw e; };
+    await clear(await sql("leave_test", { key }).catch(alreadyGone));
+  }
 };
 
 const reply = (body: unknown, status = 200) => Response.json(body ?? {}, { status, headers: OPEN_DOOR });
