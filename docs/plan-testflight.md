@@ -61,6 +61,8 @@ The limits are [1 GB of files and 5 GB of downloads a month](https://supabase.co
 | Feed checks by the app and widget | about 3.4 GB | under 1 GB |
 | **Total downloads in the month** | **about 7 GB of 5 GB** | **about 2 GB** |
 
+**The new feed, added December 24.** Every friend also downloads the cook's story once, and the drink and group photo if there are any. In groups of 8, a story of 6 to 15 seconds adds about 0.1 to 0.3 GB a month. If every dish had both extra pictures at 0.1 MB each, they would add about 0.6 GB. That makes at most about 3 GB of 5 GB, as long as each phone keeps what it has downloaded and the widget skips the extras. This is an estimate too.
+
 - **Space is fine.** All dishes fit until April 1, even at today's picture size.
 - **Downloads are the problem.** Every phone downloads each picture for the app and again for the widget. The app also fetches the whole feed every 30 seconds, and the widget every 30 minutes, even when nothing changed.
 - **If we go over:** Supabase emails you and gives a grace period. After that, pictures and requests can [stop working until the next billing month](https://supabase.com/docs/guides/platform/billing-faq). So check the usage page every week, starting February 1.
