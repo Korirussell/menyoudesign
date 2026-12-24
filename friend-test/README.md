@@ -26,7 +26,7 @@ tools/
 2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
 3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` that changes `app/` publishes it at https://korirussell.github.io/menyoudesign/. Only the app is published, not the prototype.
 
-4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. Not live yet: `20261224180000_set_table.sql`, the cook's story and the things on the table. Apply it before deploying the function that uses it. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
+4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. `20261224180000_set_table.sql`, the cook's story and the things on the table, went live later that day. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
 
 ## Run the test
 
