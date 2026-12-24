@@ -39,10 +39,10 @@
 [data-look=table-loud-bright] #dock { background: #FFF; color: #1A1A1A; }
 [data-look=table-loud-bright] #start, [data-look=table-loud-bright] .tell { background: #FF5533; --quiet: #2A1208; }
 
-[data-look=table-loud-below] .stage { top: 132px; transform: scale(1.16); }
-[data-look=table-loud-below] .post h2 { top: auto; bottom: 203px; }
-[data-look=table-loud-below] .post h2 { font-size: 56px; }
-[data-look=table-loud-below] .post h2.long { font-size: 45px; }
+[data-look|=table-loud-below] .stage { top: 132px; transform: scale(1.16); }
+[data-look|=table-loud-below] .post h2 { top: auto; bottom: 203px; }
+[data-look|=table-loud-below] .post h2 { font-size: 56px; }
+[data-look|=table-loud-below] .post h2.long { font-size: 45px; }
 
 .print { display: none; }
 [data-look=table-loud-print] .print { display: block; position: absolute; left: 16px; top: 154px; width: 360px; font-weight: 900; font-stretch: 88%; font-size: 58px; line-height: .84; letter-spacing: -.058em; text-transform: lowercase; color: color-mix(in srgb, var(--cloth) 92%, #7A2E12); }

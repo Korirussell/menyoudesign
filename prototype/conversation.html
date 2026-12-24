@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-lights="on" data-look="table-loud">
+<html lang="en" data-lights="on" data-look="table-loud-below-mess" data-mess="on" data-things="off" data-setting="off" data-weave="fine">
 <head>
 <meta charset="utf-8">
-<title>MenYou posts that talk</title>
-<meta name="claude:search" content="A clickable phone mockup of MenYou, a food app for friend groups. Friends munch on each dish as it scrolls in, cough it back up, and the poster's cut-out head tells the story. You can chomp, reply, post a dish, tilt the phone and pull a chain to turn the lights off. Also: app prototype, feed design, interaction demo.">
+<title>MenYou cloth ideas</title>
+<meta name="claude:search" content="Working phone mockup of MenYou, a food app for friend groups, for comparing ideas for the tablecloth behind each dish. Switch on messy stains from chomps, friends leaving doodles and napkin notes, and the poster adding a drink, side or receipt, and try three weaves. Also: tablecloth ideas, whole table view, feed mockup.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@300;400;500;600&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="conversation/styles.css">
 <link rel="stylesheet" href="conversation/looks.css">
+<link rel="stylesheet" href="conversation/tables.css">
+<link rel="stylesheet" href="conversation/cloth.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.5" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter></svg>
 <main>
   <div id="desk">
     <div id="phone">
       <div id="feed" tabindex="-1"></div>
+      <div id="table" inert></div>
       <div id="top"><div class="clock">12:48</div><div class="logo">MenYou</div><div id="group"></div></div>
       <div id="chain"><canvas></canvas><button type="button" aria-label="Pull for the lights"></button></div>
       <nav id="dock"><button type="button" id="dock-feed" aria-label="Feed"></button><button type="button" id="dock-shoot" aria-label="Post a dish"></button><button type="button" id="dock-you" aria-label="You"></button></nav>
@@ -24,16 +28,15 @@
     </div>
   </div>
   <aside>
-    <h1>Posts that talk</h1>
-    <ol>
-      <li>Scroll slowly. Friends munch, then cough it back up when the dish is in front of you.</li>
-      <li>Tap the big mark to chomp, or hold it for a bigger bite.</li>
-      <li>Tap a face to hear it. Press and hold the plate to read everything.</li>
-      <li>On your own dish, swat your friends off the food.</li>
-      <li>Pull the chain. Post a dish with the camera.</li>
-    </ol>
+    <h1>What can the cloth do?</h1>
+    <div class="ideas">
+      <button type="button" data-turns="mess" aria-pressed="true"><b>It gets messy</b><span>Every chomp leaves a stain that stays. Hold the teeth for a bigger mess.</span></button>
+      <button type="button" data-turns="things" aria-pressed="false"><b>Friends leave things</b><span>Tap the bare cloth to draw, write a napkin note or drop something.</span></button>
+      <button type="button" data-turns="setting" aria-pressed="false"><b>The poster sets the table</b><span>Add a drink, a side, the receipt or another photo when you post.</span></button>
+    </div>
+    <fieldset><legend>Weave</legend><div class="pick" id="pick-weave"></div></fieldset>
+    <p class="also">The whole table is always there. Pinch out, or tap the four squares, then tap a plate to drop back in.</p>
     <fieldset><legend>Tilt the phone</legend><input id="tilt" type="range" min="-100" max="100" value="0" aria-label="Tilt the phone"></fieldset>
-    <fieldset><legend>Chomp mark</legend><div class="pick marks" id="pick-mark"></div></fieldset>
     <fieldset><legend>Which day</legend><div class="pick" id="pick-day"></div></fieldset>
     <fieldset><legend>Your phone</legend><div class="pick" id="pick-sound"></div></fieldset>
     <p class="fine">The people and posts are made up. Holding to talk plays a sample line here; typing uses your own words.</p>

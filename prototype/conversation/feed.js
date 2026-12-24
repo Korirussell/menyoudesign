@@ -32,6 +32,13 @@ export class Feed {
     return post;
   }
 
+  nearest() {
+    const { scrollTop, clientHeight } = this.el;
+    return this.posts.find((p) => p.el.offsetTop + p.el.offsetHeight > scrollTop + clientHeight / 2) || this.posts.at(-1);
+  }
+
+  jumpTo(post) { this.el.scrollTo({ top: post.el.offsetTop, behavior: "instant" }); }
+
   showing() { return this.posts.find((p) => p.phase !== "munch"); }
 
   tick(dt, now) {

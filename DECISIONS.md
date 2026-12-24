@@ -12,7 +12,8 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-24 | Cooked, Takeout and Dorm hack go. A post can say "homemade", and the place is optional and typed. The app never asks for location. |
 | 2026-12-24 | Tilting the phone moves the light chain, loose crumbs and heads. Food and buttons stay still. |
 | 2026-12-24 | Lights off is mocha, not near-black. |
-| 2026-12-24 | The feed looks like a full table: one dish per screen on its own coloured tablecloth, plate kept, name in giant tight letters. This replaces the white page on the feed. |
+| 2026-12-24 | The feed looks like a full table: one dish per screen on its own coloured tablecloth, plate kept, name below it in giant tight letters. This replaces the white page on the feed. |
+| 2026-12-24 | The tablecloth takes the poster's own colour, and its weave stays fine and quiet. |
 | 2026-12-23 | The app asks about notifications after your first post, review or chomp, whichever comes first. Still only once. This changes the call to ask only after a first post. |
 | 2026-12-23 | The widget guide opens after you've heard a head talk, or on your second visit if you haven't. If the notification question is due too, the guide goes first and the question waits for your next visit. |
 | 2026-12-23 | The "talk with your mouth full" box still stays 3 seconds, but once you allow the mic it stays until you use it or 8 seconds pass. |

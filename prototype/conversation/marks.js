@@ -21,6 +21,7 @@ export const ICONS = {
   stop: icon('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'),
   camera: icon('<path d="M4 8.5h3.5L9 6h6l1.5 2.5H20v10.5H4Z"/><circle cx="12" cy="13.5" r="3.4"/>'),
   feed: icon('<path d="M4 7h16M4 12h16M4 17h10"/>'),
+  table: icon('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'),
   close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
   back: icon('<path d="M15 5l-7 7 7 7"/>'),
   pin: icon('<path d="M12 21c-4.5-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2 6-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/>')

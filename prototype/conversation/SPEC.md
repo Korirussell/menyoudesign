@@ -35,11 +35,23 @@ Photo, then one screen: your head on the plate asks "What's the story?". Hold to
 
 ## The look
 
-Kori picked **Full table with Loud's giant names** (`table-loud`), and `conversation.html` wears it. One dish fills the screen on its own tablecloth and you flick to the next. The name sits on top in huge, tight, lowercase letters, over the top of a big plate. A name over 24 letters gets smaller type. The place and chomps sit bottom left, and mic, chomp and play share a see-through pill bottom right. Bubbles are black, the camera button is tomato, and in mocha the cloths go dark.
+One dish fills the screen on a tablecloth, with a fine weave Kori wants kept as it is. The plate is big and the name sits below it in huge, tight, lowercase letters (45px instead of 56px over 24 letters, 32 letters at most). `conversation.html` wears it as `table-loud-below-mess`.
+
+- **The cloth's colour is the poster's** (`cloth` on each person in the data), close to their chef hat.
+- **The whole table:** pinch out, or tap the four squares, to see today's dishes side by side as one long patchwork cloth. Tap a plate, or pinch in on it, to drop back in.
+
+## Cloth ideas being compared
+
+Each has a switch next to the phone. Nothing here is settled.
+
+- **It gets messy** (`mess.js`): every chomp leaves a stain in the food's own sauce colour, a cup ring or a smear, plus crumbs. It stays, and bigger bites leave more. A dish nobody chomped stays spotless.
+- **Friends leave things** (`things.js`, `leaving.js`): tap the bare cloth for a crayon, a napkin note, hot sauce or a fork. Tap a thing to see who left it.
+- **The poster sets the table:** a drink, a side, the receipt or another photo, picked while posting. The plate gets a little smaller to make room.
+- **Weave:** fine (Kori's pick), clearer, graph paper.
 
 ## Versions being compared
 
-`tables.html` runs six versions of that look: Plain cloth, Picnic, Round table, Bright, Name below and Printed cloth. Names and options are in `tables.js`, styles in `tables.css`. The iPhone app waits until Kori picks one.
+`tables.html` runs the six versions the look came from: Plain cloth, Picnic, Round table, Bright, Name below and Printed cloth. Names and options are in `tables.js`, styles in `tables.css`.
 
 ## The looks it was picked from
 

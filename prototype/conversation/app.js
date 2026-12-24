@@ -6,6 +6,8 @@ import { stepTilt, lean, sense, tilt } from "./tilt.js";
 import { setSilent } from "./sounds.js";
 import { markOf, MARK_NAMES, ICONS } from "./marks.js";
 import { headMarkup } from "./head.js";
+import { WholeTable } from "./whole-table.js";
+import { leaveSomething } from "./leaving.js";
 import { make } from "./dom.js";
 import { LOOKS } from "./looks.js";
 import { TABLES } from "./tables.js";
@@ -31,6 +33,14 @@ const app = {
     toastTimer = setTimeout(() => el.classList.remove("on"), 1900);
   },
   say: (post) => sheets.say(post),
+  touchCloth(post, e) {
+    if (document.documentElement.dataset.things !== "on" || app.busy) return;
+    const box = phone.getBoundingClientRect();
+    post.stop();
+    leaveSomething(app, post, { x: (e.clientX - box.left) / scale, y: (e.clientY - box.top) / scale });
+  },
+  openSheet: (body, name) => sheets.open(body, name),
+  closeSheet: () => sheets.close(),
   words: (post) => sheets.words(post),
   mineMenu: (post) => sheets.mine(post),
   reveal: (post) => feedBox.scrollTo({ top: post.el.offsetTop - (app.look.reveal ?? 104), behavior: "smooth" }),
@@ -53,12 +63,14 @@ async function visit(post, who, chomp, says) {
 }
 
 const sheets = new Sheets(app, $("#sheets")), feed = new Feed(app, feedBox);
+const table = $("#table") && new WholeTable(app, $("#table"), feed);
 const chain = new Chain($("#chain"), { scale: () => scale, flip() { const off = document.documentElement.dataset.lights === "off"; document.documentElement.dataset.lights = off ? "on" : "off"; } });
 
 function setDay(name) {
   day = name;
   comers.forEach(clearTimeout);
   sheets.close();
+  table?.drop();
   $("#posting").classList.remove("on");
   $("#group").textContent = days[name].group;
   feed.fill(days[name]);
@@ -88,6 +100,13 @@ picker($("#pick-day"), [["full", "Full day"], ["slow", "Slow day"]], day, setDay
 picker($("#pick-mark"), Object.keys(MARK_NAMES).map((k) => [k, `${markOf(k, app.me)}<span>${MARK_NAMES[k]}</span>`]), app.mark, (mark) => { app.mark = mark; feed.posts.forEach((p) => p.show()); });
 picker($("#pick-sound"), [["on", "Ringer on"], ["off", "On silent"]], "on", (v) => setSilent(v === "off"));
 
+for (const box of document.querySelectorAll("[data-turns]")) box.onclick = () => {
+  const on = box.getAttribute("aria-pressed") !== "true", { dataset } = document.documentElement;
+  box.setAttribute("aria-pressed", on);
+  dataset[box.dataset.turns] = on ? "on" : "off";
+};
+picker($("#pick-weave"), [["fine", "Fine"], ["clear", "Clearer"], ["graph", "Graph paper"]], "fine", (weave) => { document.documentElement.dataset.weave = weave; });
+
 const wheel = $("#tilt");
 wheel.addEventListener("input", () => lean((wheel.value / 100) * MOST_LEAN));
 const level = () => { wheel.value = 0; lean(0); };
@@ -97,8 +116,14 @@ wheel.addEventListener("keyup", level);
 $("#dock-shoot").innerHTML = ICONS.camera;
 $("#dock-feed").innerHTML = ICONS.feed;
 $("#dock-you").innerHTML = `<span class="head still">${headMarkup(app.me)}</span>`;
-$("#dock-shoot").onclick = () => { feed.showing()?.leave(); openPosting(app, $("#posting")); };
+$("#dock-shoot").onclick = () => { table?.drop(); feed.showing()?.leave(); openPosting(app, $("#posting")); };
 $("#dock-feed").onclick = () => feedBox.scrollTo({ top: 0, behavior: "smooth" });
+if (table) {
+  const label = (out) => { $("#dock-feed").innerHTML = out ? ICONS.feed : ICONS.table; $("#dock-feed").setAttribute("aria-label", out ? "Back to one dish" : "See the whole table"); };
+  label(false);
+  app.onZoom = label;
+  $("#dock-feed").onclick = () => (table.open ? table.hide() : table.show());
+}
 $("#dock-you").onclick = () => app.toast("This mockup is only the feed and posting");
 $("#start").onclick = () => {
   setSilent($("#pick-sound").lastChild.getAttribute("aria-pressed") === "true");
