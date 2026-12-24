@@ -12,7 +12,7 @@ const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 const THINGS = ["dish", "review", "comeback", "chef"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
-const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240;
+const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300;
 
 class Refused extends Error {}
 
@@ -56,7 +56,7 @@ async function storeFaces(form: FormData) {
 }
 
 async function links({ members = [], dishes }: any) {
-  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
+  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -135,6 +135,12 @@ function clean(words: string) {
   return words;
 }
 
+function said(kind: unknown, text: unknown, longest: number, shortest: number) {
+  const words = clean(String(text || "").trim()), spoken = kind === "voice";
+  if (!spoken && words.length < shortest) throw new Refused("too_short");
+  return { spoken, words: words.slice(0, spoken ? MOST_SPOKEN : longest) || null };
+}
+
 function thing({ key, about, dish, who, comeback }: Ask) {
   if (!THINGS.includes(about)) throw new Refused("unknown_thing");
   return { key, about, dish: givenId(dish), who: givenId(who), comeback: givenId(comeback) };
@@ -173,8 +179,12 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (ask.plate && !PLATES.includes(ask.plate)) throw new Refused("bad_plate");
     const post_id = givenId(ask.postId);
     clean(String(ask.name || ""));
+    const place = clean(String(ask.place || "").trim()).slice(0, 40) || null, kind = ask.storyKind || null;
+    if (kind && !["voice", "typed"].includes(kind)) throw new Refused("bad_story");
+    const { spoken, words } = kind ? said(kind, ask.storyWords, 90, 2) : { spoken: false, words: null }, levels = spoken ? loudness(ask.storyLevels) : null;
     const photo = await store("dishes", file(form, "photo"), "image/");
-    const { id, repeat, replaced } = await keeping([photo], () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo, plate: ask.plate || null, post_id }));
+    const recording = spoken ? await keeping([photo], () => store("stories", file(form, "story"), "audio/")) : null;
+    const { id, repeat, replaced } = await keeping([photo, recording], () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo, plate: ask.plate || null, post_id, place, story_kind: kind, story_words: words, story_recording: recording, story_levels: levels }));
     await clear(replaced);
     if (!repeat) later(tell(ask, id, "told_post", site));
     return { id };
@@ -191,21 +201,17 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   swat: ({ key, dish, who }) => sql("swat", { key, dish, who }),
   comeback: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
-    const words = (ask.words || "").trim().slice(0, 60), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
-    if (!spoken && words.length < 2) throw new Refused("too_short");
-    if (!spoken) clean(words);
+    const { spoken, words } = said(ask.kind, ask.words, 60, 2), levels = spoken ? loudness(ask.levels) : null;
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
-    await clear(await keeping([recording], () => sql("add_comeback", { key: ask.key, dish: ask.dish, review_by: ask.review, kind: spoken ? "voice" : "typed", words: words || null, recording, levels })));
+    await clear(await keeping([recording], () => sql("add_comeback", { key: ask.key, dish: ask.dish, review_by: ask.review, kind: spoken ? "voice" : "typed", words, recording, levels })));
     later(tell(ask, ask.dish, "told_comeback", site));
   },
   uncomeback: async ({ key, comeback }) => clear(await sql("remove_comeback", { key, comeback })),
   review: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
-    const words = (ask.words || "").trim(), spoken = ask.kind === "voice", levels = spoken ? loudness(ask.levels) : null;
-    if (!spoken && words.length < 3) throw new Refused("too_short");
-    if (!spoken) clean(words);
+    const { spoken, words } = said(ask.kind, ask.words, 80, 3), levels = spoken ? loudness(ask.levels) : null;
     const recording = spoken ? await store("reviews", file(form, "recording"), "audio/") : null;
-    const replaced = await keeping([recording], () => sql("redo_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words: words.slice(0, 80) || null, recording, levels }));
+    const replaced = await keeping([recording], () => sql("redo_review", { key: ask.key, dish: ask.dish, kind: spoken ? "voice" : "typed", words, recording, levels }));
     await clear(replaced);
     later(tell(ask, ask.dish, "told_review", site));
   },

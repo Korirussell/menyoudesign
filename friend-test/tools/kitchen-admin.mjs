@@ -1,5 +1,5 @@
 const { SUPABASE_URL, SUPABASE_SECRET_KEY: KEY } = process.env;
-const FOLDERS = ["faces", "dishes", "reviews"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
+const FOLDERS = ["faces", "dishes", "reviews", "stories"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
 const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), target = rest.find((word) => !word.startsWith("--"));
 
 const HELP = `node tools/kitchen-admin.mjs <what>
@@ -45,7 +45,7 @@ async function throwOut(paths) {
 }
 
 async function pointedTo() {
-  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
+  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo,story_recording", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
   return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).filter(Boolean));
 }
 
@@ -77,8 +77,8 @@ const JOBS = {
   async reports() {
     const open = await call("/rest/v1/reports?select=*&handled_at=is.null&order=made_at");
     for (const it of open) {
-      const link = it.file && await call(`/storage/v1/object/sign/kitchen/${it.file}`, "POST", { expiresIn: HOUR_S }).catch(() => null);
-      console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who}) in ${it.group_code}`, it.words && `  "${it.words}"`, it.file && `  ${link ? `${SUPABASE_URL}/storage/v1${link.signedURL}` : "the file is gone"}`].filter(Boolean).join("\n"));
+      const links = await Promise.all([it.file, it.sound].filter(Boolean).map((path) => call(`/storage/v1/object/sign/kitchen/${path}`, "POST", { expiresIn: HOUR_S }).then((link) => `  ${SUPABASE_URL}/storage/v1${link.signedURL}`, () => "  the file is gone")));
+      console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who}) in ${it.group_code}`, it.words && `  "${it.words}"`, ...links].filter(Boolean).join("\n"));
     }
     console.log(`${open.length} open reports.`);
   },

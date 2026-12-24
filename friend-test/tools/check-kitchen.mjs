@@ -111,6 +111,49 @@ const checks = {
     assert.equal(stored([dishes[0].photo]), 1);
     assert.notEqual((await serve(ned, "Ned's soup")).id, first.id);
   },
+  async "a cook's story and place travel with the dish, and its recording goes when the dish does"() {
+    const code = query("select add_group('Check Y', 'cooking')"), [lou, max] = await Promise.all([join(code, "Lou"), join(code, "Max")]), postId = crypto.randomUUID();
+    const serve = (more, files) => ask("post", { key: lou, name: "Pho", source: "cooked", ...more }, { photo: picture(), ...files }), plate = async (id) => (await ask("feed", { key: max })).dishes.find((d) => d.id === id);
+    const spoken = { postId, place: "Mum's place", storyKind: "voice", storyWords: "six hours of broth ".repeat(8), storyLevels: [0.5] };
+    const { id } = await serve(spoken, { story: sound() }), first = await plate(id);
+    assert.deepEqual([first.place, first.story.kind, first.story.words, first.story.levels], ["Mum's place", "voice", spoken.storyWords.trim(), [0.5]]);
+    for (const [key, what] of [[max, "feed"], [lou, "past"]]) assert.equal((await fetch(HOST + (await ask(what, { key })).links[first.story.recording])).status, 200);
+    await serve(spoken, { story: sound() });
+    const second = await plate(id);
+    assert.deepEqual([stored([first.story.recording, first.photo]), stored([second.story.recording, second.photo])], [0, 2]);
+    await serve({ postId, storyKind: "typed", storyWords: "x".repeat(100) });
+    assert.deepEqual([(await plate(id)).story, (await plate(id)).place, stored([second.story.recording])], [{ kind: "typed", words: "x".repeat(90), recording: null, levels: null }, null, 0]);
+    const quiet = await serve({});
+    assert.deepEqual([(await plate(quiet.id)).story, (await plate(quiet.id)).place], [null, null]);
+    const told = await serve({ ...spoken, postId: null }, { story: sound() }), { recording } = (await plate(told.id)).story;
+    assert.ok((await ask("report", { key: max, about: "dish", dish: told.id })).ok);
+    assert.equal(await plate(told.id), undefined);
+    assert.equal(query(`select words || '|' || sound from reports where dish = '${told.id}'`), `Pho / Mum's place / ${spoken.storyWords.trim()}|${recording}`);
+    assert.equal(admin("reports").split(`(${(await ask("feed", { key: lou })).me})`)[1].split("\n").filter((line) => line.startsWith("  http")).length >= 2, true);
+    await ask("unpost", { key: lou, dish: told.id });
+    assert.equal(stored([recording]), 0);
+    const last = await serve({ ...spoken, postId: null }, { story: sound() }), kept = (await plate(last.id)).story.recording;
+    query(`update storage.objects set created_at = now() - interval '2 days' where name = '${kept}'`);
+    admin("loose", "--yes");
+    assert.equal(stored([kept]), 1);
+    await ask("leave", { key: lou });
+    assert.equal(stored([kept]), 0);
+    query(`delete from reports where group_code = '${code}'`);
+  },
+  async "a bad story is refused and leaves nothing behind"() {
+    const code = query("select add_group('Check Z', 'anything')"), key = await join(code, "Ola"), size = 600000 + Math.floor(Math.random() * 90000);
+    const photo = new File([new Uint8Array(size)], "p.png", { type: "image/png" }), voice = { storyKind: "voice", storyLevels: [1] };
+    const serve = (more, files) => ask("post", { key, source: "takeout", ...more }, { photo, ...files }).then((r) => r.error);
+    assert.equal(await serve(voice), "bad_file");
+    assert.equal(await serve(voice, { story: picture() }), "bad_file");
+    assert.equal(await serve({ ...voice, storyLevels: [2] }, { story: sound() }), "bad_levels");
+    assert.equal(await serve({ ...voice, storyWords: "kys" }, { story: sound() }), "bad_words");
+    assert.equal(await serve({ storyKind: "typed", storyWords: "kys" }), "bad_words");
+    assert.equal(await serve({ place: "kys" }), "bad_words");
+    assert.equal(await serve({ storyKind: "typed" }), "too_short");
+    assert.equal(await serve({ storyKind: "sung" }), "bad_story");
+    assert.equal(query(`select count(*) from storage.objects where bucket_id = 'kitchen' and (metadata->>'size')::int = ${size}`), "0");
+  },
   async "bites have sizes, and cooks swat once"() {
     const code = query("select add_group('Check G', 'anything')"), [ana, ben, cal] = await Promise.all([join(code, "Ana"), join(code, "Ben"), join(code, "Cal")]);
     const { id } = await ask("post", { key: ana, name: "Pie", source: "cooked", plate: "foil" }, { photo: picture() });
@@ -289,6 +332,13 @@ const checks = {
     assert.ok(dish);
     for (const words of ["kys", "KILL YOURSELF", "k1ll yourself", "you're so fat", "you retard"]) assert.equal((await ask("review", { key: dot, dish, kind: "typed", words })).error, "bad_words", words);
     for (const words of ["so spicy it's criminal", "grape shavings on trash", "your fat noodles win", "fat dumplings, damn good", "this killed me"]) assert.ok((await ask("review", { key: dot, dish, kind: "typed", words })).ok, words);
+    const long = "so good ".repeat(20).trim(), who = (await ask("feed", { key: dot })).me;
+    await refused("bad_words", "review", { key: dot, dish, kind: "voice", words: "kys" }, { recording: sound() });
+    assert.ok((await ask("review", { key: dot, dish, kind: "voice", words: long }, { recording: sound() })).ok);
+    await refused("bad_words", "comeback", { key: cy, dish, review: who, kind: "voice", words: "kys" }, { recording: sound() });
+    assert.ok((await ask("comeback", { key: cy, dish, review: who, kind: "voice", words: long }, { recording: sound() })).ok);
+    const [spoken] = (await ask("feed", { key: cy })).dishes[0].reviews;
+    assert.deepEqual([spoken.words, spoken.comebacks[0].words], [long, long]);
     await refused("bad_words", "post", { key: cy, name: "kys", source: "cooked" }, { photo: picture() });
     await refused("bad_words", "join", { code, name: "kys", hat: "classic", agreed: true }, { closed: picture(), open: picture() });
   },
