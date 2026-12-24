@@ -12,13 +12,13 @@ async function freshPass() {
   return token;
 }
 
-export async function tellPhone(endpoint: string, words: { title: string; body: string }, dish?: string) {
+export async function tellPhone(endpoint: string, words: { title: string; body: string }, dish?: string, quiet = false) {
   if (!Deno.env.get("APNS_KEY")) return;
   const [, server, token] = endpoint.split(":"), host = server === "sandbox" ? "api.sandbox.push.apple.com" : "api.push.apple.com";
   const res = await fetch(`https://${host}/3/device/${token}`, {
     method: "POST",
     headers: { authorization: `bearer ${await freshPass()}`, "apns-topic": APP, "apns-push-type": "alert", "apns-expiration": String(Math.floor(Date.now() / 1000) + HOURS_12) },
-    body: JSON.stringify({ aps: { alert: words, sound: "default", "thread-id": dish }, dish }),
+    body: JSON.stringify({ aps: { alert: words, "thread-id": dish, ...(quiet ? { "interruption-level": "passive" } : { sound: "default" }) }, dish }),
     signal: AbortSignal.timeout(8000)
   });
   if (res.ok) return;

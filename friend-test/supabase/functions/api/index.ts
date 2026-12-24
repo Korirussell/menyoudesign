@@ -9,7 +9,7 @@ const kitchen = supabase.storage.from("kitchen");
 const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "audio/mp4": "m4a", "audio/webm": "webm" };
-const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing"];
+const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 const THINGS = ["dish", "review", "comeback", "chef"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
 const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240;
@@ -85,6 +85,19 @@ async function tell(ask: Ask, dish: string, about: string, site: string) {
 async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
   const phones = to.filter((ear: any) => ear.endpoint.startsWith(APPS)), browsers = to.filter((ear: any) => !ear.endpoint.startsWith(APPS));
   await Promise.all([...phones.map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish))), tellBrowsers(browsers, words, dish, site)]);
+}
+
+async function sendChompNotes(secret: string) {
+  const notes = await sql("chomp_notes", { secret: String(secret) });
+  await Promise.all(notes.flatMap(({ dish, name, friends, to }: any) => {
+    const words = { title: `${listed(friends)} chomped ${name || "your dish"}`, body: "Tap to see the bite marks." };
+    return to.filter((ear: any) => ear.endpoint.startsWith(APPS)).map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish, true)));
+  }));
+}
+
+function listed(names: string[]) {
+  if (names.length > 3) return `${names.length} friends`;
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
 }
 
 async function tellBrowsers(ears: any[], words: object, dish: string | undefined, site: string) {
@@ -200,6 +213,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   report: async (ask, _form, site) => later(ringAll(await sql("report", thing(ask)), NEW_REPORT, site)),
   hide: (ask) => sql("hide", thing(ask)),
   unhide: ({ key, who }) => sql("show_chef", { key, who: givenId(who) }),
+  chompNotes: async ({ secret }) => { await sendChompNotes(secret); },
   unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
   face: async (ask, form) => {
     await sql("who_is", { key: ask.key });
@@ -225,7 +239,8 @@ const reply = (body: unknown, status = 200) => Response.json(body ?? {}, { statu
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: OPEN_DOOR });
   try {
-    const form = await req.formData(), ask = JSON.parse(String(form.get("ask"))) as Ask, answer = ANSWERS[ask.do];
+    const plain = req.headers.get("content-type")?.startsWith("application/json"), form = plain ? new FormData() : await req.formData();
+    const ask = (plain ? await req.json() : JSON.parse(String(form.get("ask")))) as Ask, answer = ANSWERS[ask.do];
     if (!answer) return reply({ error: "unknown_ask" }, 400);
     const origin = req.headers.get("origin") || "", site = origin.startsWith("https://") ? origin : "https://example.com";
     return reply(await answer(ask, form, site));

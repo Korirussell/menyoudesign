@@ -292,6 +292,24 @@ const checks = {
     await refused("bad_words", "post", { key: cy, name: "kys", source: "cooked" }, { photo: picture() });
     await refused("bad_words", "join", { code, name: "kys", hat: "classic", agreed: true }, { closed: picture(), open: picture() });
   },
+  async "the cook gets one silent note, 30 minutes after posting, if anyone chomped"() {
+    const code = query("select add_group('Check X', 'anything')"), [ivo, jan, kim] = await Promise.all([join(code, "Ivo"), join(code, "Jan"), join(code, "Kim")]);
+    const post = async () => (await ask("post", { key: ivo, name: "Curry", source: "cooked" }, { photo: picture() })).id, [eaten, lonely, fresh] = [await post(), await post(), await post()];
+    const me = (await ask("feed", { key: ivo })).me, told = () => query(`select string_agg(dish_id::text, ',') from events where member_id = '${me}' and kind = 'told_chomps'`), secret = query("select timer_secret from settings");
+    query(`insert into push_subscriptions (endpoint, member_id, keys) values ('apns:sandbox:${me}', '${me}', '{}')`);
+    for (const key of [jan, kim]) for (const dish of [eaten, fresh]) await ask("bite", { key, dish });
+    query(`update dishes set created_at = now() - interval '31 minutes' where id in ('${eaten}', '${lonely}')`);
+    await refused("unknown_ask", "chompNotes", { secret: "guess" });
+    await refused("unknown_ask", "chompNotes");
+    assert.equal(told(), "");
+    const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ do: "chompNotes", secret }) });
+    assert.equal(res.status, 200);
+    assert.equal(told(), eaten);
+    await ask("bite", { key: jan, dish: lonely });
+    assert.ok((await ask("chompNotes", { secret })).ok);
+    assert.equal(told(), eaten);
+    assert.equal(query(`select count(*) from dishes where id = '${fresh}' and noted_at is null`), "1");
+  },
   async "the admin script lists first, and removes only what it should"() {
     const code = query("select add_group('Check O', 'anything')"), [oli, pam] = await Promise.all([join(code, "Oli"), join(code, "Pam")]);
     const { id } = await ask("post", { key: pam, source: "cooked" }, { photo: picture() });
