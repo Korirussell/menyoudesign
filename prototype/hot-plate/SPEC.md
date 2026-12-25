@@ -2,6 +2,8 @@
 
 A game around swatting friends off your food, to give people a reason to come back. Kori asked for something with real stakes on 2026-12-24 and picked "Yes, mock it up". **Nothing here is settled**, and the iPhone app waits for it. Open `hot-plate.html`.
 
+**Kori's reaction, 2026-12-24:** likes the plates. Doesn't like the sneaking or playing as the chomper: a chomp should be as simple as a like. Asked what the incentive to swat is. Don't build this version.
+
 ## Rules
 
 - A plate stays hot for a day. Three curls of steam thin out one at a time as it cools. A drink has three ice cubes that melt.
