@@ -183,7 +183,7 @@ begin
     'groups', groups_for(me.id, known),
     'friends', to_jsonb(array(select unnest(friends_of(me.id)) order by 1)),
     'asksWaiting', (select count(*) from friendships f where me.id in (f.low, f.high) and f.asked_by <> me.id and f.accepted_at is null and f.refused_by is null) + (select count(*) from seats s where s.member_id = me.id and s.joined_at is null),
-    'members', (select jsonb_agg(jsonb_build_object('id', m.id, 'name', m.name, 'username', m.username, 'hat', m.hat, 'closed', m.face_closed, 'open', m.face_open) order by m.agreed_at, m.id) from members m where m.id = any(known)),
+    'members', (select jsonb_agg(jsonb_build_object('id', m.id, 'name', m.name, 'username', m.username, 'hat', m.hat, 'closed', m.face_closed, 'open', m.face_open, 'sounds', m.sounds) order by m.agreed_at, m.id) from members m where m.id = any(known)),
     'more', coalesce(cardinality(plates), 0) > most,
     'dishes', coalesce((select jsonb_agg(plate_for(me.id, d, today, me.time_zone, known) order by d.created_at desc) from dishes d where d.id = any(plates[1:most])), '[]')
   );
@@ -297,6 +297,16 @@ begin
   return files;
 end $$;
 
+create or replace function files_of(who uuid) returns text[]
+language sql stable as $$
+  select coalesce(array_agg(f), '{}') from (
+    select unnest(array[face_closed, face_open] || sound_files(sounds)) f from members where id = who
+    union select unnest(array[photo, story_recording] || setting_files(setting)) from dishes where member_id = who
+    union select r.recording from reviews r join dishes d on d.id = r.dish_id where r.member_id = who or d.member_id = who
+    union select c.recording from comebacks c join dishes d on d.id = c.dish_id where who in (c.member_id, c.review_by, d.member_id)
+  ) x where f is not null
+$$;
+
 create or replace function thing_in_reach(me members, about text, dish uuid, who uuid, comeback uuid) returns jsonb
 language plpgsql stable as $$
 declare
@@ -304,7 +314,7 @@ declare
   known uuid[] := circle(me.id);
 begin
   if about = 'chef' then
-    select jsonb_build_object('who', m.id, 'who_name', m.name, 'words', concat_ws(' / ', m.name, m.username), 'file', m.face_open, 'target', m.id) into found_thing
+    select jsonb_build_object('who', m.id, 'who_name', m.name, 'words', concat_ws(' / ', m.name, m.username), 'file', m.face_open, 'more', sound_files(m.sounds), 'target', m.id) into found_thing
       from members m where m.id = thing_in_reach.who and (m.id = any(known) or standing(me.id, m.id) in ('asks', 'asked')
         or exists (select from seats a join seats b on b.group_code = a.group_code where a.member_id = me.id and b.member_id = m.id));
   else

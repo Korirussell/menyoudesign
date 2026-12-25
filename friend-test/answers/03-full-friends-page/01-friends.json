@@ -1,12 +1,12 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T11:39:37Z",
+  "at": "2026-12-25T18:19:12Z",
   "status": 200,
   "answer": {
     "asks": [
       {
-        "id": "707b6d7b-a22b-4b76-afe1-431cd07a32f0",
+        "id": "350cd657-641c-443c-b80b-b85b33dd96ef",
         "hat": "classic",
         "name": "Asker",
         "common": 0,
@@ -16,7 +16,7 @@
     ],
     "asked": [
       {
-        "id": "004e2e01-9b6f-471d-8309-e34ba4f7d52a",
+        "id": "9dad7ff7-aebe-49e3-91be-f1bda911183e",
         "hat": "classic",
         "name": "Asked",
         "common": 0,
@@ -26,14 +26,14 @@
     ],
     "blocked": [
       {
-        "id": "e944d34d-9280-4d87-aa24-6a1e8bcc0c39",
+        "id": "824f4228-f77b-4c05-854f-f39231f1e2d8",
         "name": "Blocked",
         "username": "made_blocked_5"
       }
     ],
     "friends": [
       {
-        "id": "ee7bc7e4-cd5b-4802-96ba-100205762c98",
+        "id": "b219dc01-9d60-442b-8cab-448abd9d9300",
         "hat": "classic",
         "name": "Ben",
         "common": 0,
@@ -45,10 +45,10 @@
       {
         "from": "Ben",
         "name": "Made Soup Club",
-        "group": "YR5E7G8Q5J6H",
+        "group": "6FGZXB29F2AN",
         "people": [
           {
-            "id": "ee7bc7e4-cd5b-4802-96ba-100205762c98",
+            "id": "b219dc01-9d60-442b-8cab-448abd9d9300",
             "hat": "classic",
             "name": "Ben",
             "common": 0,
@@ -56,7 +56,7 @@
             "username": "made_ben_2"
           },
           {
-            "id": "2200a539-555c-404f-a22c-01023ea753ae",
+            "id": "f7ff32c6-6261-4224-bb39-1aec2f046fc9",
             "hat": "classic",
             "name": "Stranger",
             "common": 1,

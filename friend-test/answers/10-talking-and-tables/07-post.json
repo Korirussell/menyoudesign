@@ -5,7 +5,7 @@
     "source": "cooked",
     "plate": "photo",
     "serving": "drink",
-    "postId": "0E9C02AD-CDE5-4C7B-BF2E-5A28AB87B163",
+    "postId": "E3FB4E9A-C766-48A1-9C14-2C4F8A0B8BCC",
     "setting": [
       {
         "kind": "place",
@@ -18,9 +18,9 @@
     "storyKind": "typed",
     "storyWords": "best thing I made"
   },
-  "at": "2026-12-25T11:39:40Z",
+  "at": "2026-12-25T18:19:15Z",
   "status": 200,
   "answer": {
-    "id": "999bfe8c-edbc-4646-8f73-3bae8c322484"
+    "id": "5bf1eb23-cdd2-4462-9da8-b270733041f3"
   }
 }

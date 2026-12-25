@@ -1,33 +1,33 @@
 {
   "ask": "feed",
   "body": {},
-  "at": "2026-12-25T11:39:42Z",
+  "at": "2026-12-25T18:19:17Z",
   "status": 200,
   "answer": {
-    "me": "0fbcfc75-d67f-475c-ba16-0c3736ce2d10",
+    "me": "154abe42-5d1c-4268-9ca4-5e33a7f53b9f",
     "code": null,
     "gold": null,
     "more": false,
     "group": "Made Rest",
     "dishes": [
       {
-        "at": "2026-12-25T11:39:42.269147+00:00",
-        "id": "21994f65-6ff1-41ce-bd37-cdd293651ae0",
-        "who": "d90aaace-6751-4f22-a4e4-b09487d25de2",
+        "at": "2026-12-25T18:19:16.838803+00:00",
+        "id": "a4732edd-787e-46e4-b5c2-98c184e8e8f5",
+        "who": "538cd050-ea24-4213-9930-15a7479ff11f",
         "name": "Ben's stew",
         "bites": [],
         "clean": false,
-        "photo": "dishes/73f5eb48-a3da-458a-8904-87d998479d8b.png",
+        "photo": "dishes/464227c6-d311-4050-9ca7-7bf7fe4bd8d0.png",
         "plate": "foil",
         "races": [
           {
             "ate": 0,
             "size": 1,
             "clean": false,
-            "group": "6BPKMBZRGKD3",
+            "group": "GN8XSJQ6ZCP9",
             "cleanIn": null,
             "tableFor": [
-              "0fbcfc75-d67f-475c-ba16-0c3736ce2d10"
+              "154abe42-5d1c-4268-9ca4-5e33a7f53b9f"
             ]
           }
         ],
@@ -39,32 +39,32 @@
         "serving": "food",
         "setting": [],
         "swatted": [],
-        "calledAt": "2026-12-25T11:39:42.269147+00:00",
+        "calledAt": "2026-12-25T18:19:16.838803+00:00",
         "stickers": [],
         "tableFor": [
-          "0fbcfc75-d67f-475c-ba16-0c3736ce2d10"
+          "154abe42-5d1c-4268-9ca4-5e33a7f53b9f"
         ],
         "biteSizes": {},
         "othersAte": 0
       },
       {
-        "at": "2026-12-25T11:39:42.248196+00:00",
-        "id": "f796168d-d7ae-487e-8baa-a64d0cb4848d",
-        "who": "0fbcfc75-d67f-475c-ba16-0c3736ce2d10",
+        "at": "2026-12-25T18:19:16.820682+00:00",
+        "id": "aab4ce6a-49e4-4f9a-9f67-e2b0dc9fb750",
+        "who": "154abe42-5d1c-4268-9ca4-5e33a7f53b9f",
         "name": "My stew",
         "bites": [],
         "clean": false,
-        "photo": "dishes/82b8bb19-bdb2-47bb-ab54-be38e4c780fd.png",
+        "photo": "dishes/45335f0e-e597-4a71-bb8d-553a1451947f.png",
         "plate": "foil",
         "races": [
           {
             "ate": 0,
             "size": 1,
             "clean": false,
-            "group": "6BPKMBZRGKD3",
+            "group": "GN8XSJQ6ZCP9",
             "cleanIn": null,
             "tableFor": [
-              "d90aaace-6751-4f22-a4e4-b09487d25de2"
+              "538cd050-ea24-4213-9930-15a7479ff11f"
             ]
           }
         ],
@@ -76,10 +76,10 @@
         "serving": "food",
         "setting": [],
         "swatted": [],
-        "calledAt": "2026-12-25T11:39:42.248196+00:00",
+        "calledAt": "2026-12-25T18:19:16.820682+00:00",
         "stickers": [],
         "tableFor": [
-          "d90aaace-6751-4f22-a4e4-b09487d25de2"
+          "538cd050-ea24-4213-9930-15a7479ff11f"
         ],
         "biteSizes": {},
         "othersAte": 0
@@ -87,13 +87,13 @@
     ],
     "groups": [
       {
-        "id": "6BPKMBZRGKD3",
+        "id": "GN8XSJQ6ZCP9",
         "code": null,
         "gold": null,
         "name": "Made Rest",
         "members": [
-          "0fbcfc75-d67f-475c-ba16-0c3736ce2d10",
-          "d90aaace-6751-4f22-a4e4-b09487d25de2"
+          "154abe42-5d1c-4268-9ca4-5e33a7f53b9f",
+          "538cd050-ea24-4213-9930-15a7479ff11f"
         ],
         "waiting": []
       }
@@ -101,39 +101,41 @@
     "hidden": [],
     "pushOn": true,
     "friends": [
-      "d90aaace-6751-4f22-a4e4-b09487d25de2"
+      "538cd050-ea24-4213-9930-15a7479ff11f"
     ],
     "members": [
       {
-        "id": "0fbcfc75-d67f-475c-ba16-0c3736ce2d10",
-        "hat": "classic",
-        "name": "Me",
-        "open": "faces/02f31a0f-79c6-4610-ad49-b4f3e7f191d8.png",
-        "closed": "faces/9ead59ed-71a8-40f2-9bbd-c9f7316f20e2.png",
-        "username": "made_me_44"
-      },
-      {
-        "id": "d90aaace-6751-4f22-a4e4-b09487d25de2",
+        "id": "538cd050-ea24-4213-9930-15a7479ff11f",
         "hat": "classic",
         "name": "Ben",
-        "open": "faces/6e4c68a9-8113-443a-a003-59963e983982.png",
-        "closed": "faces/5286288f-df7d-43a1-9b04-8f45d0628a9d.png",
+        "open": "faces/b057ce43-7dd5-4986-b45b-aa78d6129c23.png",
+        "closed": "faces/39e6ae4d-5b9a-43f2-b681-4397c72d63ca.png",
+        "sounds": null,
         "username": "made_ben_45"
+      },
+      {
+        "id": "154abe42-5d1c-4268-9ca4-5e33a7f53b9f",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/ae6b4908-ab28-4426-a7a4-aa2a1efd84b6.png",
+        "closed": "faces/4793391b-b8bc-4532-9d30-d28599297b39.png",
+        "sounds": null,
+        "username": "made_me_44"
       }
     ],
-    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "pushKey": "BCZsUBmraSSUFIrcrmZiduFSUow7BiQ7R9din2mN5bMGOUf_1wR9YvpbJ_2J4K5Kqf2mawaqfZZEaYycCptjMEU",
     "username": "made_me_44",
     "devourLeft": true,
     "asksWaiting": 0,
     "cookingOnly": false,
-    "version": "96c5145edee8840f13b2a6a7",
+    "version": "5b8bb97e39b0c679062e690c",
     "links": {
-      "faces/9ead59ed-71a8-40f2-9bbd-c9f7316f20e2.png": "/storage/v1/object/sign/kitchen/faces/9ead59ed-71a8-40f2-9bbd-c9f7316f20e2.png?token=",
-      "faces/02f31a0f-79c6-4610-ad49-b4f3e7f191d8.png": "/storage/v1/object/sign/kitchen/faces/02f31a0f-79c6-4610-ad49-b4f3e7f191d8.png?token=",
-      "faces/5286288f-df7d-43a1-9b04-8f45d0628a9d.png": "/storage/v1/object/sign/kitchen/faces/5286288f-df7d-43a1-9b04-8f45d0628a9d.png?token=",
-      "faces/6e4c68a9-8113-443a-a003-59963e983982.png": "/storage/v1/object/sign/kitchen/faces/6e4c68a9-8113-443a-a003-59963e983982.png?token=",
-      "dishes/73f5eb48-a3da-458a-8904-87d998479d8b.png": "/storage/v1/object/sign/kitchen/dishes/73f5eb48-a3da-458a-8904-87d998479d8b.png?token=",
-      "dishes/82b8bb19-bdb2-47bb-ab54-be38e4c780fd.png": "/storage/v1/object/sign/kitchen/dishes/82b8bb19-bdb2-47bb-ab54-be38e4c780fd.png?token="
+      "faces/39e6ae4d-5b9a-43f2-b681-4397c72d63ca.png": "/storage/v1/object/sign/kitchen/faces/39e6ae4d-5b9a-43f2-b681-4397c72d63ca.png?token=",
+      "faces/b057ce43-7dd5-4986-b45b-aa78d6129c23.png": "/storage/v1/object/sign/kitchen/faces/b057ce43-7dd5-4986-b45b-aa78d6129c23.png?token=",
+      "faces/4793391b-b8bc-4532-9d30-d28599297b39.png": "/storage/v1/object/sign/kitchen/faces/4793391b-b8bc-4532-9d30-d28599297b39.png?token=",
+      "faces/ae6b4908-ab28-4426-a7a4-aa2a1efd84b6.png": "/storage/v1/object/sign/kitchen/faces/ae6b4908-ab28-4426-a7a4-aa2a1efd84b6.png?token=",
+      "dishes/464227c6-d311-4050-9ca7-7bf7fe4bd8d0.png": "/storage/v1/object/sign/kitchen/dishes/464227c6-d311-4050-9ca7-7bf7fe4bd8d0.png?token=",
+      "dishes/45335f0e-e597-4a71-bb8d-553a1451947f.png": "/storage/v1/object/sign/kitchen/dishes/45335f0e-e597-4a71-bb8d-553a1451947f.png?token="
     }
   }
 }

@@ -324,6 +324,49 @@ const checks = {
     await settled();
     assert.equal(told(ben, "told_post"), 2);
   },
+  async "three sounds go where your face goes and nowhere else"() {
+    const [ava, ben, cal, out] = await people("Ava", "Ben", "Cal", "Out"), three = () => ({ ba: sound(), ki: sound(), mo: sound() }), saved = () => JSON.parse(query(`select to_json(sound_files(sounds)) from members where id = '${ava.id}'`));
+    await group(ben, [ava, cal], "Pals sounds");
+    await tie(ben, out);
+    const heard = async (who) => (await feed(who)).members.find((m) => m.id === ava.id)?.sounds, wrong = new File(["hi"], "p.txt", { type: "text/plain" }), long = new File([new Uint8Array(100001)], "l.m4a", { type: "audio/mp4" });
+    assert.equal(await heard(ava), null);
+    for (const bad of [{ ba: sound(), ki: sound() }, { ...three(), mo: wrong }, { ...three(), mo: long }, {}]) assert.equal((await ask("sounds", { key: ava.key }, bad)).error, "bad_file");
+    await refused("unknown_chef", "sounds", { key: "NOPE" }, three());
+    assert.ok((await ask("sounds", { key: ava.key }, three())).ok);
+    const first = saved(), { links } = await feed(cal);
+    assert.deepEqual([Object.values(await heard(cal)).sort(), stored(first)], [[...first].sort(), 3]);
+    for (const path of first) assert.equal((await fetch(HOST + links[path])).status, 200);
+    await cook(ben.key);
+    await nowhere(out, first);
+    await ask("befriend", { key: out.key, who: ava.id });
+    await nowhere(out, first);
+    await nowhere(ava, []);
+    const { people: found } = await ask("find", { key: out.key, words: query(`select username from members where id = '${ava.id}'`) });
+    assert.ok(found.length === 1 && !("sounds" in found[0]));
+    await ask("sounds", { key: ava.key }, three());
+    const second = saved();
+    assert.deepEqual([stored(first), stored(second)], [0, 3]);
+    query(`update storage.objects set created_at = now() - interval '2 days' where name in ('${second.join("','")}')`);
+    admin("loose", "--yes");
+    assert.equal(stored(second), 3);
+    assert.ok((await ask("report", { key: cal.key, about: "chef", who: ava.id })).ok);
+    assert.equal(query(`select cardinality(more) from reports where who = '${ava.id}'`), "3");
+    query(`delete from reports where who = '${ava.id}'`);
+    admin("silence", ava.id);
+    assert.equal(stored(second), 3);
+    admin("silence", ava.id, "--yes");
+    assert.deepEqual([await heard(cal), stored(second)], [null, 0]);
+    await ask("sounds", { key: ava.key }, three());
+    const third = saved();
+    await ask("block", { key: ava.key, who: cal.id });
+    await nowhere(cal, third);
+    for (let i = 0; i < 2; i++) assert.ok((await ask("sounds", { key: ava.key, none: true })).ok);
+    assert.deepEqual([await heard(ava), stored(third)], [null, 0]);
+    await ask("sounds", { key: ava.key }, three());
+    const last = saved();
+    await ask("leave", { key: ava.key });
+    assert.equal(stored(last), 0);
+  },
   async "strangers on a friend's dish are only a number, in reviews, comebacks and reports too"() {
     const [ava, ben, cal] = await people("Ava", "Ben", "Cal");
     await ties(ava, [ben, cal]);

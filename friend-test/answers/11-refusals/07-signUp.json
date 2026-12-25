@@ -6,9 +6,9 @@
     "hat": "mango",
     "timeZone": "America/Chicago",
     "agreed": true,
-    "joinId": "3F34F3BD-93DD-469F-B706-4D31C46CF182"
+    "joinId": "24BE20F6-8656-4559-893C-C53F57B57DC1"
   },
-  "at": "2026-12-25T11:39:41Z",
+  "at": "2026-12-25T18:19:16Z",
   "status": 400,
   "answer": {
     "error": "busy_kitchen"

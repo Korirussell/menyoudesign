@@ -1,23 +1,23 @@
 {
   "ask": "feed",
   "body": {},
-  "at": "2026-12-25T11:39:39Z",
+  "at": "2026-12-25T18:19:13Z",
   "status": 200,
   "answer": {
-    "me": "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+    "me": "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
     "code": null,
     "gold": null,
     "more": false,
     "group": "Made Maple Street",
     "dishes": [
       {
-        "at": "2026-12-25T11:39:39.121244+00:00",
-        "id": "d4c28da9-05ad-41b6-8793-623e5da66b1e",
-        "who": "bb358b85-8490-4794-9bf1-9fd089e0d209",
+        "at": "2026-12-25T18:19:13.903313+00:00",
+        "id": "7bf29b67-6236-42a7-b118-47a34325eaa1",
+        "who": "3fcb3588-7128-4384-b28c-ebd10d8c18f3",
         "name": "Faraway curry",
         "bites": [],
         "clean": null,
-        "photo": "dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png",
+        "photo": "dishes/04a32ee2-4530-40c5-8734-23441e26bef5.png",
         "plate": "porcelain",
         "races": [],
         "story": null,
@@ -28,44 +28,44 @@
         "serving": "food",
         "setting": [],
         "swatted": [],
-        "calledAt": "2026-12-25T11:39:39.121244+00:00",
+        "calledAt": "2026-12-25T18:19:13.903313+00:00",
         "stickers": [],
         "tableFor": null,
         "biteSizes": {},
         "othersAte": 1
       },
       {
-        "at": "2026-12-25T11:39:39.101615+00:00",
-        "id": "baa26925-286f-4bd0-a3bb-74dc690e3357",
-        "who": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+        "at": "2026-12-25T18:19:13.881305+00:00",
+        "id": "2afef5f9-6910-4237-bc8b-46d5da0cd2bd",
+        "who": "ca774cb6-bce0-4278-9a43-b785865f00ef",
         "name": "Garlic ramen",
         "bites": [],
         "clean": false,
-        "photo": "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png",
+        "photo": "dishes/9c682af4-7d37-4ce4-b0ab-3fe2cd783efe.png",
         "plate": "porcelain",
         "races": [
           {
             "ate": 0,
             "size": 3,
             "clean": false,
-            "group": "AMBX7PCF9MCH",
+            "group": "KB2NYUJMM9VV",
             "cleanIn": null,
             "tableFor": [
-              "57fe99a4-0fc5-4913-aa33-c66ff976191d",
-              "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
-              "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+              "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
+              "c7532481-2130-4fd1-919a-4ac61593a4ed",
+              "f59547b9-b0b3-4492-b816-6d06e88caaaa"
             ]
           },
           {
             "ate": 0,
             "size": 3,
             "clean": false,
-            "group": "H6UDMTS8VFCY",
+            "group": "7NTHE2N2D32Y",
             "cleanIn": null,
             "tableFor": [
-              "6aa97627-a8a6-4c2d-b206-4691738aaab2",
-              "0f1d033c-5c0f-440a-8575-01655fdbec99",
-              "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+              "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
+              "ec456495-eab7-4c3b-a2c6-e8601347db40",
+              "db48eb47-53c4-447c-96eb-4ce0687077d9"
             ]
           }
         ],
@@ -77,12 +77,12 @@
         "serving": "food",
         "setting": [],
         "swatted": [],
-        "calledAt": "2026-12-25T11:39:39.101615+00:00",
+        "calledAt": "2026-12-25T18:19:13.881305+00:00",
         "stickers": [],
         "tableFor": [
-          "57fe99a4-0fc5-4913-aa33-c66ff976191d",
-          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
-          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+          "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
+          "c7532481-2130-4fd1-919a-4ac61593a4ed",
+          "f59547b9-b0b3-4492-b816-6d06e88caaaa"
         ],
         "biteSizes": {},
         "othersAte": 0
@@ -90,28 +90,28 @@
     ],
     "groups": [
       {
-        "id": "AMBX7PCF9MCH",
+        "id": "KB2NYUJMM9VV",
         "code": null,
         "gold": null,
         "name": "Made Maple Street",
         "members": [
-          "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
-          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
-          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
-          "57fe99a4-0fc5-4913-aa33-c66ff976191d"
+          "ca774cb6-bce0-4278-9a43-b785865f00ef",
+          "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
+          "c7532481-2130-4fd1-919a-4ac61593a4ed",
+          "f59547b9-b0b3-4492-b816-6d06e88caaaa"
         ],
         "waiting": []
       },
       {
-        "id": "H6UDMTS8VFCY",
+        "id": "7NTHE2N2D32Y",
         "code": null,
         "gold": null,
         "name": "Made Climbing Crew",
         "members": [
-          "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
-          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
-          "6aa97627-a8a6-4c2d-b206-4691738aaab2",
-          "0f1d033c-5c0f-440a-8575-01655fdbec99"
+          "ca774cb6-bce0-4278-9a43-b785865f00ef",
+          "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
+          "db48eb47-53c4-447c-96eb-4ce0687077d9",
+          "ec456495-eab7-4c3b-a2c6-e8601347db40"
         ],
         "waiting": []
       }
@@ -119,94 +119,101 @@
     "hidden": [],
     "pushOn": false,
     "friends": [
-      "0f1d033c-5c0f-440a-8575-01655fdbec99",
-      "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
-      "57fe99a4-0fc5-4913-aa33-c66ff976191d",
-      "6aa97627-a8a6-4c2d-b206-4691738aaab2",
-      "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
-      "bb358b85-8490-4794-9bf1-9fd089e0d209"
+      "3fcb3588-7128-4384-b28c-ebd10d8c18f3",
+      "c7532481-2130-4fd1-919a-4ac61593a4ed",
+      "ca774cb6-bce0-4278-9a43-b785865f00ef",
+      "db48eb47-53c4-447c-96eb-4ce0687077d9",
+      "ec456495-eab7-4c3b-a2c6-e8601347db40",
+      "f59547b9-b0b3-4492-b816-6d06e88caaaa"
     ],
     "members": [
       {
-        "id": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+        "id": "d21cb4a1-e7ce-4801-b161-d322c9eafde9",
         "hat": "classic",
-        "name": "Cook",
-        "open": "faces/c80b0140-61ce-41ba-891d-38af3f530058.png",
-        "closed": "faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png",
-        "username": "made_cook_18"
+        "name": "Me",
+        "open": "faces/2a48e34f-8380-488c-8cc8-fd378d414ec9.png",
+        "closed": "faces/f6c3c98c-36cf-4f8c-be4b-0f0d3d6a2348.png",
+        "sounds": null,
+        "username": "made_me_19"
       },
       {
-        "id": "bb358b85-8490-4794-9bf1-9fd089e0d209",
-        "hat": "classic",
-        "name": "Faraway",
-        "open": "faces/adfeac4b-6407-426e-8526-496e9e399140.png",
-        "closed": "faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png",
-        "username": "made_faraway_24"
-      },
-      {
-        "id": "6aa97627-a8a6-4c2d-b206-4691738aaab2",
-        "hat": "classic",
-        "name": "Dee",
-        "open": "faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png",
-        "closed": "faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png",
-        "username": "made_dee_22"
-      },
-      {
-        "id": "0f1d033c-5c0f-440a-8575-01655fdbec99",
-        "hat": "classic",
-        "name": "Eli",
-        "open": "faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png",
-        "closed": "faces/8b4bd0ad-a091-4113-9137-466031a48e10.png",
-        "username": "made_eli_23"
-      },
-      {
-        "id": "57fe99a4-0fc5-4913-aa33-c66ff976191d",
-        "hat": "classic",
-        "name": "Cal",
-        "open": "faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png",
-        "closed": "faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png",
-        "username": "made_cal_21"
-      },
-      {
-        "id": "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+        "id": "c7532481-2130-4fd1-919a-4ac61593a4ed",
         "hat": "classic",
         "name": "Ben",
-        "open": "faces/7149af1f-e033-4543-9361-95f273ac7124.png",
-        "closed": "faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png",
+        "open": "faces/d453ff52-3eae-4868-833d-25ff0f007ec4.png",
+        "closed": "faces/b9b2c57d-c7e0-4021-86eb-0cd9dbf8c052.png",
+        "sounds": null,
         "username": "made_ben_20"
       },
       {
-        "id": "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+        "id": "ca774cb6-bce0-4278-9a43-b785865f00ef",
         "hat": "classic",
-        "name": "Me",
-        "open": "faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png",
-        "closed": "faces/3fb01abd-64d7-4084-be71-804122f50379.png",
-        "username": "made_me_19"
+        "name": "Cook",
+        "open": "faces/7f359961-3652-41bc-9879-cf45a6ac6f04.png",
+        "closed": "faces/6e43cc92-c3d2-4893-ae1c-5e1547c4c49e.png",
+        "sounds": null,
+        "username": "made_cook_18"
+      },
+      {
+        "id": "ec456495-eab7-4c3b-a2c6-e8601347db40",
+        "hat": "classic",
+        "name": "Eli",
+        "open": "faces/b81e20bd-2bb6-4775-a139-420140f8f027.png",
+        "closed": "faces/29e81f4d-4118-4170-86e5-826e19637ec7.png",
+        "sounds": null,
+        "username": "made_eli_23"
+      },
+      {
+        "id": "db48eb47-53c4-447c-96eb-4ce0687077d9",
+        "hat": "classic",
+        "name": "Dee",
+        "open": "faces/7c955fad-f12e-4b5e-9633-8fb83342a616.png",
+        "closed": "faces/e534589e-4b10-4862-bc8d-db83a63f72b4.png",
+        "sounds": null,
+        "username": "made_dee_22"
+      },
+      {
+        "id": "f59547b9-b0b3-4492-b816-6d06e88caaaa",
+        "hat": "classic",
+        "name": "Cal",
+        "open": "faces/62ecf5d7-7205-4ff8-ac86-948f87b1e687.png",
+        "closed": "faces/4a54fb2c-ef5b-41c5-bf9a-039ae9afd0da.png",
+        "sounds": null,
+        "username": "made_cal_21"
+      },
+      {
+        "id": "3fcb3588-7128-4384-b28c-ebd10d8c18f3",
+        "hat": "classic",
+        "name": "Faraway",
+        "open": "faces/8ff03019-7ecb-456e-a6ef-b86ce7c329bf.png",
+        "closed": "faces/3ee458a8-5203-4990-a096-cb15b0901aa2.png",
+        "sounds": null,
+        "username": "made_faraway_24"
       }
     ],
-    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "pushKey": "BCZsUBmraSSUFIrcrmZiduFSUow7BiQ7R9din2mN5bMGOUf_1wR9YvpbJ_2J4K5Kqf2mawaqfZZEaYycCptjMEU",
     "username": "made_me_19",
     "devourLeft": true,
     "asksWaiting": 0,
     "cookingOnly": false,
-    "version": "c493cb98ceb83f7d05576972",
+    "version": "2d7f051b748e005993b54a9a",
     "links": {
-      "faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png": "/storage/v1/object/sign/kitchen/faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png?token=",
-      "faces/c80b0140-61ce-41ba-891d-38af3f530058.png": "/storage/v1/object/sign/kitchen/faces/c80b0140-61ce-41ba-891d-38af3f530058.png?token=",
-      "faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png": "/storage/v1/object/sign/kitchen/faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png?token=",
-      "faces/adfeac4b-6407-426e-8526-496e9e399140.png": "/storage/v1/object/sign/kitchen/faces/adfeac4b-6407-426e-8526-496e9e399140.png?token=",
-      "faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png": "/storage/v1/object/sign/kitchen/faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png?token=",
-      "faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png": "/storage/v1/object/sign/kitchen/faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png?token=",
-      "faces/8b4bd0ad-a091-4113-9137-466031a48e10.png": "/storage/v1/object/sign/kitchen/faces/8b4bd0ad-a091-4113-9137-466031a48e10.png?token=",
-      "faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png": "/storage/v1/object/sign/kitchen/faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png?token=",
-      "faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png": "/storage/v1/object/sign/kitchen/faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png?token=",
-      "faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png": "/storage/v1/object/sign/kitchen/faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png?token=",
-      "faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png": "/storage/v1/object/sign/kitchen/faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png?token=",
-      "faces/7149af1f-e033-4543-9361-95f273ac7124.png": "/storage/v1/object/sign/kitchen/faces/7149af1f-e033-4543-9361-95f273ac7124.png?token=",
-      "faces/3fb01abd-64d7-4084-be71-804122f50379.png": "/storage/v1/object/sign/kitchen/faces/3fb01abd-64d7-4084-be71-804122f50379.png?token=",
-      "faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png": "/storage/v1/object/sign/kitchen/faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png?token=",
-      "dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png": "/storage/v1/object/sign/kitchen/dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png?token=",
-      "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png": "/storage/v1/object/sign/kitchen/dishes/e3b55919-f538-4096-9940-6931eb2d661c.png?token="
+      "faces/f6c3c98c-36cf-4f8c-be4b-0f0d3d6a2348.png": "/storage/v1/object/sign/kitchen/faces/f6c3c98c-36cf-4f8c-be4b-0f0d3d6a2348.png?token=",
+      "faces/2a48e34f-8380-488c-8cc8-fd378d414ec9.png": "/storage/v1/object/sign/kitchen/faces/2a48e34f-8380-488c-8cc8-fd378d414ec9.png?token=",
+      "faces/b9b2c57d-c7e0-4021-86eb-0cd9dbf8c052.png": "/storage/v1/object/sign/kitchen/faces/b9b2c57d-c7e0-4021-86eb-0cd9dbf8c052.png?token=",
+      "faces/d453ff52-3eae-4868-833d-25ff0f007ec4.png": "/storage/v1/object/sign/kitchen/faces/d453ff52-3eae-4868-833d-25ff0f007ec4.png?token=",
+      "faces/6e43cc92-c3d2-4893-ae1c-5e1547c4c49e.png": "/storage/v1/object/sign/kitchen/faces/6e43cc92-c3d2-4893-ae1c-5e1547c4c49e.png?token=",
+      "faces/7f359961-3652-41bc-9879-cf45a6ac6f04.png": "/storage/v1/object/sign/kitchen/faces/7f359961-3652-41bc-9879-cf45a6ac6f04.png?token=",
+      "faces/29e81f4d-4118-4170-86e5-826e19637ec7.png": "/storage/v1/object/sign/kitchen/faces/29e81f4d-4118-4170-86e5-826e19637ec7.png?token=",
+      "faces/b81e20bd-2bb6-4775-a139-420140f8f027.png": "/storage/v1/object/sign/kitchen/faces/b81e20bd-2bb6-4775-a139-420140f8f027.png?token=",
+      "faces/e534589e-4b10-4862-bc8d-db83a63f72b4.png": "/storage/v1/object/sign/kitchen/faces/e534589e-4b10-4862-bc8d-db83a63f72b4.png?token=",
+      "faces/7c955fad-f12e-4b5e-9633-8fb83342a616.png": "/storage/v1/object/sign/kitchen/faces/7c955fad-f12e-4b5e-9633-8fb83342a616.png?token=",
+      "faces/4a54fb2c-ef5b-41c5-bf9a-039ae9afd0da.png": "/storage/v1/object/sign/kitchen/faces/4a54fb2c-ef5b-41c5-bf9a-039ae9afd0da.png?token=",
+      "faces/62ecf5d7-7205-4ff8-ac86-948f87b1e687.png": "/storage/v1/object/sign/kitchen/faces/62ecf5d7-7205-4ff8-ac86-948f87b1e687.png?token=",
+      "faces/3ee458a8-5203-4990-a096-cb15b0901aa2.png": "/storage/v1/object/sign/kitchen/faces/3ee458a8-5203-4990-a096-cb15b0901aa2.png?token=",
+      "faces/8ff03019-7ecb-456e-a6ef-b86ce7c329bf.png": "/storage/v1/object/sign/kitchen/faces/8ff03019-7ecb-456e-a6ef-b86ce7c329bf.png?token=",
+      "dishes/04a32ee2-4530-40c5-8734-23441e26bef5.png": "/storage/v1/object/sign/kitchen/dishes/04a32ee2-4530-40c5-8734-23441e26bef5.png?token=",
+      "dishes/9c682af4-7d37-4ce4-b0ab-3fe2cd783efe.png": "/storage/v1/object/sign/kitchen/dishes/9c682af4-7d37-4ce4-b0ab-3fe2cd783efe.png?token="
     }
   }
 }

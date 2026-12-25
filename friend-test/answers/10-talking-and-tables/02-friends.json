@@ -1,7 +1,7 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T11:39:40Z",
+  "at": "2026-12-25T18:19:15Z",
   "status": 200,
   "answer": {
     "asks": [],
@@ -9,7 +9,7 @@
     "blocked": [],
     "friends": [
       {
-        "id": "6751f7a4-0017-4cd4-a539-1bba205aa20b",
+        "id": "a86c61e6-0e0c-4458-96d0-17b7d4f22429",
         "hat": "classic",
         "name": "Ben",
         "common": 0,

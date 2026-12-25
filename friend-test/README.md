@@ -86,6 +86,7 @@ node tools/kitchen-admin.mjs sizes
 | Read what people reported, with links to the pictures and voices | `reports` |
 | Delete a reported dish, group photo, review or comeback | `takedown <report id>` |
 | Cross off a report without deleting anything | `handled <report id>` |
+| Delete one person's three sounds | `silence <id>` |
 | Choose whose phone hears about new reports | `alerts <id>` |
 | Remove one person and all their files | `remove <id>` |
 | Delete everyone and everything, on April 1 | `wipe` |
@@ -98,6 +99,7 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 |---|---|---|
 | `signUp` | `name`, `hat`, `username`, `timeZone`, `agreed`, `joinId`, files `closed` and `open` | `key` |
 | `nameFree` | `username`, and `joinId` if you have one. No key needed | nothing if it's free, or the reason it isn't |
+| `sounds` | files `ba`, `ki` and `mo`, audio of up to 100 KB each. Sending again replaces them, and `none: true` deletes them | |
 | `username` | `username`: 3 to 20 letters, numbers or `_` | |
 | `findable` | `on` | |
 | `friends` | | `friends`, `asks` (waiting for your yes), `asked` (waiting for theirs), `invites`, `blocked`, `username`, `findable` |
@@ -114,7 +116,7 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 | `answerInvite` | `group`, `yes` | |
 | `leaveGroup` | `group` | |
 
-`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each page has its own `version` to send back as `have`, and an older page's version changes only when its own dishes do. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
+`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each page has its own `version` to send back as `have`, and an older page's version changes only when its own dishes do. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. Each person in `members` has `sounds` (`ba`, `ki`, `mo`, as paths in `links`), or null for the house voice. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
 
 A link code is 8 letters and numbers, so it can be typed, with or without a dash. A scan code is 20, because it makes friends right away. Neither uses 0, 1, I, L or O.
 

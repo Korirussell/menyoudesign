@@ -5,6 +5,7 @@ alter table events add constraint events_kind_check check (kind in ('joined', 'o
 alter table settings add column most_joins_an_hour int not null default 60;
 alter table settings add column most_knocks_an_hour int not null default 120;
 alter table members add column username text unique check (username ~ '^[a-z0-9_]{3,20}$');
+alter table members add column sounds jsonb check (jsonb_typeof(sounds) = 'object' and sounds ?& array['ba', 'ki', 'mo']);
 alter table members add column findable boolean not null default true;
 alter table members add column time_zone text not null default 'America/Chicago';
 update members m set time_zone = g.time_zone from groups g where g.code = m.group_code;
@@ -175,6 +176,22 @@ begin
   update members m set username = pick_username.username where m.id = me.id;
 exception when unique_violation then raise exception 'username_taken';
 end $$;
+
+create function set_sounds(key text, sounds jsonb) returns text[]
+language plpgsql volatile as $$
+declare
+  me members := who_is(key);
+  old jsonb;
+begin
+  select m.sounds into old from members m where m.id = me.id for update;
+  update members m set sounds = set_sounds.sounds where m.id = me.id;
+  return sound_files(old);
+end $$;
+
+create function sound_files(sounds jsonb) returns text[]
+language sql immutable as $$
+  select coalesce(array_agg(value order by key), '{}') from jsonb_each_text(coalesce(sounds, '{}'))
+$$;
 
 create function set_findable(key text, findable boolean) returns void
 language plpgsql volatile as $$

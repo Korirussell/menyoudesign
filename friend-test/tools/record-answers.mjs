@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { API, query, zoneAt } from "./checking.mjs";
 
-const SHELF = new URL("../answers/", import.meta.url), CHANGES = ["username", "befriend", "letGo", "block", "unblock", "findable", "useCode", "makeGroup", "invite", "answerInvite", "leaveGroup", "post", "garnish", "bite", "review", "comeback", "unpost", "unreview", "untape", "uncomeback", "report", "hide", "unhide", "face", "pushOn", "pushOff"];
+const SHELF = new URL("../answers/", import.meta.url), CHANGES = ["username", "befriend", "letGo", "block", "unblock", "findable", "useCode", "makeGroup", "invite", "answerInvite", "leaveGroup", "post", "garnish", "bite", "review", "comeback", "unpost", "unreview", "untape", "uncomeback", "report", "hide", "unhide", "face", "sounds", "pushOn", "pushOff"];
 const uuid = () => crypto.randomUUID().toUpperCase();
 const file = (name, type) => new File([new Uint8Array([1, 2, 3])], name, { type });
 const faces = () => ({ closed: file("closed", "image/png"), open: file("open", "image/png") });
+const sounds = () => ({ ba: file("ba", "audio/mp4"), ki: file("ki", "audio/mp4"), mo: file("mo", "audio/mp4") });
 const plate = () => ({ photo: file("photo", "image/png") });
 const problems = [];
 
@@ -178,6 +179,7 @@ const stories = {
   async "10-talking-and-tables"({ play }) {
     const [me, ben] = await people("Me", "Ben"), taped = () => file("taped", "image/jpeg"), voice = (name) => ({ [name]: file(name, "audio/mp4") });
     await table(me, "Made Talkers", [ben]);
+    await quietly(ben, "sounds", {}, sounds());
     const setting = [{ kind: "place", x: 0.41, y: 0.38, turn: 6, name: "Kizuna" }, { kind: "receipt", x: -0.44, y: 0.35, turn: -7, total: "$18.50", from: "Kizuna" }, { kind: "photo", x: -0.4, y: -0.4, turn: -5, caption: "we ordered two" }];
     const post = { name: "Garlic ramen", source: "takeout", plate: "porcelain", serving: "food", setting }, spoken = { storyKind: "voice", storyWords: "I waited 40 minutes", storyLevels: [0.12, 0.55, 0.8] };
     const { id } = await play(me, "post", { ...post, ...spoken, postId: uuid() }, { ...plate(), taped: taped(), ...voice("story") });
@@ -220,6 +222,7 @@ const stories = {
     await refuse("slow_down", cal, "find", { words: "ben" });
     await refuse("unknown_chef", { key: "TYPEDKEY0001" }, "feed");
     await refuse("unknown_dish", me, "bite", { dish: crypto.randomUUID(), size: "chomp" });
+    await refuse("bad_file", me, "sounds", {}, { ba: sounds().ba });
     await refuse("bad_time", me, "feed", { before: "soon" });
   },
   async "12-the-rest"({ play }) {
@@ -246,6 +249,9 @@ const stories = {
     await play(me, "pushOff");
     for (const body of [{ kind: "opened" }, { kind: "played", dish: mine, detail: "voice" }, { kind: "tapped_push", dish: mine }, { kind: "invited" }]) await play(me, "note", body);
     await play(me, "face", { hat: "tomato" }, faces());
+    await play(me, "sounds", {}, sounds());
+    await play(me, "sounds", {}, sounds());
+    await play(me, "sounds", { none: true });
     await play(me, "unpost", { dish: mine });
     await play(me, "leave");
   }

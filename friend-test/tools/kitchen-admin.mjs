@@ -1,5 +1,5 @@
 const { SUPABASE_URL, SUPABASE_SECRET_KEY: KEY } = process.env;
-const FOLDERS = ["faces", "dishes", "reviews", "stories", "tables"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
+const FOLDERS = ["faces", "dishes", "reviews", "stories", "tables", "sounds"], PAGE = 1000, DAY = 24 * 3600 * 1000, HOUR_S = 3600, MB = 1e6;
 const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), target = rest.find((word) => !word.startsWith("--"));
 
 const HELP = `node tools/kitchen-admin.mjs <what>
@@ -11,10 +11,11 @@ const HELP = `node tools/kitchen-admin.mjs <what>
   takedown <id>     delete the dish, group photo, review or comeback in a report
   handled <id>      cross a report off without deleting anything
   alerts <id>       send "New report" notifications to this person
+  silence <id>      delete one person's three sounds, so they get the house voice
   loose             delete files older than a day that nothing points to
   wipe              delete every group, person, dish, report and file
 
-remove, takedown, loose and wipe only say what they would do until you add --yes.`;
+remove, takedown, silence, loose and wipe only say what they would do until you add --yes.`;
 
 async function call(path, method = "GET", body) {
   const headers = { apikey: KEY, "content-type": "application/json" };
@@ -45,8 +46,8 @@ async function throwOut(paths) {
 }
 
 async function pointedTo() {
-  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open", "id"), rows("dishes", "photo,story_recording,setting", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
-  return new Set([...members, ...dishes, ...reviews, ...comebacks].flatMap(Object.values).flatMap((held) => Array.isArray(held) ? held.map((thing) => thing.photo) : held).filter(Boolean));
+  const [members, dishes, reviews, comebacks] = await Promise.all([rows("members", "face_closed,face_open,sounds", "id"), rows("dishes", "photo,story_recording,setting", "id"), rows("reviews", "recording", "dish_id,member_id"), rows("comebacks", "recording", "id")]);
+  return new Set([...members, ...members.map((chef) => chef.sounds || {}), ...dishes, ...reviews, ...comebacks].flatMap(Object.values).flatMap((held) => Array.isArray(held) ? held.map((thing) => thing.photo) : held).filter(Boolean));
 }
 
 const openReport = async () => (await call(`/rest/v1/reports?select=id,about,who,who_name&id=eq.${encodeURIComponent(target)}`))[0];
@@ -85,7 +86,7 @@ const JOBS = {
   async takedown() {
     const it = target && await openReport();
     if (!it) return console.log("There's no report with that id.");
-    if (it.about === "chef") return console.log(`That report is about a person. Use: remove ${it.who}`);
+    if (it.about === "chef") return console.log(`That report is about a person. Use: remove ${it.who}, or: silence ${it.who}`);
     if (sure) await throwOut(await call("/rest/v1/rpc/take_down", "POST", { report: it.id }));
     console.log(`The ${it.about} by ${it.who_name}. ${ending()}`);
   },
@@ -99,6 +100,13 @@ const JOBS = {
     if (!target) return console.log(HELP);
     await call("/rest/v1/settings?only_row=is.true", "PATCH", { alerts_to: target });
     console.log("Reports will notify that person, if their notifications are on.");
+  },
+  async silence() {
+    if (!target) return console.log(HELP);
+    const [chef] = await call(`/rest/v1/members?select=name,chef_key,sounds&id=eq.${encodeURIComponent(target)}`);
+    if (!chef?.sounds) return console.log("Nobody with that id has sounds.");
+    if (sure) await throwOut(await call("/rest/v1/rpc/set_sounds", "POST", { key: chef.chef_key, sounds: null }));
+    console.log(`${chef.name}'s three sounds. ${ending()}`);
   },
   async loose() {
     const all = await files(), needed = await pointedTo(), old = Date.now() - DAY;

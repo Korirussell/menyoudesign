@@ -12,7 +12,7 @@ const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask", "unknown_person", "not_friends", "unknown_code", "own_code", "bad_username", "username_taken", "empty_group", "too_many_groups", "slow_down", "busy_kitchen"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 const THINGS = ["dish", "review", "comeback", "chef", "photo"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
-const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], SERVINGS = ["food", "drink"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300, GROUP_NAME = 24, GROUP_FRIENDS = 7;
+const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], SERVINGS = ["food", "drink"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300, GROUP_NAME = 24, GROUP_FRIENDS = 7, SOUNDS = ["ba", "ki", "mo"], MOST_SOUND_BYTES = 100_000;
 const OURS = ["menyou", "admin", "support", "help", "official", "moderator"];
 const SETTING: Record<string, Record<string, number>> = { drink: {}, receipt: { total: 12, from: 24 }, place: { name: 24 }, photo: { caption: 24 } }, PICTURES: Record<string, string> = { drink: "drink", photo: "taped" };
 
@@ -64,7 +64,7 @@ async function storeAll(wanted: Upload[]) {
 const storeFaces = (form: FormData) => storeAll([["faces", file(form, "closed"), "image/"], ["faces", file(form, "open"), "image/"]]);
 
 async function links({ members = [], dishes = [], groups = [], gold }: any) {
-  const paths = [...new Set([gold?.photo, ...groups.map((g: any) => g.gold?.photo), ...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])])].filter(Boolean);
+  const paths = [...new Set([gold?.photo, ...groups.map((g: any) => g.gold?.photo), ...members.flatMap((m: any) => [m.closed, m.open, ...Object.values(m.sounds || {})]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -344,6 +344,14 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await sql("who_is", { key: ask.key });
     const faces = await storeFaces(form);
     await clear(await keeping(faces, () => sql("change_face", { key: ask.key, hat: ask.hat, face_closed: faces[0], face_open: faces[1] })));
+  },
+  sounds: async ({ key, none }, form) => {
+    await sql("who_is", { key });
+    if (none === true) return clear(await sql("set_sounds", { key, sounds: null }));
+    const given = SOUNDS.map((name) => file(form, name));
+    if (given.some((one) => !one || !one.size || one.size > MOST_SOUND_BYTES)) throw new Refused("bad_file");
+    const paths = await storeAll(given.map((one): Upload => ["sounds", one, "audio/"]));
+    await clear(await keeping(paths, () => sql("set_sounds", { key, sounds: Object.fromEntries(SOUNDS.map((name, i) => [name, paths[i]])) })));
   },
   pushOn: ({ key, endpoint, keys }) => sql("set_push", { key, endpoint, keys }),
   pushOff: ({ key }) => sql("drop_push", { key }),
