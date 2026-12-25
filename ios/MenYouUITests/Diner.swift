@@ -50,6 +50,21 @@ class Diner: XCTestCase {
         XCTAssertTrue(app.buttons["Stop"].firstMatch.waitForNonExistence(timeout: 30), "still talking")
     }
 
+    func teach(_ name: String) {
+        hold("Hold and say \(name)", for: 0.8, shooting: name == "ba" ? "voice-1-holding" : nil)
+        let taught = NSPredicate(format: "value == 'recorded'")
+        wait(for: [expectation(for: taught, evaluatedWith: app.buttons["Hold and say \(name)"].firstMatch)], timeout: 10)
+    }
+
+    func teachAll(from button: String) {
+        scroll(to: app.buttons[button].firstMatch)
+        press(button)
+        ["ba", "ki", "mo"].forEach(teach)
+        press("Keep these sounds")
+    }
+
+    func skipTeaching() { if app.buttons["Skip, use the house voice"].firstMatch.waitForExistence(timeout: 10) { app.buttons["Skip, use the house voice"].firstMatch.tap() } }
+
     func skipNudge() { if app.buttons["Not now"].firstMatch.waitForExistence(timeout: 8) { app.buttons["Not now"].firstMatch.tap() } }
 
     func shown(_ name: String) -> XCUIElement {

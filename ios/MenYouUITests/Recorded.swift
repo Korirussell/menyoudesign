@@ -38,7 +38,10 @@ final class Recorded: Diner {
 
     func test01NewPerson() {
         play("01-new-person", joined: false)
-        signUp(as: "made_ava_new", then: "Nobody's eating yet")
+        signUp(as: "made_ava_new", then: "Teach your chef to talk")
+        snap("01 teach")
+        skipTeaching()
+        see("Nobody's eating yet")
         press("You")
         see("Nothing to count yet")
         snap("01 you")
@@ -228,6 +231,27 @@ final class Recorded: Diner {
         see("Eat what your friends cook")
     }
 
+    func test12Sounds() {
+        play("12-the-rest")
+        press("You")
+        skipNudge()
+        teachAll(from: "Record your own sounds")
+        see("Your chef talks like you now")
+        see("Your own three sounds")
+        snap("12 taught")
+        scroll(to: app.buttons["Record your sounds again"].firstMatch)
+        press("Record your sounds again")
+        sleep(2)
+        teach("ki")
+        press("Keep these sounds")
+        see("Your chef talks like you now")
+        scroll(to: app.buttons["Delete your sounds"].firstMatch)
+        press("Delete your sounds")
+        press("Delete my sounds")
+        see("The house voice, tuned just for you")
+        snap("12 forgotten")
+    }
+
     private func refused(_ name: String, _ words: String) {
         see(words)
         shoot("re no " + name)
@@ -319,10 +343,15 @@ final class Recorded: Diner {
         play("09-sunday-and-stats", refusing: "18-week", with: ["-sunday"])
         sleep(4)
         refused("18", "Fast soup")
+        play("10-talking-and-tables", refusing: "22-sounds")
+        press("You")
+        skipNudge()
+        teachAll(from: "Record your own sounds")
+        refused("22", "That didn't save right. Try again")
         play("07-two-races", refusing: "21-bite")
         press("Chomp")
         refused("21", "That dish is gone")
-        play("08-long-feed", refusing: "22-feed")
+        play("08-long-feed", refusing: "23-feed")
         press("See the whole table")
         for _ in 0..<8 { app.swipeUp(velocity: .fast) }
         see("Made dish 30")

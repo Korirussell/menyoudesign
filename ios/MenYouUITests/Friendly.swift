@@ -36,6 +36,7 @@ final class Friendly: Diner {
         press("Snap 2 of 2: mouth open")
         see("hello, chef")
         press("That's my chef")
+        skipTeaching()
         see("Nobody's eating yet")
         sleep(1)
         shoot("fr empty")
