@@ -77,7 +77,7 @@ private extension View {
 struct AgreeScreen: View {
     @Environment(AppState.self) private var app
     private var promises: [String] { [
-        "This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews, and when you use the app.",
+        "This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews\(app.joining.isByFriends ? ", your chef's three sounds if you record them," : ",") and when you use the app.",
         "Your \(app.joining.isByFriends ? "friends" : "group") can see what you post. Kori can see everything, to fix bugs and learn from the test. Nothing gets posted anywhere else.",
         "Be kind. No hate, harassment or nudity. You can report or hide anything, and Kori can take it down.",
         "You can stop and delete it all at any time in You, or by asking Kori. Everything is deleted by April 1, 2027."

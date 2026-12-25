@@ -11,6 +11,10 @@ final class SampleKitchen: Kitchen {
         dish("d4", "dee", "Almost gone pancakes", .cooked, days: 1, bites: ["ben", "cam", "eli"], reviews: [])
     ]
     var faces: [String: Data] = [:]
+    var mySounds: [String: String]?
+    var voices: ((String) -> [String: String]?)?
+    var tapes: ((String) -> Data?)?
+    private var takesSounds: Bool { voices != nil && !isOld }
     var hasCamera = true
     var newFace = ""
 
@@ -104,8 +108,8 @@ final class SampleKitchen: Kitchen {
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
             run()
-            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
-            let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
+            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2, sounds: !takesSounds ? nil : $0.0 == "me" ? mySounds : voices?($0.0), takesSounds: takesSounds) }
+            let taught: [String] = members.flatMap { Array(($0.sounds ?? [:]).values) }, dishes = seen, files = taught + members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             feed.devourLeft = devourLeft
             feed.gold = gold
@@ -117,6 +121,15 @@ final class SampleKitchen: Kitchen {
             if let version = feed.version, body["have"] as? String == version { return Data(#"{"same":true,"version":"\#(version)"}"#.utf8) }
             return try packer.encode(feed)
         case "leave": left = true
+        case "sounds":
+            if !takesSounds { throw Refused(reason: "unknown_ask") }
+            guard body["none"] as? Bool != true else { mySounds = nil; break }
+            guard files.map(\.name) == ["ba", "ki", "mo"], files.allSatisfy({ $0.data.count <= 100_000 }) else { throw Refused(reason: "bad_file") }
+            mySounds = Dictionary(uniqueKeysWithValues: files.map { file in
+                let path = "sounds/\(UUID().uuidString)-\(file.name).m4a"
+                faces[path] = file.data
+                return (file.name, path)
+            })
         case "report", "hide":
             let mark = spot(body)
             if what == "hide" || body["about"] as? String != "chef" { hidden.insert(mark) }
@@ -230,7 +243,7 @@ final class SampleKitchen: Kitchen {
     @MainActor func file(_ link: String) async throws -> Data {
         if let face = faces[link] { return face }
         if link.hasPrefix("faces/"), let face = Bundle.main.url(forResource: "sample-" + link.dropFirst(6), withExtension: "png").flatMap({ try? Data(contentsOf: $0) }) { return face }
-        if let picture = pictures?(link) { return picture }
+        if let picture = pictures?(link) ?? tapes?(link) { return picture }
         if link.contains("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
         return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!
     }

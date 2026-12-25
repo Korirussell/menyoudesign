@@ -11,12 +11,12 @@ struct Page {
 extension AppState {
     private static let calmEvery = 30.0, raceEvery = 3.0, races = 0.0..<120, visitGap = 5 * 60.0
 
-    func enterKitchen() async {
+    func enterKitchen(isNew: Bool = false) async {
         do { try await refresh() } catch let error as Refused where error.reason == "unknown_chef" {
             return backToTheDoor()
         } catch { say(error.localizedDescription) }
         guard feed?.isByFriends != true || feed?.username != nil else { return screen = .username }
-        screen = .home
+        if isNew, me?.takesSounds == true { teach() } else { screen = .home }
         Ears.warmUp()
         startVisit()
         keepPushFresh()
@@ -115,7 +115,7 @@ extension AppState {
     func refreshQuietly() async { try? await refresh() }
 
     func phaseChanged(to phase: ScenePhase) {
-        if phase != .active { dropHold() }
+        if phase != .active { dropHold(); dropSound() }
         if phase == .background {
             leftAt = .now
             room.tilt.sense(false)

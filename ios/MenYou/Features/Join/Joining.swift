@@ -131,7 +131,7 @@ extension AppState {
                 }
             }
             self.joining = Joining()
-            await self.enterKitchen()
+            await self.enterKitchen(isNew: !new.changingFace)
         }
     }
 

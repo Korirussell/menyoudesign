@@ -7,10 +7,12 @@ final class Pantry {
     @ObservationIgnored private var links: [String: String] = [:]
     @ObservationIgnored private var borrowed: [String: String] = [:]
     @ObservationIgnored private var loading: Set<String> = []
+    @ObservationIgnored private var voices: [String: [String]] = [:]
+    @ObservationIgnored private var tuning: Set<String> = []
     @ObservationIgnored private var linksEnd = Date.distantPast
     private let shelf = Pantry.place
     private static var place: URL { URL.cachesDirectory.appending(path: ChefKey.isMadeUp ? "made-up-files" : "kitchen-files") }
-    private static let menu = "feed", linksLast = 50 * 60.0, largest = 1000.0
+    private static let menu = "feed", linksLast = 50 * 60.0, patience = 30, largest = 1000.0
 
     func keep(_ answer: Data) {
         linksEnd = .now + Self.linksLast
@@ -45,7 +47,30 @@ final class Pantry {
                 images[path] = image
             }
         }
+        tune(feed.members, from: kitchen)
     }
+
+    private func tune(_ members: [Member], from kitchen: any Kitchen) {
+        for gone in voices.keys where !members.contains(where: { $0.id == gone && $0.sounds != nil }) {
+            voices[gone] = nil
+            Gibberish.learn(nil, of: gone)
+        }
+        for member in members {
+            let who = member.id, paths = Syllable.names.compactMap { member.sounds?[$0] }
+            guard paths.count == Syllable.names.count, voices[who] != paths, tuning.insert(who).inserted else { continue }
+            Task {
+                defer { tuning.remove(who) }
+                var files: [URL] = []
+                for path in paths { if let file = try? await file(path, from: kitchen) { files.append(file) } }
+                let clips = await Task.detached { [files] in files.compactMap(Syllable.clip) }.value
+                guard clips.count == paths.count else { return }
+                voices[who] = paths
+                Gibberish.learn(clips, of: who)
+            }
+        }
+    }
+
+    func tuned(_ who: String) async { for _ in 0..<Self.patience where tuning.contains(who) { try? await Task.sleep(for: .milliseconds(50)) } }
 
     func borrow(_ more: [String: String], for feed: Feed, from kitchen: any Kitchen) {
         borrowed = more
@@ -72,6 +97,8 @@ final class Pantry {
         images = [:]
         outlines = [:]
         borrowed = [:]
+        voices.keys.forEach { Gibberish.learn(nil, of: $0) }
+        voices = [:]
         try? FileManager.default.removeItem(at: shelf)
     }
 

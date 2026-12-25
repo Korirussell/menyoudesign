@@ -6,16 +6,19 @@ struct Beat {
 }
 
 struct GibberishVoice {
-    let pitch, stepMs: Double
+    var who: String
+    let pitch, stepMs, throat: Double
     let seed: UInt32
 
     static func count(_ id: String) -> UInt32 { id.utf16.reduce(7) { $0 &* 31 &+ UInt32($1) } }
 
     init(of id: String) {
-        let n = Self.count(id)
-        pitch = 120 + Double(n % 8) * 22
-        stepMs = 125 - Double(2 + (n >> 5) % 4) * 9
-        seed = Gibberish.hash(id) % 97
+        let n = Gibberish.hash(id)
+        who = id
+        pitch = 120 + Double(n % 1009) / 1008 * 160
+        stepMs = 125 - Double(2 + (n >> 10) % 4) * 9
+        throat = 0.86 + Double((n >> 14) % 101) / 100 * 0.28
+        seed = n % 97
     }
 }
 
@@ -24,7 +27,9 @@ enum Gibberish {
     private static let sounds: [(noisy: Bool, vowel: Character)] = [(false, "a"), (true, "i"), (false, "o"), (true, "e"), (false, "u"), (true, "a"), (true, "i"), (true, "o")]
     private static let formants: [Character: (Double, Double)] = ["a": (800, 1250), "i": (300, 2250), "o": (480, 880), "e": (470, 1900), "u": (340, 820)]
     private static let rise = [1.42, 1.24, 1.1]
+    private static let ownSpeed = 1.45, ownSpread = 0.05, houseSpread = 0.022
     nonisolated(unsafe) private static var kits: [String: [[Float]]] = [:]
+    nonisolated(unsafe) private static var own: [String: [[Float]]] = [:]
     private static let shelf = NSLock()
 
     private struct Note {
@@ -36,20 +41,35 @@ enum Gibberish {
     static func hash(_ text: String) -> UInt32 { text.utf16.reduce(2166136261) { ($0 ^ UInt32($1)) &* 16777619 } }
 
     static func speak(_ words: String, as voice: GibberishVoice) -> (sound: Data, beats: [Beat], ms: Double) {
-        let (notes, ms) = score(words, step: voice.stepMs), kit = kit(for: voice)
+        let (notes, ms) = score(words, step: voice.stepMs), own = own(of: voice.who), kit = own ?? kit(for: voice)
         var mix = [Float](repeating: 0, count: Int((ms + 400) / 1000 * rate))
         for note in notes {
-            let h = hash(note.chunk), speed = (1 + (Double((h >> 4) % 9) - 4) * 0.022) * note.pitch
-            add(kit[Int(h % 8)], to: &mix, at: note.at / 1000, speed: note.length > voice.stepMs ? speed * 0.6 : speed, longest: note.length * 1.15 / 1000, gain: 0.6 * note.gain, bend: note.bend)
+            let h = hash(note.chunk), sound = kit[Int(h % UInt32(kit.count))], speed = (1 + (Double((h >> 4) % 9) - 4) * (own == nil ? houseSpread : ownSpread)) * note.pitch
+            if own == nil {
+                add(sound, to: &mix, at: note.at / 1000, speed: note.length > voice.stepMs ? speed * 0.6 : speed, longest: note.length * 1.15 / 1000, gain: 0.6 * note.gain, bend: note.bend)
+            } else {
+                add(sound, to: &mix, at: note.at / 1000, speed: speed * ownSpeed, longest: note.length * 1.3 / 1000, gain: 0.6 * note.gain, bend: note.bend)
+            }
         }
         return (Wave.file(mix, rate: rate), notes.map { Beat(at: $0.at, length: $0.length, loud: $0.loud, shout: $0.shout, hop: $0.hop) }, ms)
     }
 
     static func poke(_ voice: GibberishVoice) -> Data {
         var mix = [Float](repeating: 0, count: Int(0.3 * rate))
-        add(kit(for: voice).randomElement()!, to: &mix, at: 0, speed: 1.15, longest: 0.2, gain: 0.7, bend: 1.3)
+        let own = own(of: voice.who)
+        add((own ?? kit(for: voice)).randomElement()!, to: &mix, at: 0, speed: 1.15 * (own == nil ? 1 : ownSpeed), longest: own == nil ? 0.2 : 0.28, gain: 0.7, bend: 1.3)
         return Wave.file(mix, rate: rate)
     }
+
+    static func alone(_ sound: [Float]) -> (sound: Data, beats: [Beat], ms: Double) {
+        let ms = Double(sound.count) / rate / ownSpeed * 1000
+        var mix = [Float](repeating: 0, count: Int((ms + 100) / 1000 * rate))
+        add(sound, to: &mix, at: 0, speed: ownSpeed, longest: ms / 1000, gain: 0.7, bend: 1)
+        return (Wave.file(mix, rate: rate), [Beat(at: 0, length: ms, loud: 0.8)], ms)
+    }
+
+    static func learn(_ sounds: [[Float]]?, of who: String) { shelf.withLock { own[who] = sounds } }
+    private static func own(of who: String) -> [[Float]]? { shelf.withLock { own[who] } }
 
     static func crunch() -> Data {
         let cracks = (0..<9).map { (at: Double($0) * 0.024 + .random(in: 0...0.012), loud: Double.random(in: 0.4...1)) }
@@ -73,10 +93,9 @@ enum Gibberish {
     }
 
     private static func kit(for voice: GibberishVoice) -> [[Float]] {
-        let name = "\(Int(voice.pitch)):\(voice.seed)"
-        if let made = shelf.withLock({ kits[name] }) { return made }
-        let made = sounds.enumerated().map { i, sound in synth(sound, pitch: voice.pitch, wobble: 1 + (Double((Int(voice.seed) + i * 7) % 9) - 4) * 0.015) }
-        shelf.withLock { kits[name] = made }
+        if let made = shelf.withLock({ kits[voice.who] }) { return made }
+        let made = sounds.enumerated().map { i, sound in synth(sound, pitch: voice.pitch, wobble: voice.throat * (1 + (Double((Int(voice.seed) + i * 7) % 9) - 4) * 0.015)) }
+        shelf.withLock { kits[voice.who] = made }
         return made
     }
 

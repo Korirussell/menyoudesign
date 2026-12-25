@@ -100,6 +100,7 @@ extension AppState {
 
     func interrupted() {
         dropHold(because: "A call stopped it")
+        dropSound()
         hush()
     }
 

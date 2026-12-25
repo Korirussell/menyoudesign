@@ -392,7 +392,10 @@ struct Spoken: Line {
 
 extension AppState {
     func speech(for line: any Line) async throws -> Speech {
-        guard line.kind == .voice, let path = line.recording else { return await .typed(line.words ?? "", as: line.who) }
+        guard line.kind == .voice, let path = line.recording else {
+            await pantry.tuned(line.who)
+            return await .typed(line.words ?? "", as: line.who)
+        }
         return try .taped(await pantry.file(path, from: kitchen), words: line.words, levels: line.levels ?? [])
     }
 }

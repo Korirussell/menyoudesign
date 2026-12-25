@@ -22,6 +22,27 @@ enum Hat: String, Codable, CaseIterable {
 struct Member: Codable, Identifiable {
     let id, name, closed, open: String
     let hat: Hat
+    var sounds: [String: String]?
+    var takesSounds = false
+}
+
+extension Member {
+    private enum Key: String, CodingKey { case id, name, closed, open, hat, sounds }
+
+    init(from decoder: any Decoder) throws {
+        let page = try decoder.container(keyedBy: Key.self)
+        self.init(id: try page.decode(String.self, forKey: .id), name: try page.decode(String.self, forKey: .name), closed: try page.decode(String.self, forKey: .closed), open: try page.decode(String.self, forKey: .open), hat: try page.decode(Hat.self, forKey: .hat), sounds: try? page.decodeIfPresent([String: String].self, forKey: .sounds), takesSounds: page.contains(.sounds))
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var page = encoder.container(keyedBy: Key.self)
+        try page.encode(id, forKey: .id)
+        try page.encode(name, forKey: .name)
+        try page.encode(closed, forKey: .closed)
+        try page.encode(open, forKey: .open)
+        try page.encode(hat, forKey: .hat)
+        if takesSounds { try page.encode(sounds, forKey: .sounds) }
+    }
 }
 
 enum FoodSource: String, Codable, CaseIterable {
@@ -253,7 +274,7 @@ struct Feed: Codable {
 
     var files: [String] { members.flatMap { [$0.closed, $0.open] } + dishes.flatMap { [$0.photo] + $0.setting.compactMap(\.photo) } }
 
-    var recordings: [String] { dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } } }
+    var recordings: [String] { dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } } + members.flatMap { ($0.sounds ?? [:]).values } }
 
     var newestFromFriends: Dish? { dishes.first { $0.who != me } }
 

@@ -109,6 +109,7 @@ See `docs/decide-on-device.md`: face cut-out, spotting an open mouth, blocking p
 - **Snap your face again** is under your head in the You tab. Faces saved before this stay oval until that person snaps again.
 - **A full group stops you at the code screen:** "That group is full". A group has 8 seats.
 - **Joining twice makes one person.** The app picks a random join ID the first time you tap **That's my chef** and keeps it in the keychain until your chef key is saved. If the answer gets lost, or you force quit, trying again finds the same person and keeps your newest name, hat and face. A half-done join also gets past the full-group check, because one of the 8 seats may be yours. The ID can fetch your chef key, so it's never logged.
+- **Teach your chef to talk** comes right after your face, once your chef is saved. Hold ba, ki and mo and say each one once. Each plays back as you let go, and after the third your chef says "welcome in! table for one?" with them. Tap a sound to hear it, hold it to redo it. **Skip, use the house voice** is always there. The mic question comes when you first hold a sound. While the server doesn't know about sounds, this step isn't there. See `voice/SPEC.md`.
 - **Before joining** you read what's saved, who sees it and the rules, then tick two boxes: "I'm 18 or older" and "I agree to the test's rules". The page scrolls and **Next: your name** stays at the bottom, grey until both are ticked. Kori's email and the privacy page are linked there and in the You tab.
 
 ### Without a group code

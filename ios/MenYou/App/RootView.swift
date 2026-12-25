@@ -17,6 +17,7 @@ struct RootView: View {
             case .name: NameScreen()
             case .username: UsernameScreen()
             case .face: FaceScreen()
+            case .teach: TeachScreen()
             case .home: HomeScreen()
             }
             Group {
@@ -40,6 +41,7 @@ struct RootView: View {
                 case .stickers(let dish): StickerSheet(dish: dish).fittedSheet()
                 case .push: PushSheet().fittedSheet()
                 case .addWidget: AddWidgetSheet().fittedSheet()
+                case .forgetSounds: ForgetSoundsSheet().fittedSheet()
                 case .leave: LeaveSheet().fittedSheet()
                 }
             }

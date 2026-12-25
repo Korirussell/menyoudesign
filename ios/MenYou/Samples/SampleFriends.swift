@@ -40,6 +40,8 @@ final class SampleFriends {
         }
         kitchen.social = { [unowned self] in try answer($0, $1) }
         kitchen.season = { [unowned self] in dress(&$0, $1) }
+        kitchen.voices = SampleVoices.paths
+        kitchen.tapes = SampleVoices.file
         kitchen.won = { [unowned self] in wins(of: $0) }
         if let gold = kitchen.gold { for group in groups { times[gold.dish + group.id] = gold.seconds } }
     }

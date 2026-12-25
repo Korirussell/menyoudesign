@@ -17,3 +17,12 @@ Text is split into 2-letter chunks. Each chunk always maps to the same one of yo
 ## Decide on device
 
 Whether 3 sounds is enough variety, the playback speed-up, and how it sounds through the phone speaker.
+
+## On iPhone
+
+- Everything typed plays in the writer's gibberish: reviews, comebacks and stories. Pokes use the same voice. Real voice is the small mic beside the box.
+- **Your three sounds** are trimmed of silence, cut at 1.4 seconds and made equally loud on the phone before they're sent. Under 0.1 seconds, or too quiet: "Didn't catch that. Hold it and say “ba” out loud".
+- **The house voice** is tuned by who you are: its pitch, how deep the throat sounds, its speed and its vowels all differ, so two people who skip don't sound the same.
+- The app downloads each person's sounds once and keeps them ready. If they aren't there yet it waits up to 1.5 seconds, then uses the house voice.
+- Friends' sounds come with the feed and are only used for their chef.
+- There are no pitch or speed sliders yet.

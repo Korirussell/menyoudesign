@@ -3,11 +3,11 @@ import WidgetKit
 
 @Observable @MainActor
 final class AppState {
-    enum Screen { case opening, code, welcome, agree, name, username, face, home }
+    enum Screen { case opening, code, welcome, agree, name, username, face, teach, home }
     enum Tab { case feed, friends, you }
     enum Visit: Equatable { case myCode, scan, newGroup, group(String) }
     enum Sheet: Identifiable {
-        case say(Dish, to: String?, words: String), words(Dish), mine(Dish), stickers(Dish), push, addWidget, leave
+        case say(Dish, to: String?, words: String), words(Dish), mine(Dish), stickers(Dish), push, addWidget, forgetSounds, leave
         var onTheTable: Bool {
             switch self {
             case .say, .words, .mine: true
@@ -22,6 +22,7 @@ final class AppState {
             case .stickers(let dish): "stickers" + dish.id
             case .push: "push"
             case .addWidget: "addWidget"
+            case .forgetSounds: "forgetSounds"
             case .leave: "leave"
             }
         }
@@ -55,6 +56,7 @@ final class AppState {
         didSet { if feed?.newestFromFriends?.bites != oldValue?.newestFromFriends?.bites || feed?.newestFromFriends?.id != oldValue?.newestFromFriends?.id { updateWidget() } }
     }
     var joining = Joining()
+    var teaching: Teaching?
     var playing: Playing?
     var chomping: String?
     var recording: Recording?
