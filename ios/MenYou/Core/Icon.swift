@@ -3,6 +3,7 @@ import SwiftUI
 struct Icon: View {
     private static let box = CGSize(width: 24, height: 24)
     static let mic = Icon("M9 6Q9 3 12 3Q15 3 15 6V11Q15 14 12 14Q9 14 9 11Z M5.5 11.5C5.5 20 18.5 20 18.5 11.5 M12 18V21")
+    static let talk = Icon("M8 4.5H16Q20.5 4.5 20.5 9V11.5Q20.5 16 16 16H11.5L7 20V16Q3.5 15.5 3.5 11.5V9Q3.5 4.5 8 4.5Z M8.5 10.3V10.4M12 10.3V10.4M15.5 10.3V10.4")
     static let play = Icon("M8 5.5V18.5L18.5 12Z", filled: true)
     static let stop = Icon("M9 7H15Q17 7 17 9V15Q17 17 15 17H9Q7 17 7 15V9Q7 7 9 7Z", filled: true)
     static let camera = Icon("M4 8.5H7.5L9 6H15L16.5 8.5H20V19H4Z M15.4 13.5C15.4 9 8.6 9 8.6 13.5C8.6 18 15.4 18 15.4 13.5Z")

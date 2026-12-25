@@ -5,8 +5,9 @@ struct SaySheet: View {
     let dish: Dish
     let to: String?
     @State var words: String
+    @FocusState private var writing: Bool
     static let headroom = 92.0
-    private static let headWide = 102.0
+    private static let headWide = 88.0
 
     private var me: String { app.feed?.me ?? "" }
     private var review: Review? { app.feed?.dishes.first { $0.id == dish.id }?.reviews.first { $0.who == to } }
@@ -16,23 +17,26 @@ struct SaySheet: View {
 
     private var hint: String {
         if let recording = app.recording { return recording.cancelling ? "let go to cancel" : "0:" + String(format: "%02d", Int(recording.ms / 1000)) }
-        guard let review else { return "hold and say it" }
+        guard let review else { return "say something" }
         return "comeback to \(app.name(of: review.answering(me).who).lowercased())"
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            ChefHead(face: app.face(me), size: Self.headWide, mouth: app.mouth).offset(y: -41).frame(height: 32)
+            ChefHead(face: app.face(me), size: Self.headWide, mouth: app.mouth).offset(y: -36).frame(height: 28)
             if let review, app.recording == nil { Text("“\(review.answering(me).said)”").font(.archivo(15)).foregroundStyle(Color.soft).multilineTextAlignment(.center).lineLimit(2).padding(.bottom, 8) }
-            Text(hint).font(Font(Archivo.cut(34, weight: 900))).tracking(-1.9).monospacedDigit().multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6).frame(minHeight: 34).padding(.bottom, 12)
-            TalkButton(dish: dish, purpose: review.map { .comeback(to: $0.who) } ?? .review)
+            Text(hint).font(Font(Archivo.cut(34, weight: 900))).tracking(-1.9).monospacedDigit().multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6).frame(minHeight: 34)
             ZStack {
                 choices.opacity(app.recording == nil ? 1 : 0).allowsHitTesting(app.recording == nil).accessibilityHidden(app.recording != nil)
                 if let recording = app.recording { Text(recording.hint).font(.archivo(15)).foregroundStyle(Color.soft) }
             }
-            .padding(.vertical, 12)
-            typing
+            .padding(.top, 4).padding(.bottom, 8)
+            HStack(spacing: 8) {
+                typing
+                TalkButton(dish: dish, purpose: review.map { .comeback(to: $0.who) } ?? .review)
+            }
         }
+        .onAppear { writing = true }
         .onDisappear { app.hush() }
     }
 
@@ -51,7 +55,7 @@ struct SaySheet: View {
 
     private var typing: some View {
         HStack(spacing: 8) {
-            TextField("or type it", text: $words, prompt: Text("or type it").foregroundStyle(Color.quiet)).font(.archivo(16)).submitLabel(.send).frame(minHeight: 44)
+            TextField("Type it", text: $words, prompt: Text(to == nil ? "type your review" : "type your comeback").foregroundStyle(Color.quiet)).font(.archivo(16)).submitLabel(.send).focused($writing).frame(minHeight: 44)
                 .onChange(of: words) { _, now in words = now.fitting(longest) }
                 .onSubmit { if !tooShort { send() } }
                 .accessibilityLabel(to == nil ? "Your review" : "Your comeback")

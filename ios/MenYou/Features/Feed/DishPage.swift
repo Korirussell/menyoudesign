@@ -98,7 +98,7 @@ struct Acts: View {
     var body: some View {
         HStack(spacing: 2) {
             if !mine {
-                button(.mic, spoke ? "Say it again" : "Say something") { app.openReview(dish) }
+                button(.talk, spoke ? "Say it again" : "Say something") { app.openReview(dish) }
                     .modifier(FullMouth(on: app.mouthFull == dish.id))
             }
             ChompMark(dish: dish)
@@ -123,6 +123,6 @@ private struct FullMouth: ViewModifier {
 
     func body(content: Content) -> some View {
         content.foregroundStyle(on ? Color.pen : .ink).background(on ? Color.mango : .clear, in: .circle)
-            .phaseAnimator(on && !still ? [false, true] : [false]) { mic, up in mic.scaleEffect(up ? 1.14 : 1).rotationEffect(.degrees(up ? -8 : 0)) } animation: { _ in .easeInOut(duration: 0.5) }
+            .phaseAnimator(on && !still ? [false, true] : [false]) { bubble, up in bubble.scaleEffect(up ? 1.14 : 1).rotationEffect(.degrees(up ? -8 : 0)) } animation: { _ in .easeInOut(duration: 0.5) }
     }
 }

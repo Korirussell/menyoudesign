@@ -27,7 +27,7 @@ Without a mic yours is a demo line. The friend you answered comes back once, 4.5
 
 ## On iPhone
 
-- Comebacks live in "everything said": hold the plate, then **Comeback** under a review. The sheet has **Hold to talk**, up to 5 seconds, and a text field.
+- Comebacks live in "everything said": hold the plate, then **Comeback** under a review. The sheet opens with the keyboard up, and a small mic beside the box records up to 5 seconds of your real voice while you hold it.
 - They play right after the review they answer, each from its own face.
 - Once yours is the last line it says **Change comeback**, and the sheet offers to take it back.
 - Not built yet: the cook's reactions.

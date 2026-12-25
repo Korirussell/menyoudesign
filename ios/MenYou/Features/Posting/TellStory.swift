@@ -4,12 +4,13 @@ struct TellStory: View {
     @Environment(AppState.self) private var app
     @Bindable var serving: Serving
     let back: () -> Void
-    @State private var typing = false
     @State private var words = ""
     @FocusState private var writing: Bool
     private static let side = 300.0
 
     private var told: Bool { serving.story != nil }
+    private var written: Bool { tidy.count >= Serving.shortestStory }
+    private var ready: Bool { told || written }
     private var tidy: String { words.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var hint: String {
@@ -27,19 +28,20 @@ struct TellStory: View {
             if !told { telling }
             Spacer(minLength: 0)
             if app.recording == nil {
-                if told { link("Say it again") { typing = false; words = ""; app.forgetStory() } }
-                Button { app.post(serving) } label: {
-                    Text(app.busy ? "Posting…" : told ? "Post it" : "Skip the story and post").font(.archivo(18, 800)).tracking(-0.4).foregroundStyle(told ? .white : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
-                        .background(told ? Color.tomato : .ink.opacity(0.09), in: .capsule).contentShape(.capsule)
+                if told { link("Say it again") { app.forgetStory(); writing = true } }
+                Button { post() } label: {
+                    Text(app.busy ? "Posting…" : ready ? "Post it" : "Skip the story and post").font(.archivo(18, 800)).tracking(-0.4).foregroundStyle(ready ? .white : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
+                        .background(ready ? Color.tomato : .ink.opacity(0.09), in: .capsule).contentShape(.capsule)
                 }
             } else { Text(app.recording?.hint ?? "").font(.archivo(15)).foregroundStyle(Color.soft).frame(minHeight: 56) }
         }
         .buttonStyle(.plain).padding(.horizontal, 18).padding(.top, 4).padding(.bottom, 12)
         .background(Cloth(color: app.feed?.cloth(of: app.feed?.me ?? "") ?? Cloth.plain).ignoresSafeArea())
+        .onAppear { writing = !told }
         .onDisappear { app.dropHold(); app.hush() }
         .confirmationDialog("Some of the written words can't go up", isPresented: $serving.unkind, titleVisibility: .visible) {
             Button("Send my voice without the words") { serving.story?.words = nil; app.post(serving) }
-            Button("Record it again") { app.forgetStory() }
+            Button("Say it again") { app.forgetStory(); writing = true }
         }
     }
 
@@ -57,18 +59,16 @@ struct TellStory: View {
         }
     }
 
-    @ViewBuilder private var telling: some View {
-        if typing {
+    private var telling: some View {
+        HStack(spacing: 8) {
             HStack(spacing: 8) {
-                TextField("Your story", text: $words, prompt: Text("what's the story?").foregroundStyle(Color.quiet)).font(.archivo(17)).submitLabel(.done).focused($writing).frame(minHeight: 44)
+                TextField("Your story", text: $words, prompt: Text("type the story").foregroundStyle(Color.quiet)).font(.archivo(17)).submitLabel(.done).focused($writing).frame(minHeight: 44)
                     .onChange(of: words) { _, now in words = now.fitting(Serving.longestStory) }.onSubmit(tell).accessibilityLabel("Your story")
                 Button(action: tell) { Icon.play.frame(width: 20, height: 20).foregroundStyle(.paper).frame(width: 44, height: 44).background(Color.ink, in: .circle) }
-                    .disabled(tidy.count < Serving.shortestStory).opacity(tidy.count < Serving.shortestStory ? 0.35 : 1).accessibilityLabel("Done")
+                    .disabled(!written).opacity(written ? 1 : 0.35).accessibilityLabel("Hear it")
             }
-            .padding(.leading, 18).padding([.trailing, .vertical], 4).background(Color.ink.opacity(0.07), in: .rect(cornerRadius: 26))
-        } else {
+            .padding(.leading, 18).padding([.trailing, .vertical], 4).background(Color.paper.opacity(0.6), in: .rect(cornerRadius: 26))
             TalkButton(dish: nil, purpose: .story)
-            if app.recording == nil { link("Type it instead") { typing = true; writing = true } }
         }
     }
 
@@ -77,8 +77,14 @@ struct TellStory: View {
     }
 
     private func tell() {
-        guard tidy.count >= Serving.shortestStory else { return }
+        guard written else { return }
         writing = false
         app.tell(Serving.Told(kind: .typed, words: tidy))
+    }
+
+    private func post() {
+        writing = false
+        if !told, written { serving.story = Serving.Told(kind: .typed, words: tidy) }
+        app.post(serving)
     }
 }

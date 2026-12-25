@@ -70,7 +70,7 @@ Three steps: photo, set the table, the story.
   - **Photo:** take one now or pick one from your photos, with a short caption that starts as today's date. It's taped down like a polaroid. Only your group sees it: it stays out of share links and videos.
 - **A drink can be the dish:** snap it like any food. There's no drink on the side. A small **Food / Drink** switch sits above the name. The phone guesses it from the picture, picks food when it isn't sure, and you can change it. A drink gets sipped instead of chomped (`chomp/SPEC.md`).
 - **Drag a thing** to move it. **Tap it** and an **X** shows to take it off. A used button turns dark, and tapping it lets you redo that one.
-- **The story:** hold to talk, 1 to 15 seconds, or type up to 90 letters. Hear it by tapping your head. **Skip the story and post** works too. It's told on the same cloth, and **Post it** is tomato. It plays when friends stop on your dish.
+- **The story:** the keyboard is up, and you type up to 90 letters. The small mic beside the box records 1 to 15 seconds of your real voice while you hold it. The play button lets you hear it first, and after that tapping your head plays it again. **Post it** also works straight from typing. **Skip the story and post** works too. It's told on the same cloth, and **Post it** is tomato. It plays when friends stop on your dish.
 - If the words in it aren't kind, nothing is lost: a typed one stays for you to change, and a spoken one can go without the written words or be said again.
 - **Post it** keeps you there until the kitchen has it. Then the feed scrolls to your dish and says "On the menu! Stickers are under •••".
 - **Tapping a thing in the feed** brings it up close.
