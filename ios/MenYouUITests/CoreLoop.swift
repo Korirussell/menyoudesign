@@ -338,7 +338,7 @@ final class CoreLoop: Diner {
         press("Add steam")
         shoot("14-stickers")
         press("Done")
-        scroll(to: app.buttons["Swat Ben off your plate"])
+        scroll(to: app.buttons["Swat Ben"])
         shoot("14-munching")
         scroll(to: app.staticTexts["Almost gone pancakes"])
         sleep(1)
