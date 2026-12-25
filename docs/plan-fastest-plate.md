@@ -25,7 +25,7 @@ Written December 25, 2026. Kori said "Yes, all of it" to the mockup, then "no ti
 
 ## 3. Changes, in order
 
-**1. Server: remember the times.** A migration and `api`, no visible change. Built in [pull request 16](https://github.com/korirussell/menyoudesign/pull/16), not live.
+**1. Server: remember the times.** A migration and `api`, no visible change. Built in [pull request 16](https://github.com/korirussell/menyoudesign/pull/16) and live since December 25, with Kori's yes. No real race has run on it yet.
 - `dishes` gets `called_at`, `table_for` and `cleaned_at`. Older dishes keep these empty and never win anything.
 - `post_dish` fills in the first two. `add_sized_bite` already locks the dish and spots a clean plate, so it sets `cleaned_at` there and checks the daily Devour.
 - The feed adds each dish's `tableFor` and `cleanIn` (seconds, or nothing), plus the group's `gold` and whether my Devour is left.
@@ -68,6 +68,5 @@ The "one bite left" note in the mockup is **not** in this plan. It would single 
 
 ## 7. Needs Kori
 
-- A yes before the database change goes live.
 - The Apple push key by January 4.
 - A look at each step in the simulator before it merges.
