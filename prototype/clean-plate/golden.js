@@ -4,26 +4,13 @@ import * as sound from "../conversation/sounds.js";
 import { onTable, pack, unpack } from "./box.js";
 import { table, swats, evening, choose, won, missed } from "./table.js";
 
-async function turnsGold(dish, { pause }) {
-  const plate = dish.el.querySelector(".plate"), spin = plate.animate([{ transform: "none" }, { transform: "rotateY(720deg) scale(1.06)" }, { transform: "rotateY(1080deg)" }], { duration: 1100, easing: "ease-in-out" });
-  sound.whoosh();
-  dish.food.kick(3);
-  await pause(560);
-  dish.data.gold = true;
-  dish.el.classList.add("gold");
-  sound.shine();
-  navigator.vibrate?.([20, 40, 60]);
-  dish.shout("golden!", { x: 195, y: 270 });
-  await spin.finished;
-}
-
 export async function cook(app, turn) {
   const { until, pause } = turn, { early, late: [sleepy, busy], friends } = app.set.mine, dish = table(app, "mine", { ate: [], after: 0.02 }), [sender] = early;
   dish.busy = true;
   app.tip("You just posted this");
   await pause(1700);
   app.tip("");
-  await turnsGold(dish, turn);
+  await dish.turnGold(pause);
   await pause(500);
   sent(app, sender, `${app.words.cookName} got the golden plate`, "Everybody eats or it's gone");
   await until(app.next("Dinner time"));

@@ -1,0 +1,144 @@
+{
+  "cookName": "Kori",
+  "best": 19,
+  "groups": {
+    "six": {
+      "name": "Maple Street",
+      "mine": [
+        "ben",
+        "sam",
+        "noor",
+        "cam",
+        "dee"
+      ],
+      "theirs": [
+        "you",
+        "ben",
+        "sam",
+        "noor",
+        "cam"
+      ]
+    }
+  },
+  "dishes": {
+    "mine": {
+      "id": "w1",
+      "who": "you",
+      "name": "Banana croffle",
+      "photo": "croffle_cutout",
+      "sauce": "#B5702E",
+      "posted": 18.4
+    },
+    "theirs": {
+      "id": "w2",
+      "who": "dee",
+      "name": "Strawberry cake, day two",
+      "photo": "cake_strawberry_cutout",
+      "sauce": "#D8344A",
+      "posted": 19.1
+    }
+  },
+  "plans": {
+    "fast": [
+      [
+        "ben",
+        1.6
+      ],
+      [
+        "cam",
+        3
+      ],
+      [
+        "noor",
+        4.8,
+        "devour"
+      ],
+      [
+        "dee",
+        7.4
+      ],
+      [
+        "sam",
+        10
+      ]
+    ],
+    "slow": [
+      [
+        "ben",
+        1.8
+      ],
+      [
+        "cam",
+        4.2
+      ]
+    ],
+    "friend": [
+      "sam"
+    ]
+  },
+  "awards": [
+    {
+      "who": "ben",
+      "title": "first bite",
+      "why": "Ben got there first 6 times"
+    },
+    {
+      "who": "dee",
+      "title": "most devoured",
+      "why": "3 people spent their Devour on Dee's cake"
+    },
+    {
+      "who": "cam",
+      "title": "comeback plate",
+      "why": "Cam's usual plate got 20 minutes faster"
+    }
+  ],
+  "stats": {
+    "list": [
+      {
+        "name": "Your fastest plate",
+        "value": "0:10.6",
+        "more": "Banana croffle, Thursday"
+      },
+      {
+        "name": "Your usual plate",
+        "value": "42 min",
+        "more": "Half your plates are clean by then"
+      },
+      {
+        "name": "First bites",
+        "value": "4",
+        "more": "Times you got there first"
+      },
+      {
+        "name": "Devours you got",
+        "value": "3",
+        "more": "You gave out 5"
+      }
+    ],
+    "hint": "Your 7 PM posts get eaten twice as fast as your lunches."
+  },
+  "versions": [
+    {
+      "id": "fast",
+      "name": "Everybody's hungry",
+      "score": "",
+      "why": "The clock runs from when you post until the last friend bites. Everybody gets a \"food's up\" note, so they can race.",
+      "gold": "The fastest plate this week is gold until somebody beats it. Sunday crowns whoever still has it.",
+      "devour": "Chomps are unlimited. You get one Devour a day, so it means something when somebody spends it on you.",
+      "risk": "People might chomp without looking at the food, just to win.",
+      "last": "Next week the gold starts over, so everybody gets another shot."
+    },
+    {
+      "id": "slow",
+      "name": "Slow night",
+      "score": "",
+      "why": "It's still a clean plate whenever the last friend eats. After an hour the clock goes away.",
+      "gold": "A slow plate can't win gold, but it doesn't lose anything.",
+      "devour": "It works the same on a slow night, so a late friend can still make your day.",
+      "risk": "The cook could still feel ignored, which is why only wins are shown to the group.",
+      "last": "Slow plates still count. The group only ever sees the wins."
+    }
+  ],
+  "record": 10.6
+}

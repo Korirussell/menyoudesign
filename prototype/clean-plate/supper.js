@@ -91,6 +91,19 @@ export class Supper extends Messy {
     if (!munching) { await pause(260); this.sit(who); }
   }
 
+  async turnGold(pause) {
+    const spin = this.el.querySelector(".plate").animate([{ transform: "none" }, { transform: "rotateY(720deg) scale(1.06)" }, { transform: "rotateY(1080deg)" }], { duration: 1100, easing: "ease-in-out" });
+    sound.whoosh();
+    this.food.kick(3);
+    await pause(560);
+    this.data.gold = true;
+    this.el.classList.add("gold");
+    sound.shine();
+    navigator.vibrate?.([20, 40, 60]);
+    this.shout("golden!", { x: MIDDLE.x, y: 270 });
+    await spin.finished;
+  }
+
   async holdBreath(pause, last = this.missing[0]) {
     const bite = this.food.pieces[last], heads = Object.values(this.heads);
     for (const who of this.ate) this.sit(who);
