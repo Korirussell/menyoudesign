@@ -102,7 +102,7 @@ struct FaceScreen: View {
             flash = true
             withAnimation(.easeOut(duration: 0.3)) { flash = false }
             let head = await FaceCut.head(in: photo)
-            #if targetEnvironment(simulator)
+            #if DEBUG && targetEnvironment(simulator)
             if head == nil, app.kitchen is SampleKitchen {
                 if step == .closed { return step = .open }
                 return keep(UIImage(named: "sample-me-closed"), UIImage(named: "sample-me-open"))
