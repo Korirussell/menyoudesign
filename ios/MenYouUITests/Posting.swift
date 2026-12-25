@@ -68,6 +68,7 @@ final class Posting: Diner {
         snapDish()
         press("Add price")
         type("14", into: "how much was it?")
+        if app.keyboards.firstMatch.exists { XCTAssertLessThanOrEqual(app.buttons["Add it"].firstMatch.frame.maxY, app.keyboards.firstMatch.frame.minY, "the keyboard covers the sheet") }
         press("Add it")
         let bill = laid("receipt")
         XCTAssertTrue(bill.waitForExistence(timeout: 20))

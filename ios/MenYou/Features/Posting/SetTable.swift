@@ -15,6 +15,7 @@ struct SetTable: View {
     @State private var caption = ""
     @State private var picked: Setting.Kind?
     @State private var lifted = 0.0
+    @State private var covered = 0.0
     @State private var hinted = false
     @FocusState private var naming: Bool
 
@@ -35,11 +36,13 @@ struct SetTable: View {
         .frame(width: room.size.width, height: room.size.height)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { news in
             guard let keys = news.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-            let covered = room.size.height - keys.minY
-            withAnimation(.easeOut(duration: 0.25)) { lifted = naming && covered > 0 ? max(0, covered - Room.nameUp + 16) : 0 }
+            withAnimation(.easeOut(duration: 0.25)) {
+                covered = max(0, room.size.height - keys.minY)
+                lifted = naming && covered > 0 ? max(0, covered - Room.nameUp + 16) : 0
+            }
         }
         .overlay {
-            if let adding { TableSheet(close: { self.adding = nil }) { sheet(for: adding) }.id(adding) }
+            if let adding { TableSheet(lift: covered, close: { self.adding = nil }) { sheet(for: adding) }.id(adding) }
         }
         .overlay { if let kind = snapping { SnapThing(kind: kind, top: room.top) { snapping = nil; if let photo = $0 { bring(kind, photo) } } } }
     }
@@ -59,7 +62,7 @@ struct SetTable: View {
         let size = serving.name.count > 24 ? 45.0 : 56, showing = naming || serving.name.isEmpty
         return ZStack(alignment: .bottomLeading) {
             if !showing { GiantName(name: serving.name, width: room.nameWide).accessibilityHidden(true).allowsHitTesting(false) }
-            TextField("What is it?", text: $serving.name, prompt: Text("what is it?").foregroundStyle(Color.ink.opacity(0.34)), axis: .vertical)
+            TextField("What is it?", text: $serving.name, prompt: Text("what is it?".loose).foregroundStyle(Color.ink.opacity(0.34)), axis: .vertical)
                 .font(Font(Archivo.giant(size))).tracking(size * -0.058).textInputAutocapitalization(.never).lineLimit(2).focused($naming).submitLabel(.done)
                 .foregroundStyle(showing ? Color.ink : .clear).tint(.tomato)
                 .onChange(of: serving.name) { _, now in

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TableSheet<Content: View>: View {
     var headroom = 0.0
+    var lift = 0.0
     let close: () -> Void
     @ViewBuilder let content: Content
     @Environment(\.accessibilityReduceMotion) private var still
@@ -13,7 +14,7 @@ struct TableSheet<Content: View>: View {
 
     var body: some View {
         GeometryReader { space in
-            let tallest = (space.size.height + space.safeAreaInsets.top) * Self.most
+            let tallest = min((space.size.height + space.safeAreaInsets.top) * Self.most, space.size.height - lift - 24)
             ZStack(alignment: .bottom) {
                 Color.black.opacity(up ? 0.18 : 0).ignoresSafeArea().contentShape(.rect).onTapGesture(perform: leave)
                     .accessibilityLabel("Close").accessibilityAddTraits(.isButton)
@@ -26,7 +27,7 @@ struct TableSheet<Content: View>: View {
                     .frame(height: min(height, tallest))
                     .background(.paper, in: .rect(cornerRadius: 38))
                     .modifier(Rounded(on: headroom == 0))
-                    .padding(8)
+                    .padding(8).padding(.bottom, lift)
                     .offset(y: max(0, pulled))
                     .simultaneousGesture(DragGesture(minimumDistance: 12).updating($pulled) { drag, pulled, _ in if height <= tallest { pulled = drag.translation.height } }
                         .onEnded { if height <= tallest, $0.translation.height > Self.letsGo || $0.predictedEndTranslation.height > Self.letsGo * 3 { leave() } })

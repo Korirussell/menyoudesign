@@ -60,7 +60,7 @@ struct BigTitle: View {
     @State private var width = 340.0
 
     var body: some View {
-        GiantName(name: words, width: width).frame(maxWidth: .infinity, alignment: .leading)
+        GiantName(name: words, width: width).frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
     }
 }

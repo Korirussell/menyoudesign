@@ -151,17 +151,18 @@ private struct PaperSlip: ViewModifier {
 }
 
 private struct FittedSheet: ViewModifier {
-    @State private var height: CGFloat = 300
+    @State private var height = 300.0
 
     func body(content: Content) -> some View {
-        content
-            .padding(.horizontal, 22).padding(.top, 30).padding(.bottom, 12)
-            .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-            .presentationDetents([.height(height)])
-            .presentationDragIndicator(.visible)
-            .presentationCornerRadius(38)
-            .presentationBackground(.paper)
+        ScrollView {
+            content.padding(.horizontal, 22).padding(.top, 30).padding(.bottom, 12)
+                .onGeometryChange(for: Double.self) { $0.size.height } action: { height = $0 }
+        }
+        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+        .presentationDetents([.height(height)])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(38)
+        .presentationBackground(.paper)
     }
 }
 

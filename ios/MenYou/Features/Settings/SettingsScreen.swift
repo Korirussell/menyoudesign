@@ -28,7 +28,8 @@ struct SettingsScreen: View {
                 .frame(minWidth: 0, maxWidth: .infinity).frame(height: 250).padding(.top, 24)
                 BigTitle(words: app.me?.name ?? "").padding(.top, 14)
                 Text(app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
-                Button("Snap your face again") { app.changeFace() }.buttonStyle(.second).padding(.top, 18).padding(.bottom, 22)
+                InviteButton().padding(.top, 18)
+                Button("Snap your face again") { app.changeFace() }.buttonStyle(.clear).padding(.top, 10).padding(.bottom, 22)
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
                 row("Widget on your home screen", "Show me how") {
                     Nudges.mark(Nudges.offeredWidget)
@@ -39,7 +40,6 @@ struct SettingsScreen: View {
                     app.say("Chef key copied")
                 }
                 Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.archivo(15)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 10)
-                InviteButton().padding(.top, 24)
                 HiddenPeople()
                 #if DEBUG
                 if app.kitchen is SampleKitchen { SampleDaySwitch() }
@@ -47,7 +47,7 @@ struct SettingsScreen: View {
                 row("Leave and delete everything", "") { app.sheet = .leave }.padding(.top, 20)
                 ContactLines(asking: "Something broken, or something not okay? Write to Kori.").padding(.top, 16)
             }
-            .padding(.horizontal, 18).padding(.bottom, 130)
+            .padding(.horizontal, 18).padding(.bottom, 150)
         }
         .scrollIndicators(.hidden)
         .clothBehindClock(cloth).onCloth(cloth)
