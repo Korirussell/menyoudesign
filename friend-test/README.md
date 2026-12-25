@@ -16,6 +16,8 @@ supabase/
   functions/api/       the only door to the data
 tools/
   check-kitchen.mjs    checks the backend's rules
+  check-friends.mjs    checks friends, groups, races and what a stranger can see
+  checking.mjs         what both checks share
   kitchen-admin.mjs    measures space, cleans up files, removes a person, wipes everything
   try-with-friends.mjs plays several friends in a real browser
 ```
@@ -26,7 +28,7 @@ tools/
 2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
 3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` that changes `app/` publishes it at https://korirussell.github.io/menyoudesign/. Only the app is published, not the prototype.
 
-4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. `20261224180000_set_table.sql`, the cook's story and the things on the table, went live later that day. So did `20261224230000_drinks.sql`, which lets a post be a drink. Not live yet: `20261225060000_fastest_plate.sql`, the race to the fastest clean plate. Apply it before deploying the function that uses it. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
+4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. `20261224180000_set_table.sql`, the cook's story and the things on the table, went live later that day. So did `20261224230000_drinks.sql`, which lets a post be a drink. The race to the fastest clean plate, `20261225060000_fastest_plate.sql`, went live on 2026-12-25. **Not live yet:** `20261226000000_friends.sql` and `20261226010000_races.sql`, friends instead of group codes. They need Kori's yes for that exact change. Apply both together, then deploy the function right away, because the old function can't read the new tables. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
 
 ## Run the test
 
@@ -57,7 +59,7 @@ update settings set starts_on = '2027-02-01';
 | Do dishes get an answer? | `select * from dishes_answered` |
 | Do cooking groups or anything groups do better? | `select * from cooking_or_anything` |
 | Does anyone look back at their food? | `select * from looked_back` |
-| Did the people on their own bring in 2 friends within 3 days? | `select * from brought_friends where group_name like 'Solo %'` |
+| Did people who joined make 2 friends within 3 days? | `select * from brought_friends` |
 | What did people report? | `select * from reports where handled_at is null` |
 
 Someone lost the app: `select name, chef_key from members`. They enter the key under "Already joined?".
@@ -80,13 +82,42 @@ node tools/kitchen-admin.mjs sizes
 |---|---|
 | See how much space the files use | `sizes` |
 | Delete files older than a day that nothing points to | `loose` |
-| See who is in a group, with their ids | `chefs <group code>` |
+| See who is in a group, or everyone, with their ids | `chefs [group code]` |
 | Read what people reported, with links to the pictures and voices | `reports` |
 | Delete a reported dish, group photo, review or comeback | `takedown <report id>` |
 | Cross off a report without deleting anything | `handled <report id>` |
 | Choose whose phone hears about new reports | `alerts <id>` |
 | Remove one person and all their files | `remove <id>` |
 | Delete everyone and everything, on April 1 | `wipe` |
+
+## Friends and groups
+
+Not live yet. A row in `members` is a person now, not somebody's place in one group. `seats` says who is in which group, `friendships` says who has said yes to whom, and `races` holds one clean plate race per dish and group. Every old ask still works, and joining by code still works for groups made with `add_group`. Groups made in the app can't be joined by code.
+
+| Ask | Send | Get back |
+|---|---|---|
+| `signUp` | `name`, `hat`, `username`, `timeZone`, `agreed`, `joinId`, files `closed` and `open` | `key` |
+| `username` | `username`: 3 to 20 letters, numbers or `_` | |
+| `findable` | `on` | |
+| `friends` | | `friends`, `asks` (waiting for your yes), `asked` (waiting for theirs), `invites`, `blocked`, `username`, `findable` |
+| `find` | `words`, at least 3 letters | `people`, up to 10, never with a face |
+| `befriend` | `who`. Also says yes to somebody who asked you | `standing`: `asked` or `friends` |
+| `letGo` | `who`. Removes a friend, says no, or takes back your own request | |
+| `block`, `unblock` | `who` | |
+| `scanCode` | | `code`, `endsAt`, 10 minutes later |
+| `link` | `fresh: true` for a new one | `code` |
+| `whoseCode` | `code`, no key needed | `name`, `username`, `hat`, `kind` |
+| `useCode` | `code` | `standing`: a scan makes you friends, a link only asks |
+| `makeGroup` | `name`, `who` (friends' ids), `makeId` | `id` |
+| `invite` | `group`, `who` | |
+| `answerInvite` | `group`, `yes` | |
+| `leaveGroup` | `group` | |
+
+`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
+
+New reasons for a no: `bad_username`, `username_taken`, `unknown_person`, `not_friends`, `unknown_code`, `own_code`, `empty_group`, `too_many_groups`, `slow_down`, `busy_kitchen`.
+
+Sign-up is open to anybody who finds the address, so the server takes at most 60 new people an hour. Change it with `update settings set most_joins_an_hour = 60`. One person can post 30 dishes and send 30 friend requests a day.
 
 ## The 30-minute note
 
@@ -108,6 +139,7 @@ With Docker and the Supabase CLI, from this folder:
 ```
 supabase start
 node tools/check-kitchen.mjs
+node tools/check-friends.mjs
 ```
 
 `try-with-friends.mjs` needs `APP` (the app's address, with the backend on the same address), and `PHOTO` (any food photo).

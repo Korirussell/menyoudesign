@@ -5,7 +5,7 @@ const [what, ...rest] = process.argv.slice(2), sure = rest.includes("--yes"), ta
 const HELP = `node tools/kitchen-admin.mjs <what>
 
   sizes             how much space the files use
-  chefs <group>     who is in a group, with the id that remove needs
+  chefs [group]     who is in a group, or everyone, with the id that remove needs
   remove <id>       delete one person, their dishes, reviews and files
   reports           what people reported and nobody has handled yet
   takedown <id>     delete the dish, group photo, review or comeback in a report
@@ -63,8 +63,8 @@ const JOBS = {
     console.log(`all: ${all.length} files, ${size(all)} of 1000 MB`);
   },
   async chefs() {
-    if (!target) return console.log(HELP);
-    for (const chef of await call(`/rest/v1/members?select=id,name&order=agreed_at&group_code=eq.${encodeURIComponent(target.toUpperCase())}`)) console.log(chef.id, chef.name);
+    const seated = target && await call(`/rest/v1/seats?select=chef:members!seats_member_id_fkey(id,name,username)&order=joined_at&joined_at=not.is.null&group_code=eq.${encodeURIComponent(target.toUpperCase())}`);
+    for (const chef of seated ? seated.map((seat) => seat.chef) : await rows("members", "id,name,username", "agreed_at,id")) console.log(chef.id, chef.name, chef.username ? `@${chef.username}` : "");
   },
   async remove() {
     if (!target) return console.log(HELP);
@@ -78,7 +78,7 @@ const JOBS = {
     const open = await call("/rest/v1/reports?select=*&handled_at=is.null&order=made_at");
     for (const it of open) {
       const links = await Promise.all([it.file, ...it.more].filter(Boolean).map((path) => call(`/storage/v1/object/sign/kitchen/${path}`, "POST", { expiresIn: HOUR_S }).then((link) => `  ${SUPABASE_URL}/storage/v1${link.signedURL}`, () => "  the file is gone")));
-      console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who}) in ${it.group_code}`, it.words && `  "${it.words}"`, ...links].filter(Boolean).join("\n"));
+      console.log([`${it.id}  ${it.made_at.slice(0, 16)}`, `  ${it.reporter_name} reported a ${it.about} by ${it.who_name} (${it.who})${it.group_code ? ` in ${it.group_code}` : ""}`, it.words && `  "${it.words}"`, ...links].filter(Boolean).join("\n"));
     }
     console.log(`${open.length} open reports.`);
   },
@@ -109,6 +109,7 @@ const JOBS = {
   async wipe() {
     const [groups, members, all] = await Promise.all([rows("groups", "code", "code"), rows("members", "id", "id"), files()]);
     if (sure) {
+      await call("/rest/v1/members?id=not.is.null", "DELETE");
       await call("/rest/v1/groups?code=not.is.null", "DELETE");
       await call("/rest/v1/reports?id=not.is.null", "DELETE");
       await throwOut((await files()).map((file) => file.path));

@@ -1,33 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-
-const API = process.env.KITCHEN || "http://127.0.0.1:54321/functions/v1/api";
-const HOST = new URL(API).origin;
-const STACK = "http://127.0.0.1:54321";
-const DB = "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
-const query = (text) => execFileSync("psql", [DB, "-Atqc", text], { encoding: "utf8" }).trim();
-const SECRET = process.env.SUPABASE_SECRET_KEY || execFileSync("docker", ["exec", "supabase_edge_runtime_menyou-friend-test", "printenv", "SUPABASE_SERVICE_ROLE_KEY"], { encoding: "utf8" }).trim();
-const admin = (...words) => execFileSync("node", [new URL("kitchen-admin.mjs", import.meta.url).pathname, ...words], { encoding: "utf8", env: { ...process.env, SUPABASE_URL: STACK, SUPABASE_SECRET_KEY: SECRET } });
-const picture = () => new File([new Uint8Array([255, 216, 255])], "p.jpg", { type: "image/jpeg" });
-const sound = () => new File([new Uint8Array([1, 2, 3])], "r.m4a", { type: "audio/mp4" });
-
-async function ask(what, body = {}, files = {}) {
-  const form = new FormData();
-  form.set("ask", JSON.stringify({ do: what, ...body }));
-  for (const [name, file] of Object.entries(files)) form.set(name, file);
-  const res = await fetch(API, { method: "POST", body: form });
-  return { ok: res.ok, ...(await res.json()) };
-}
-const refused = async (reason, ...args) => assert.equal((await ask(...args)).error, reason);
-const join = (code, name) => ask("join", { code, name, hat: "classic", agreed: true }, { closed: picture(), open: picture() }).then((r) => (assert.ok(r.key, JSON.stringify(r)), r.key));
-const stored = (paths) => Number(query(`select count(*) from storage.objects where bucket_id = 'kitchen' and name in (${paths.map((p) => `'${p}'`)})`));
-const zoneAt = (hour) => { const ahead = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return `Etc/GMT${ahead > 0 ? "-" : "+"}${Math.abs(ahead)}`; };
-const room = (name, hour = 13) => query(`select add_group('${name}', 'anything', time_zone => '${zoneAt(hour)}')`);
-const crowd = (code, size) => Promise.all(Array.from({ length: size }, (_, i) => join(code, "Chef " + i)));
-const cook = async (key, more = {}) => (await ask("post", { key, name: "Pie", source: "cooked", ...more }, { photo: picture() })).id;
-const idOf = async (key) => (await ask("feed", { key })).me;
-const plateOf = async (key, id) => (await ask("feed", { key })).dishes.find((d) => d.id === id);
-const files = () => Number(query("select count(*) from storage.objects where bucket_id = 'kitchen'"));
+import { API, HOST, STACK, query, SECRET, admin, picture, sound, ask, refused, join, stored, zoneAt, room, crowd, cook, idOf, plateOf, files, run } from "./checking.mjs";
 
 const checks = {
   async "a group shares dishes, chomps and reviews"() {
@@ -93,11 +65,12 @@ const checks = {
     assert.deepEqual([members.length, members.filter((m) => m.name.startsWith("Jo")).map((m) => m.name)], [8, ["Joey"]]);
     assert.equal(query(`select count(*) from events e join members m on m.id = e.member_id where m.join_id = '${joinId}' and e.kind = 'joined'`), "1");
   },
-  async "a join ID only opens its own group"() {
+  async "one join ID is one chef, also at a second group"() {
     const [one, two] = [query("select add_group('Check K', 'anything')"), query("select add_group('Check L', 'anything')")], joinId = crypto.randomUUID();
     const [here, there] = await Promise.all([one, two].map((code) => ask("join", { code, name: "Kit", hat: "classic", agreed: true, joinId }, { closed: picture(), open: picture() })));
     assert.ok(here.key && there.key);
-    assert.notEqual(here.key, there.key);
+    assert.equal(here.key, there.key);
+    assert.deepEqual((await ask("feed", { key: here.key })).groups.map((g) => g.name).sort(), ["Check K", "Check L"]);
   },
   async "posting twice with one ID makes one dish"() {
     const code = query("select add_group('Check M', 'cooking')"), [mia, ned] = await Promise.all([join(code, "Mia"), join(code, "Ned")]), postId = crypto.randomUUID();
@@ -481,7 +454,7 @@ const checks = {
     const race = async (key, seconds, called = "now() - interval '2 hours'") => {
       const id = await cook(key);
       for (const eater of [chef, other, a, b].filter((k) => k !== key)) await ask("bite", { key: eater, dish: id });
-      query(`update dishes set called_at = ${called} where id = '${id}'; update dishes set cleaned_at = called_at + interval '${seconds} seconds' where id = '${id}'; update bites set created_at = (select called_at from dishes where id = '${id}') + interval '1 second' where dish_id = '${id}'`);
+      query(`update dishes set called_at = ${called} where id = '${id}'; update races set cleaned_at = (select called_at from dishes where id = '${id}') + interval '${seconds} seconds' where dish_id = '${id}'; update bites set created_at = (select called_at from dishes where id = '${id}') + interval '1 second' where dish_id = '${id}'`);
       return id;
     };
     const gold = async (key = chef) => (await ask("feed", { key })).gold?.dish, monday = `(monday_of(now(), '${zone}') + time '04:00') at time zone '${zone}'`;
@@ -498,13 +471,13 @@ const checks = {
     assert.deepEqual([await gold(a), (await ask("week", { key: a })).gold, await gold(b)], [undefined, null, second]);
     await ask("unpost", { key: other, dish: second });
     assert.equal(await gold(), third);
-    assert.equal(query(`select id from golden('${code}', monday_of(now(), '${zone}') - 7, '${zone}')`), before);
+    assert.equal(query(`select dish_id from golden('${code}', monday_of(now(), '${zone}') - 7, '${zone}')`), before);
   },
   async "awards need a clear winner, and stats are only your own"() {
     const code = room("Check AH"), [chef, a, b, c] = await crowd(code, 4), zone = zoneAt(13), ids = await Promise.all([chef, a, b, c].map(idOf));
     const plates = async (key, list) => {
       const made = await Promise.all(list.map(() => cook(key)));
-      for (const [i, [called, seconds]] of list.entries()) query(`update dishes set called_at = ${called}, cleaned_at = ${called} + interval '${seconds} seconds' where id = '${made[i]}'`);
+      for (const [i, [called, seconds]] of list.entries()) query(`update dishes set called_at = ${called} where id = '${made[i]}'; update races set cleaned_at = ${called} + interval '${seconds} seconds' where dish_id = '${made[i]}'`);
       return made;
     };
     const noon = (back) => `((food_day(now(), '${zone}') - ${back} + time '12:00') at time zone '${zone}')`, evening = (back) => `((food_day(now(), '${zone}') - ${back} + time '19:00') at time zone '${zone}')`;
@@ -529,7 +502,7 @@ const checks = {
     assert.deepEqual([week.firstBite, week.mostDevoured.dish, week.mostDevoured.count], [{ who: ids[1], count: 2 }, today, 2]);
     const got = await ask("stats", { key: chef }), gave = await ask("stats", { key: a });
     assert.deepEqual([got.devoursGot, got.devoursGiven, gave.devoursGiven, gave.firstBites], [3, 0, 1, 2]);
-    query(`update dishes set called_at = called_at - interval '30 days', cleaned_at = cleaned_at - interval '30 days' where member_id = '${ids[0]}' and cleaned_at - called_at < interval '1 minute'`);
+    query(`with old as (update dishes d set called_at = called_at - interval '30 days' from races r where r.dish_id = d.id and d.member_id = '${ids[0]}' and r.cleaned_at - d.called_at < interval '1 minute' returning d.id) update races set cleaned_at = cleaned_at - interval '30 days' where dish_id in (select id from old)`);
     assert.deepEqual((await ask("week", { key: c })).comeback, { who: ids[0], faster: 5800 });
   },
   async "the admin script lists first, and removes only what it should"() {
@@ -560,11 +533,4 @@ const checks = {
   }
 };
 
-const before = files();
-const made = "delete from groups where name like 'Check %'";
-query(made);
-const results = await Promise.allSettled(Object.entries(checks).map(async ([name, run]) => { try { await run(); console.log("✓", name); } catch (e) { console.log("✗", name, "\n ", e.message); throw e; } }));
-for (const key of query("select chef_key from members m join groups g on g.code = m.group_code where g.name like 'Check %'").split("\n").filter(Boolean)) await ask("leave", { key });
-query(made);
-console.log(`${files() - before} files left behind`);
-process.exit(results.some((r) => r.status === "rejected") ? 1 : 0);
+await run(checks, "Check");

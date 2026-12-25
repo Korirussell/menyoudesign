@@ -27,9 +27,6 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-25 | A dish always scrolls in whole. The poster says their piece, the full plate stays for 2 to 3 seconds, then the friends who ate come and devour it in front of you. They throw up a little before they sit back down, and what they ate stays eaten. This replaces munching and coughing up on arrival. |
 | 2026-12-25 | Friends who haven't eaten a dish are away, so they aren't shown at the plate. No sleeping faces. |
 | 2026-12-24 | Every screen wears the feed's look: cloth, giant tight lowercase names, tomato buttons and real things on the table. This covers onboarding, posting, the widget and the rest, and replaces the 2026-12-11 HEYTEA-like style. |
-| 2026-12-24 | A drink posted as the dish is sipped, not chomped. |
-| 2026-12-24 | Stains on the cloth belong to whoever is eating. They show up while a person munches and fade when that person sits back down, so the cloth is clean once everyone is around the plate. This changes the earlier call that the mess stays. |
-| 2026-12-24 | No drink on the side of the table, it's distracting. A drink can be the dish itself. Price, place and a taped photo stay. This changes the earlier call to let posters add their drink. |
 | 2026-12-23 | The app asks about notifications after your first post, review or chomp, whichever comes first. Still only once. This changes the call to ask only after a first post. |
 | 2026-12-23 | The widget guide opens after you've heard a head talk, or on your second visit if you haven't. If the notification question is due too, the guide goes first and the question waits for your next visit. |
 | 2026-12-23 | The "talk with your mouth full" box still stays 3 seconds, but once you allow the mic it stays until you use it or 8 seconds pass. |

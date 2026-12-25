@@ -1,6 +1,6 @@
 # Plan: friends instead of group codes
 
-Written December 25, 2026. Kori picked who counts for a clean plate the same day. **Building it isn't approved yet.** Play the mockup in `prototype/friends-first.html`; its rules are in `prototype/friends-first/SPEC.md`. I read the server code live since December 25 (`claude/project-thread-a76v8k`, a6370be) and the app code on `table-feed`. I didn't run either one.
+Written December 25, 2026. Kori picked who counts for a clean plate the same day. Kori said yes to building it on a test copy at 2:22 AM. **The server part is built and passes its checks there. The live server and the iPhone app haven't changed.** Play the mockup in `prototype/friends-first.html`; its rules are in `prototype/friends-first/SPEC.md`. I read the server code live since December 25 (`claude/project-thread-a76v8k`, a6370be) and the app code on `table-feed`. The server part now runs on a copy. `friend-test/README.md` lists every ask.
 
 ## 1. How big this is
 
@@ -17,7 +17,7 @@ Kori picked **your groups, by itself**.
 - A table is clean when everybody at it has eaten, with at least 3 besides the cook. Each has its own time and its own gold plate.
 - A friend outside your groups can eat, and never holds up a plate.
 - Devour becomes one a day per person. Today it's one per group.
-- "Food's up" goes only to people in your groups. If you have no group yet, it goes to all your friends. The limit of 2 a day from each friend stays.
+- "Food's up" goes only to people in your groups. If you have no group yet, it goes to all your friends. Nobody gets more than 2 of those a day, as today.
 
 Weak spot: somebody in three groups with you is at three tables. Their one bite counts at all three, so it's still one tap.
 
@@ -25,11 +25,11 @@ Weak spot: somebody in three groups with you is at three tables. Their one bite 
 
 | New | What it holds |
 | --- | --- |
-| `people` | One row per person: name, username, two faces, hat, key, time zone. Replaces a member of one group. |
+| `members` | One row per person. It gains a username and a time zone, and no longer belongs to one group. |
 | `friendships` | Two people, who asked, and when the other said yes. |
 | `friend_codes` | QR codes that die after 10 minutes, and personal links that can be reset. |
-| `group_people` | Who is in a group, who invited them, and whether they've said yes. |
-| `tables` | One row per dish and group: who has to eat, when it was clean. Moves off `dishes`. |
+| `seats` | Who is in a group, who invited them, and whether they've said yes. |
+| `races` | One row per dish and group: who has to eat, when it was clean. Moves off `dishes`. |
 | `blocks` | Hides two people from each other in search, requests, feeds and groups. |
 
 Also:
@@ -39,9 +39,17 @@ Also:
 - Two new notes: somebody wants to be friends, and somebody invited you to a group.
 - It fits the free Supabase plan at friend test size.
 
+What building it settled:
+- A photo of people on the table shows only to people who share a group with the cook. The rest of the dish goes to every friend.
+- If you say no to somebody, or remove them, their next request never reaches you. You can still ask them.
+- Removing a friend or leaving a group takes you off plates you haven't eaten yet, so nobody waits for you.
+- Joining a group doesn't make you friends with somebody in it who said no to you or blocked you.
+- A home-cooking-only group limits everything its people post, because one dish goes everywhere. So the plan to compare home-cooking groups with anything groups only works if nobody has friends in both.
+- Old builds of the app still work. Joining by code works for the groups made by hand, which keeps the January 18 way out open.
+
 ## 4. The 3 people already in
 
-Their group stays, with its name, dishes and times. They become friends with each other and stay in the group. Nobody new sees anything, because they already see each other. Next time they open the app, they pick a username. The chef key keeps working.
+Their group stays, with its name, dishes and times. They become friends with each other and stay in the group. I tried the move on a copy with made-up people, and each feed read the same before and after. Nobody new sees anything. Next time they open the app, they pick a username. The chef key keeps working.
 
 With only 3 people, that group can't get a clean plate, before or after this change. It needs a 4th.
 
@@ -57,7 +65,7 @@ A link that opens straight into "Add Kori" needs a website that Apple can match 
 
 ## 6. Order
 
-1. Server on a test copy, with a test for every way a stranger could see something.
+1. Done: server on a test copy, with 27 checks for friends, groups and what a stranger can see.
 2. App screens on their own branch, shown in the simulator.
 3. Move the 3 people, with Kori's yes for that exact update.
 4. A real race with 4 iPhones.
@@ -70,4 +78,4 @@ Leave out of the first version: links that open the app, contacts, and "You migh
 
 ## 8. Needs Kori
 
-- A yes before any of this is built, and another before the live server changes.
+- A yes before the live server changes. The app has to be ready first.

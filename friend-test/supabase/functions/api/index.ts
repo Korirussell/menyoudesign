@@ -9,10 +9,11 @@ const kitchen = supabase.storage.from("kitchen");
 const HOUR = 3600;
 const OPEN_DOOR = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST, OPTIONS" };
 const KINDS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "audio/mp4": "m4a", "audio/webm": "webm" };
-const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "three_a_day", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask"];
+const REASONS = ["unknown_chef", "unknown_group", "group_full", "unknown_dish", "own_dish", "cooking_only", "unknown_review", "your_turn_is_over", "unknown_thing", "unknown_ask", "unknown_person", "not_friends", "unknown_code", "own_code", "bad_username", "username_taken", "empty_group", "too_many_groups", "slow_down", "busy_kitchen"];
 const NOTES = ["opened", "played", "tapped_push", "reported", "looked_back", "searched", "invited"];
 const THINGS = ["dish", "review", "comeback", "chef", "photo"], NEW_REPORT = { title: "New report", body: "Look at your reports when you can." };
-const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], SERVINGS = ["food", "drink"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300;
+const PLATES = ["porcelain", "paper", "diner", "tray", "foil", "cloche", "photo"], SERVINGS = ["food", "drink"], BITES = ["nibble", "chomp", "devour"], MOST_LEVELS = 240, MOST_SPOKEN = 300, GROUP_NAME = 24, GROUP_FRIENDS = 7;
+const OURS = ["menyou", "admin", "support", "help", "official", "moderator"];
 const SETTING: Record<string, Record<string, number>> = { drink: {}, receipt: { total: 12, from: 24 }, place: { name: 24 }, photo: { caption: 24 } }, PICTURES: Record<string, string> = { drink: "drink", photo: "taped" };
 
 class Refused extends Error {}
@@ -62,8 +63,8 @@ async function storeAll(wanted: Upload[]) {
 
 const storeFaces = (form: FormData) => storeAll([["faces", file(form, "closed"), "image/"], ["faces", file(form, "open"), "image/"]]);
 
-async function links({ members = [], dishes = [], gold }: any) {
-  const paths = [gold?.photo, ...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
+async function links({ members = [], dishes = [], groups = [], gold }: any) {
+  const paths = [...new Set([gold?.photo, ...groups.map((g: any) => g.gold?.photo), ...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -88,6 +89,24 @@ async function tell(ask: Ask, dish: string, about: string, site: string, drink =
   const { from, dish: plate, to } = await (about === "told_comeback" ? sql("tell_comeback", { key: ask.key, dish, review_by: ask.review }) : sql("tell_about", { key: ask.key, dish, about }));
   if (!to.length) return;
   await ringAll(to, NEWS[about](from, plate, drink), site, dish);
+}
+
+const HELLOS: Record<string, (from: string, group: string) => { title: string; body: string }> = {
+  told_ask: (from) => ({ title: `${from} wants to be friends`, body: "Say yes and you'll see each other's food." }),
+  told_yes: (from) => ({ title: `You and ${from} are friends`, body: "Their food is in your feed now." }),
+  told_invite: (from, group) => ({ title: `${from} saved you a seat`, body: `Join ${group}.` })
+};
+
+async function greet(key: string, who: string[], about: string, site: string, group = "") {
+  if (!who.length) return;
+  const { from, to } = await sql("tell_person", { key, who, about });
+  if (to.length) await ringAll(to, HELLOS[about](from, group), site);
+}
+
+async function meet(key: string, asking: Promise<any>, site: string) {
+  const { tell: about, ...tie } = await asking;
+  if (about) later(greet(key, [tie.who], about, site));
+  return tie;
 }
 
 async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
@@ -167,6 +186,22 @@ function setThings(given: unknown): any[] {
   });
 }
 
+function someone(who: unknown) {
+  return givenId(who) || Promise.reject(new Refused("unknown_person"));
+}
+
+function company(who: unknown) {
+  if (!Array.isArray(who) || who.length > GROUP_FRIENDS) throw new Refused("group_full");
+  return [...new Set(who.map((id) => givenId(id) as string))];
+}
+
+function username(given: unknown) {
+  const wanted = String(given || "").trim().replace(/^@/, "").toLowerCase();
+  if (OURS.includes(wanted)) throw new Refused("username_taken");
+  clean(wanted.replaceAll("_", " "));
+  return clean(wanted);
+}
+
 function thing({ key, about, dish, who, comeback }: Ask) {
   if (!THINGS.includes(about)) throw new Refused("unknown_thing");
   return { key, about, dish: givenId(dish), who: givenId(who), comeback: givenId(comeback) };
@@ -191,9 +226,46 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await clear(replaced);
     return { key };
   },
-  feed: async ({ key, have }) => {
+  signUp: async (ask, form) => {
+    if (ask.agreed !== true) throw new Refused("must_agree");
+    const join_id = givenId(ask.joinId), name = clean(String(ask.name || "").trim()), wanted = username(ask.username);
+    if (!join_id) throw new Refused("bad_id");
+    await sql("room_for_one_more");
+    await sql("name_is_free", { username: wanted, join_id });
+    const faces = await storeFaces(form);
+    const { key, replaced } = await keeping(faces, () => sql("sign_up", { name, hat: ask.hat, face_closed: faces[0], face_open: faces[1], username: wanted, time_zone: String(ask.timeZone || ""), join_id }));
+    await clear(replaced);
+    return { key };
+  },
+  username: (ask) => sql("pick_username", { key: ask.key, username: username(ask.username) }),
+  findable: ({ key, on }) => sql("set_findable", { key, findable: on === true }),
+  friends: ({ key }) => sql("friends_page", { key }),
+  find: async ({ key, words }) => ({ people: await sql("find_people", { key, words: String(words || "").slice(0, 40) }) }),
+  befriend: async ({ key, who }, _form, site) => meet(key, sql("befriend", { key, who: await someone(who) }), site),
+  letGo: async ({ key, who }) => sql("let_go", { key, who: await someone(who) }),
+  block: async ({ key, who }) => sql("block", { key, who: await someone(who) }),
+  unblock: async ({ key, who }) => sql("unblock", { key, who: await someone(who) }),
+  scanCode: ({ key }) => sql("make_code", { key, kind: "scan" }),
+  link: ({ key, fresh }) => sql("make_code", { key, kind: "link", fresh: fresh === true }),
+  whoseCode: async ({ code }) => (await sql("whose_code", { code: String(code || "") })) || Promise.reject(new Refused("unknown_code")),
+  useCode: ({ key, code }, _form, site) => meet(key, sql("use_code", { key, code: String(code || "") }), site),
+  makeGroup: async ({ key, name, who, makeId }, _form, site) => {
+    const title = clean(String(name || "").trim()).slice(0, GROUP_NAME);
+    if (!title) throw new Refused("too_short");
+    const { id, name: made, invited } = await sql("make_group", { key, name: title, who: company(who), make_id: givenId(makeId) });
+    later(greet(key, invited, "told_invite", site, made));
+    return { id };
+  },
+  invite: async ({ key, group, who }, _form, site) => {
+    const { name, invited } = await sql("invite_to", { key, room: String(group || ""), who: company(who) });
+    later(greet(key, invited, "told_invite", site, name));
+  },
+  answerInvite: ({ key, group, yes }) => sql("answer_invite", { key, room: String(group || ""), yes: yes === true }),
+  leaveGroup: ({ key, group }) => sql("leave_group", { key, room: String(group || "") }),
+  feed: async ({ key, have, before }) => {
     await pushKeys();
-    const feed = await sql("read_feed", { key }), version = await versionOf(feed);
+    if (before && Number.isNaN(Date.parse(before))) throw new Refused("bad_time");
+    const feed = await sql("read_feed", { key, before: before || null }), version = await versionOf(feed);
     return have === version ? { same: true, version } : { ...feed, version, links: await links(feed) };
   },
   past: async ({ key }) => {
@@ -228,8 +300,8 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (fresh && bite.size === "devour") later(tell(ask, dish, "told_devour", site, serving === "drink"));
     return bite;
   },
-  week: async ({ key }) => {
-    const week = await sql("week_awards", { key });
+  week: async ({ key, group }) => {
+    const week = await sql("week_awards", { key, room: group || null });
     return { ...week, links: await links(week) };
   },
   stats: ({ key }) => sql("my_stats", { key }),
