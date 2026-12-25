@@ -1,6 +1,6 @@
 # Friends, no codes (mockup)
 
-Made on 2026-12-25 from Kori's message: "i dont like the whole group code shit", "a group oriented game with a good friends system", "similar to strava". Open `friends-first.html`. **Nothing here is decided.** The plan for the iPhone app and the server is `docs/plan-friends.md`.
+Made on 2026-12-25 from Kori's message: "i dont like the whole group code shit", "a group oriented game with a good friends system", "similar to strava". Open `friends-first.html`. Kori picked **Your groups, by itself** on 2026-12-25. The rest isn't decided. The plan for the iPhone app and the server is `docs/plan-friends.md`.
 
 ## The idea
 
@@ -26,7 +26,7 @@ Made on 2026-12-25 from Kori's message: "i dont like the whole group code shit",
 
 | Version | Rule |
 | --- | --- |
-| **Your groups, by itself** (Claude's pick) | You just post. In every group you share, everybody in it has to eat. One dish can win in all of them, each with its own time. |
+| **Your groups, by itself** (Kori's pick) | You just post. In every group you share, everybody in it has to eat. One dish can win in all of them, each with its own time. |
 | **You pick a group** | Posting asks who's racing. Only that group counts. |
 | **First five friends** | A plate is five bites. The first five friends finish it. |
 

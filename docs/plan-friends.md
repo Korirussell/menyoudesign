@@ -1,6 +1,6 @@
 # Plan: friends instead of group codes
 
-Written December 25, 2026. **Not approved.** Play the mockup in `prototype/friends-first.html`; its rules are in `prototype/friends-first/SPEC.md`. I read the server code live since December 25 (`claude/project-thread-a76v8k`, a6370be) and the app code on `table-feed`. I didn't run either one.
+Written December 25, 2026. Kori picked who counts for a clean plate the same day. **Building it isn't approved yet.** Play the mockup in `prototype/friends-first.html`; its rules are in `prototype/friends-first/SPEC.md`. I read the server code live since December 25 (`claude/project-thread-a76v8k`, a6370be) and the app code on `table-feed`. I didn't run either one.
 
 ## 1. How big this is
 
@@ -10,7 +10,7 @@ The live server has one group, and it's a practice group: 3 people and 2 dishes.
 
 ## 2. Who counts for a clean plate
 
-My pick is **your groups, by itself**.
+Kori picked **your groups, by itself**.
 
 - A dish goes to all your friends.
 - At posting, the server saves one table for each group you're in: the members who are your friends, were active in the last 7 days and haven't hidden you. That's today's rule, once per group.
@@ -70,5 +70,4 @@ Leave out of the first version: links that open the app, contacts, and "You migh
 
 ## 8. Needs Kori
 
-- Which rule decides a clean plate.
 - A yes before any of this is built, and another before the live server changes.
