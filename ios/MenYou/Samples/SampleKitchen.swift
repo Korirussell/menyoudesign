@@ -26,7 +26,8 @@ final class SampleKitchen: Kitchen {
     var race: Race?
     var devourLeft: Bool?
     var gold: Gold?
-    var isSlow = false
+    var answers: [String: () throws -> Data] = [:]
+    var isSlow = false, hasNoGold = false, isNew = false
     var devouredElsewhere = false
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
@@ -76,6 +77,9 @@ final class SampleKitchen: Kitchen {
         if isOld, ["report", "hide", "unhide", "unreview"].contains(what) { throw Refused(reason: "unknown_ask") }
         if ["post", "review", "comeback", "join"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")\(body["storyWords"] ?? "")\(body["setting"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
         switch what {
+        case "week", "stats":
+            guard let answer = answers[what] else { throw Refused(reason: "unknown_ask") }
+            return try answer()
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
             return Data(#"{"name":"\#(group)","size":\#(full ? 8 : 4)}"#.utf8)

@@ -45,6 +45,7 @@ struct RootView: View {
             .overlay { ToastView(text: app.toast) }
         }
         .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
+        .fullScreenCover(isPresented: $app.watchingTheWeek) { if let week = app.week { SundayScreen(week: week).environment(app).dynamicTypeSize(.readable) } }
         .dynamicTypeSize(.readable)
         .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
         .onChange(of: app.handsFull) { _, full in if !full { app.openTappedDish() } }

@@ -20,7 +20,7 @@ final class PlateStage: UIView {
     let world = StillLayer(), people = StillLayer(), cast = Cast()
     let food: Food
     let crumbs = Crumbs(middle: PlateStage.middle), cloth = StainedCloth(), straws = Straws()
-    var turn = 0
+    var turn = 0, isReplay = false, replayed = {}
     var heads: [String: Head] = [:]
     let clean = StillLayer(), garnish = StillLayer()
     let plate = StillLayer()
@@ -258,9 +258,11 @@ struct PlateStageView: UIViewRepresentable {
     let stains: [Stain]
     let room: Room
     let box: StageBox
+    var replayed: (() -> Void)?
 
     func makeUIView(context: Context) -> PlateStage {
         let stage = PlateStage(dish: dish, app: app, room: room, sharpness: sharpness)
+        if let replayed { (stage.isReplay, stage.replayed) = (true, replayed) }
         box.stage = stage
         return stage
     }

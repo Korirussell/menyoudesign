@@ -23,7 +23,7 @@ extension Feed {
 }
 
 struct Cloth: View {
-    static let plain: UInt32 = 0xEFE3CF
+    static let plain: UInt32 = 0xEFE3CF, gold: UInt32 = 0xF4D888
     private static let mocha: UInt32 = 0x3A271E, shownAtNight = 0.24
     let color: UInt32
     @Environment(\.colorScheme) private var scheme

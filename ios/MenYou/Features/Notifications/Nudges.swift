@@ -10,13 +10,14 @@ enum Nudges {
 
 extension AppState {
     private var calm: Bool {
-        screen == .home && sheet == nil && !cameraOpen && recording == nil && playing == nil && chomping == nil && mouthFull == nil && outgoing == nil && !busy && toast.isEmpty && card == nil && !seesRace
+        screen == .home && sheet == nil && !cameraOpen && recording == nil && playing == nil && chomping == nil && mouthFull == nil && outgoing == nil && !busy && toast.isEmpty && card == nil && !seesRace && !watchingTheWeek
     }
 
     func startVisit() {
         note("opened")
         nudged = false
         UserDefaults.standard.set(UserDefaults.standard.integer(forKey: Nudges.visits) + 1, forKey: Nudges.visits)
+        lookBackAtTheWeek()
         nudge()
     }
 
@@ -36,16 +37,20 @@ extension AppState {
         guard !nudged else { return }
         nudging = Task {
             guard let next = await nextNudge() else { return }
-            var calmFor = 0
-            while calmFor < 5 {
-                try? await Task.sleep(for: .milliseconds(200))
-                if Task.isCancelled { return }
-                calmFor = calm ? calmFor + 1 : 0
-            }
-            guard !nudged else { return }
+            while weekIsComing || watchingTheWeek { try? await Task.sleep(for: .milliseconds(300)); if Task.isCancelled { return } }
+            await waitForCalm()
+            guard !Task.isCancelled, !nudged else { return }
             if case .push = next { Nudges.mark(Nudges.askedPush) } else { Nudges.mark(Nudges.offeredWidget) }
             nudged = true
             sheet = next
+        }
+    }
+
+    func waitForCalm() async {
+        var calmFor = 0
+        while calmFor < 5, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(200))
+            calmFor = calm ? calmFor + 1 : 0
         }
     }
 

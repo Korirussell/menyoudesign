@@ -19,7 +19,7 @@ struct SettingsScreen: View {
 
     var body: some View {
         let cloth = app.feed.map { $0.cloth(of: $0.me) } ?? Cloth.plain
-        ScrollView {
+        ScrollViewReader { page in ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack {
                     ServedPlate(picture: nil, plate: .porcelain).scaleEffect(0.86)
@@ -30,6 +30,8 @@ struct SettingsScreen: View {
                 Text(app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
                 InviteButton().padding(.top, 18)
                 Button("Snap your face again") { app.changeFace() }.buttonStyle(.clear).padding(.top, 10).padding(.bottom, 22)
+                if let stats = app.stats { YourStats(stats: stats).padding(.top, 10).padding(.bottom, 26).id("stats") }
+                if app.week != nil { row("The week's plates", "Watch") { app.openTheWeek() } }
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
                 row("Widget on your home screen", "Show me how") {
                     Nudges.mark(Nudges.offeredWidget)
@@ -50,6 +52,12 @@ struct SettingsScreen: View {
             .padding(.horizontal, 18).padding(.bottom, 150)
         }
         .scrollIndicators(.hidden)
+        .task { await app.countUp() }
+        .onChange(of: app.wantsStats && app.stats != nil && !app.watchingTheWeek, initial: true) { _, ready in
+            guard ready else { return }
+            app.wantsStats = false
+            withAnimation { page.scrollTo("stats", anchor: .top) }
+        } }
         .clothBehindClock(cloth).onCloth(cloth)
     }
 

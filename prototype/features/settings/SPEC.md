@@ -25,3 +25,11 @@ The Demo group does not ship.
 
 - **Delete everything** can be tapped again if the answer got lost. If your chef is already gone, that counts as done.
 - Going back to the code screen, by leaving or because your chef key no longer works, also clears the photos saved on the phone.
+
+## On iPhone: your stats
+
+- On the You screen, under your face and the invite button, because the app has no list of your own dishes. It says "Only you see this", and the numbers come from the server's `stats`, which only ever sends your own.
+- Your fastest plate with its dish, your usual plate (the middle one of the last 30 days), first bites, and Devours you got, with how many you gave out. Fastest and usual are left out until there is one.
+- A white slip says when your food goes fastest: "Your evening posts get eaten twice as fast as your morning ones." Until there are 4 dishes at two times of day it says what's needed.
+- With nothing to count: "Nothing to count yet. Post something and see how fast it goes."
+- While the server doesn't know `stats`, the part isn't there.

@@ -33,6 +33,20 @@ extension SampleKitchen {
     }
 }
 
+extension SampleKitchen {
+    var week: Week {
+        let mine = dishes.first { $0.id == "f4" }!, times = [1.6, 3, 4.8, 7.4, 9.5, 11.2], friends = people.map(\.0).filter { $0 != "me" }
+        let bites = zip(friends, times).map { Week.Bite(who: $0, size: $0 == "noor" ? .devour : .chomp, after: $1) }
+        let gold = Week.Plate(dish: mine.id, who: mine.who, name: mine.name, photo: mine.photo, serving: nil, seconds: 11.2, bites: bites)
+        return Week(monday: "2026-12-21", gold: hasNoGold ? nil : gold, firstBite: Week.FirstBite(who: "ben", count: 6), mostDevoured: Week.Devoured(who: "dee", dish: "f2", name: "Strawberry cake", count: 3), comeback: Week.Comeback(who: "cam", faster: 1240), links: [mine.photo: mine.photo])
+    }
+
+    var stats: Stats {
+        guard !isNew else { return Stats(fastest: nil, usual: nil, firstBites: 0, devoursGot: 0, devoursGiven: 0, times: []) }
+        return Stats(fastest: Stats.Fastest(dish: "f4", name: "Pesto and way too much cheese", at: "2026-12-23T19:35:00Z", seconds: 11.2), usual: 2520, firstBites: 4, devoursGot: 3, devoursGiven: 5, times: [Stats.Time(part: "evening", plates: 9, usual: 1500), Stats.Time(part: "morning", plates: 4, usual: 3300)])
+    }
+}
+
 extension Dish {
     mutating func setTable(for people: [String]) {
         tableFor = people.filter { $0 != who }

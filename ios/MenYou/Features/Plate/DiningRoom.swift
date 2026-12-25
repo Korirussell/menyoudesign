@@ -83,7 +83,7 @@ final class DiningRoom: NSObject {
         CATransaction.setDisableActions(true)
         chain?.tick(dt, push: tilt.push)
         for (stage, off) in shown {
-            if abs(off) > Self.far { stage.leave() } else if abs(off) < Self.near, restless > Self.restMs, stage.app.watchingTheFeed { stage.arrive() }
+            if abs(off) > Self.far { stage.leave() } else if abs(off) < Self.near, restless > Self.restMs, stage.app.watchingTheFeed || stage.isReplay { stage.arrive() }
             stage.tick(dt, now)
         }
         CATransaction.commit()
@@ -100,5 +100,5 @@ final class DiningRoom: NSObject {
 }
 
 extension AppState {
-    var watchingTheFeed: Bool { screen == .home && tab == .feed && sheet == nil && !cameraOpen && !wholeTable && recording == nil && leftAt == nil && !lookingClose }
+    var watchingTheFeed: Bool { screen == .home && tab == .feed && sheet == nil && !cameraOpen && !wholeTable && recording == nil && leftAt == nil && !lookingClose && !watchingTheWeek }
 }

@@ -63,6 +63,12 @@ final class AppState {
     var linkedDish: String?
 
     var card: TimeCard.Result?
+    var week: Week?
+    var stats: Stats?
+    var watchingTheWeek = false
+    var wantsStats = false
+    @ObservationIgnored var weekTask: Task<Void, Never>?
+    @ObservationIgnored var weekIsComing = false
     @ObservationIgnored var cardTask: Task<Void, Never>?
     @ObservationIgnored var beaten: Double?
     @ObservationIgnored var toastTask: Task<Void, Never>?

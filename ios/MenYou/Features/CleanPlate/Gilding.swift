@@ -4,18 +4,20 @@ extension PlateStage {
     private static let spins = 1.1, turnsAt = 0.56
 
     func celebrate() {
-        let first = !app.room.hasHeard(dish.cleanLine), isGold = app.feed?.gold?.dish == dish.id
-        app.room.hear(dish.cleanLine)
+        let first = isReplay || !app.room.hasHeard(dish.cleanLine)
         guard first else { return }
         Task {
             try? await pause(850)
             guard shined else { return }
             if isGold { await gild() }
             guard shined else { return }
+            guard !isReplay else { return replayed() }
+            app.room.hear(dish.cleanLine)
             app.showTime(of: dish)
         }
     }
 
+    var isGold: Bool { isReplay || app.feed?.gold?.dish == dish.id }
     var hasTurnedGold: Bool { app.room.hasHeard(dish.cleanLine) }
 
     private func gild() async {

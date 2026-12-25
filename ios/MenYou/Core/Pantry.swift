@@ -5,6 +5,7 @@ final class Pantry {
     private(set) var images: [String: UIImage] = [:]
     private(set) var outlines: [String: FoodOutline] = [:]
     @ObservationIgnored private var links: [String: String] = [:]
+    @ObservationIgnored private var borrowed: [String: String] = [:]
     @ObservationIgnored private var loading: Set<String> = []
     @ObservationIgnored private var linksEnd = Date.distantPast
     private static let shelf = URL.cachesDirectory.appending(path: "kitchen-files")
@@ -31,8 +32,8 @@ final class Pantry {
     private static func spot(for path: String) -> URL { shelf.appending(path: path.replacing("/", with: "-")) }
 
     func stock(_ feed: Feed, from kitchen: any Kitchen) {
-        links = linksEnd > .now ? feed.links : [:]
-        let wanted = feed.files
+        links = (linksEnd > .now ? feed.links : [:]).merging(borrowed) { ours, _ in ours }
+        let wanted = feed.files + borrowed.keys
         images = images.filter { wanted.contains($0.key) }
         throwOut(keeping: Set(wanted + feed.recordings))
         for path in wanted where images[path] == nil && loading.insert(path).inserted {
@@ -43,6 +44,11 @@ final class Pantry {
                 images[path] = image
             }
         }
+    }
+
+    func borrow(_ more: [String: String], for feed: Feed, from kitchen: any Kitchen) {
+        borrowed = more
+        stock(feed, from: kitchen)
     }
 
     private static func ready(_ data: Data) async -> UIImage? {
@@ -64,6 +70,7 @@ final class Pantry {
     func empty() {
         images = [:]
         outlines = [:]
+        borrowed = [:]
         Self.clear()
     }
 

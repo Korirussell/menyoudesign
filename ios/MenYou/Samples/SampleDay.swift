@@ -2,7 +2,7 @@
 import SwiftUI
 
 enum SampleDay: String, CaseIterable {
-    case full, slow, race, crash
+    case full, slow, race, crash, sunday
     private static let hats: [String: Hat] = ["you": .classic, "ben": .mango, "cam": .blueberry, "dee": .tomato, "tre": .matcha, "noor": .tomato, "sam": .pepper]
     private static let plate = CGPoint(x: 195, y: 338)
     private static let places: [Setting.Kind: (Double, Double, Double)] = [.receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
@@ -31,10 +31,12 @@ enum SampleDay: String, CaseIterable {
         kitchen.race = nil
         kitchen.devourLeft = self == .slow ? nil : true
         kitchen.gold = nil
+        kitchen.answers = [:]
         guard self != .slow else { return }
         for i in kitchen.dishes.indices { kitchen.dishes[i].setTable(for: kitchen.people.map(\.0)) }
         kitchen.serveGold()
-        if self != .full { startRace(on: kitchen) }
+        kitchen.answers = ["week": { [unowned kitchen] in try JSONEncoder().encode(kitchen.week) }, "stats": { [unowned kitchen] in try JSONEncoder().encode(kitchen.stats) }]
+        if [.race, .crash].contains(self) { startRace(on: kitchen) }
     }
 
     private static func id(_ who: String) -> String { who == "you" ? "me" : who }
@@ -92,20 +94,22 @@ struct SampleDaySwitch: View {
     @Environment(AppState.self) private var app
 
     var body: some View {
-        HStack(spacing: 6) {
-            Text("Sample").font(.archivo(16, 600))
-            Spacer()
-            ForEach(SampleDay.allCases, id: \.self) { day in
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Sample day").font(.archivo(16, 600))
+            HStack(spacing: 6) { ForEach(SampleDay.allCases, id: \.self) { day in
                 Chip(label: day.rawValue, on: false) {
                     day.lay(on: app.kitchen as! SampleKitchen)
                     app.pantry.empty()
                     app.busyWith {
                         try await app.refresh()
                         app.tab = .feed
+                        AppState.pretendsSunday = day == .sunday
+                        AppState.forgetTheWeek()
+                        app.lookBackAtTheWeek()
                     }
                 }
-                .frame(width: 64).accessibilityLabel("\(day.rawValue) day")
-            }
+                .accessibilityLabel("\(day.rawValue) day")
+            } }
         }
         .frame(minHeight: 52)
     }

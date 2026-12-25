@@ -30,3 +30,12 @@ The place for the clip rule is `sunday-<group id>`, so an okay for the whole gro
 ## Simulated here
 
 The demo doesn't start on a Sunday. Settings → Demo → "Make it Sunday" puts it in the feed. Friends' reviews play as gibberish, like in clips.
+
+## On iPhone: golden plate of the week
+
+- On Sunday the app asks the server for the `week`. If there's anything to show, a full screen opens by itself once, as soon as nothing else is going on. After that, "The week's plates" on the You screen plays it again until the day is over.
+- **The replay:** "golden plate of the week" on the cook's cloth. The group's fastest plate plays back from the real bite times, 1.6 times as fast, and never longer than about 11 seconds. Then it spins to gold and the time card says "eaten in 11 seconds. You cooked it. Nobody has beaten it all week." Skip goes on to the awards.
+- **And also:** a card for each award, in the winner's cloth: "first bite", "most devoured" and "comeback plate". They pop in one after another. An award with no winner is left out, and so is one won by somebody you hid or who left. With no awards the replay ends with Done.
+- With no gold plate the replay is skipped and the awards are called "this week". With nothing at all, nothing opens.
+- "See your own stats" goes to your stats on the You screen.
+- While the server doesn't know `week`, nothing opens and nothing is said.

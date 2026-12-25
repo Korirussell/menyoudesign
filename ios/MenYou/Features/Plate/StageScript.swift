@@ -64,6 +64,7 @@ extension PlateStage {
     private func backToIt() async throws {
         let eaters = isShared ? dish.bites.filter { heads[$0] != nil && food.bites[$0]?.goal == 0 } : []
         defer { shine() }
+        if isShared { for who in dish.bites where heads[who] == nil { food.eat(who, true) } }
         guard !eaters.isEmpty else { return }
         eating.formUnion(eaters)
         defer { eating.subtract(eaters); for who in eaters { settle(who) } }
@@ -331,7 +332,11 @@ extension PlateStage {
     }
 
     func takeBite(_ who: String) {
-        guard let head = heads[who], dish.bites.contains(who) else { eating.remove(who); return }
+        guard let head = heads[who], dish.bites.contains(who) else {
+            food.eat(who, true)
+            eating.remove(who)
+            return
+        }
         let isMe = who == me, scale = dish.bite(by: who).scale, at = atBite(who), (spot, side) = spot(who), big = 0.75 + scale * 0.45
         head.wear(app.face(who))
         if isMe && (isTalking || phase == .cough) || saying?.head === head { stop() }
