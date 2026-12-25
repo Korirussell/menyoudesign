@@ -77,16 +77,29 @@ final class Race: Diner {
         shoot("whole after the story")
         sleep(6)
         shoot("devoured")
-        app.swipeUp(velocity: .fast)
-        sleep(2)
-        app.swipeDown(velocity: .fast)
-        usleep(1_300_000)
+        let burger = shown("Hear Tre")
+        for _ in 0..<3 where burger.exists { app.swipeUp(velocity: .fast); sleep(2) }
+        XCTAssertFalse(burger.exists, "never left the burger")
+        shoot("next dish")
+        for _ in 0..<3 where !burger.exists { app.swipeDown(velocity: .fast); usleep(1_300_000) }
         shoot("whole again")
         XCTAssertFalse(app.buttons["Stop"].firstMatch.exists, "the story played twice")
         sleep(6)
         plate.tap()
         XCTAssertTrue(app.buttons["Stop"].firstMatch.waitForExistence(timeout: 5), "a tap plays the story")
         shoot("replayed")
+    }
+
+    func testASwipeOverATalkingHeadScrolls() {
+        open(joined: true, with: ["-fullday"])
+        for next in ["9:58", "8:20", "7:35", "6:10"] {
+            sleep(2)
+            let middle = CGVector(dx: 0.5, dy: 0.5), up = CGVector(dx: 0.5, dy: 0.2)
+            app.coordinate(withNormalizedOffset: middle).press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: up), withVelocity: 1500, thenHoldForDuration: 0)
+            sleep(1)
+            let clocks = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", next)).allElementsBoundByIndex
+            XCTAssertTrue(clocks.contains { (60..<200).contains($0.frame.minY) }, "stuck before \(next)")
+        }
     }
 
     func testYourChompDuringTheStory() {

@@ -11,6 +11,7 @@ final class Conversation: Diner {
         quiet()
         press("Chomp")
         see("Chomped")
+        skipNudge()
         press("You chomped this")
         see("You chomped this one")
     }

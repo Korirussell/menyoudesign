@@ -319,7 +319,7 @@ final class Cast: UIView, UIGestureRecognizerDelegate {
     func arrange() { stage?.people.position = CGPoint(x: bounds.midX, y: bounds.midY) }
 
     override func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
-        guard let pan = gesture as? UIPanGestureRecognizer else { return true }
+        guard let pan = gesture as? UIPanGestureRecognizer, pan.view === self else { return true }
         let way = pan.velocity(in: self)
         return abs(way.x) > abs(way.y)
     }
