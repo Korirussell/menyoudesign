@@ -3,7 +3,7 @@ import UIKit
 @MainActor
 @Observable
 final class DiningRoom: NSObject {
-    private static let near = 0.2, far = 0.33, onScreen = 1.1, settled = 0.35, restMs = 110.0, longest = 0.1, lineupKept = 400, patience = 12
+    private static let near = 0.2, far = 0.33, outOfSight = 0.85, onScreen = 1.1, settled = 0.35, restMs = 110.0, longest = 0.1, lineupKept = 400, patience = 12
     private static let heardKey = "heard-lines"
     private(set) var talking: String?
     @ObservationIgnored private let stages = NSHashTable<PlateStage>.weakObjects()
@@ -47,7 +47,8 @@ final class DiningRoom: NSObject {
         clock = nil
     }
 
-    var isBusy: Bool { talking != nil || restless < Self.restMs * 3 }
+    var isServing: Bool { stages.allObjects.contains { $0.phase == .full || $0.phase == .feast } }
+    var isBusy: Bool { talking != nil || stages.allObjects.contains { $0.phase == .feast } || restless < Self.restMs * 3 }
 
     func waitForStillness() async {
         for _ in 0..<Self.patience where restless < Self.restMs && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(50)) }
@@ -76,6 +77,7 @@ final class DiningRoom: NSObject {
         let now = link.timestamp, dt = last == 0 ? 1.0 / 60 : min(Self.longest, now - last)
         last = now
         let shown = stages.allObjects.compactMap { stage in stage.offCentre.map { (stage: stage, off: $0) } }.filter { abs($0.off) < Self.onScreen }
+        for stage in stages.allObjects where abs(stage.offCentre ?? 1) > Self.outOfSight { stage.clearAway() }
         settle(shown.min { abs($0.off) < abs($1.off) }, dt)
         tilt.sense(chain?.app?.watchingTheFeed == true)
         tilt.tick(dt)

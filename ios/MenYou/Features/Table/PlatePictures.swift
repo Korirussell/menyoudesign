@@ -5,39 +5,38 @@ import SwiftUI
 final class PlatePictures {
     nonisolated static let size = CGSize(width: PlateStage.size.width / 2, height: PlateStage.size.height / 2)
     nonisolated private static let sharpness = 3.0
-    private struct Eater { let face: UIImage?, hat: CGImage?, pose: Head.Pose, straw: (rim: CGPoint, side: Double, color: CGColor)? }
-    private(set) var pictures: [String: (plate: UIImage, heads: UIImage, stains: [(stain: Stain, picture: UIImage)])] = [:]
+    nonisolated static let headRoom = 40.0
+    private struct Guest { let face: UIImage?, hat: CGImage?, seat: Seat }
+    private(set) var pictures: [String: (plate: UIImage, heads: UIImage)] = [:]
     private var tiles: [String: (look: String, picture: UIImage)] = [:]
     private(set) var isLaid = false
     private static let warmTiles = 10, breath = Duration.milliseconds(60)
     @ObservationIgnored private var drawn: [String: String] = [:]
 
-    func draw(_ dishes: [Dish], for app: AppState, dark: Bool) async {
+    func draw(_ dishes: [Dish], for app: AppState) async {
         for dish in dishes {
             guard let photo = app.pantry.images[dish.photo] else { continue }
-            let stains = app.feed?.isClean(dish) == true ? [] : dish.stains(for: app, cloth: app.feed?.cloth(of: dish.who) ?? Cloth.plain, dark: dark)
             let isClean = app.feed?.isClean(dish) == true, gold = app.feed?.gold?.dish == dish.id
-            let faces = dish.bites.map(app.face), look = "\(isClean)\(gold)\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(dish.tableFor ?? [])\(stains.hashValue)"
+            let guests = dish.guests(in: app.feed), faces = guests.map(app.face), look = "\(isClean)\(gold)\(dish.plateStyle)\(guests)\(dish.setting)\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)"
             guard drawn[dish.id] != look else { continue }
             if isClean, let bare = PlateStage.finished(for: dish, app: app, gold: gold) {
-                pictures[dish.id] = (Self.draw(bare), UIImage(), [])
+                pictures[dish.id] = (Self.draw(bare), UIImage())
                 drawn[dish.id] = look
                 continue
             }
             let plate = PlateStage.picture(of: dish.plateStyle)
-            let glass = dish.glass(in: app.feed, app.pantry.outlines[dish.photo]).map { glass in (glass, Double(dish.bites.filter { app.feed.map(dish.sharers)?.contains($0) == true }.count) / Double(glass.sharers)) }
-            let food = dish.isCutout ? Food.cutSize : Food.photoSize, bites = dish.isDrink ? [] : dish.bites.enumerated().map { PlateStage.bite($0, of: dish, by: $1, app: app) }
-            let eaters = (dish.isDrink ? dish.bites.prefix(Sipping.most) : dish.bites[...]).enumerated().map { slot, _ in
-                let face = faces[slot], hat = Head.hat(face.hat)
-                guard dish.isDrink else { return Eater(face: face.closed, hat: hat, pose: PlateStage.munching(at: bites[slot], of: food), straw: nil) }
-                let sip = PlateStage.sipping(slot, of: dish, app: app, turns: 1)
-                return Eater(face: face.closed?.cgImage.flatMap(Head.pinched).map { UIImage(cgImage: $0) }, hat: hat, pose: sip.head, straw: (sip.rim, sip.side, UIColor(face.hat.color).cgColor))
-            }
-            let picture = await Task.detached(priority: .utility) { (Self.draw(photo, on: plate, fills: !dish.isCutout, bites.flatMap(\.nibbles), glass, eaters), stains.map { (stain: $0, picture: $0.drawn()) }) }.value
+            let seats = Self.seating(for: dish).seats(for: guests.map { ($0, app.feed?.chair(of: $0) ?? 0) })
+            let seated = zip(guests, faces).compactMap { who, face in seats[who].map { Guest(face: face.closed, hat: Head.hat(face.hat), seat: $0) } }
+            let picture = await Task.detached(priority: .utility) { Self.draw(photo, on: plate, fills: !dish.isCutout, seated) }.value
             guard !Task.isCancelled else { return }
-            pictures[dish.id] = (picture.0.plate, picture.0.heads, picture.1)
+            pictures[dish.id] = picture
             drawn[dish.id] = look
         }
+    }
+
+    private static func seating(for dish: Dish) -> Seating {
+        let usual = Room.table.seating(for: dish), clock = Seating.Obstacle(centre: CGPoint(x: -95, y: -190), half: CGSize(width: 105, height: 32), turn: 0, round: false)
+        return Seating(things: usual.things + [clock], bounds: usual.bounds)
     }
 
     private func tileLook(of dish: Dish, app: AppState, dark: Bool) -> String {
@@ -68,41 +67,35 @@ final class PlatePictures {
         return UIGraphicsImageRenderer(size: Self.size, format: paper).image { _ in UIImage(cgImage: bare).draw(in: CGRect(x: PlateStage.middle.x / 2 - size.width / 2, y: PlateStage.middle.y / 2 - size.height / 2, width: size.width, height: size.height)) }
     }
 
-    nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ nibbles: [CGRect], _ glass: (Food.Glass, gone: Double)?, _ eaters: [Eater]) -> (plate: UIImage, heads: UIImage) {
+    nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ guests: [Guest]) -> (plate: UIImage, heads: UIImage) {
         let paper = UIGraphicsImageRendererFormat()
         paper.scale = sharpness
         let middle = PlateStage.middle, size = fills ? Food.photoSize : Food.cutSize
-        let whole = Food.plain(photo, size: size, fills: fills, sharpness: 2)
-        let food = glass.map { Food.drunk(whole, $0.0, gone: $0.gone, size: size, sharpness: 2) } ?? Food.picture(whole, nibbles: nibbles, size: size, sharpness: 2)
+        let food = Food.plain(photo, size: size, fills: fills, sharpness: 2)
         let served = UIGraphicsImageRenderer(size: Self.size, format: paper).image { page in
             let pen = page.cgContext
             pen.scaleBy(x: 0.5, y: 0.5)
             if let plate { UIImage(cgImage: plate.image).draw(in: CGRect(x: middle.x - plate.size.width / 2, y: middle.y - plate.size.height / 2, width: plate.size.width, height: plate.size.height)) }
             food.draw(in: CGRect(x: middle.x - size.width / 2, y: middle.y - size.height / 2, width: size.width, height: size.height))
         }
-        let heads = UIGraphicsImageRenderer(size: Self.size, format: paper).image { page in
+        let heads = UIGraphicsImageRenderer(size: CGSize(width: Self.size.width, height: Self.size.height + headRoom), format: paper).image { page in
             let pen = page.cgContext
             pen.scaleBy(x: 0.5, y: 0.5)
-            for eater in eaters {
-                let pose = eater.pose, head = Head.size
+            for guest in guests {
+                let seat = guest.seat, head = Head.size
                 pen.saveGState()
-                pen.translateBy(x: pose.x, y: pose.y)
-                pen.rotate(by: pose.r * .pi / 180)
-                pen.scaleBy(x: pose.s, y: pose.s)
+                pen.translateBy(x: middle.x + seat.x, y: middle.y + seat.y + headRoom)
+                pen.rotate(by: seat.x / Seating.rim * Seating.lean * .pi / 180)
+                pen.scaleBy(x: seat.size, y: seat.size)
                 pen.translateBy(x: -head.width / 2, y: -head.height / 2)
-                if let face = eater.face { face.draw(in: CGRect(origin: .zero, size: head)) }
-                if let hat = eater.hat {
+                if let face = guest.face { face.draw(in: CGRect(origin: .zero, size: head)) }
+                if let hat = guest.hat {
                     let box = Head.hatBox
                     pen.translateBy(x: box.midX, y: box.midY)
                     pen.rotate(by: Head.hatTilt)
                     UIImage(cgImage: hat).draw(in: CGRect(x: -box.width / 2, y: -box.height / 2, width: box.width, height: box.height))
                 }
                 pen.restoreGState()
-                if let straw = eater.straw {
-                    let turn = pose.r * .pi / 180, down = Head.toLips * pose.s, lips = CGPoint(x: pose.x - sin(turn) * down, y: pose.y + cos(turn) * down)
-                    Straws.draw(Straws.sunk(from: straw.rim, side: straw.side), straw.color, pen, alpha: Straws.under)
-                    Straws.draw(Straws.path(from: lips, to: straw.rim), straw.color, pen)
-                }
             }
         }
         return (served, heads)

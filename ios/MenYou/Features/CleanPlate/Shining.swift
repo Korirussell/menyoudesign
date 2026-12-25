@@ -2,7 +2,7 @@ import SwiftUI
 
 extension PlateStage {
     nonisolated static let polishGrown = 300 / 256 / 3.6
-    private static let fades = 0.45, glints = 0.9
+    private static let inSight = 0.33, fades = 0.45, glints = 0.9
     private static var polished: [String: CGImage] = [:]
 
     static func finished(for dish: Dish, app: AppState, gold: Bool) -> CGImage? {
@@ -18,7 +18,7 @@ extension PlateStage {
     }
 
     func shine() {
-        guard phase == .look, !shined, !foodIsBack, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = Self.finished(for: dish, app: app, gold: isGold && hasTurnedGold) else { return }
+        guard !shined, phase == .look, abs(offCentre ?? 1) < Self.inSight, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = Self.finished(for: dish, app: app, gold: isGold && hasTurnedGold) else { return }
         shined = true
         clean.contents = picture
         clean.bounds.size = CGSize(width: Double(picture.width) * Self.polishGrown, height: Double(picture.height) * Self.polishGrown)
@@ -29,17 +29,12 @@ extension PlateStage {
         celebrate()
     }
 
-    func bringFoodBack(staying: Bool = true) {
+    func wipeClean(now: Bool = false) {
         guard shined else { return }
         shined = false
         if app.card?.dish == dish.id { app.putCardAway() }
-        foodIsBack = staying
         show(clean: false)
-        for who in dish.bites {
-            food.eat(who, isStillEating(who))
-            settle(who)
-        }
-        if staying { food.kick(1.2) }
+        if now { for layer in [clean, food.layer, garnish, crumbs.plate] { layer.removeAllAnimations() } }
     }
 
     private func show(clean on: Bool) {

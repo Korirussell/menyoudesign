@@ -191,10 +191,10 @@ struct Stain: Identifiable, Hashable {
 extension Dish {
     @MainActor func stains(for app: AppState, cloth: UInt32, dark: Bool) -> [Stain] {
         guard let feed = app.feed, let sauce = app.pantry.outlines[photo]?.sauce ?? (isCutout ? nil : FoodOutline.gravy) else { return [] }
-        let food = isCutout ? Food.cutSize : Food.photoSize, hidden = feed.hidden ?? []
+        let hidden = feed.hidden ?? []
         var free = Stain.everyPlace
-        return bites.enumerated().filter { !hidden.contains($0.element) }.map { slot, who in
-            let bite = isDrink ? CGPoint(x: food.width * (slot % 2 == 0 ? 0.8 : 0.2), y: food.height * (slot % 4 < 2 ? 0.2 : 0.8)) : PlateStage.bite(slot, of: self, by: who, app: app).spot, place = Stain.place(toward: atan2(bite.y - food.height / 2, bite.x - food.width / 2), free: free)
+        return bites.filter { !hidden.contains($0) }.map { who in
+            let place = Stain.place(toward: Share.chairs[feed.chair(of: who) % Share.chairs.count] * .pi / 180, free: free)
             free.removeAll { $0 == place }
             return Stain(dish: id, who: who, kind: feed.mess(of: who, drunk: isDrink), isWet: isDrink, place: place, size: self.bite(by: who).scale, sauce: sauce, cloth: cloth, dark: dark)
         }

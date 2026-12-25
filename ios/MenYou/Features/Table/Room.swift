@@ -8,6 +8,8 @@ struct Room: Equatable {
     let size: CGSize
     let top: Double
 
+    static let table = Room(size: CGSize(width: TableSize.width, height: TableSize.height), top: 47)
+
     private var space: Double { size.height - top - Self.header - Self.nameUp - Self.nameRoom }
     var nameWide: Double { size.width - Self.side * 2 + 2 }
     var across: Double { size.width / TableSize.width }

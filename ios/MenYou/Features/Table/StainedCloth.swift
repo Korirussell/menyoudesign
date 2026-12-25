@@ -2,8 +2,8 @@ import UIKit
 
 @MainActor
 final class StainedCloth {
-    private struct Mark { let layer = StillLayer(); var stain: Stain?, spread = 0.0, wanted = 0.0, seen = 0.0, chewed = 0.0, isEating = false }
-    private static let first = 0.4, more = 0.2, smallest = 0.55, comes = 0.3, goes = 0.7, chews = 0.3, spreads = 9.0
+    private struct Mark { let layer = StillLayer(); var stain: Stain?, spread = 0.0, wanted = 0.0, seen = 0.0, isEating = false }
+    private static let first = 0.4, more = 0.2, smallest = 0.55, comes = 0.3, goes = 0.7, spreads = 9.0
     let layer = StillLayer()
     private var marks: [String: Mark] = [:]
 
@@ -23,14 +23,12 @@ final class StainedCloth {
         }
     }
 
-    func eat(_ who: String, now: Bool = false) {
+    func eat(_ who: String) {
         let mark = mark(of: who)
         guard !mark.isEating else { return }
         marks[who]?.isEating = true
-        marks[who]?.chewed = 0
         marks[who]?.wanted = Self.first
-        marks[who]?.spread = now ? Self.first : 0
-        if now { marks[who]?.seen = 1 }
+        marks[who]?.spread = 0
     }
 
     func bite(_ who: String) {
@@ -38,13 +36,13 @@ final class StainedCloth {
         marks[who]?.wanted = min(1, mark.wanted + Self.more)
     }
 
-    func chew(_ who: String, _ dt: Double) {
-        guard let mark = marks[who], mark.isEating, mark.wanted < 1 else { return }
-        marks[who]?.chewed = mark.chewed + dt
-        guard mark.chewed + dt > Self.chews else { return }
-        marks[who]?.chewed = 0
-        bite(who)
+    func splash(_ who: String) {
+        eat(who)
+        marks[who]?.wanted = 1
+        marks[who]?.seen = 1
     }
+
+    func place(of who: String) -> CGPoint? { marks[who].flatMap { $0.stain == nil ? nil : $0.layer.position } }
 
     func clear(_ who: String) { marks[who]?.isEating = false }
 

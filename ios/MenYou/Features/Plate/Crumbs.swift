@@ -52,15 +52,13 @@ final class Crumbs {
         for one in lying { one.layer.contents = pictures[0] }
     }
 
-    func scatter(_ count: Int, seed: String) {
-        let any = Dice(seed)
-        for _ in 0..<count {
-            let a = any(0, 7), far = any(Self.room * 0.72, Self.room)
-            lie(middle.x + cos(a) * far, middle.y + sin(a) * far, any(2, 4.4), turn: any(0, 3))
-        }
+    func sweep() {
+        for layer in lying.map(\.layer) + flying.map(\.layer) + coughed.map(\.layer) { layer.removeFromSuperlayer() }
+        (lying, flying, coughed) = ([], [], [])
     }
 
-    private func lie(_ x: Double, _ y: Double, _ r: Double, turn: Double = .random(in: 0..<3)) {
+    private func lie(_ x: Double, _ y: Double, _ r: Double) {
+        let turn = Double.random(in: 0..<3)
         if lying.count >= Self.most { lying.removeFirst().layer.removeFromSuperlayer() }
         let one = crumb(r, on: plate, x, y)
         one.setAffineTransform(CGAffineTransform(rotationAngle: turn))
@@ -90,11 +88,11 @@ final class Crumbs {
         pictures = usual
     }
 
-    func spray(from: CGPoint, to: CGPoint, _ count: Int) {
+    func spray(from: CGPoint, to: CGPoint, _ count: Int, wide: Double) {
         for i in 0..<count {
             let one = crumb(.random(in: 3...8.5), on: air, from.x, from.y)
             one.isHidden = true
-            coughed.append(Coughed(layer: one, from: from, to: CGPoint(x: to.x + .random(in: -20...20), y: to.y + .random(in: -20...20)), bow: .random(in: 0...34), time: .random(in: 0.22...0.36), age: -Double(i) * 0.014))
+            coughed.append(Coughed(layer: one, from: from, to: CGPoint(x: to.x + .random(in: -wide...wide), y: to.y + .random(in: -wide...wide)), bow: .random(in: 0...34), time: .random(in: 0.22...0.36), age: -Double(i) * 0.014))
         }
     }
 

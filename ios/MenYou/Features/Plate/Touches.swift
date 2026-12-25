@@ -20,7 +20,7 @@ extension PlateStage {
         return hold
     }
 
-    @objc private func tappedPlate() { shined ? bringFoodBack() : hearStory() }
+    @objc private func tappedPlate() { replay() }
     @objc private func tappedTwice() { app.chomp(dish) }
     @objc private func heldPlate(_ hold: UIGestureRecognizer) { if hold.state == .began { app.readWords(of: dish) } }
     @objc private func tappedHead(_ tap: UIGestureRecognizer) { if let head = head(at: tap.location(in: cast)) { poke(head.who) } }
@@ -38,7 +38,7 @@ extension PlateStage {
 
     func poke(_ who: String) {
         if who == dish.who { return stop() }
-        guard phase == .look else { return }
+        guard phase != .feast else { return }
         let own = dish.reviews.filter { $0.who == who }, topics = own.isEmpty ? Array(dish.reviews.filter { $0.thread.contains { $0.who == who } }.prefix(1)) : own
         if !topics.isEmpty {
             app.note("played", dish: dish.id, detail: topics[0].kind.rawValue)
@@ -48,12 +48,11 @@ extension PlateStage {
         if isTalking || flying.contains(who) || eating.contains(who) { return }
         heads[who]?.kick(r: 160, s: 9)
         app.speaker.effect { Gibberish.poke(GibberishVoice(of: who)) }
-        app.say(who == me ? isAsleep(who) ? "You haven't had yours yet" : "You \(dish.fare.bitten) this one" : "\(app.name(of: who)) hasn't had any yet")
+        app.say("\(who == me ? "You" : app.name(of: who)) \(dish.fare.bitten) this one")
     }
 
     func label(of who: String) -> String {
         let name = app.name(of: who)
-        if isAsleep(who) { return who == me ? "You haven't had yours yet" : "\(name) hasn't had any yet" }
         let spoke = dish.reviews.contains { $0.thread.contains { $0.who == who } }
         if who == me { return spoke ? "Hear yourself" : "You \(dish.fare.bitten) this" }
         return spoke ? "Hear \(name)" : "Swat \(name)"
@@ -75,7 +74,7 @@ final class Guest: UIAccessibilityElement {
     override var accessibilityFrame: CGRect { get { stage?.frameOnScreen(of: who) ?? .zero } set {} }
     override var accessibilityCustomActions: [UIAccessibilityCustomAction]? {
         get {
-            guard let stage, !stage.isAsleep(who) else { return nil }
+            guard let stage else { return nil }
             guard who == stage.me else {
                 return [UIAccessibilityCustomAction(name: "Swat \(stage.app.name(of: who))") { [weak stage, who] _ in
                     stage?.swat(who)

@@ -207,7 +207,7 @@ extension AppState {
         if draft.ask == "review" { tookPart() }
         Task {
             try? await Task.sleep(for: Self.seatedIn)
-            guard let me = feed?.me, let id = draft.dish, watchingTheFeed, let stage = room.stage(id), stage.phase == .look, !stage.isTalking, abs(stage.offCentre ?? 1) < 0.1 else { return }
+            guard let me = feed?.me, let id = draft.dish, watchingTheFeed, let stage = room.stage(id), stage.phase != .feast, !stage.isTalking, abs(stage.offCentre ?? 1) < 0.1 else { return }
             let author = draft.body["review"] as? String ?? me
             guard let review = stage.dish.reviews.first(where: { $0.who == author }), let line = review.thread.last(where: { $0.who == me }) else { return }
             stage.say(mine: line, in: review)

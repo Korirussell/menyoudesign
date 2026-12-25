@@ -50,6 +50,15 @@ final class Food {
         if now { bites[who]?.gone = eaten ? 1 : 0 }
     }
 
+    func fade(_ eaters: [String]) {
+        for who in eaters { eat(who, true, now: true) }
+        let fade = CATransition()
+        fade.type = .fade
+        fade.duration = 0.6
+        layer.add(fade, forKey: "fade")
+        draw()
+    }
+
     func keep(_ eaters: [String]) { bites = bites.filter { eaters.contains($0.key) } }
 
     func kick(_ by: Double) { speed += by }

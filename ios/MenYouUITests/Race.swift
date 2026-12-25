@@ -5,7 +5,7 @@ final class Race: Diner {
 
     private func watchItGo(_ friends: Int, _ ate: String = "ate", _ end: String = "eaten in") {
         see("0 of \(friends) \(ate)")
-        shoot("race \(friends) asleep")
+        shoot("race \(friends) whole")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[1-5] of \(friends) \(ate)")).firstMatch.waitForExistence(timeout: 20))
         sleep(4)
         shoot("race \(friends) going")
@@ -14,7 +14,7 @@ final class Race: Diner {
 
     func testSixFriendsCrashIn() {
         race()
-        XCTAssertTrue(shown("Ben hasn't had any yet").exists)
+        XCTAssertFalse(app.buttons["Swat Ben"].exists, "Ben is away until they eat")
         watchItGo(6)
         XCTAssertTrue(shown("Swat Ben").exists)
         sleep(2)
@@ -37,8 +37,8 @@ final class Race: Diner {
 
     func testYouFinishAFriendsPlate() {
         race(mine: false)
-        see("You haven't had yours yet")
         see("5 of 6 ate")
+        XCTAssertFalse(app.buttons["You chomped this"].exists)
         sleep(2)
         shoot("last one left")
         press("Chomp")
@@ -61,17 +61,46 @@ final class Race: Diner {
         XCTAssertTrue(shown("Swat Ben").exists)
     }
 
-    func testTheWholeTableShowsShares() {
+    func testTheWholeTableShowsFullMeals() {
         open(joined: true, with: ["-fullday"])
         quiet()
         press("See the whole table")
         sleep(3)
-        shoot("shares on the table")
+        shoot("full meals on the table")
     }
 
-    func testTheFoodComesBackWholeThenGoesAgain() {
+    func testTheMealIsWholeThenDevoured() {
         open(joined: true, with: ["-fullday"])
-        for i in 0..<9 { usleep(700_000); shoot("cough \(i)") }
+        XCTAssertTrue(shown("Hear Cam").exists)
+        for away in ["Noor", "Sam"] { XCTAssertFalse(app.buttons["Swat \(away)"].exists, "\(away) is away") }
+        quiet()
+        shoot("whole after the story")
+        sleep(6)
+        shoot("devoured")
+        app.swipeUp(velocity: .fast)
+        sleep(2)
+        app.swipeDown(velocity: .fast)
+        usleep(1_300_000)
+        shoot("whole again")
+        XCTAssertFalse(app.buttons["Stop"].firstMatch.exists, "the story played twice")
+        sleep(6)
+        plate.tap()
+        XCTAssertTrue(app.buttons["Stop"].firstMatch.waitForExistence(timeout: 5), "a tap plays the story")
+        shoot("replayed")
+    }
+
+    func testYourChompDuringTheStory() {
+        open(joined: true, with: ["-fullday"])
+        XCTAssertTrue(app.buttons["Stop"].firstMatch.waitForExistence(timeout: 5))
+        press("Chomp")
+        usleep(900_000)
+        shoot("chomped the whole meal")
+        see("4 of 6 ate")
+        sleep(1)
+        shoot("your throw up")
+        XCTAssertTrue(shown("You chomped this").exists)
+        sleep(5)
+        shoot("everyone after you")
     }
 
     func testOneDevourADay() {

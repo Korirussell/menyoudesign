@@ -2,7 +2,7 @@ import SwiftUI
 
 extension PlateStage {
     private static let hostDoor = Head.Pose(x: 36, y: -28, r: 0, s: 0.6), hostSeat = Head.Pose(x: 195, y: 318, r: 0, s: 1.55)
-    private static let apart = 380.0, flung = 330.0, talkingSize = 1.7, spielSize = 2.75, inView = 0.8
+    private static let apart = 380.0, flung = 330.0, talkingSize = 1.7, spielSize = 2.75
 
     private static let thump = UIImpactFeedbackGenerator(style: .heavy)
 
@@ -18,114 +18,35 @@ extension PlateStage {
         script = Task { try? await work() }
     }
 
-    func isStillEating(_ who: String) -> Bool { !shined && dish.bites.contains(who) && (phase == .munch) }
-
-    func isAtTheFood(_ who: String) -> Bool { isStillEating(who) && isTheirTurn(who) }
-
     func arrive() {
-        guard phase == .munch, food.isServed else { return }
-        phase = .cough
+        if phase == .look { return shine() }
+        guard phase == .wait, food.isServed else { return }
+        phase = .full
         Self.thump.prepare()
-        begin { try await self.coughUp() }
+        begin { try await self.serveTheMeal() }
     }
 
-    private func coughUp() async throws {
-        try await pause(160)
-        let eaters = dish.bites.filter { heads[$0] != nil }
-        if dish.isDrink, !eaters.isEmpty {
-            for who in eaters where isTheirTurn(who) { heads[who]?.suck(true) }
-            app.speaker.effect { Effects.slurp(pulls: 3) }
-            try await pause(560)
-        }
-        try await withThrowingTaskGroup(of: Void.self) { group in
-            for (i, who) in eaters.enumerated() {
-                group.addTask { @MainActor in
-                    try await self.pause(Double(i) * 130)
-                    try await self.spit(who)
-                }
-            }
-            try await group.waitForAll()
-        }
-        if !eaters.isEmpty {
-            food.kick(1.5)
-            app.speaker.effect(Effects.pop)
-        }
-        phase = .look
+    private func serveTheMeal() async throws {
+        try await pause(260)
         showUnheard()
-        guard let story = dish.story, !mine, !app.room.hasHeard(hostLine), !UIAccessibility.isVoiceOverRunning else {
-            try await pause(500)
-            return try await backToIt()
-        }
-        try await pause(eaters.isEmpty ? 120 : 260)
-        try await spiel(story, onItsOwn: true)
-        try await backToIt()
+        if let story = dish.story, !mine, !app.room.hasHeard(hostLine), !UIAccessibility.isVoiceOverRunning { try await spiel(story, onItsOwn: true) }
+        try await feastAfterALook()
     }
 
-    private func backToIt() async throws {
-        let eaters = isShared ? dish.bites.filter { heads[$0] != nil && food.bites[$0]?.goal == 0 } : []
-        defer { shine() }
-        if isShared { for who in dish.bites where heads[who] == nil { food.eat(who, true) } }
-        guard !eaters.isEmpty else { return }
-        eating.formUnion(eaters)
-        defer { eating.subtract(eaters); for who in eaters { settle(who) } }
-        for who in eaters {
-            guard let head = heads[who] else { continue }
-            head.stack(5)
-            head.mouth(dish.isDrink ? 0 : 1)
-            head.go(to: atBite(who))
-            if dish.isDrink { dip(who) }
-            try await pause(110)
+    func replay() {
+        if isTalking { return stop() }
+        guard phase != .feast, eating.isEmpty else { return }
+        app.hush()
+        wipeClean()
+        eaten = []
+        for who in dish.bites { food.eat(who, false) }
+        food.kick(1.2)
+        phase = .full
+        begin {
+            try await self.pause(320)
+            if let story = self.dish.story { try await self.spiel(story) }
+            try await self.feastAfterALook()
         }
-        try await pause(140)
-        for who in eaters {
-            heads[who]?.mouth(0)
-            if dish.isDrink { heads[who]?.suck(true) }
-            food.eat(who, true)
-            food.kick(0.8)
-            if !still, !dish.isDrink { crumbs.burst(from: spot(who).at, 6, power: 0.8) }
-            app.speaker.effect { [drink = dish.isDrink] in drink ? Effects.slurp(pulls: 1) : Gibberish.crunch() }
-            try await pause(90)
-        }
-        try await pause(420)
-    }
-
-    private func spit(_ who: String) async throws {
-        guard let head = heads[who] else { return }
-        let (spot, side) = spot(who)
-        guard !dish.isDrink else { return try await letGo(head) }
-        head.mouth(0)
-        head.shake = 5
-        head.go { $0.s = Self.munching * 1.22; $0.r = 0 }
-        try await pause(270)
-        head.shake = 0
-        head.mouth(1)
-        head.go(to: Head.Pose(x: head.home.x * 0.55 + spot.x * 0.45, y: head.home.y * 0.55 + spot.y * 0.45, r: side * -14, s: Self.munching))
-        app.speaker.effect { Effects.cough(as: who) }
-        if !still { crumbs.spray(from: CGPoint(x: head.now.x, y: head.now.y + 18), to: spot, 15) }
-        try await pause(200)
-        food.eat(who, false)
-        food.kick(0.7)
-        try await pause(130)
-        head.mouth(0)
-        head.stack(Head.homeLayer)
-        head.go(to: head.home)
-        cloth.clear(who)
-    }
-
-    private func letGo(_ head: Head) async throws {
-        let who = head.who
-        if isTheirTurn(who) {
-            head.mouth(0.5)
-            app.speaker.effect(Effects.spit)
-            if !still { crumbs.burst(from: head.lips, 5, power: 0.5) }
-            straws.lift(who)
-            try await pause(110)
-        }
-        food.eat(who, false)
-        head.mouth(0)
-        head.stack(Head.homeLayer)
-        head.go(to: head.home)
-        cloth.clear(who)
     }
 
     private func spiel(_ story: Story, onItsOwn: Bool = false) async throws {
@@ -219,13 +140,8 @@ extension PlateStage {
         play(dish.reviews, storyFirst: mine || dish.reviews.isEmpty || !app.room.hasHeard(hostLine))
     }
 
-    func hearStory() {
-        if isTalking { return stop() }
-        if dish.story != nil { play([], storyFirst: true) }
-    }
-
     func say(mine line: any Line, in review: Review) {
-        begin {
+        speak {
             self.setTalking(true)
             try await self.exchange(review, only: line)
             self.setTalking(false)
@@ -235,7 +151,7 @@ extension PlateStage {
     func play(_ reviews: [Review], storyFirst: Bool = false) {
         app.hush()
         finish()
-        begin {
+        speak {
             self.setTalking(true)
             if storyFirst, let story = self.dish.story {
                 try await self.spiel(story)
@@ -250,18 +166,31 @@ extension PlateStage {
         }
     }
 
+    private func speak(_ words: @escaping () async throws -> Void) {
+        if phase == .wait { phase = .full }
+        begin {
+            try await words()
+            if self.phase == .full { try await self.feastAfterALook() }
+        }
+    }
+
     func stop() {
         script?.cancel()
         app.speaker.stop()
         hushBubble()
         finish()
+        if phase == .full { phase = .wait }
         setTalking(false)
     }
 
     private func finish() {
-        phase = .look
-        for who in dish.bites { food.eat(who, staysGone(who)) }
-        for who in heads.keys { who == dish.who ? sendHost() : settle(who) }
+        if phase == .feast {
+            eaten.formUnion(dish.bites)
+            for who in dish.bites { food.eat(who, true) }
+            eating = []
+            phase = .look
+        }
+        for who in heads.keys where !eating.contains(who) && !flying.contains(who) { who == dish.who ? sendHost() : settle(who) }
     }
 
     private func setTalking(_ on: Bool) {
@@ -274,7 +203,7 @@ extension PlateStage {
 
     func showUnheard() {
         for (who, head) in heads {
-            head.unheard = phase == .look && !isTalking && who != dish.who && who != me && dish.reviews.contains { $0.who == who && !app.room.hasHeard(line(of: $0)) }
+            head.unheard = phase != .feast && !isTalking && who != dish.who && who != me && dish.reviews.contains { $0.who == who && !app.room.hasHeard(line(of: $0)) }
         }
     }
 
@@ -282,43 +211,33 @@ extension PlateStage {
         guard let head = heads[who] else { return }
         head.mouth(0)
         head.shake = 0
-        let eating = isAtTheFood(who)
-        eating ? cloth.eat(who) : cloth.clear(who)
-        if dish.isDrink { eating ? dip(who) : straws.lift(who) }
-        head.stack(eating ? 5 : Head.homeLayer)
-        head.go(to: eating ? atBite(who) : head.home)
+        cloth.clear(who)
+        straws.lift(who)
+        head.stack(Head.homeLayer)
+        head.go(to: head.home)
     }
 
     func leave() {
-        guard phase != .munch else { return }
-        if isTalking {
-            app.speaker.stop()
-            hushBubble()
-        }
-        phase = .munch
-        fresh = false
-        foodIsBack = false
-        bringFoodBack(staying: false)
-        setTalking(false)
-        sendHost()
-        for who in heads.keys where who != dish.who && !dish.bites.contains(who) { settle(who) }
-        begin {
-            for who in self.dish.bites {
-                self.settle(who)
-                try await self.pause(70)
-                Task {
-                    try? await self.pause(120)
-                    guard self.phase == .munch else { return }
-                    self.food.eat(who, true)
-                    if !self.still, !self.dish.isDrink { self.crumbs.burst(from: self.spot(who).at, 6, power: 0.6) }
-                }
-            }
+        switch phase {
+        case .wait: return
+        case .look: if isTalking { stop() }
+        case .full, .feast: stop()
         }
     }
 
-    var isShared: Bool { app.feed.map { dish.sharers(in: $0).count >= Share.fewest } == true }
-
-    private func staysGone(_ who: String) -> Bool { !foodIsBack && (isShared || fresh && who == me) }
+    func clearAway() {
+        guard phase != .wait || !eaten.isEmpty else { return }
+        leave()
+        visit += 1
+        (eaten, eating, flying, phase) = ([], [], [], .wait)
+        wipeClean(now: true)
+        crumbs.sweep()
+        for who in dish.bites { food.eat(who, false, now: true) }
+        for (who, head) in heads where who != dish.who {
+            settle(who)
+            head.jump(to: head.home)
+        }
+    }
 
     func crashIn(_ hungry: [String]) {
         eating.formUnion(hungry)
@@ -334,29 +253,30 @@ extension PlateStage {
     func takeBite(_ who: String) {
         guard let head = heads[who], dish.bites.contains(who) else {
             food.eat(who, true)
+            eaten.insert(who)
             eating.remove(who)
             return
         }
-        let isMe = who == me, scale = dish.bite(by: who).scale, at = atBite(who), (spot, side) = spot(who), big = 0.75 + scale * 0.45
+        let visit = visit, isMe = who == me, scale = dish.bite(by: who).scale, at = atBite(who), (spot, side) = spot(who), big = 0.75 + scale * 0.45
         head.wear(app.face(who))
-        if isMe && (isTalking || phase == .cough) || saying?.head === head { stop() }
+        if isMe && isTalking || saying?.head === head { stop() }
         eating.insert(who)
+        eaten.insert(who)
         if isMe {
-            fresh = true
             head.jump(to: Head.Pose(x: Self.middle.x, y: Self.size.height + 90, r: 0, s: 0.5))
         }
         head.stack(12)
         if dish.isDrink {
             Task {
                 await takeSip(by: who, still: still)
-                sitBackDown(who)
+                await sitBackDown(who, visit)
             }
             return
         }
         if isDevouring(who) {
             Task {
                 await devour(who, head)
-                sitBackDown(who)
+                await sitBackDown(who, visit)
             }
             return
         }
@@ -366,6 +286,7 @@ extension PlateStage {
             try? await pause(250)
             head.go(to: Head.Pose(x: at.x, y: at.y, r: side * -10, s: at.s * big))
             try? await pause(130)
+            guard visit == self.visit else { return }
             head.mouth(0)
             food.eat(who, true)
             cloth.eat(who)
@@ -381,19 +302,21 @@ extension PlateStage {
                 cloth.bite(who)
                 if !still { crumbs.drop(from: spot, 2) }
             }
-            try? await pause(160)
-            sitBackDown(who)
+            await sitBackDown(who, visit)
         }
     }
 
-    private func sitBackDown(_ who: String) {
+    private func sitBackDown(_ who: String, _ visit: Int) async {
+        guard visit == self.visit else { return }
+        try? await throwUp(who)
+        guard visit == self.visit else { return }
         eating.remove(who)
         settle(who)
         showUnheard()
         shine()
     }
 
-    func canSwat(_ who: String) -> Bool { phase == .look && who != dish.who && who != me && !isAsleep(who) && !flying.contains(who) && !eating.contains(who) && saying?.head.who != who }
+    func canSwat(_ who: String) -> Bool { phase != .feast && who != dish.who && who != me && !flying.contains(who) && !eating.contains(who) && saying?.head.who != who }
 
     func swat(_ who: String, toward way: Double? = nil) {
         guard canSwat(who), let head = heads[who] else { return }
@@ -405,11 +328,12 @@ extension PlateStage {
         head.stack(14)
         head.go(to: Head.Pose(x: head.now.x + side * Self.flung, y: head.now.y - 90, r: side * 560, s: 1))
         if !still { crumbs.burst(from: CGPoint(x: head.now.x, y: head.now.y), 9) }
-        Task {
+        Task { [visit] in
             try? await pause(440)
+            guard visit == self.visit else { return }
             head.jump(to: Head.Pose(x: Self.middle.x - side * Self.flung, y: 330, r: 0, s: 1))
             app.speaker.effect(Effects.pop)
-            if dish.bites.contains(who), !shined, phase == .look { await biteAgain(head) }
+            if eaten.contains(who), !shined, phase == .look { await biteAgain(head) }
             flying.remove(who)
             settle(who)
         }
@@ -439,8 +363,6 @@ extension PlateStage {
     func tick(_ dt: Double, _ now: Double) {
         food.tick(dt, still: still)
         cloth.tick(dt, still: still)
-        takeTurns(now, still: still)
-        let seen = abs(offCentre ?? 1) < Self.inView
         if let (speech, head, began) = saying, let began {
             let ms = (CACurrentMediaTime() - began) * 1000
             head.mouth(speech.loud(at: ms))
@@ -448,23 +370,11 @@ extension PlateStage {
             if !still { head.react(speech.reactions.last { ms >= $0.at && ms < $0.at + Reaction.lasts }?.reaction) }
         }
         for (who, head) in heads where !head.layer.isHidden {
-            let eats = phase != .cough && isAtTheFood(who) && !isTalking && !eating.contains(who)
-            if eats, seen { cloth.chew(who, dt) }
-            if eats, !still {
-                let chew = sin(now * 14 + head.beat)
-                if dish.isDrink {
-                    head.suck(sin(now * 9 + head.beat) > -0.35)
-                    if .random(in: 0..<1) < dt * 0.5 { crumbs.drop(from: head.lips) }
-                } else {
-                    head.mouth(chew > 0 ? 0.4 + chew * 0.4 : 0)
-                    if .random(in: 0..<1) < dt * 2.2 { crumbs.drop(from: CGPoint(x: head.now.x, y: head.now.y + 20)) }
-                }
-            }
-            let tilt = app.room.tilt, lean = still ? 0 : tilt.turn * 0.85 + (eats && !dish.isDrink ? sin(now * 14 + head.beat) * 3 : sin(now * 2.1 + head.beat) * 2.4)
+            let tilt = app.room.tilt, lean = still ? 0 : tilt.turn * 0.85 + sin(now * 2.1 + head.beat) * 2.4
             head.tick(dt, lean: lean, sway: who == dish.who || flying.contains(who) ? 0 : kept(head, leaning: lean, swaying: still ? 0 : tilt.push * 26), still: still)
         }
         straws.tick(dt, heads, still: still)
-        crumbs.tick(dt, tilt: app.room.tilt.push, eating: dish.isDrink || !eating.isEmpty || dish.bites.contains(where: isStillEating))
+        crumbs.tick(dt, tilt: app.room.tilt.push, eating: dish.isDrink || !eating.isEmpty)
     }
 }
 

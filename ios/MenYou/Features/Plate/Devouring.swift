@@ -6,14 +6,16 @@ extension PlateStage {
 
     func isDevouring(_ who: String) -> Bool { app.feed?.devourLeft != nil && dish.bite(by: who) == .devour }
 
-    func devour(_ who: String, _ head: Head) async {
+    func devour(_ who: String, _ head: Head, quickly: Bool = false) async {
+        let visit = visit
         let low = Self.middle.y + 18
         head.stack(30)
         head.mouth(1)
         head.go(to: Head.Pose(x: Self.middle.x, y: low - 74, r: -8, s: Self.reared))
-        try? await pause(400)
+        try? await pause(quickly ? 260 : 400)
         head.go(to: Head.Pose(x: Self.middle.x, y: low, r: 5, s: Self.slammed))
         try? await pause(110)
+        guard visit == self.visit else { return }
         head.mouth(0)
         food.eat(who, true)
         cloth.eat(who)
@@ -26,7 +28,7 @@ extension PlateStage {
             crumbs.burst(from: Self.middle, 40, power: 1.5)
             quake()
         }
-        for _ in 0..<2 {
+        for _ in 0..<(quickly ? 1 : 2) {
             try? await pause(170)
             head.mouth(0.6)
             try? await pause(110)
