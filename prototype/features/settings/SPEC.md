@@ -25,6 +25,7 @@ The Demo group does not ship.
 
 - **Delete everything** can be tapped again if the answer got lost. If your chef is already gone, that counts as done.
 - Going back to the code screen, by leaving or because your chef key no longer works, also clears the photos saved on the phone.
+- **Your chef's voice** is under your face: **Hear your chef**, **Record your sounds again** and **Delete your sounds**, which asks once and deletes them from the server right away. Without sounds of your own it says you have the house voice and offers **Record your own sounds**. While the server doesn't know about sounds, only **Hear your chef** is there.
 
 ## On iPhone: your stats
 

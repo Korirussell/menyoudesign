@@ -32,6 +32,7 @@ struct SettingsScreen: View {
                 Text(byFriends ? "@" + (app.feed?.username ?? "") : app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
                 if byFriends { Button("Friends and groups") { app.tab = .friends }.buttonStyle(.main).padding(.top, 18) } else { InviteButton().padding(.top, 18) }
                 Button("Snap your face again") { app.changeFace() }.buttonStyle(.clear).padding(.top, 10).padding(.bottom, 22)
+                YourVoice().padding(.bottom, 22)
                 #if DEBUG
                 MadeUpSwitch().padding(.bottom, 22)
                 #endif
