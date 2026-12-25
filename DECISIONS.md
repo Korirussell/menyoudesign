@@ -4,6 +4,10 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | The bite button on a dish is your own chef with their mouth open, teeth out and gnawing. On a drink they have a straw. This replaces the teeth mark and the glass there; the widget and the app icon keep theirs. |
+| 2026-12-25 | People mostly type. Their head reads it out in their own gibberish, made from three sounds recorded in onboarding. Real voice stays as a small extra mic. |
+| 2026-12-25 | A dish always scrolls in whole. The poster says their piece, the full plate stays for 2 to 3 seconds, then the friends who ate come and devour it in front of you. They throw up a little before they sit back down, and what they ate stays eaten. This replaces munching and coughing up on arrival. |
+| 2026-12-25 | Friends who haven't eaten a dish are away, so they aren't shown at the plate. No sleeping faces. |
 | 2026-12-24 | Every screen wears the feed's look: cloth, giant tight lowercase names, tomato buttons and real things on the table. This covers onboarding, posting, the widget and the rest, and replaces the 2026-12-11 HEYTEA-like style. |
 | 2026-12-24 | A drink posted as the dish is sipped, not chomped. |
 | 2026-12-24 | Stains on the cloth belong to whoever is eating. They show up while a person munches and fade when that person sits back down, so the cloth is clean once everyone is around the plate. This changes the earlier call that the mess stays. |
