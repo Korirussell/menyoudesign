@@ -34,31 +34,52 @@ struct AgreeScreen: View {
     private let promises = [
         "This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews, and when you use the app.",
         "Your group can see what you post. Kori can see everything, to fix bugs and learn from the test. Nothing gets posted anywhere else.",
-        "You can stop and delete it all at any time in You, or by texting Kori. Everything is deleted by April 1, 2027."
+        "Be kind. No hate, harassment or nudity. You can report or hide anything, and Kori can take it down.",
+        "You can stop and delete it all at any time in You, or by asking Kori. Everything is deleted by April 1, 2027."
     ]
 
     var body: some View {
         @Bindable var app = app
-        VStack(alignment: .leading, spacing: 0) {
-            Text("You're joining \(app.joining.room)").font(.inter(22, .medium)).padding(.top, 36)
-            Text("Read this first. It's what you're saying yes to.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
-            VStack(alignment: .leading, spacing: 10) { ForEach(promises, id: \.self) { Text($0).font(.inter(14)).lineSpacing(4) } }
-                .padding(16).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.edge, lineWidth: 1.2) }.padding(.vertical, 16)
-            Button { app.joining.agreed.toggle() } label: {
-                HStack(spacing: 12) {
-                    RoundedRectangle(cornerRadius: 6).fill(app.joining.agreed ? Color.ink : .paper).frame(width: 24, height: 24)
-                        .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: 1.2) }
-                        .overlay { if app.joining.agreed { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(.paper) } }
-                    Text("I'm 18 or older and I agree")
-                }
-                .frame(minHeight: 44)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("You're joining \(app.joining.room)").font(.inter(22, .medium)).padding(.top, 36)
+                Text("Read this first. It's what you're saying yes to.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
+                VStack(alignment: .leading, spacing: 10) { ForEach(promises, id: \.self) { Text($0).font(.inter(14)).lineSpacing(4) } }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.edge, lineWidth: 1.2) }.padding(.vertical, 16)
+                Tick(words: "I'm 18 or older", on: $app.joining.isAdult)
+                Tick(words: "I agree to the test's rules", on: $app.joining.agreed)
+                ContactLines(asking: "Questions? Write to Kori.").padding(.top, 14)
             }
-            .accessibilityAddTraits(app.joining.agreed ? .isSelected : [])
-            Spacer()
-            Button("Next: your name") { app.screen = .name }.buttonStyle(.ink).disabled(!app.joining.agreed)
-            Button("Not my group") { app.screen = .code }.buttonStyle(.quiet).padding(.vertical, 10)
+            .padding(.horizontal, 18).padding(.bottom, 16)
         }
-        .padding(.horizontal, 18)
+        .overlay(alignment: .top) { Color.paper.frame(height: 0).background { Color.paper.ignoresSafeArea(edges: .top) } }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 10) {
+                Button("Next: your name") { app.screen = .name }.buttonStyle(.ink).disabled(!app.joining.isAdult || !app.joining.agreed)
+                Button("Not my group") { app.screen = .code }.buttonStyle(.quiet)
+            }
+            .padding(.horizontal, 18).padding(.vertical, 10).background(Color.paper)
+            .overlay(alignment: .top) { Color.line.frame(height: 1) }
+        }
+    }
+}
+
+private struct Tick: View {
+    let words: String
+    @Binding var on: Bool
+
+    var body: some View {
+        Button { on.toggle() } label: {
+            HStack(spacing: 12) {
+                RoundedRectangle(cornerRadius: 6).fill(on ? Color.ink : .paper).frame(width: 24, height: 24)
+                    .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: 1.2) }
+                    .overlay { if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(.paper) } }
+                Text(words).multilineTextAlignment(.leading)
+            }
+            .frame(minHeight: 44).contentShape(.rect)
+        }
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

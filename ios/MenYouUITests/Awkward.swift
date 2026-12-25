@@ -295,6 +295,28 @@ final class Awkward: Diner {
         see("Caramel Banana Croffle")
     }
 
+    func testYouReadEverythingAndTickBothToJoin() {
+        open(with: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        type("SAMPLE", into: "Group code")
+        press("Find my group")
+        let next = app.buttons["Next: your name"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 20))
+        shoot("1-top")
+        XCTAssertFalse(next.isEnabled)
+        app.swipeUp()
+        sleep(1)
+        press("I agree to the test's rules")
+        XCTAssertFalse(next.isEnabled)
+        press("I'm 18 or older")
+        sleep(1)
+        shoot("2-ticked")
+        XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(next.isHittable)
+        see("Privacy and your data")
+        next.tap()
+        see("What do friends call you?")
+    }
+
     func testAStuckCameraGivesTheButtonsBack() {
         open(joined: true, with: ["-stuckcamera"])
         press("Post a dish")
@@ -353,7 +375,8 @@ final class Awkward: Diner {
     private func makeAChef() {
         type("SAMPLE", into: "Group code")
         press("Find my group")
-        press("I'm 18 or older and I agree")
+        press("I'm 18 or older")
+        press("I agree to the test's rules")
         press("Next: your name")
         type("Ana", into: "Your name")
         press("Next: your face")

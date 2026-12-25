@@ -40,7 +40,7 @@ struct SettingsScreen: View {
                 InviteButton().padding(.top, 24)
                 HiddenPeople()
                 row("Leave and delete everything", "") { app.sheet = .leave }.padding(.top, 20)
-                Text("Something broken? Text Kori.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 16)
+                ContactLines(asking: "Something broken, or something not okay? Write to Kori.").padding(.top, 16)
             }
             .padding(.horizontal, 18).padding(.bottom, 40)
         }

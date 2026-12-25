@@ -1,66 +1,74 @@
-import CoreImage
 import UIKit
-import Vision
 
 struct Shot {
     let photo: UIImage
     var cutout: UIImage?
-    var things: [CutMask] = []
     var mask: CutMask?
     var found: CutMask?
+    var things: Task<[CutMask], Never>?
 
-    var blank: CutMask { CutMask(width: Int(photo.size.width * photo.scale), height: Int(photo.size.height * photo.scale)) }
+    var blank: CutMask {
+        let shrink = min(1, Double(CutMask.longest) / max(photo.size.width, photo.size.height))
+        return CutMask(width: Int((photo.size.width * shrink).rounded()), height: Int((photo.size.height * shrink).rounded()))
+    }
 
-    func cut(to mask: CutMask) -> Shot {
-        var shot = self
-        shot.mask = mask
-        shot.cutout = photo.cgImage.flatMap { mask.cutOut(of: $0, side: CutOut.side) }.map { UIImage(cgImage: $0) }
-        return shot
+    func cut(to mask: CutMask) async -> Shot {
+        await Task.detached(priority: .userInitiated) {
+            Stopwatch.time("Done, off the main thread") {
+                var shot = self
+                let tidy = mask.withoutScraps()
+                shot.mask = tidy
+                shot.cutout = photo.cgImage.flatMap { tidy.cutOut(of: $0, side: CutOut.side) }.map { UIImage(cgImage: $0) }
+                return shot
+            }
+        }.value
     }
 }
 
 enum CutOut {
     static let side = 800
-    private static let longest = 1200.0, most = 8
+    private static let longest = 1200.0
 
-    static func make(from raw: UIImage) async -> Shot {
+    static func warmUp() {
+        Task.detached(priority: .utility) {
+            Stopwatch.time("cut-out warm-up") { _ = draw(CGSize(width: 64, height: 64)) { UIColor.white.setFill(); UIRectFill(CGRect(x: 0, y: 0, width: 64, height: 64)) }.cgImage.map(FoundThings.init) }
+        }
+    }
+
+    static func framed(_ raw: UIImage) async -> UIImage {
         await Task.detached(priority: .userInitiated) {
-            let photo = framed(raw)
-            return shot(photo, things: things(in: photo))
+            Stopwatch.time("shrink the photo") {
+                let window = CameraView.window, zoom = min(raw.size.width / window.width, raw.size.height / window.height)
+                let scale = min(1, longest / (window.height * zoom)), size = CGSize(width: window.width * zoom * scale, height: window.height * zoom * scale)
+                return draw(size) {
+                    raw.draw(in: CGRect(x: (size.width - raw.size.width * scale) / 2, y: (size.height - raw.size.height * scale) / 2, width: raw.size.width * scale, height: raw.size.height * scale))
+                }
+            }
         }.value
     }
 
-    private static func framed(_ raw: UIImage) -> UIImage {
-        let window = CameraView.window, zoom = min(raw.size.width / window.width, raw.size.height / window.height)
-        let scale = min(1, longest / (window.height * zoom)), size = CGSize(width: window.width * zoom * scale, height: window.height * zoom * scale)
-        return draw(size, opaque: true) {
-            raw.draw(in: CGRect(x: (size.width - raw.size.width * scale) / 2, y: (size.height - raw.size.height * scale) / 2, width: raw.size.width * scale, height: raw.size.height * scale))
-        }
+    static func make(from photo: UIImage) async -> Shot {
+        await Task.detached(priority: .userInitiated) {
+            guard let picture = photo.cgImage, let found = Stopwatch.time("find the food", { FoundThings(in: picture) }) else { return Shot(photo: photo) }
+            var shot = Stopwatch.time("cut the food", { cut(photo, along: found.food) })
+            shot.things = Task.detached(priority: .utility) { Stopwatch.time("cut the other things") { found.masks } }
+            return shot
+        }.value
     }
 
-    static func shot(_ photo: UIImage, things: [CutMask]) -> Shot {
-        let plain = Shot(photo: photo, things: things), middle = CGRect(x: 0.25, y: 0.25, width: 0.5, height: 0.5)
-        guard let food = things.max(by: { $0.share(of: middle) < $1.share(of: middle) }), food.share(of: middle) > 0 else { return plain }
-        var shot = plain.cut(to: food)
-        shot.found = food
+    static func cut(_ photo: UIImage, along food: CGImage?) -> Shot {
+        var shot = Shot(photo: photo)
+        guard let picture = photo.cgImage, let fine = CutMask(food, longest: Int(longest)), fine.kept > 0 else { return shot }
+        shot.cutout = fine.cutOut(of: picture, side: side).map { UIImage(cgImage: $0) }
+        shot.found = CutMask(food)
+        shot.mask = shot.found
         return shot
     }
 
-    private static func things(in photo: UIImage) -> [CutMask] {
-        guard let picture = photo.cgImage else { return [] }
-        let request = VNGenerateForegroundInstanceMaskRequest(), handler = VNImageRequestHandler(cgImage: picture), kitchen = CIContext()
-        guard (try? handler.perform([request])) != nil, let found = request.results?.first else { return [] }
-        return found.allInstances.prefix(most).compactMap { one in
-            guard let pixels = try? found.generateScaledMaskForImage(forInstances: IndexSet(integer: one), from: handler) else { return nil }
-            let mask = CIImage(cvPixelBuffer: pixels)
-            return kitchen.createCGImage(mask, from: mask.extent, format: .L8, colorSpace: CGColorSpaceCreateDeviceGray()).flatMap(CutMask.init)
-        }
-    }
-
-    private static func draw(_ size: CGSize, opaque: Bool, _ work: () -> Void) -> UIImage {
+    private static func draw(_ size: CGSize, _ work: () -> Void) -> UIImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        format.opaque = opaque
+        format.opaque = true
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in work() }
     }
 }

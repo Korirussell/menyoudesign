@@ -26,7 +26,7 @@ tools/
 2. Done: its address is `LIVE` in `app/config.js`. On localhost the app uses a backend on its own address instead.
 3. In the GitHub repo, set Settings → Pages → Source to GitHub Actions. A push to `main` that changes `app/` publishes it at https://korirussell.github.io/menyoudesign/. Only the app is published, not the prototype.
 
-4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
+4. Done 2026-12-24: every migration and the `api` function are live, and the 30-minute note is on. The last three migrations went in together as `test_safety`. `20261224180000_set_table.sql`, the cook's story and the things on the table, went live later that day. So did `20261224230000_drinks.sql`, which lets a post be a drink. Not live yet: `20261225060000_fastest_plate.sql`, the race to the fastest clean plate. Apply it before deploying the function that uses it. Not done: iPhone notifications. Make an Apple push key and save it in Supabase under Edge Functions → Secrets as `APNS_KEY` (the whole .p8 file), `APNS_KEY_ID` and `APPLE_TEAM_ID`. Without them, iPhones get no notifications and everything else works.
 
 ## Run the test
 
@@ -82,7 +82,7 @@ node tools/kitchen-admin.mjs sizes
 | Delete files older than a day that nothing points to | `loose` |
 | See who is in a group, with their ids | `chefs <group code>` |
 | Read what people reported, with links to the pictures and voices | `reports` |
-| Delete a reported dish, review or comeback | `takedown <report id>` |
+| Delete a reported dish, group photo, review or comeback | `takedown <report id>` |
 | Cross off a report without deleting anything | `handled <report id>` |
 | Choose whose phone hears about new reports | `alerts <id>` |
 | Remove one person and all their files | `remove <id>` |
@@ -98,6 +98,8 @@ update settings set door = null;
 ```
 
 The first line turns it on, and the second turns it off.
+
+The same timer sends the "food's up" notes for dishes posted from 1 to 9 AM, at 9 AM in the group's time zone. With `door` empty, those notes never go out.
 
 ## Run it on a computer
 

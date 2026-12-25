@@ -1,5 +1,12 @@
 import SwiftUI
 
+private struct Page: View, Equatable {
+    let image: UIImage?
+    let plate: PlateStyle
+
+    var body: some View { DishPicture(image: image, plate: plate).clipShape(.rect(cornerRadius: 4)).drawingGroup() }
+}
+
 struct PlatePicker: View {
     let shot: Shot
     @Binding var plate: PlateStyle
@@ -11,7 +18,7 @@ struct PlatePicker: View {
         VStack(spacing: 10) {
             TabView(selection: $plate) {
                 ForEach(plates, id: \.self) { plate in
-                    DishPicture(image: plate == .photo ? shot.photo : shot.cutout, plate: plate).clipShape(.rect(cornerRadius: 4)).tag(plate)
+                    Page(image: plate == .photo ? shot.photo : shot.cutout, plate: plate).equatable().tag(plate)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
