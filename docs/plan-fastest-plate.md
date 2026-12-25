@@ -16,16 +16,16 @@ Written December 25, 2026. Kori said "Yes, all of it" to the mockup, then "no ti
 | Rule | Exactly |
 | --- | --- |
 | Start | `called_at`: when the "food's up" note goes out, which is right after posting. A dish posted from 1 to 9 AM in the group's time zone waits until 9 AM, for both the note and the start. Friends can still eat it earlier. |
-| Who has to eat | `table_for`: the friends in the group when it was posted, who opened the app in the last 7 days and haven't hidden the cook. Saved at posting, so somebody joining later can't undo a clean plate. Anybody else can still chomp. |
-| Clean | Everybody in `table_for` has chomped, and there are at least 3 of them (already settled). Somebody who leaves the group stops counting. |
-| Time | `cleaned_at` minus `called_at`, by the server's clock, never the phone's. If it's clean before 9 AM on a held dish, it has no time. |
+| Who has to eat | `table_for`: the friends in the group when it was posted, who did something in the app in the last 7 days (a widget chomp counts, being sent a note doesn't) and haven't hidden the cook. Saved at posting, so somebody joining later can't undo a clean plate. Anybody else can still chomp. |
+| Clean | Everybody in `table_for` has chomped, and there are at least 3 of them (already settled). Somebody who leaves the group stops counting. If they were the only one left to eat, the plate is clean from the moment they leave. |
+| Time | `cleaned_at` minus `called_at`, by the server's clock, never the phone's. A held dish has no time if any friend it counts ate before 9 AM. Otherwise a plate mostly eaten overnight could win gold in seconds. |
 | Over an hour | The server sends no time to the group. Only the cook's own stats use it. |
-| Gold | The lowest time in the group from Monday to Sunday in its time zone, an hour at most. On a tie the earlier plate keeps it. If the dish is deleted, the next fastest gets it. |
-| Devour | One per person per food day (4 AM to 4 AM), checked on the server. A second one is saved as a plain chomp and the app is told, so nobody's bite fails. For drinks it's the chug, from the same daily one. |
+| Gold | The lowest time in the group from 4 AM Monday to 4 AM the next Monday in its time zone, an hour at most. On a tie the earlier plate keeps it. If the dish is deleted, the next fastest gets it. |
+| Devour | One per person per group per food day (4 AM to 4 AM), checked on the server. The server has no accounts across groups, so somebody in two groups gets one in each. A second one is saved as a plain chomp and the app is told, so nobody's bite fails. For drinks it's the chug, from the same daily one. |
 
 ## 3. Changes, in order
 
-**1. Server: remember the times.** A migration and `api`, no visible change.
+**1. Server: remember the times.** A migration and `api`, no visible change. Built in [pull request 16](https://github.com/korirussell/menyoudesign/pull/16), not live.
 - `dishes` gets `called_at`, `table_for` and `cleaned_at`. Older dishes keep these empty and never win anything.
 - `post_dish` fills in the first two. `add_sized_bite` already locks the dish and spots a clean plate, so it sets `cleaned_at` there and checks the daily Devour.
 - The feed adds each dish's `tableFor` and `cleanIn` (seconds, or nothing), plus the group's `gold` and whether my Devour is left.
@@ -39,7 +39,7 @@ Written December 25, 2026. Kori said "Yes, all of it" to the mockup, then "no ti
 
 **4. App: the clean plate.** The time card, the plate turning gold, and the gold plate in the feed. The app checks for news every 30 seconds today, which is too slow to watch friends crash in, so it checks every 3 seconds while a dish under 2 minutes old is on screen and not clean. After that it goes back to 30.
 
-**5. App: Sunday and your stats.** Sunday opens with the week's gold plate played back from the real bite times, then the other awards. A group with no gold plate that week skips it. An award with no clear winner is left out. Stats sit with your own dishes: fastest plate, usual plate (the middle of the last 30 days), first bites, Devours, and the best time to post once there are at least 4 dishes at two times of day.
+**5. App: Sunday and your stats.** Sunday opens with the week's gold plate played back from the real bite times, then the other awards. A group with no gold plate that week skips it. An award with no clear winner, or a tie, is left out. The comeback award needs at least 2 timed plates in both weeks and a gain of a minute or more. Stats sit with your own dishes: fastest plate, usual plate (the middle of the last 30 days), first bites, Devours, and the best time to post once there are at least 4 dishes at two times of day.
 
 ## 4. Notes on people's phones
 
@@ -57,6 +57,8 @@ The "one bite left" note in the mockup is **not** in this plan. It would single 
 - **Chomping without looking.** People may tap just to win. Watch how many people chomp and never play the cook's story. If it's most of them, only count a chomp for the time once the dish has been on screen for 2 seconds.
 - **Bigger groups are slower.** Times are only compared inside one group.
 - **The free plan.** Checking every 3 seconds for up to 2 minutes is at most 40 small answers per dish per person watching. An answer that says nothing changed is already tiny.
+
+- **Hiding a cook can be guessed.** A friend who hides the cook is missing from `table_for`. It looks the same as a friend who has been away for a week, so this stays as it is.
 
 ## 6. Tests
 

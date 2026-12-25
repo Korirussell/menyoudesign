@@ -17,7 +17,7 @@ The group's fastest plate this week turns gold right away and stays gold until s
 
 ## Devour
 
-Hold the chomp button. You get one a day across all your groups. It counts as one bite, the same as a chomp, and the cook gets told. That makes it the scarce thing, so chomps can stay unlimited.
+Hold the chomp button. You get one a day in each group. It counts as one bite, the same as a chomp, and the cook gets told. That makes it the scarce thing, so chomps can stay unlimited.
 
 ## Stats
 
@@ -26,7 +26,7 @@ Hold the chomp button. You get one a day across all your groups. It counts as on
 
 ## Not shown
 
-- A post at 3 AM holds its note until 9 AM, and the count starts then.
+- A post at 3 AM holds its note until 9 AM, and the count starts then. If a friend eats before 9, the plate has no time.
 - Friends who haven't opened the app in 7 days don't count.
 - What happens after today's Devour is used: the button only taps.
 
