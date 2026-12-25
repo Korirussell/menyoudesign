@@ -1,0 +1,30 @@
+{
+  "cookName": "Kori",
+  "groups": {
+    "seven": { "name": "Maple Street", "mine": ["ben", "sam", "dee", "cam", "tre", "noor"], "munching": ["ben", "cam", "tre"], "theirs": ["you", "ben", "sam", "tre", "noor", "cam"], "missing": { "mine": "sam", "theirs": "sam" }, "stack": 7 },
+    "three": { "name": "The Apartment", "mine": ["ben", "dee"], "munching": ["ben", "dee"], "theirs": ["you", "ben"], "missing": { "mine": "dee", "theirs": "ben" }, "stack": 3 }
+  },
+  "dishes": {
+    "mine": { "id": "w1", "who": "you", "name": "Banana croffle", "photo": "croffle_cutout", "sauce": "#B5702E", "posted": 18.4 },
+    "theirs": { "id": "w2", "who": "dee", "name": "Strawberry cake, day two", "photo": "cake_strawberry_cutout", "sauce": "#D8344A", "posted": 19.1 }
+  },
+  "auto": ["put the croffle down", "that was MINE", "get your own croffle", "one bite. I said ONE", "who invited you?"],
+  "nudge": ["ahem.", "excuse you", "I see you"],
+  "launch": ["GET OUT OF MY KITCHEN", "AND STAY OUT", "BYE!"],
+  "spoken": "hands off, I waited twenty minutes for that",
+  "yours": "shoo shoo shoo!",
+  "house": "hands off.",
+  "hers": "nuh uh. not my cake",
+  "shooed": { "you": "hands off my cake. I can SEE you", "ben": "that was the good strawberry" },
+  "rounds": [["put it down", "make me", "I made it!"], ["that's mine", "it was just sitting there", "on MY plate"], ["how many bites was that?", "one", "ONE?"]],
+  "hersToYou": [["hands off my cake", "it called my name", "it did not"], ["you're still here?", "I live here now", "unbelievable"], ["last warning", "you said that already", "fine. one more bite"]],
+  "hersToBen": ["Ben. drop it", "drop what?", "the strawberry in your MOUTH"],
+  "said": { "ben": "okay this looks illegal", "cam": "I would eat this off the floor", "dee": "save me the crunchy bit", "tre": "ten out of ten, no notes", "noor": "is that caramel? marry me", "sam": "I'm coming over" },
+  "versions": [
+    { "id": "go-get", "name": "Go Get Sam", "score": 81, "why": "You flick a friend at whoever hasn't eaten, and they go get them. Flick any other way and it's a Hard Flick.", "back": "The missing friend hears that a friend landed on them, and one tap cleans the plate.", "raise": "Real friends showing up after the note. It also has the most to build.", "last": "81 out of 100. The flick helps you get the clean plate, so it isn't only pushing people away." },
+    { "id": "hard-flick", "name": "Hard Flick", "score": 80, "why": "How hard you flick picks the reaction, from a quiet ahem to a face flying off the screen.", "back": "Your friend gets a note with how far they flew, and watches their own face go.", "raise": "New ways to fly and land, so the tenth flick is still funny.", "last": "80 out of 100. You never say a word, and the friend gets something to watch." },
+    { "id": "bicker", "name": "Bicker", "score": 78, "why": "One flick, and your two chefs argue about the food on their own.", "back": "You want to hear what your chef said to them. One tap says something back.", "raise": "Lots of arguments written well, and friends being fine with a chef talking for them.", "last": "78 out of 100. The friend gets the same number of jokes as the cook, so it feels less like being told off." },
+    { "id": "one-flick", "name": "One Flick", "score": 77, "why": "It's the fastest joke in the app. Flick, and your chef says a new line for you.", "back": "A note that you shooed them, and they tap to hear the line.", "raise": "A big pile of lines that fit the food, so people don't hear repeats.", "last": "77 out of 100. This is the first Shoo Line with the question taken out." },
+    { "id": "your-shoo", "name": "Your Shoo", "score": 75, "why": "You record one shoo, once, and it turns into your catchphrase.", "back": "A note, and it's your real voice when they tap it.", "raise": "A nudge to swap it now and then, since the same clip gets old.", "last": "75 out of 100. It sounds the most like you, but it's the same joke every time." }
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="on" data-look="table-loud-below-mess">
+<head>
+<meta charset="utf-8">
+<title>MenYou one flick</title>
+<meta name="claude:search" content="Five playable phone mockups for MenYou, a food app for friend groups. Each is a way to shoo a friend off your plate with one flick and no talking: Go Get Sam, Hard Flick, Bicker, One Flick and Your Shoo. Switch versions, play as the cook, the friend or the group, and see each grade with what would raise it. Also: swat, chomp, clean plate, comparison, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&display=swap">
+<link rel="stylesheet" href="conversation/styles.css">
+<link rel="stylesheet" href="conversation/looks.css">
+<link rel="stylesheet" href="conversation/tables.css">
+<link rel="stylesheet" href="conversation/cloth.css">
+<link rel="stylesheet" href="hot-plate/hot-plate.css">
+<link rel="stylesheet" href="why-swat/why-swat.css">
+<link rel="stylesheet" href="flick/flick.css">
+</head>
+<body>
+<main>
+  <div id="desk">
+    <div id="phone">
+      <div id="scene"></div>
+      <div id="top"><div class="clock">6:24</div><div class="logo">MenYou</div><div id="group"></div></div>
+      <div id="tip" role="status"></div>
+      <div id="oops"><span></span><button type="button">Undo</button></div>
+      <button type="button" id="skip" inert></button>
+      <div id="over"></div>
+      <div id="sent" role="status"></div>
+      <div id="toast" role="status"></div>
+      <button type="button" id="start"><b>one flick</b><span>No talking needed. Tap to play, sound up</span></button>
+    </div>
+  </div>
+  <aside>
+    <h1>One flick</h1>
+    <div class="dials">
+      <fieldset><legend>Pick a version</legend><div id="versions"></div></fieldset>
+      <fieldset><legend>Who are you?</legend><div id="sides"><button type="button" data-side="cook">You cooked</button><button type="button" data-side="friend">You chomped</button><button type="button" data-side="group">Just looking</button></div></fieldset>
+    </div>
+    <dl id="about"><dt>Why swat</dt><dd data-about="why"></dd><dt>What brings people back</dt><dd data-about="back"></dd><dt>What would raise the grade</dt><dd data-about="raise"></dd></dl>
+    <fieldset><legend>How big is the group?</legend><div class="sides"><button type="button" data-size="seven">7 of you</button><button type="button" data-size="three">3 of you</button></div></fieldset>
+    <button type="button" class="solo" id="pick-sound" aria-pressed="false">Mute</button>
+    <p class="fine">Grades are Claude's own guesses out of 100, on the research's scale. The first Shoo Line got 72.5. The people and posts are made up, and holding the mic plays a sample line.</p>
+    <details class="fine credits"><summary>Food photo credits</summary>Strawberry cake photo from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out. The croffle is our own.</details>
+  </aside>
+</main>
+<script type="module" src="flick/app.js"></script>
+</body>
+</html>

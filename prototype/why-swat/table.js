@@ -1,15 +1,15 @@
 import { Plate } from "./plate.js";
 
-export function mine(app, { munching = app.set.munching, sitting = app.set.mine.filter((w) => !app.set.munching.includes(w)).slice(0, 1), more = {} } = {}) {
-  const dish = new Plate(app, { ...app.words.dishes.mine, after: 0.6, chomps: sitting, ...more }, app.set.mine);
+export function mine(app, { munching = app.set.munching, sitting = app.set.mine.filter((w) => !app.set.munching.includes(w)).slice(0, 1), more = {}, kind: Kind = Plate } = {}) {
+  const dish = new Kind(app, { ...app.words.dishes.mine, after: 0.6, chomps: sitting, ...more }, app.set.mine);
   munching.forEach((who) => dish.munch(who));
   dish.said = app.words.said;
   app.show(dish);
   return dish;
 }
 
-export function theirs(app, { chomps = app.set.theirs.filter((w) => w !== "you").slice(0, 3), after = 0.5, more = {} } = {}) {
-  const dish = new Plate(app, { ...app.words.dishes.theirs, after, chomps: [], ...more }, app.set.theirs);
+export function theirs(app, { chomps = app.set.theirs.filter((w) => w !== "you").slice(0, 3), after = 0.5, more = {}, kind: Kind = Plate } = {}) {
+  const dish = new Kind(app, { ...app.words.dishes.theirs, after, chomps: [], ...more }, app.set.theirs);
   chomps.forEach((who) => dish.munch(who));
   dish.onHead = (who) => { if (!dish.busy && who !== "you" && dish.said[who]) app.safely(dish.hear(who, dish.said[who])); };
   dish.said = app.words.said;
