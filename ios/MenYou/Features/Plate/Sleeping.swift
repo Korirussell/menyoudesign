@@ -19,7 +19,11 @@ enum Sleeping {
     }
 
     @MainActor private static let letter = {
-        let maker = ImageRenderer(content: Text("z").font(Font(Archivo.giant(20))).foregroundStyle(Color.pen).padding(2))
+        let z = Text("z").font(Font(Archivo.giant(20)))
+        let maker = ImageRenderer(content: ZStack {
+            ForEach(0..<8) { i in z.foregroundStyle(.white).offset(x: cos(Double(i) * .pi / 4) * 1.6, y: sin(Double(i) * .pi / 4) * 1.6) }
+            z.foregroundStyle(Color.pen)
+        }.padding(2))
         maker.scale = 4
         return maker.cgImage
     }()

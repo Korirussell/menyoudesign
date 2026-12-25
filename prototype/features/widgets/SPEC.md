@@ -35,7 +35,7 @@ Placeholder app icons (Photos, Music, MenYou, Notes) to show scale.
 
 - The first build has the small size only. It shows friends' newest dish, never your own yet, so the chomp and review moments on your dish come later.
 - The dish's plate on the cook's own cloth. Under it, the cook's name, the dish's name in the feed's lettering, and the teeth from the feed as the **Chomp** button. Chomp takes a normal bite without opening the app. Devour stays in the app. On a drink the button is the glass, there are no bite marks, and the clean plate is an empty glass.
-- After your chomp the bite mark shows and the teeth close and turn tomato (the glass drops and turns tomato). When the whole group has chomped, and that's at least 3 people besides the cook, it shows the clean plate.
+- After your chomp the bite mark shows and the teeth close and turn tomato (the glass drops and turns tomato). When the whole group has chomped, and that's at least 3 people besides the cook, it shows the clean plate, in gold if it's the group's fastest this week. Dishes with shares lose a whole slice per friend, like in the feed.
 - Tap anywhere else → the app, at that dish.
 - No dishes: "Kitchen's quiet". Not in a group: "Open the app to join your group". Without a connection it keeps the last dish.
 - It updates when the feed changes while the app is open, right after a chomp, and about every 30 minutes otherwise. iOS decides the exact time.

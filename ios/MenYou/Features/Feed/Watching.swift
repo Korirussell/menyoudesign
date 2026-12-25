@@ -61,6 +61,7 @@ extension AppState {
         pantry.stock(served, from: kitchen)
         rememberBest(before: feed, now: served)
         feed = served
+        biting = biting.filter { bite in served.dishes.first { $0.id == bite.key }?.bites.contains(served.me) == false }
         for (dish, size) in biting { putBite(size, on: dish) }
     }
 

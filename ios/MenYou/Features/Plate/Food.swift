@@ -72,7 +72,7 @@ final class Food {
         let eaten = bites.sorted { $0.key < $1.key }, state = eaten.map(\.value.gone)
         guard let picture, state != drawn else { return }
         drawn = state
-        if let glass { return layer.contents = Self.drunk(sheet(picture), glass, gone: min(1, state.reduce(0, +) / Double(glass.sharers)), size: size, sharpness: sharpness).cgImage }
+        if let glass { return layer.contents = Self.drunk(sheet(picture), glass, gone: min(1, eaten.filter(\.value.bite.isShare).reduce(0) { $0 + $1.value.gone } / Double(glass.sharers)), size: size, sharpness: sharpness).cgImage }
         let done = eaten.filter { $0.value.gone == 1 }, chewing = eaten.filter { $0.value.gone > 0 && $0.value.gone < 1 }.flatMap { $0.value.bite.holes($0.value.gone) }
         if baked?.who != done.map(\.key) {
             let holes = done.flatMap { $0.value.bite.holes(1) }
