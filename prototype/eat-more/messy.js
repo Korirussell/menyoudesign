@@ -31,7 +31,7 @@ export class Messy extends Fed {
     const el = make(`<b class="cry"></b>`);
     el.textContent = text;
     this.stage.append(el);
-    const half = el.offsetWidth / 2 + 28;
+    const half = el.offsetWidth * 0.68 + 12;
     el.style.cssText = `left:${Math.max(half, Math.min(390 - half, at.x))}px;top:${Math.max(24, at.y - 74)}px`;
     setTimeout(() => el.remove(), 760);
   }
