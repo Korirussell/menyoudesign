@@ -1,0 +1,98 @@
+{
+  "cookName": "Kori",
+  "groups": {
+    "seven": {
+      "name": "Maple Street",
+      "mine": [
+        "ben",
+        "sam",
+        "dee",
+        "cam",
+        "tre",
+        "noor"
+      ],
+      "munching": [
+        "ben",
+        "cam",
+        "tre"
+      ],
+      "theirs": [
+        "you",
+        "ben",
+        "sam",
+        "tre",
+        "noor",
+        "cam"
+      ],
+      "missing": {
+        "mine": "sam",
+        "theirs": "sam"
+      },
+      "stack": 7
+    },
+    "three": {
+      "name": "The Apartment",
+      "mine": [
+        "ben",
+        "dee"
+      ],
+      "munching": [
+        "ben",
+        "dee"
+      ],
+      "theirs": [
+        "you",
+        "ben"
+      ],
+      "missing": {
+        "mine": "dee",
+        "theirs": "ben"
+      },
+      "stack": 3
+    }
+  },
+  "dishes": {
+    "mine": {
+      "id": "w1",
+      "who": "you",
+      "name": "Banana croffle",
+      "photo": "croffle_cutout",
+      "sauce": "#B5702E",
+      "posted": 18.4
+    },
+    "theirs": {
+      "id": "w2",
+      "who": "dee",
+      "name": "Strawberry cake, day two",
+      "photo": "cake_strawberry_cutout",
+      "sauce": "#D8344A",
+      "posted": 19.1
+    }
+  },
+  "said": {
+    "ben": "okay this looks illegal",
+    "cam": "I would eat this off the floor",
+    "dee": "save me the crunchy bit",
+    "tre": "ten out of ten, no notes",
+    "noor": "is that caramel? marry me",
+    "sam": "I'm coming over"
+  },
+  "glad": "you LIKE it??",
+  "more": [
+    "eat, eat!",
+    "there's plenty",
+    "look at you go"
+  ],
+  "full": "okay okay, breathe",
+  "last": "you made it!!",
+  "versions": [
+    {
+      "id": "come-eat",
+      "name": "Come Eat",
+      "why": "You're happy they're eating, so you feed them. Tap a friend for seconds. Tap the sleeping one to call them over.",
+      "back": "“Kori gave you seconds.” You open it to watch your own face get stuffed.",
+      "risk": "Being fed is a small joke. If it gets old, the clean plate has to carry it.",
+      "last": "Nobody gets pushed away. The more people eat, the happier the cook gets."
+    }
+  ]
+}

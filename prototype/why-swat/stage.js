@@ -7,7 +7,7 @@ import { clockAt } from "../hot-plate/words.js";
 
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
-const PHONE = { w: 390, h: 844 }, BAR = 124, PASSING = 900, SIDES = ["cook", "friend", "group"];
+const PHONE = { w: 390, h: 844 }, PASSING = 900, SIDES = ["cook", "friend", "group"];
 
 class Left extends Error {}
 
@@ -93,7 +93,7 @@ export async function open(file, PLAYS) {
 
     nextStop() {
       const at = words.versions.indexOf(app.version), then = words.versions[(at + 1) % words.versions.length];
-      return { label: at + 1 < words.versions.length ? `Next: ${then.name}` : "Back to the first one", go: () => app.pick(then) };
+      return { label: at + 1 < words.versions.length ? `Next: ${then.name}` : at ? "Back to the first one" : "Start from the cook", go: () => app.pick(then) };
     },
     pick(version) {
       app.version = version;
@@ -130,7 +130,7 @@ export async function open(file, PLAYS) {
   addEventListener("hashchange", () => { const to = words.versions.find((v) => v.id === location.hash.slice(1)); if (to && to !== app.version) app.pick(to); });
 
   function fit() {
-    const small = innerWidth < 760, tall = innerHeight - (small ? BAR : 40), h = small ? Math.max(780, tall / (innerWidth / PHONE.w)) : PHONE.h, scale = small ? Math.min(innerWidth / PHONE.w, tall / h) : Math.min(1, tall / PHONE.h);
+    const small = innerWidth < 760, tall = innerHeight - (small ? $(".dials").offsetHeight : 40), h = small ? Math.max(780, tall / (innerWidth / PHONE.w)) : PHONE.h, scale = small ? Math.min(innerWidth / PHONE.w, tall / h) : Math.min(1, tall / PHONE.h);
     phone.style.setProperty("--h", `${h}px`);
     desk.style.setProperty("--scale", scale);
     desk.style.width = `${PHONE.w * scale}px`;

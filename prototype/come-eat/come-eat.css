@@ -1,0 +1,6 @@
+.dials fieldset[hidden] { display: none; }
+.head.beaming::before { content: ""; position: absolute; left: 50%; top: 40%; width: 190px; height: 190px; margin: -95px; border-radius: 50%; background: repeating-conic-gradient(#FFC93C 0 14deg, transparent 14deg 30deg); -webkit-mask: radial-gradient(circle, #000 52%, transparent 71%); mask: radial-gradient(circle, #000 52%, transparent 71%); z-index: -1; animation: rays 7s linear infinite; }
+.head.beaming { isolation: isolate; }
+@keyframes rays { to { transform: rotate(360deg); } }
+@media (max-width: 759px) { main { padding-bottom: 72px !important; } }
+@media (prefers-reduced-motion: reduce) { .head.beaming::before { animation: none; } }
