@@ -49,9 +49,15 @@ final class Straws {
     nonisolated static func path(from lips: CGPoint, to rim: CGPoint, bent: Double = 1) -> CGPath {
         let knee = CGPoint(x: rim.x + (lips.x - rim.x) * 0.14, y: min(lips.y, rim.y - above * bent)), path = CGMutablePath()
         path.move(to: rim)
-        path.addArc(tangent1End: knee, tangent2End: lips, radius: curve)
+        path.addArc(tangent1End: knee, tangent2End: lips, radius: min(curve, widest(from: rim, knee, to: lips)))
         path.addLine(to: lips)
         return path
+    }
+
+    nonisolated private static func widest(from a: CGPoint, _ knee: CGPoint, to b: CGPoint) -> Double {
+        let one = CGPoint(x: a.x - knee.x, y: a.y - knee.y), two = CGPoint(x: b.x - knee.x, y: b.y - knee.y), long = hypot(one.x, one.y), other = hypot(two.x, two.y)
+        let fold = long * other + one.x * two.x + one.y * two.y
+        return fold > 0.001 ? min(long, other) * abs(one.x * two.y - one.y * two.x) / fold : 0
     }
 
     nonisolated static func sunk(from rim: CGPoint, side: Double) -> CGPath {
