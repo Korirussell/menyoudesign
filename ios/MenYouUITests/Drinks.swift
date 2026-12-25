@@ -16,6 +16,7 @@ final class Drinks: Diner {
         see("Sipped")
         sleep(2)
         shoot("sipped")
+        skipNudge()
         press("Sipped")
         see("One sip each")
     }

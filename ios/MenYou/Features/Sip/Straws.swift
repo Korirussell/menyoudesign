@@ -4,6 +4,7 @@ import SwiftUI
 final class Straws {
     private struct Straw { let above = Tube(), under = Tube(); var rim = CGPoint.zero, side = 1.0, dipped = 0.0, seen = 0.0, isIn = false }
     private static let dips = 9.0, fades = 0.4
+    nonisolated private static let above = 7.0, curve = 9.0
     let layer = StillLayer()
     private var straws: [String: Straw] = [:]
 
@@ -30,6 +31,11 @@ final class Straws {
             let goal = straw.isIn ? 1.0 : 0
             straw.dipped = still ? 1 : straw.dipped + (goal - straw.dipped) * min(1, dt * Self.dips)
             straw.seen = straw.isIn ? min(1, straw.seen + dt / 0.15) : max(0, straw.seen - dt / Self.fades)
+            if still, !straw.isIn {
+                for tube in [straw.under, straw.above] { tube.layer.opacity = min(tube.layer.opacity, Float(straw.seen)) }
+                straws[who] = straw
+                continue
+            }
             let lips = head.lips, loose = CGPoint(x: lips.x - straw.side * 34, y: lips.y + 8), t = straw.dipped
             let end = CGPoint(x: loose.x + (straw.rim.x - loose.x) * t, y: loose.y + (straw.rim.y - loose.y) * t)
             straw.above.draw(Self.path(from: lips, to: end, bent: t))
@@ -41,11 +47,9 @@ final class Straws {
     }
 
     nonisolated static func path(from lips: CGPoint, to rim: CGPoint, bent: Double = 1) -> CGPath {
-        let knee = CGPoint(x: rim.x + (lips.x - rim.x) * 0.42, y: min(lips.y, rim.y) - 20 * bent), path = CGMutablePath()
-        func near(_ end: CGPoint) -> CGPoint { CGPoint(x: knee.x + (end.x - knee.x) * 0.3, y: knee.y + (end.y - knee.y) * 0.3) }
+        let knee = CGPoint(x: rim.x + (lips.x - rim.x) * 0.14, y: min(lips.y, rim.y - above * bent)), path = CGMutablePath()
         path.move(to: rim)
-        path.addLine(to: near(rim))
-        path.addQuadCurve(to: near(lips), control: knee)
+        path.addArc(tangent1End: knee, tangent2End: lips, radius: curve)
         path.addLine(to: lips)
         return path
     }

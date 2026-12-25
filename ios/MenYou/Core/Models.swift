@@ -178,7 +178,7 @@ struct Dish: Codable, Identifiable {
 
     var isCutout: Bool { photo.hasSuffix(".png") }
 
-    private var date: Date? { try? Date(at.replacing(/\.\d+/, with: ""), strategy: .iso8601) }
+    private var date: Date? { Clock.read(at) }
 
     var clock: String {
         guard let date, daysAgo <= 0 else { return ago }
@@ -228,5 +228,16 @@ struct Feed: Codable {
         var style = Date.FormatStyle.dateTime.month(.wide).day()
         style.timeZone = .gmt
         return "Home cooking only until \(day.formatted(style)). After that, anything you eat counts."
+    }
+}
+
+private enum Clock {
+    private static let known = NSCache<NSString, NSDate>()
+
+    static func read(_ at: String) -> Date? {
+        if let date = known.object(forKey: at as NSString) { return date as Date }
+        guard let date = try? Date(at.replacing(/\.\d+/, with: ""), strategy: .iso8601) else { return nil }
+        known.setObject(date as NSDate, forKey: at as NSString)
+        return date
     }
 }

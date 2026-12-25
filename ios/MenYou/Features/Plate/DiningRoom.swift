@@ -3,7 +3,7 @@ import UIKit
 @MainActor
 @Observable
 final class DiningRoom: NSObject {
-    private static let near = 0.2, far = 0.33, onScreen = 1.1, settled = 0.35, restMs = 110.0, longest = 0.1, lineupKept = 400
+    private static let near = 0.2, far = 0.33, onScreen = 1.1, settled = 0.35, restMs = 110.0, longest = 0.1, lineupKept = 400, patience = 12
     private static let heardKey = "heard-lines"
     private(set) var talking: String?
     @ObservationIgnored private let stages = NSHashTable<PlateStage>.weakObjects()
@@ -48,6 +48,10 @@ final class DiningRoom: NSObject {
     }
 
     var isBusy: Bool { talking != nil || restless < Self.restMs * 3 }
+
+    func waitForStillness() async {
+        for _ in 0..<Self.patience where restless < Self.restMs && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(50)) }
+    }
 
     func quiet() { for stage in stages.allObjects where stage.isTalking { stage.stop() } }
 

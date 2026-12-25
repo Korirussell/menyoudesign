@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct Sipping {
-    static let most = 4, turnTakes = 2.2, headSize = 0.95, highest = 78.0
+    static let most = 4, turnTakes = 2.2, headSize = 0.95, highest = 78.0, widest = 58.0, roomy = 62.0
     let head: Head.Pose
     let rim: CGPoint
     let side: Double
@@ -9,25 +9,32 @@ struct Sipping {
     static func turns(for people: Int) -> Int { max(1, (people + most - 1) / most) }
 
     init(seat: Int, turn: Int = 0, at brim: FoodOutline.Brim, food: CGSize) {
-        let side = seat % 2 == 0 ? 1.0 : -1, low = seat >= 2, middle = PlateStage.middle
+        let side = seat % 2 == 0 ? 1.0 : -1, outer = seat >= 2, middle = PlateStage.middle
         func x(_ at: Double) -> Double { middle.x + (at - 0.5) * food.width }
         let edge = x(side > 0 ? brim.right : brim.left), centre = x((brim.left + brim.right) / 2), y = middle.y + (brim.y - 0.5) * food.height
+        let nearest = centre + side * min(Self.widest, abs(edge - centre)), above = max(Self.highest, y - 57)
         self.side = side
-        head = Head.Pose(x: edge + side * (low ? 54 : 34), y: max(Self.highest, y + (low ? 74 : -26)), r: side * 10, s: Self.headSize)
-        rim = CGPoint(x: centre + (edge - centre) * (low ? 0.62 : 0.3) - side * Double(turn) * 5, y: y + 7)
+        head = Head.Pose(x: nearest + side * (outer ? 80 : 30), y: above + (outer ? 40 : 0), r: side * 6, s: Self.headSize)
+        rim = CGPoint(x: centre + (edge - centre) * (outer ? 0.66 : 0.28) - side * Double(turn) * 5, y: y + 7)
     }
 }
 
 extension PlateStage {
     private static let pulls: [BiteSize: Int] = [.nibble: 2, .chomp: 3, .devour: 6], gentle = UIImpactFeedbackGenerator(style: .soft)
 
-    static func sipping(_ slot: Int, of dish: Dish, app: AppState, turns: Int) -> Sipping {
-        Sipping(seat: slot / turns % Sipping.most, turn: slot % turns, at: (app.pantry.outlines[dish.photo] ?? .rough).brim, food: dish.isCutout ? Food.cutSize : Food.photoSize)
+    static func sipping(_ slot: Int, of dish: Dish, app: AppState, turns: Int, seat: Int? = nil) -> Sipping {
+        Sipping(seat: seat ?? slot / turns % Sipping.most, turn: slot % turns, at: (app.pantry.outlines[dish.photo] ?? .rough).brim, food: dish.isCutout ? Food.cutSize : Food.photoSize)
     }
 
     var turns: Int { Sipping.turns(for: dish.bites.count) }
     func isTheirTurn(_ who: String) -> Bool { !dish.isDrink || dish.bites.firstIndex(of: who).map { $0 % turns == turn } == true }
-    func sipping(_ slot: Int) -> Sipping { Self.sipping(slot, of: dish, app: app, turns: turns) }
+    func sipping(_ slot: Int) -> Sipping {
+        let usual = Self.sipping(slot, of: dish, app: app, turns: turns)
+        guard phase != .munch, dish.bites.indices.contains(slot) else { return usual }
+        let others = heads.filter { $0.key != dish.bites[slot] }.values.map(\.goal)
+        func elbowRoom(_ sip: Sipping) -> Double { min(Sipping.roomy, others.map { hypot($0.x - sip.head.x, $0.y - sip.head.y) }.min() ?? Sipping.roomy) }
+        return (0..<Sipping.most).map { Self.sipping(slot, of: dish, app: app, turns: turns, seat: $0) }.reduce(usual) { elbowRoom($1) > elbowRoom($0) ? $1 : $0 }
+    }
 
     func takeTurns(_ now: Double, still: Bool) {
         guard dish.isDrink, phase != .cough, !isTalking else { return }

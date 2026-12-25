@@ -15,13 +15,13 @@ struct ChompMark: View {
     var body: some View {
         Button { app.chomp(dish, size: size(after: since.map { Date.now.timeIntervalSince($0) } ?? 0)) } label: {
             TimelineView(.animation(paused: since == nil)) { clock in
-                let held = since.map { clock.date.timeIntervalSince($0) } ?? 0, growing = held >= Self.wakes, size = size(after: held)
+                let held = since.map { clock.date.timeIntervalSince($0) } ?? 0, growing = held >= Self.wakes, grown = growing ? min(Self.most, held / Self.growsFor) : 0, size = size(after: held)
                 mark
-                    .frame(width: 66, height: 66).scaleEffect(growing ? 1 + min(Self.most, held / Self.growsFor) : 1).frame(width: 78, height: 72)
+                    .frame(width: 66, height: 66).scaleEffect(1 + grown).frame(width: 78, height: 72)
                     .overlay(alignment: .top) {
                         if growing {
-                            Text(dish.fare.name(of: size)).font(.archivo(14, 600)).foregroundStyle(.paper).fixedSize()
-                                .padding(.horizontal, 11).padding(.vertical, 3).background(Color.ink, in: .rect(cornerRadius: 12)).offset(y: -44)
+                            Text(dish.fare.name(of: size)).font(.archivo(15, 700)).foregroundStyle(Color.pen).fixedSize()
+                                .padding(.horizontal, 11).padding(.vertical, 3).background(Color.tomato, in: .rect(cornerRadius: 12)).offset(y: -40 - 66 * grown / 2)
                         }
                     }
                     .sensoryFeedback(.impact(weight: .medium), trigger: size) { _, _ in growing }

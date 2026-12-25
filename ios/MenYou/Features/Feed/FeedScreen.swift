@@ -42,7 +42,10 @@ struct FeedScreen: View {
         .scrollPosition(id: $app.front)
         .scrollIndicators(.hidden)
         .task(id: now) {
-            if now != settled { try? await Task.sleep(for: Self.settles) }
+            if now != settled {
+                try? await Task.sleep(for: Self.settles)
+                if abs(now - settled) < Self.reach { await app.room.waitForStillness() }
+            }
             if !Task.isCancelled { settled = now }
         }
         .task(id: "\(feed.dishes.map { $0.id + "\($0.bites.count)" })\(app.pantry.images.count)\(app.pantry.outlines.count)\(scheme)") {

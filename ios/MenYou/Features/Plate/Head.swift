@@ -5,9 +5,11 @@ final class Head {
     struct Pose: Equatable { var x = 0.0, y = 0.0, r = 0.0, s = 1.0 }
     nonisolated static let size = CGSize(width: 64, height: 62), hatTilt = -8 * Double.pi / 180
     nonisolated static let toLips = (0.72 - 0.5) * 62
-    private static let lips = 0.72, stiff = 210.0, damp = 19.0, longestStep = 1.0 / 40, jumps = 20.0
+    nonisolated private static let lips = 0.72
+    private static let stiff = 210.0, damp = 19.0, longestStep = 1.0 / 40, jumps = 20.0
     nonisolated static let hatBox = CGRect(x: 10, y: -27, width: 46, height: 41.4)
     private static var hats: [Hat: CGImage] = [:]
+    private static let pinches = NSCache<CGImage, CGImage>()
 
     let who: String
     let layer = StillLayer()
@@ -50,7 +52,8 @@ final class Head {
 
     func wear(_ face: Face) {
         closed = face.closed?.cgImage
-        sucked = drinks ? closed.flatMap(Self.pinched) : nil
+        sucked = nil
+        if drinks, let closed { pinch(closed) }
         shut.contents = closed
         upper.contents = face.open?.cgImage
         jaw.contents = face.open?.cgImage
@@ -100,7 +103,17 @@ final class Head {
     func kick(r: Double = 0, s: Double = 0) { speed.r += r; speed.s += s }
     func stack(_ z: Double) { layer.zPosition = z }
 
-    static func pinched(_ face: CGImage) -> CGImage? {
+    private func pinch(_ face: CGImage) {
+        sucked = Self.pinches.object(forKey: face)
+        guard sucked == nil else { return }
+        Task {
+            guard let made = await Task.detached(priority: .userInitiated, operation: { Self.pinched(face) }).value else { return }
+            Self.pinches.setObject(made, forKey: face)
+            if closed === face { sucked = made }
+        }
+    }
+
+    nonisolated static func pinched(_ face: CGImage) -> CGImage? {
         let paper = UIGraphicsImageRendererFormat(), rows = 62, tall = size.height / Double(rows)
         paper.scale = 4
         return UIGraphicsImageRenderer(size: size, format: paper).image { page in
