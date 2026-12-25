@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="on" data-look="table-loud-below-mess">
+<head>
+<meta charset="utf-8">
+<title>MenYou friends</title>
+<meta name="claude:search" content="Playable phone mockup for MenYou, a food app for friends, with friends instead of group codes. Search a username, scan a QR code or send a link, make a group by tapping heads onto a table, and post one dish to all friends. Compare three ways to decide who counts for a clean plate. Also: friend requests, invites, Strava, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&display=swap">
+<link rel="stylesheet" href="conversation/styles.css">
+<link rel="stylesheet" href="conversation/looks.css">
+<link rel="stylesheet" href="conversation/cloth.css">
+<link rel="stylesheet" href="friends-first/friends-first.css">
+</head>
+<body>
+<main>
+  <div id="desk">
+    <div id="phone">
+      <div id="feed" tabindex="0" aria-label="Feed"></div>
+      <div id="top"><div class="clock">6:24</div><div class="logo">MenYou</div><button type="button" id="friends-door"></button></div>
+      <nav id="dock"><button type="button" id="dock-feed" aria-label="Feed"></button><button type="button" id="dock-shoot" aria-label="Post a dish"></button><button type="button" id="dock-you" aria-label="Friends"></button></nav>
+      <div id="screen"></div>
+      <div id="toast" role="status"></div>
+    </div>
+  </div>
+  <aside>
+    <h1>Friends, no codes</h1>
+    <div class="dials">
+      <fieldset><legend>Who counts for a clean plate?</legend><div id="rules"></div></fieldset>
+      <fieldset><legend>Start with</legend><div id="starts"><button type="button" data-start="settled">Some friends</button><button type="button" data-start="new">Nobody yet</button></div></fieldset>
+    </div>
+    <dl id="about"><dt>How it works</dt><dd data-about="how"></dd><dt>Good</dt><dd data-about="good"></dd><dt>Bad</dt><dd data-about="bad"></dd></dl>
+    <button type="button" id="sound" aria-pressed="false">Mute</button>
+    <p class="fine">The people, posts and times are made up. Food photos are from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/gimpbully/4915128324">gimpbully</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>. The croffle is our own.</p>
+  </aside>
+</main>
+<script type="module" src="friends-first/app.js"></script>
+</body>
+</html>

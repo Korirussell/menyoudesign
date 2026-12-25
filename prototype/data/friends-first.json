@@ -1,0 +1,49 @@
+{
+  "people": [
+    { "id": "ava", "name": "Ava", "doodle": { "skin": "#8D5A3B", "hair": "#1F1714", "cut": "curls", "glasses": true }, "hat": "#C6E0BE", "cloth": "#C5D5A8" },
+    { "id": "jo", "name": "Jo", "doodle": { "skin": "#F2C9A5", "hair": "#4A2E20", "cut": "fringe", "glasses": true }, "hat": "#F7DA92", "cloth": "#F4D888" },
+    { "id": "lu", "name": "Lu", "doodle": { "skin": "#D9A27B", "hair": "#2B211C", "cut": "long", "glasses": false }, "hat": "#86B3DE", "cloth": "#AFCFE8" },
+    { "id": "mika", "name": "Mika", "doodle": { "skin": "#EBC3A0", "hair": "#7A4A2C", "cut": "curls", "glasses": false, "freckles": true }, "hat": "#EFA3BD", "cloth": "#F0B4CB" }
+  ],
+  "handles": { "you": "kori", "ben": "benjamin", "cam": "camcooks", "dee": "deelicious", "tre": "tre.eats", "noor": "noor", "sam": "samwich", "ava": "avocado", "jo": "jojo", "lu": "lulu", "mika": "mikaaa" },
+  "knows": { "ben": 4, "cam": 3, "dee": 4, "tre": 3, "noor": 4, "sam": 4, "ava": 2, "jo": 2, "lu": 2, "mika": 1 },
+  "starts": {
+    "settled": {
+      "friends": ["ben", "dee", "noor", "sam", "cam", "ava"],
+      "asking": ["tre"],
+      "groups": [{ "id": "maple", "name": "Maple Street", "members": ["you", "ben", "dee", "noor", "sam"], "best": 19, "bestDish": "Ben's burger" }],
+      "invites": [{ "id": "climb", "name": "Climbing crew", "from": "cam", "members": ["cam", "ava", "jo", "lu"], "best": 34, "bestDish": "Lu's ramen" }],
+      "maybe": ["jo", "lu"]
+    },
+    "new": { "friends": [], "asking": ["ben"], "groups": [], "invites": [], "maybe": [] }
+  },
+  "posts": [
+    { "id": "cake", "who": "dee", "name": "Strawberry cake", "photo": "cake_strawberry_cutout", "at": "just now", "ate": ["ben", "noor", "sam"], "group": "maple", "seconds": 11 },
+    { "id": "tacos", "who": "cam", "name": "Tuna tacos", "photo": "tacos_home_cutout", "at": "12 min", "ate": ["ava", "jo", "lu"], "group": "climb", "seconds": 0 },
+    { "id": "burger", "who": "ben", "name": "Fries, mostly", "photo": "burger_fries_cutout", "at": "40 min", "ate": ["dee"], "group": "maple", "seconds": 0 },
+    { "id": "ramen", "who": "ava", "name": "Garlic ramen", "photo": "ramen_garlic_cutout", "at": "2 hr", "ate": [], "group": null, "seconds": 0 },
+    { "id": "dumplings", "who": "sam", "name": "Six dumplings", "photo": "dumplings_fried_cutout", "at": "3 hr", "ate": ["noor", "ben"], "group": "maple", "seconds": 0 }
+  ],
+  "mine": { "id": "mine", "who": "you", "name": "Banana croffle", "photo": "croffle_cutout", "at": "just now", "ate": [], "group": "maple", "seconds": 0 },
+  "arrivals": ["ben", "ava", "noor", "dee", "cam", "sam", "jo", "lu", "tre", "mika"],
+  "rules": [
+    {
+      "id": "groups", "name": "Your groups, by itself", "pick": true,
+      "how": "You just post. All your friends see it. In each group you share, everybody has to eat for a clean plate, and one dish can win in all your groups at once.",
+      "good": "Nothing to choose when you post, and friends outside the group can still eat without slowing anybody down.",
+      "bad": "If you're in three groups, one dish has three races going."
+    },
+    {
+      "id": "pick", "name": "You pick a group",
+      "how": "When you post, you pick which group is racing. All your friends still see it and can eat.",
+      "good": "One dish, one race. Very easy to explain.",
+      "bad": "One more tap on every post, and somebody notices they weren't picked."
+    },
+    {
+      "id": "five", "name": "First five friends",
+      "how": "Every plate has five bites. The first five friends to eat finish it, whoever they are.",
+      "good": "Nobody can hold it up, and it works before you have a group.",
+      "bad": "People with lots of friends always win, and everybody else is too late. It stops being your group's game."
+    }
+  ]
+}
