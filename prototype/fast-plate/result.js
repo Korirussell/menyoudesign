@@ -1,16 +1,17 @@
 import { make } from "../conversation/dom.js";
-import { shown } from "./clock.js";
+import { took } from "./clock.js";
 
-const ago = (seconds) => (seconds < 1.5 ? "1 second" : `${Math.round(seconds)} seconds`);
+export function timeCard(dish, top, seconds, more) {
+  const [number, unit] = took(seconds).split(" "), el = make(`<section class="time-card"><small></small><b></b><p></p></section>`);
+  el.querySelector("small").textContent = top;
+  el.querySelector("b").append(number, Object.assign(document.createElement("i"), { textContent: unit }));
+  el.querySelector("p").textContent = more;
+  dish.el.append(el);
+}
 
 export async function result(app, dish, { pause }, first) {
   const { best } = app.words, time = dish.clock.final, gold = time < best;
   if (gold) await dish.turnGold(pause);
-  const el = make(`<section class="time-card"><small></small><b></b><p></p></section>`);
-  el.querySelector("small").textContent = gold ? "fastest plate this week" : "clean plate";
-  el.querySelector("b").textContent = shown(time, true);
-  el.querySelector("p").textContent = gold ? `The old best was ${shown(best)}. It stays gold until somebody beats it.` : `${ago(time - best)} off this week's gold. ${first}`;
-  dish.clock.hide();
-  dish.el.append(el);
+  timeCard(dish, gold ? "fastest plate this week" : "eaten in", time, gold ? `The old best was ${took(best)}. It stays gold until somebody beats it.` : `This week's gold is ${took(best)}. ${first}`);
   await pause(1600);
 }

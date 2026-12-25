@@ -21,7 +21,7 @@ export async function friend(app, turn) {
   const { pause, until } = turn, { friend: rest } = app.words.plans, quick = app.version.id === "fast", friends = app.set.theirs, last = rest[0];
   const dish = table(app, "theirs", quick ? { ate: friends.filter((who) => who !== "you" && who !== last), after: 0 } : { ate: friends.filter((who) => who !== "you"), after: 14 });
   if (quick) dish.startClock({ from: 3 });
-  await lock(app, turn, { hour: dish.data.posted + dish.hours, title: quick ? `${dish.host.name} put food up` : `One bite left of ${dish.host.name}'s cake`, body: quick ? "Strawberry cake. The clock's running" : "Everybody else ate" });
+  await lock(app, turn, { hour: dish.data.posted + dish.hours, title: quick ? `${dish.host.name} put food up` : `One bite left of ${dish.host.name}'s cake`, body: quick ? "Strawberry cake. Come and get it" : "Everybody else ate" });
   const tell = await yours(app, dish, turn);
   toy(app, dish, turn);
   if (quick) await crash(dish, turn, [[last, dish.clock.seconds + 1.4]]);

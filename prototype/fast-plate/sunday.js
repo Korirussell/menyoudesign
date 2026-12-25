@@ -3,6 +3,7 @@ import { make } from "../conversation/dom.js";
 import { headMarkup } from "../conversation/head.js";
 import { pop, shine } from "../conversation/sounds.js";
 import { table, crash } from "./race.js";
+import { timeCard } from "./result.js";
 
 const FASTER = 1.6;
 
@@ -41,7 +42,9 @@ export async function group(app, turn) {
   dish.startClock({ rate: FASTER });
   await crash(dish, turn, app.words.plans.fast, FASTER, app.words.record);
   await dish.finish(pause, 0.5);
-  await pause(500);
+  await pause(300);
+  timeCard(dish, "banana croffle, eaten in", app.words.record, "Kori cooked it. Nobody beat it all week.");
+  await pause(1400);
   await until(app.next("More awards"));
 
   const more = app.over(awards(app));

@@ -1,14 +1,15 @@
 # Fastest plate (mockup)
 
-Clean plates are common, and the chase is the fastest one. Made on 2026-12-25 from Kori's message: "it shouldn't be rare", "the thing should be speed to clean plate", with stats and awards. The leftovers box from `clean-plate/` is out for now. **Kori hasn't picked the rules below**, and the iPhone app waits for that. Open `fast-plate.html`.
+Clean plates are common, and the chase is the fastest one. Made on 2026-12-25 from Kori's message: "it shouldn't be rare", "the thing should be speed to clean plate", with stats and awards. The leftovers box from `clean-plate/` is out for now. **Kori said "Yes, all of it" and then "no timer".** The plan for the iPhone app is `docs/plan-fastest-plate.md`. Open `fast-plate.html`.
 
 ## The race
 
-- Posting sends every friend one "food's up" note and starts the clock. The last friend's bite stops it.
+- Posting sends every friend one "food's up" note. The app quietly counts from there to the last friend's bite. No timer shows.
+- Once the plate is clean, it says "eaten in 11 seconds".
 - Each chomp takes that friend's share off the plate. A chomp is one tap, and there's no limit.
 - You can chomp while friends are still coughing it up, so the animation never costs you time.
-- After an hour the clock goes away and only "2 of 5 ate" is left. It's still a clean plate whenever the last friend eats, and the group never sees a slow time.
-- Swat anybody, as often as you like. It does nothing, and it doesn't slow the clock.
+- If it took over an hour, it doesn't say how long. It's still a clean plate whenever the last friend eats.
+- Swat anybody, as often as you like. It does nothing, and it doesn't slow the plate down.
 
 ## The Golden Plate
 
@@ -25,7 +26,7 @@ Hold the chomp button. You get one a day across all your groups. It counts as on
 
 ## Not shown
 
-- A post at 3 AM holds its note and its clock until 9 AM.
+- A post at 3 AM holds its note until 9 AM, and the count starts then.
 - Friends who haven't opened the app in 7 days don't count.
 - What happens after today's Devour is used: the button only taps.
 
@@ -35,6 +36,6 @@ Hold the chomp button. You get one a day across all your groups. It counts as on
 - The race only works if friends leave "food's up" notes on.
 - Bigger groups are slower, so a group that adds people will find its old times hard to beat.
 
-## Changes settled calls if picked
+## Changes to settled calls
 
-Devour becomes one a day instead of a free bite size. Swats become unlimited. The "food's up" note, the "one bite left" note to the last friend and the Devour note are new.
+Devour becomes one a day instead of a free bite size. Swats become unlimited. The "food's up" note has new words, and the Devour note is new. The "one bite left" note on the slow night is only in the mockup, not in the plan.

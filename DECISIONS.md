@@ -4,6 +4,10 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | Clean plates are common, and the chase is the fastest one. No timer ever shows. A clean plate says how long it took, unless it was over an hour. The group's fastest plate of the week is the Golden Plate, gold right away until somebody beats it, and crowned on Sunday. The rules are in `docs/plan-fastest-plate.md`. |
+| 2026-12-25 | Each chomp takes that friend's share off the plate. Chomps are unlimited, one per dish, and everybody gets one Devour a day. |
+| 2026-12-25 | Swatting is only a toy: anybody, as often as they like, and it changes nothing. This replaces one swat per friend per dish by the cook. |
+| 2026-12-25 | The group sees only wins. Your usual time is private. Dishes are never graded. The leftovers box is out for now. |
 | 2026-12-24 | The chomp mark is a mouth with teeth: ink while open, snapping shut and turning tomato red once you chomp. It replaces the cookie icon and the pill button. |
 | 2026-12-24 | The feed works like a conversation. Friends munch as a dish scrolls in, cough it back up when it's in front of you, the poster's head says their piece, and they go back to munching as you leave. Being designed in `prototype/conversation`; the iPhone app changes only after Kori okays that mockup. |
 | 2026-12-24 | The poster is asked to say something on every post, and can skip it. This brings the caption back and changes the 2026-12-23 posting call. |

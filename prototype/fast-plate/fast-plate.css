@@ -1,10 +1,8 @@
-.race-clock { position: absolute; left: 16px; bottom: 50px; z-index: 5; font-weight: 900; font-stretch: 88%; font-size: 92px; line-height: .8; letter-spacing: -.06em; font-variant-numeric: tabular-nums; transition: opacity .3s; pointer-events: none; }
-.race-clock.stopped { color: #B3230A; animation: up-one .4s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 0 100%; }
-.race-clock.off { opacity: 0; }
 .post:has(.time-card) :is(h2, .from, .count, .acts) { opacity: 0; }
 .time-card { position: absolute; left: 18px; right: 18px; top: 548px; animation: drop-in .35s cubic-bezier(.25, 1.15, .4, 1); }
 .time-card small { display: block; font-weight: 800; font-size: 22px; letter-spacing: -.04em; }
 .time-card b { display: block; margin: 8px 0 12px -5px; font-weight: 900; font-stretch: 88%; font-size: 128px; line-height: .76; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.time-card i { margin-left: 10px; font-style: normal; font-size: 54px; letter-spacing: -.055em; }
 .time-card p { margin: 0; max-width: 330px; font-weight: 600; font-size: 16px; line-height: 1.3; }
 .hot .chomp { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; position: relative; }
 .chomp.holding .mark { transform: scale(1.5); transition: transform .48s cubic-bezier(.5, 0, .9, .5); animation: none !important; }
@@ -30,5 +28,4 @@
 .stats dd { grid-row: 1 / 3; grid-column: 2; margin: 0; font-weight: 900; font-stretch: 88%; font-size: 48px; line-height: .9; letter-spacing: -.06em; }
 .stats small { font-size: 14.500px; line-height: 1.25; max-width: 200px; }
 .stats .tipoff { margin: 10px 0 0; padding: 14px 16px; border-radius: 22px; background: #FFF; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -.02em; }
-#phone:has(#skip.on) .race-clock { bottom: 104px; }
-#phone:has(#skip.on) .post:has(.race-clock:not(.off)) :is(.from, .count) { opacity: 0; }
+#phone:has(#skip.on) #phone:has(#skip.on) .post:has(.sunday-replay .time-card { top: 580px; }

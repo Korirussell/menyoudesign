@@ -1,6 +1,5 @@
 import { Supper } from "../clean-plate/supper.js";
 import { MIDDLE } from "../conversation/food.js";
-import { make } from "../conversation/dom.js";
 import * as sound from "../conversation/sounds.js";
 import { Clock } from "./clock.js";
 
@@ -20,16 +19,7 @@ export class Sprint extends Supper {
     this.button.classList.toggle("done", this.ate.includes(this.app.me.id));
   }
 
-  startClock(how) {
-    const el = make(`<b class="race-clock" role="timer" aria-live="off"></b>`);
-    this.el.append(el);
-    this.clock = new Clock(el, how);
-  }
-
-  tick(dt, now) {
-    super.tick(dt, now);
-    this.clock?.tick();
-  }
+  startClock(how) { this.clock = new Clock(how); }
 
   async devour(who, pause) {
     this.wake(who);

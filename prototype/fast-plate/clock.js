@@ -1,27 +1,20 @@
-export const shown = (seconds, tenths = false) => {
-  const whole = tenths ? Math.floor(seconds * 10) / 10 : Math.floor(seconds), rest = whole % 60;
-  return `${Math.floor(whole / 60)}:${tenths ? rest.toFixed(1).padStart(4, "0") : String(rest).padStart(2, "0")}`;
+export const took = (seconds) => {
+  const whole = Math.max(1, Math.round(seconds));
+  if (whole < 60) return `${whole} ${whole === 1 ? "second" : "seconds"}`;
+  const minutes = Math.round(whole / 60);
+  return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
 };
 
 export class Clock {
-  constructor(el, { from = 0, rate = 1 } = {}) {
-    Object.assign(this, { el, from, rate, began: performance.now(), running: true });
+  constructor({ from = 0, rate = 1 } = {}) {
+    Object.assign(this, { from, rate, began: performance.now(), running: true });
   }
 
   get seconds() { return this.running ? this.from + ((performance.now() - this.began) / 1000) * this.rate : this.final; }
 
-  tick() { if (this.running) this.el.textContent = shown(this.seconds, true); }
-
   stop(at = this.seconds) {
     this.final = at;
     this.running = false;
-    this.el.textContent = shown(this.final, true);
-    this.el.classList.add("stopped");
-    return this.final;
-  }
-
-  hide() {
-    this.running = false;
-    this.el.classList.add("off");
+    return at;
   }
 }
