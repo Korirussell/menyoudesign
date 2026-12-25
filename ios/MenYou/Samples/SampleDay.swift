@@ -2,7 +2,7 @@
 import SwiftUI
 
 enum SampleDay: String, CaseIterable {
-    case full, slow
+    case full, slow, race, crash
     private static let hats: [String: Hat] = ["you": .classic, "ben": .mango, "cam": .blueberry, "dee": .tomato, "tre": .matcha, "noor": .tomato, "sam": .pepper]
     private static let plate = CGPoint(x: 195, y: 338)
     private static let places: [Setting.Kind: (Double, Double, Double)] = [.receipt: (47, 470, -8), .place: (338, 474, 9), .photo: (58, 212, -9)]
@@ -20,7 +20,7 @@ enum SampleDay: String, CaseIterable {
 
     @MainActor
     func lay(on kitchen: SampleKitchen) {
-        let book = try! JSONDecoder().decode(Book.self, from: Data(contentsOf: Bundle.main.url(forResource: "sample-days", withExtension: "json")!)), day = self == .full ? book.full : book.slow
+        let book = try! JSONDecoder().decode(Book.self, from: Data(contentsOf: Bundle.main.url(forResource: "sample-days", withExtension: "json")!)), day = self == .slow ? book.slow : book.full
         let people = book.people.filter { day.people?.contains($0.id) ?? true }
         kitchen.group = day.group
         kitchen.people = people.map { (Self.id($0.id), $0.id == "you" ? "Kori" : $0.name, Self.hats[$0.id] ?? .classic) }
@@ -28,6 +28,10 @@ enum SampleDay: String, CaseIterable {
             for mouth in ["open", "closed"] { kitchen.faces["faces/\(Self.id(person.id))-\(mouth)"] = Self.file("face-\(person.face ?? person.id)-\(mouth)") }
         }
         kitchen.dishes = day.posts.map { dish($0, on: kitchen) }
+        kitchen.race = nil
+        guard self != .slow else { return }
+        for i in kitchen.dishes.indices { kitchen.dishes[i].setTable(for: kitchen.people.map(\.0)) }
+        if self != .full { startRace(on: kitchen) }
     }
 
     private static func id(_ who: String) -> String { who == "you" ? "me" : who }
@@ -53,7 +57,7 @@ enum SampleDay: String, CaseIterable {
         let reviews = post.table.map { said in
             Review(who: Self.id(said[0].who), kind: .typed, words: said[0].says, recording: nil, levels: nil, comebacks: said.dropFirst().enumerated().map { Comeback(id: "\(post.id)-\(said[0].who)-\($0.offset)", who: Self.id($0.element.who), kind: .typed, words: $0.element.says, recording: nil, levels: nil) })
         }
-        return Dish(id: post.id, who: Self.id(post.who), name: post.name, photo: photo, at: Self.today(post.at), source: post.homemade == true ? .cooked : .takeout, daysAgo: 0, bites: post.chomps.map(Self.id), biteSizes: [:], swatted: [], plate: "porcelain", stickers: [], reviews: reviews, story: post.says.map { Story(kind: .typed, words: $0, recording: nil, levels: nil) }, serving: post.serving, setting: things)
+        return Dish(id: post.id, who: Self.id(post.who), name: post.name, photo: photo, at: Self.today(post.at), source: post.homemade == true ? .cooked : .takeout, daysAgo: 0, bites: post.chomps.map(Self.id), biteSizes: [:], plate: "porcelain", stickers: [], reviews: reviews, story: post.says.map { Story(kind: .typed, words: $0, recording: nil, levels: nil) }, serving: post.serving, setting: things)
     }
 
     private static func today(_ clock: String) -> String {
@@ -85,8 +89,8 @@ struct SampleDaySwitch: View {
     @Environment(AppState.self) private var app
 
     var body: some View {
-        HStack {
-            Text("Sample day").font(.archivo(16, 600))
+        HStack(spacing: 6) {
+            Text("Sample").font(.archivo(16, 600))
             Spacer()
             ForEach(SampleDay.allCases, id: \.self) { day in
                 Chip(label: day.rawValue, on: false) {
@@ -97,7 +101,7 @@ struct SampleDaySwitch: View {
                         app.tab = .feed
                     }
                 }
-                .frame(width: 70).accessibilityLabel("\(day.rawValue) day")
+                .frame(width: 64).accessibilityLabel("\(day.rawValue) day")
             }
         }
         .frame(minHeight: 52)

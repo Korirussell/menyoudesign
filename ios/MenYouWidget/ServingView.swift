@@ -6,7 +6,7 @@ struct ServingView: View {
 
     var body: some View {
         switch moment {
-        case .dish(let plated): WidgetFace(dish: plated.dish, cook: plated.cook, image: plated.image, clean: plated.clean) { ChompButton(plated: plated) }.widgetURL(URL(string: "menyou://dish/" + plated.dish.id))
+        case .dish(let plated): WidgetFace(dish: plated.dish, cook: plated.cook, image: plated.image, feed: plated.feed, clean: plated.clean) { ChompButton(plated: plated) }.widgetURL(URL(string: "menyou://dish/" + plated.dish.id))
         case .quiet: WidgetNote(title: "Kitchen's quiet", words: "Friends' new dishes land here")
         case .signedOut: WidgetNote(title: "MenYou", words: "Open the app to join your group")
         }

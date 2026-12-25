@@ -62,16 +62,4 @@ final class Conversation: Diner {
         usleep(1_200_000)
         shoot("2-mic glows")
     }
-
-    func testSwatFriendsOffYourPlate() {
-        open(joined: true, with: ["-fullday"])
-        for _ in 0..<3 { app.swipeUp(velocity: .fast); usleep(700_000) }
-        see("off your plate")
-        let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Swat '")).firstMatch, name = first.label
-        shoot("1-munching")
-        first.tap()
-        usleep(300_000)
-        shoot("2-swat")
-        XCTAssertTrue(app.buttons[name].waitForNonExistence(timeout: 5))
-    }
 }

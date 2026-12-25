@@ -150,17 +150,23 @@ extension KeyedDecodingContainer {
 }
 
 struct Dish: Codable, Identifiable {
-    let id, who, name, photo, at: String
+    let id: String
+    var who: String
+    let name, photo: String
+    var at: String
     let source: FoodSource
     let daysAgo: Int
     var bites: [String]
     var biteSizes: [String: BiteSize]?
-    var swatted: [String]?
     let plate: String?
     var stickers: [Sticker]?
     var reviews: [Review]
     var story: Story?
     var serving: Fare?
+    var calledAt: String?
+    var tableFor: [String]?
+    var clean: Bool?
+    var cleanIn: Double?
     @Lenient var setting: [Setting] = []
 
     var place: String? { setting.first { $0.kind == .place }?.name }
@@ -169,7 +175,6 @@ struct Dish: Codable, Identifiable {
     var isDrink: Bool { fare == .drink }
 
     func bite(by who: String) -> BiteSize { biteSizes?[who] ?? .chomp }
-    var munching: [String] { swatted.map { swatted in bites.filter { !swatted.contains($0) } } ?? [] }
 
     var plateStyle: PlateStyle {
         guard isCutout, let style = plate.flatMap(PlateStyle.init), style != .photo else { return isCutout ? .porcelain : .photo }
@@ -179,6 +184,7 @@ struct Dish: Codable, Identifiable {
     var isCutout: Bool { photo.hasSuffix(".png") }
 
     private var date: Date? { Clock.read(at) }
+    var called: Date? { calledAt.flatMap(Clock.read) }
 
     var clock: String {
         guard let date, daysAgo <= 0 else { return ago }
@@ -219,6 +225,7 @@ struct Feed: Codable {
     private static let crowd = 3
 
     func isClean(_ dish: Dish) -> Bool {
+        if let clean = dish.clean { return clean }
         let friends = members.map(\.id).filter { $0 != dish.who }
         return friends.count >= Self.crowd && friends.allSatisfy(dish.bites.contains)
     }

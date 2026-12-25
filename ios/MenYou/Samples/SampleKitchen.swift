@@ -23,6 +23,7 @@ final class SampleKitchen: Kitchen {
     private var joinIds: Set<String> = [], postIds: [String: String] = [:]
     private let signal: Signal
     var group = "Maple Street"
+    var race: Race?
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
     init(alone: Bool = false, pair: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
@@ -84,6 +85,7 @@ final class SampleKitchen: Kitchen {
             for file in files { faces["faces/me-" + file.name + newFace] = file.data }
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
+            run()
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
             let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
@@ -132,9 +134,7 @@ final class SampleKitchen: Kitchen {
         case "uncomeback":
             for i in dishes.indices { for r in dishes[i].reviews.indices { dishes[i].reviews[r].comebacks?.removeAll { $0.id == body["comeback"] as? String } } }
         case "bite":
-            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { add(body["size"] as? String, to: i) }
-        case "swat":
-            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let who = body["who"] as? String { dishes[i].swatted?.append(who) }
+            if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) { return bite(i, body["size"] as? String) }
         default: break
         }
         return Data("{}".utf8)
@@ -171,10 +171,32 @@ final class SampleKitchen: Kitchen {
         return path
     }
 
-    private func add(_ size: String?, to i: Int) {
-        guard !dishes[i].bites.contains("me") else { return }
-        dishes[i].bites.append("me")
-        dishes[i].biteSizes?["me"] = size.flatMap(BiteSize.init)
+    struct Race { let dish: String; var coming: [(who: String, after: Double, size: BiteSize)]; var began: Date? }
+
+    private func run() {
+        guard var race, let i = dishes.firstIndex(where: { $0.id == race.dish }) else { return }
+        race.began = race.began ?? .now
+        let passed = Date.now.timeIntervalSince(race.began!)
+        for friend in race.coming where friend.after <= passed { eat(i, friend.who, friend.size, after: friend.after) }
+        race.coming.removeAll { $0.after <= passed }
+        self.race = race
+    }
+
+    private func eat(_ i: Int, _ who: String, _ size: BiteSize, after: Double?) {
+        guard !dishes[i].bites.contains(who) else { return }
+        dishes[i].bites.append(who)
+        dishes[i].biteSizes?[who] = size
+        guard let friends = dishes[i].tableFor, dishes[i].clean == false, friends.count >= Share.fewest, friends.allSatisfy(dishes[i].bites.contains) else { return }
+        dishes[i].clean = true
+        dishes[i].cleanIn = after.flatMap { $0 <= 3600 ? $0 : nil }
+    }
+
+    private func bite(_ i: Int, _ size: String?) -> Data {
+        run()
+        let size = size.flatMap(BiteSize.init) ?? .chomp
+        eat(i, "me", size, after: race.flatMap { $0.dish == dishes[i].id ? $0.began.map { Date.now.timeIntervalSince($0) } : nil })
+        struct Bitten: Encodable { let size: BiteSize; let clean: Bool?; let cleanIn: Double? }
+        return try! JSONEncoder().encode(Bitten(size: size, clean: dishes[i].clean, cleanIn: dishes[i].cleanIn))
     }
 
     func file(_ link: String) async throws -> Data {
@@ -188,7 +210,7 @@ final class SampleKitchen: Kitchen {
     private static func typed(_ who: String, _ words: String, _ comebacks: [Comeback] = []) -> Review { Review(who: who, kind: .typed, words: words, recording: nil, levels: nil, comebacks: comebacks) }
 
     private static func dish(_ id: String, _ who: String, _ name: String, _ source: FoodSource, days: Int, bites: [String], reviews: [Review], ending: String? = nil, plate: String? = nil, stickers: [Sticker] = []) -> Dish {
-        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], swatted: [], plate: plate, stickers: stickers, reviews: reviews)
+        Dish(id: id, who: who, name: name, photo: "dishes/\(id)" + (ending ?? (id == "d2" ? ".jpg" : ".png")), at: Date.now.addingTimeInterval(-Double(days * 86400 + 720)).ISO8601Format(), source: source, daysAgo: days, bites: bites, biteSizes: bites.isEmpty ? [:] : [bites[0]: .devour], plate: plate, stickers: stickers, reviews: reviews)
     }
 }
 #endif

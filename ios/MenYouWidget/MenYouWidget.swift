@@ -43,6 +43,7 @@ struct Plated {
     let dish: Dish
     let cook: String
     let image: UIImage?
+    let feed: Feed
     let cloth: UInt32
     let mine: BiteSize
     let chomped, clean: Bool

@@ -18,7 +18,7 @@ extension PlateStage {
         clean.position = Self.middle
         show(clean: true)
         if !UIAccessibility.isReduceMotionEnabled { glint() }
-        for who in heads.keys where who != dish.who { settle(who) }
+        for who in heads.keys where who != dish.who && !flying.contains(who) { settle(who) }
     }
 
     func bringFoodBack(staying: Bool = true) {
@@ -26,8 +26,8 @@ extension PlateStage {
         shined = false
         foodIsBack = staying
         show(clean: false)
-        for (slot, who) in dish.bites.enumerated() {
-            food.eat(slot, isStillEating(who))
+        for who in dish.bites {
+            food.eat(who, isStillEating(who))
             settle(who)
         }
         if staying { food.kick(1.2) }

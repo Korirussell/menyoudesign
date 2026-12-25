@@ -14,7 +14,9 @@ final class Head {
     let who: String
     let layer = StillLayer()
     private let shut = StillLayer(), upper = StillLayer(), jaw = StillLayer(), hat = StillLayer(), dots: CALayer
-    private var closed, sucked: CGImage?
+    private var closed, sucked, cap: CGImage?
+    private(set) var isAsleep = false
+    private var snores: CALayer?
     var drinks = false
     private(set) var lips = CGPoint.zero
     private var cloud: CALayer?, reacting: Reaction?
@@ -57,8 +59,22 @@ final class Head {
         shut.contents = closed
         upper.contents = face.open?.cgImage
         jaw.contents = face.open?.cgImage
-        hat.contents = Self.hat(face.hat)
+        cap = Self.hat(face.hat)
+        hat.contents = cap
+        if isAsleep { grey() }
     }
+
+    func sleep(_ on: Bool) {
+        guard on != isAsleep else { return }
+        isAsleep = on
+        layer.opacity = on ? Sleeping.faint : 1
+        snores?.removeFromSuperlayer()
+        snores = on ? Sleeping.snores(still: UIAccessibility.isReduceMotionEnabled) : nil
+        if let snores { layer.addSublayer(snores) }
+        if on { grey() } else { (shut.contents, hat.contents) = (closed, cap) }
+    }
+
+    private func grey() { (shut.contents, hat.contents) = (closed.flatMap(Sleeping.grey), cap.flatMap(Sleeping.grey)) }
 
     static func hat(_ hat: Hat) -> CGImage? {
         if let made = hats[hat] { return made }

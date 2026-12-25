@@ -68,6 +68,7 @@ final class AppState {
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
     @ObservationIgnored var served: Feed?
+    @ObservationIgnored var biting: [String: BiteSize] = [:]
     @ObservationIgnored var leftAt: Date?
     @ObservationIgnored var nudging: Task<Void, Never>?
     @ObservationIgnored var nudged = false

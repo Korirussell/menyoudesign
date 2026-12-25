@@ -25,7 +25,7 @@ enum WidgetKitchen {
         try? answer.write(to: menu, options: .atomic)
         guard let dish = feed.newestFromFriends else { return .quiet }
         let image = await photo(of: dish, in: feed).flatMap(UIImage.init)?.shrunk(to: pictureSide)
-        return .dish(Plated(dish: dish, cook: feed.members.first { $0.id == dish.who }?.name ?? "", image: image, cloth: feed.cloth(of: dish.who), mine: dish.bite(by: feed.me), chomped: dish.bites.contains(feed.me), clean: feed.isClean(dish)))
+        return .dish(Plated(dish: dish, cook: feed.members.first { $0.id == dish.who }?.name ?? "", image: image, feed: feed, cloth: feed.cloth(of: dish.who), mine: dish.bite(by: feed.me), chomped: dish.bites.contains(feed.me), clean: feed.isClean(dish)))
     }
 
     private static func isPlated(_ feed: Feed) -> Bool {

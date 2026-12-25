@@ -1,0 +1,31 @@
+#if DEBUG
+import Foundation
+
+extension SampleDay {
+    private static let steps: [Double] = [1.6, 3, 4.8, 7.4, 9.5, 11.2]
+
+    func startRace(on kitchen: SampleKitchen) {
+        let isMine = self == .race, id = UserDefaults.standard.string(forKey: "raced") ?? (isMine ? "f4" : "f2"), wanted = UserDefaults.standard.integer(forKey: "guests")
+        if wanted > 6 { kitchen.people.append(("ivy", "Ivy", .mango)) }
+        guard var dish = kitchen.dishes.first(where: { $0.id == id }) else { return }
+        dish.at = Date.now.ISO8601Format()
+        dish.calledAt = dish.at
+        (dish.bites, dish.biteSizes, dish.reviews, dish.setting, dish.story) = ([], [:], [], [], nil)
+        kitchen.dishes = [dish] + kitchen.dishes.filter { $0.id != id }
+        if isMine { dish.who = "me" }
+        dish.setTable(for: kitchen.people.map(\.0))
+        if wanted > 0 { dish.tableFor = Array(dish.tableFor!.prefix(wanted)) }
+        kitchen.dishes[0] = dish
+        let wait = UserDefaults.standard.double(forKey: "wait"), friends = dish.tableFor!.filter { $0 != "me" }
+        kitchen.race = SampleKitchen.Race(dish: id, coming: friends.enumerated().map { i, friend in (who: friend, after: wait + Self.steps[min(i * Self.steps.count / max(1, friends.count), 5)] + Double(i) * 0.1, size: friend == "noor" ? .devour : .chomp) })
+    }
+}
+
+extension Dish {
+    mutating func setTable(for people: [String]) {
+        tableFor = people.filter { $0 != who }
+        calledAt = at
+        clean = tableFor!.count >= Share.fewest && tableFor!.allSatisfy(bites.contains)
+    }
+}
+#endif

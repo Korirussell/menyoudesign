@@ -10,8 +10,8 @@ extension AppState {
         hush()
         mouthFull = nil
         chomping = dish.id
-        feed?.dishes[i].biteSizes?[me] = size
-        feed?.dishes[i].bites.append(me)
+        biting[dish.id] = size
+        putBite(size, on: dish.id)
         let eating = Task {
             try? await Task.sleep(for: Self.biteTakes)
             chomping = nil
@@ -22,16 +22,32 @@ extension AppState {
         }
         Task {
             do {
-                try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
+                let answer = try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
+                biting[dish.id] = nil
+                learn(from: answer, about: dish.id)
                 updateWidget()
                 tookPart()
             } catch {
+                biting[dish.id] = nil
                 await eating.value
                 spitOut(dish, by: me)
                 say(error.localizedDescription)
                 await refreshQuietly()
             }
         }
+    }
+
+    func putBite(_ size: BiteSize, on dish: String) {
+        guard let me = feed?.me, let i = feed?.dishes.firstIndex(where: { $0.id == dish }), feed?.dishes[i].bites.contains(me) == false else { return }
+        feed?.dishes[i].biteSizes?[me] = size
+        feed?.dishes[i].bites.append(me)
+    }
+
+    private func learn(from answer: Data, about dish: String) {
+        struct Bitten: Decodable { let size: BiteSize?; let clean: Bool?; let cleanIn: Double? }
+        guard let bitten = try? JSONDecoder().decode(Bitten.self, from: answer), bitten.clean == true, let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
+        feed?.dishes[i].clean = true
+        feed?.dishes[i].cleanIn = bitten.cleanIn
     }
 
     private func glowMic(for dish: Dish) async {

@@ -4,6 +4,17 @@ struct Bite {
     let spot: CGPoint
     let side: Double
     let nibbles: [CGRect]
+    var isShare = false
+    private static let chews = 4.0
+
+    func holes(_ gone: Double) -> [CGRect] {
+        nibbles.enumerated().compactMap { i, nibble in
+            let size = isShare ? min(1, max(0, (gone * (Double(nibbles.count) + Self.chews) - Double(i)) / Self.chews)) : gone
+            return size > 0.03 ? nibble.insetBy(dx: nibble.width / 2 * (1 - size), dy: nibble.height / 2 * (1 - size)) : nil
+        }
+    }
+
+    init(spot: CGPoint, side: Double, nibbles: [CGRect], isShare: Bool) { (self.spot, self.side, self.nibbles, self.isShare) = (spot, side, nibbles, isShare) }
 
     init(spot: CGPoint, side: Double, along edge: Double, radius: Double) {
         self.spot = spot
@@ -30,11 +41,14 @@ struct FoodOutline {
     private let edges: [CGPoint], isTall: Bool
     let sauce: UInt32
     let brim: Brim
+    private let filled: CGRect
+    var floor: Double { filled.maxY }
 
     static let rough = FoodOutline()
     private init() {
         edges = Self.angles.map { CGPoint(x: 0.5 + 0.4 * cos($0), y: 0.5 + 0.4 * sin($0)) }
         isTall = false
+        filled = CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.8)
         brim = Brim(left: 0.3, right: 0.7, y: 0.25)
         sauce = Self.gravy
     }
@@ -49,8 +63,9 @@ struct FoodOutline {
             page?.draw(picture, in: CGRect(x: (Double(side) - w) / 2, y: (Double(side) - h) / 2, width: w, height: h))
         }
         sauce = Self.sauce(from: dots)
-        let rows = (0..<side).map { y in (0..<side).filter { dots[(y * side + $0) * 4 + 3] > 128 } }, filled = rows.indices.filter { !rows[$0].isEmpty }, widest = rows.map(\.count).max() ?? 0
-        let wide = Double((rows.compactMap(\.last).max() ?? 0) - (rows.compactMap(\.first).min() ?? 0) + 1)
+        let rows = (0..<side).map { y in (0..<side).filter { dots[(y * side + $0) * 4 + 3] > 128 } }, filled = rows.indices.filter { !rows[$0].isEmpty }, left = rows.compactMap(\.first).min() ?? 0, right = rows.compactMap(\.last).max() ?? side - 1, widest = rows.map(\.count).max() ?? 0
+        let wide = Double(right - left + 1), high = filled.first ?? 0, low = filled.last ?? side - 1
+        self.filled = CGRect(x: Double(left) / Double(side), y: Double(high) / Double(side), width: wide / Double(side), height: Double(low - high + 1) / Double(side))
         let top = filled.first { rows[$0].count * 2 > widest } ?? 0, wall = rows.isEmpty || filled.isEmpty ? 0..<1 : rows[top].first!..<rows[top].last! + 1
         brim = Brim(left: Double(wall.lowerBound) / Double(side), right: Double(wall.upperBound) / Double(side), y: Double(top) / Double(side))
         isTall = !filled.isEmpty && wide < Double(filled.count) * Self.slim
@@ -84,6 +99,8 @@ struct FoodOutline {
         let high = max(sum.r, sum.g, sum.b), dim = min(1, 190 / (high / weight)) / weight
         return UInt32(sum.r * dim) << 16 | UInt32(sum.g * dim) << 8 | UInt32(sum.b * dim)
     }
+
+    func food(on page: CGSize) -> CGRect { CGRect(x: filled.minX * page.width, y: filled.minY * page.height, width: filled.width * page.width, height: filled.height * page.height) }
 
     func bite(_ slot: Int, size: Double, scale: Double) -> Bite {
         let i = slot % edges.count, angle = isTall ? Self.sips[i].0 > 0 ? 0 : .pi : Self.angles[i]

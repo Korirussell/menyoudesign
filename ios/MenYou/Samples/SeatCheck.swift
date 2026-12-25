@@ -18,7 +18,7 @@ enum SeatCheck {
         }
         for room in [Room(size: CGSize(width: 402, height: 874), top: 62), Room(size: CGSize(width: 375, height: 667), top: 20), Room(size: CGSize(width: 440, height: 956), top: 62)] {
             for dish in feed.dishes {
-                check(dish, dish.guests(hidden: []).map { ($0, feed.chair(of: $0)) }, in: room)
+                check(dish, dish.guests(in: feed).map { ($0, feed.chair(of: $0)) }, in: room)
                 check(dish, (0..<9).map { ("\($0)", $0) }, in: room)
             }
             for var dish in feed.dishes where dish.setting.count == Setting.Kind.allCases.count {

@@ -56,8 +56,9 @@ struct DishPage: View {
 
 extension Dish {
     func tally(for feed: Feed?) -> String {
-        let n = bites.count, mine = who == feed?.me
+        let n = bites.count, mine = who == feed?.me, friends = feed.map(sharers) ?? []
         if feed?.isClean(self) == true { return fare.allGone }
+        if !friends.isEmpty { return "\(friends.filter(bites.contains).count) of \(friends.count) \(isDrink ? "sipped" : "ate")" }
         if n == 0 { return mine ? "no \(fare.bite)s yet" : "first \(fare.bite)'s yours" }
         return mine ? "\(n) friend\(n == 1 ? "" : "s") \(fare.bitten)" : "\(n) \(fare.bite)\(n == 1 ? "" : "s")"
     }

@@ -13,7 +13,7 @@ final class PlateStage: UIView {
     let app: AppState
     let scale: Double
     var phase = Phase.munch, isTalking = false, fresh = false, shined = false, foodIsBack = false
-    var eating: Set<String> = []
+    var eating: Set<String> = [], flying: Set<String> = []
     var script: Task<Void, Never>?, hostAway: Task<Void, Never>?
     var saying: (speech: Speech, head: Head, began: Double?)?
     let bubble = SpeechBubble()
@@ -133,26 +133,27 @@ final class PlateStage: UIView {
         dish = now
         dress()
         if !seated {
-            for (slot, who) in dish.bites.enumerated() {
-                food.eat(slot, true, now: true)
+            for who in dish.bites {
+                food.eat(who, true, now: true)
                 guard let head = heads[who], isTheirTurn(who) else { continue }
-                head.jump(to: atBite(slot))
+                head.jump(to: atBite(who))
                 head.stack(5)
                 cloth.eat(who, now: true)
                 if dish.isDrink { dip(who) }
             }
             return
         }
-        if now.bites.count < before.bites.count { food.trim(to: now.bites.count) }
+        food.keep(now.bites)
         if shined, app.feed?.isClean(now) != true { bringFoodBack() }
-        let guests = Set(now.guests(hidden: app.feed?.hidden ?? []))
+        let guests = Set(now.guests(in: app.feed))
         for who in heads.keys where who != now.who && !guests.contains(who) { dismiss(who) }
         for who in before.bites where !now.bites.contains(who) { settle(who) }
-        for (slot, who) in now.bites.enumerated() where !before.bites.contains(who) {
-            if phase == .munch { food.eat(slot, true); settle(who) } else { takeBite(slot, by: who) }
-        }
-        for who in now.swatted ?? [] where before.swatted?.contains(who) == false && phase == .look { shoo(who) }
-        if phase == .munch { for (slot, who) in dish.bites.enumerated() where isTheirTurn(who) { heads[who]?.go(to: atBite(slot)) } }
+        let hungry = now.bites.filter { !before.bites.contains($0) }
+        if phase == .munch {
+            for who in hungry { food.eat(who, true); settle(who) }
+            for who in dish.bites where isTheirTurn(who) { heads[who]?.go(to: atBite(who)) }
+        } else { crashIn(hungry) }
+        if now.clean == true, before.clean == false { shine() }
         showUnheard()
     }
 
@@ -166,12 +167,14 @@ final class PlateStage: UIView {
             served = image
             food.serve(image)
         }
+        food.table = app.feed.map { dish.shares(in: $0).count } ?? 0
         if dish.isDrink {
             if let sauce = app.pantry.outlines[dish.photo]?.sauce, sauce != poured { crumbs.pour(sauce); poured = sauce }
-        } else {
-            for (slot, who) in dish.bites.enumerated() { food.mark(slot, Self.bite(slot, of: dish, by: who, app: app)) }
+            food.glass = dish.glass(in: app.feed, app.pantry.outlines[dish.photo])
         }
+        if !dish.isDrink || food.glass != nil { for (slot, who) in dish.bites.enumerated() { food.mark(who, Self.bite(slot, of: dish, by: who, app: app)) } }
         reseat()
+        for (who, head) in heads { head.sleep(isAsleep(who)) }
         for (who, head) in heads {
             let face = app.face(who)
             if worn[who] != face.closed { head.wear(face); worn[who] = face.closed }
@@ -179,9 +182,7 @@ final class PlateStage: UIView {
     }
 
     static func bite(_ slot: Int, of dish: Dish, by who: String, app: AppState) -> Bite {
-        let scale = dish.bite(by: who).scale
-        guard dish.isCutout else { return .photo(slot, in: Food.photoSize, scale: scale * 1.1) }
-        return (app.pantry.outlines[dish.photo] ?? .rough).bite(slot, size: Food.cutSize.width, scale: scale * 1.19)
+        dish.bite(slot, by: who, in: app.feed, on: app.pantry.outlines[dish.photo] ?? .rough, page: dish.isCutout ? Food.cutSize : Food.photoSize, scale: dish.isCutout ? 1.19 : 1.1)
     }
 
     func head(at point: CGPoint) -> Head? {
@@ -196,15 +197,19 @@ final class PlateStage: UIView {
         return UIAccessibility.convertToScreenCoordinates(box, in: cast)
     }
 
-    func spot(_ slot: Int) -> (at: CGPoint, side: Double) {
-        if dish.isDrink { let sip = sipping(slot); return (sip.rim, sip.side) }
-        let bite = food.bites[slot]?.bite ?? Self.bite(slot, of: dish, by: dish.bites.indices.contains(slot) ? dish.bites[slot] : "", app: app)
+    func isAsleep(_ who: String) -> Bool { who != dish.who && !dish.bites.contains(who) && !dish.reviews.contains { $0.thread.contains { $0.who == who } } }
+
+    private func slot(of who: String) -> Int { dish.bites.firstIndex(of: who) ?? 0 }
+
+    func spot(_ who: String) -> (at: CGPoint, side: Double) {
+        if dish.isDrink { let sip = sipping(slot(of: who)); return (sip.rim, sip.side) }
+        let bite = food.bites[who]?.bite ?? Self.bite(slot(of: who), of: dish, by: who, app: app)
         return (CGPoint(x: bite.spot.x + Self.middle.x - food.size.width / 2, y: bite.spot.y + Self.middle.y - food.size.height / 2), bite.side)
     }
 
-    func atBite(_ slot: Int) -> Head.Pose {
-        if dish.isDrink { return sipping(slot).head }
-        let (at, side) = spot(slot)
+    func atBite(_ who: String) -> Head.Pose {
+        if dish.isDrink { return sipping(slot(of: who)).head }
+        let (at, side) = spot(who)
         return Self.munching(at: at, side)
     }
 
@@ -214,7 +219,7 @@ final class PlateStage: UIView {
 
     private func reseat() {
         guard let feed = app.feed else { return }
-        let guests = dish.guests(hidden: feed.hidden ?? []).map { (who: $0, chair: feed.chair(of: $0)) }.sorted { $0.chair < $1.chair }
+        let guests = dish.guests(in: feed).map { (who: $0, chair: feed.chair(of: $0)) }.sorted { $0.chair < $1.chair }
         let plan = guests.map(\.who) + dish.setting.map { "\($0.kind) \($0.x) \($0.y)" }
         guard plan != seatedFor else { return }
         seatedFor = plan
@@ -240,9 +245,9 @@ final class PlateStage: UIView {
 }
 
 extension Dish {
-    func guests(hidden: [String]) -> [String] {
+    func guests(in feed: Feed?) -> [String] {
         var seen: Set<String> = [who]
-        return (bites + reviews.flatMap(\.thread).map(\.who)).filter { !hidden.contains($0) && seen.insert($0).inserted }
+        return (bites + reviews.flatMap(\.thread).map(\.who) + (feed.map(sharers) ?? [])).filter { feed?.hidden?.contains($0) != true && seen.insert($0).inserted }
     }
 }
 
@@ -308,7 +313,7 @@ final class CastHolder: UIView {
     }
 }
 
-final class Cast: UIView {
+final class Cast: UIView, UIGestureRecognizerDelegate {
     weak var stage: PlateStage?
     private var guests: [String: Guest] = [:]
 
@@ -323,6 +328,12 @@ final class Cast: UIView {
     }
 
     func arrange() { stage?.people.position = CGPoint(x: bounds.midX, y: bounds.midY) }
+
+    override func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+        guard let pan = gesture as? UIPanGestureRecognizer else { return true }
+        let way = pan.velocity(in: self)
+        return abs(way.x) > abs(way.y)
+    }
 
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { stage?.head(at: point) != nil }
 }

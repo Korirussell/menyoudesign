@@ -3,11 +3,16 @@ import UIKit
 @MainActor
 final class Food {
     struct Mouthful { let bite: Bite; var gone = 0.0, goal = 0.0 }
+    struct Glass: Equatable { let brim, floor: Double; let sharers: Int }
     nonisolated static let cutSize = CGSize(width: 236, height: 236), photoSize = CGSize(width: 312, height: 254)
+    nonisolated private static let ghost = 0.3, dregs = 0.94, foam = 0.95
+    private static let bitten = 26.0, shared = 11.0, returns = 13.0
     let layer = StillLayer()
-    private(set) var bites: [Int: Mouthful] = [:]
+    var table = 0
+    var glass: Glass? { didSet { if glass != oldValue { drawn = nil } } }
+    private(set) var bites: [String: Mouthful] = [:]
     var isServed: Bool { picture != nil }
-    private var picture: CGImage?
+    private var picture: CGImage?, baked: (who: [String], food: CGImage)?
     private var bounce = 0.0, speed = 0.0, drawn: [Double]?
     private let fills: Bool
     private let sharpness: Double
@@ -28,29 +33,31 @@ final class Food {
         let size = size, fills = fills, scale = sharpness
         Task {
             picture = await Task.detached(priority: .userInitiated) { Self.plain(image, size: size, fills: fills, sharpness: scale) }.value.cgImage
+            baked = nil
             drawn = nil
             draw()
         }
     }
 
-    func mark(_ slot: Int, _ bite: Bite) {
-        let old = bites[slot]
-        bites[slot] = Mouthful(bite: bite, gone: old?.gone ?? 0, goal: old?.goal ?? 0)
+    func mark(_ who: String, _ bite: Bite) {
+        let old = bites[who]
+        if old?.bite.nibbles != bite.nibbles { (baked, drawn) = (nil, nil) }
+        bites[who] = Mouthful(bite: bite, gone: old?.gone ?? 0, goal: old?.goal ?? 0)
     }
 
-    func eat(_ slot: Int, _ eaten: Bool, now: Bool = false) {
-        bites[slot]?.goal = eaten ? 1 : 0
-        if now { bites[slot]?.gone = eaten ? 1 : 0 }
+    func eat(_ who: String, _ eaten: Bool, now: Bool = false) {
+        bites[who]?.goal = eaten ? 1 : 0
+        if now { bites[who]?.gone = eaten ? 1 : 0 }
     }
 
-    func trim(to count: Int) { bites = bites.filter { $0.key < count } }
+    func keep(_ eaters: [String]) { bites = bites.filter { eaters.contains($0.key) } }
 
     func kick(_ by: Double) { speed += by }
 
     func tick(_ dt: Double, still: Bool = false) {
-        for (slot, bite) in bites where bite.gone != bite.goal {
-            let next = bite.gone + (bite.goal - bite.gone) * min(1, dt * (bite.goal > 0 ? 26 : 13))
-            bites[slot]?.gone = still || abs(next - bite.goal) < 0.02 ? bite.goal : next
+        for (who, mouthful) in bites where mouthful.gone != mouthful.goal {
+            let pace = mouthful.goal > 0 ? mouthful.bite.isShare ? Self.shared : Self.bitten : Self.returns, next = mouthful.gone + (mouthful.goal - mouthful.gone) * min(1, dt * pace)
+            bites[who]?.gone = still || abs(next - mouthful.goal) < 0.02 ? mouthful.goal : next
         }
         if bounce != 0 || speed != 0 {
             speed += (-bounce * 420 - speed * 15) * dt
@@ -62,15 +69,21 @@ final class Food {
     }
 
     private func draw() {
-        let state: [Double] = bites.sorted { $0.key < $1.key }.flatMap { (_, eaten) -> [Double] in [eaten.gone, eaten.bite.nibbles[0].width] }
+        let eaten = bites.sorted { $0.key < $1.key }, state = eaten.map(\.value.gone)
         guard let picture, state != drawn else { return }
         drawn = state
-        let nibbles = bites.values.filter { $0.gone > 0.03 }.flatMap { eaten in
-            eaten.bite.nibbles.map { $0.insetBy(dx: $0.width / 2 * (1 - eaten.gone), dy: $0.height / 2 * (1 - eaten.gone)) }
+        if let glass { return layer.contents = Self.drunk(sheet(picture), glass, gone: min(1, state.reduce(0, +) / Double(glass.sharers)), size: size, sharpness: sharpness).cgImage }
+        let done = eaten.filter { $0.value.gone == 1 }, chewing = eaten.filter { $0.value.gone > 0 && $0.value.gone < 1 }.flatMap { $0.value.bite.holes($0.value.gone) }
+        if baked?.who != done.map(\.key) {
+            let holes = done.flatMap { $0.value.bite.holes(1) }
+            let isGone = table > 0 && done.filter(\.value.bite.isShare).count == table
+            baked = Self.picture(sheet(picture), nibbles: isGone ? [CGRect(origin: .zero, size: size).insetBy(dx: -size.width, dy: -size.height)] : holes, size: size, sharpness: sharpness).cgImage.map { (done.map(\.key), $0) }
         }
-        guard !nibbles.isEmpty else { layer.contents = picture; return }
-        layer.contents = Self.picture(UIImage(cgImage: picture, scale: sharpness, orientation: .up), nibbles: nibbles, size: size, sharpness: sharpness).cgImage
+        guard let left = baked?.food else { return }
+        layer.contents = chewing.isEmpty ? left : Self.picture(sheet(left), nibbles: chewing, size: size, sharpness: sharpness).cgImage
     }
+
+    private func sheet(_ picture: CGImage) -> UIImage { UIImage(cgImage: picture, scale: sharpness, orientation: .up) }
 
     nonisolated static func plain(_ image: UIImage, size: CGSize, fills: Bool, sharpness: Double) -> UIImage {
         let paper = UIGraphicsImageRendererFormat()
@@ -80,6 +93,7 @@ final class Food {
     }
 
     nonisolated static func picture(_ food: UIImage, nibbles: [CGRect], size: CGSize, sharpness: Double) -> UIImage {
+        guard !nibbles.isEmpty else { return food }
         let paper = UIGraphicsImageRendererFormat()
         paper.scale = sharpness
         return UIGraphicsImageRenderer(size: size, format: paper).image { page in
@@ -92,5 +106,23 @@ final class Food {
             pen.setBlendMode(.clear)
             for nibble in nibbles { pen.fillEllipse(in: nibble) }
         }
+    }
+
+    nonisolated static func drunk(_ drink: UIImage, _ glass: Glass, gone: Double, size: CGSize, sharpness: Double) -> UIImage {
+        guard gone > 0 else { return drink }
+        let paper = UIGraphicsImageRendererFormat(), top = glass.brim * size.height, level = top + (glass.floor * size.height * dregs - top) * gone
+        paper.scale = sharpness
+        return UIGraphicsImageRenderer(size: size, format: paper).image { page in
+            drink.draw(at: .zero, blendMode: .normal, alpha: ghost)
+            page.cgContext.clip(to: [CGRect(x: 0, y: 0, width: size.width, height: top * foam), CGRect(x: 0, y: level, width: size.width, height: size.height)])
+            drink.draw(at: .zero)
+        }
+    }
+}
+
+extension Dish {
+    func glass(in feed: Feed?, _ outline: FoodOutline?) -> Food.Glass? {
+        guard isDrink, isCutout, let outline, let sharers = feed.map({ sharers(in: $0).count }), sharers >= Share.fewest else { return nil }
+        return Food.Glass(brim: outline.brim.y, floor: outline.floor, sharers: sharers)
     }
 }

@@ -8,7 +8,10 @@ extension PlateStage {
         twice.numberOfTapsRequired = 2
         once.require(toFail: twice)
         for touch in [twice, once, held(#selector(heldPlate))] { addGestureRecognizer(touch) }
-        for touch in [UITapGestureRecognizer(target: self, action: #selector(tappedHead)), held(#selector(heldHead))] { cast.addGestureRecognizer(touch) }
+        let flick = UIPanGestureRecognizer(target: self, action: #selector(flickedHead))
+        flick.maximumNumberOfTouches = 1
+        flick.delegate = cast
+        for touch in [UITapGestureRecognizer(target: self, action: #selector(tappedHead)), held(#selector(heldHead)), flick] { cast.addGestureRecognizer(touch) }
     }
 
     private func held(_ action: Selector) -> UIGestureRecognizer {
@@ -27,27 +30,33 @@ extension PlateStage {
         head(at: hold.location(in: cast))?.who == me ? app.openMine(dish) : app.readWords(of: dish)
     }
 
+    @objc private func flickedHead(_ flick: UIPanGestureRecognizer) {
+        guard flick.state == .began else { return }
+        let moved = flick.translation(in: cast), at = flick.location(in: cast)
+        if let head = head(at: CGPoint(x: at.x - moved.x, y: at.y - moved.y)) ?? head(at: at) { swat(head.who, toward: moved.x < 0 ? -1 : 1) }
+    }
+
     func poke(_ who: String) {
         if who == dish.who { return stop() }
         guard phase == .look else { return }
-        if mine, isStillEating(who) { return app.swat(who, off: dish) }
         let own = dish.reviews.filter { $0.who == who }, topics = own.isEmpty ? Array(dish.reviews.filter { $0.thread.contains { $0.who == who } }.prefix(1)) : own
         if !topics.isEmpty {
             app.note("played", dish: dish.id, detail: topics[0].kind.rawValue)
             return play(topics)
         }
-        if isTalking { return }
+        if canSwat(who) { return swat(who) }
+        if isTalking || flying.contains(who) || eating.contains(who) { return }
         heads[who]?.kick(r: 160, s: 9)
         app.speaker.effect { Gibberish.poke(GibberishVoice(of: who)) }
-        app.say(who == me ? "You \(dish.fare.bitten) this one" : "\(app.name(of: who)) \(dish.fare.bitten), no words yet")
+        app.say(who == me ? isAsleep(who) ? "You haven't had yours yet" : "You \(dish.fare.bitten) this one" : "\(app.name(of: who)) hasn't had any yet")
     }
 
     func label(of who: String) -> String {
         let name = app.name(of: who)
-        if mine, isStillEating(who) { return "Swat \(name) off your plate" }
+        if isAsleep(who) { return who == me ? "You haven't had yours yet" : "\(name) hasn't had any yet" }
         let spoke = dish.reviews.contains { $0.thread.contains { $0.who == who } }
         if who == me { return spoke ? "Hear yourself" : "You \(dish.fare.bitten) this" }
-        return spoke ? "Hear \(name)" : "\(name) \(dish.fare.bitten)"
+        return spoke ? "Hear \(name)" : "Swat \(name)"
     }
 }
 
@@ -66,7 +75,13 @@ final class Guest: UIAccessibilityElement {
     override var accessibilityFrame: CGRect { get { stage?.frameOnScreen(of: who) ?? .zero } set {} }
     override var accessibilityCustomActions: [UIAccessibilityCustomAction]? {
         get {
-            guard let stage, who == stage.me else { return nil }
+            guard let stage, !stage.isAsleep(who) else { return nil }
+            guard who == stage.me else {
+                return [UIAccessibilityCustomAction(name: "Swat \(stage.app.name(of: who))") { [weak stage, who] _ in
+                    stage?.swat(who)
+                    return true
+                }]
+            }
             return [UIAccessibilityCustomAction(name: "Your review") { [weak stage] _ in
                 if let stage { stage.app.openMine(stage.dish) }
                 return true

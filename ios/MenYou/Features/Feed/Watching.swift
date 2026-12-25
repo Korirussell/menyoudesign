@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension AppState {
-    private static let refreshEvery = Duration.seconds(30), visitGap = 5 * 60.0
+    private static let calmEvery = 30.0, raceEvery = 3.0, races = 0.0..<120, visitGap = 5 * 60.0
 
     func enterKitchen() async {
         do { try await refresh() } catch let error as Refused where error.reason == "unknown_chef" {
@@ -14,11 +14,19 @@ extension AppState {
         openTappedDish()
         watching?.cancel()
         watching = Task {
+            var asked = Date.now
             while !Task.isCancelled {
-                try? await Task.sleep(for: Self.refreshEvery)
-                if leftAt == nil { await refreshQuietly() }
+                try? await Task.sleep(for: .seconds(Self.raceEvery))
+                guard leftAt == nil, seesRace || Date.now.timeIntervalSince(asked) >= Self.calmEvery else { continue }
+                asked = .now
+                await refreshQuietly()
             }
         }
+    }
+
+    private var seesRace: Bool {
+        guard watchingTheFeed, let dish = feed?.dishes.first(where: { $0.id == front }) ?? feed?.dishes.first, dish.clean == false, let called = dish.called else { return false }
+        return Self.races.contains(Date.now.timeIntervalSince(called))
     }
 
     func backToTheDoor() {
@@ -52,6 +60,7 @@ extension AppState {
         guard let served else { return }
         pantry.stock(served, from: kitchen)
         feed = served
+        for (dish, size) in biting { putBite(size, on: dish) }
     }
 
     func serveLeftovers() {

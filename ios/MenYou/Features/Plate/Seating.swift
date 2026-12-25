@@ -4,7 +4,7 @@ struct Seat: Equatable { var x, y, size: Double }
 
 struct Seating {
     struct Obstacle { let centre: CGPoint, half: CGSize, turn: Double, round: Bool }
-    static let lean = 9.0, angles = [-46.0, 134, 46, -134, 178, 2, -75, 90, 112, 68], rim = 167.0
+    static let lean = 9.0, angles = Share.chairs, rim = 167.0
     private static let radii = [167.0, 156, 145, 134, 123, 112], sizes = [1.0, 0.9, 0.8, 0.7]
     private static let face = 29.0, hat = 17.0, hatUp = 37.0, elbow = 60.0, wide = 36.0, sliver = 3.0
     let things: [Obstacle]

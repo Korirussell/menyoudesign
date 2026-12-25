@@ -50,8 +50,8 @@ extension PlateStage {
         straws.dip(who, into: spot.rim, side: spot.side, color: UIColor(app.face(who).hat.color).cgColor)
     }
 
-    func takeSip(_ slot: Int, by who: String, still: Bool) async {
-        guard let head = heads[who] else { return }
+    func takeSip(by who: String, still: Bool) async {
+        guard let head = heads[who], let slot = dish.bites.firstIndex(of: who) else { return }
         let spot = sipping(slot), pulls = Self.pulls[dish.bite(by: who)] ?? 3
         head.go(to: Head.Pose(x: spot.head.x + spot.side * 40, y: spot.head.y - 16, r: spot.side * 18, s: spot.head.s))
         try? await pause(230)
@@ -59,6 +59,7 @@ extension PlateStage {
         head.go(to: spot.head)
         try? await pause(190)
         cloth.eat(who)
+        food.eat(who, true)
         app.speaker.effect { Effects.slurp(pulls: pulls) }
         for _ in 0..<pulls {
             head.suck(true)

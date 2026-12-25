@@ -16,9 +16,10 @@ final class PlatePictures {
         for dish in dishes {
             guard let photo = app.pantry.images[dish.photo] else { continue }
             let stains = app.feed?.isClean(dish) == true ? [] : dish.stains(for: app, cloth: app.feed?.cloth(of: dish.who) ?? Cloth.plain, dark: dark)
-            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(stains.hashValue)"
+            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(dish.tableFor ?? [])\(stains.hashValue)"
             guard drawn[dish.id] != look else { continue }
             let plate = PlateStage.picture(of: dish.plateStyle)
+            let glass = dish.glass(in: app.feed, app.pantry.outlines[dish.photo]).map { glass in (glass, Double(dish.bites.filter { app.feed.map(dish.sharers)?.contains($0) == true }.count) / Double(glass.sharers)) }
             let food = dish.isCutout ? Food.cutSize : Food.photoSize, bites = dish.isDrink ? [] : dish.bites.enumerated().map { PlateStage.bite($0, of: dish, by: $1, app: app) }
             let eaters = (dish.isDrink ? dish.bites.prefix(Sipping.most) : dish.bites[...]).enumerated().map { slot, _ in
                 let face = faces[slot], hat = Head.hat(face.hat)
@@ -26,7 +27,7 @@ final class PlatePictures {
                 let sip = PlateStage.sipping(slot, of: dish, app: app, turns: 1)
                 return Eater(face: face.closed?.cgImage.flatMap(Head.pinched).map { UIImage(cgImage: $0) }, hat: hat, pose: sip.head, straw: (sip.rim, sip.side, UIColor(face.hat.color).cgColor))
             }
-            let picture = await Task.detached(priority: .utility) { (Self.draw(photo, on: plate, fills: !dish.isCutout, bites.flatMap(\.nibbles), eaters), stains.map { (stain: $0, picture: $0.drawn()) }) }.value
+            let picture = await Task.detached(priority: .utility) { (Self.draw(photo, on: plate, fills: !dish.isCutout, bites.flatMap(\.nibbles), glass, eaters), stains.map { (stain: $0, picture: $0.drawn()) }) }.value
             guard !Task.isCancelled else { return }
             pictures[dish.id] = (picture.0.plate, picture.0.heads, picture.1)
             drawn[dish.id] = look
@@ -55,11 +56,12 @@ final class PlatePictures {
         isLaid = true
     }
 
-    nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ nibbles: [CGRect], _ eaters: [Eater]) -> (plate: UIImage, heads: UIImage) {
+    nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ nibbles: [CGRect], _ glass: (Food.Glass, gone: Double)?, _ eaters: [Eater]) -> (plate: UIImage, heads: UIImage) {
         let paper = UIGraphicsImageRendererFormat()
         paper.scale = sharpness
         let middle = PlateStage.middle, size = fills ? Food.photoSize : Food.cutSize
-        let food = Food.picture(Food.plain(photo, size: size, fills: fills, sharpness: 2), nibbles: nibbles, size: size, sharpness: 2)
+        let whole = Food.plain(photo, size: size, fills: fills, sharpness: 2)
+        let food = glass.map { Food.drunk(whole, $0.0, gone: $0.gone, size: size, sharpness: 2) } ?? Food.picture(whole, nibbles: nibbles, size: size, sharpness: 2)
         let served = UIGraphicsImageRenderer(size: Self.size, format: paper).image { page in
             let pen = page.cgContext
             pen.scaleBy(x: 0.5, y: 0.5)

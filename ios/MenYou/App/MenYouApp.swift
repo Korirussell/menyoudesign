@@ -63,6 +63,8 @@ struct MenYouApp: App {
             if wishes.contains("-oldfaces") { sample.giveOldFaces(to: ["ben", "eli"]) }
             if wishes.contains("-fullday") { SampleDay.full.lay(on: sample) }
             if wishes.contains("-slowday") { SampleDay.slow.lay(on: sample) }
+            if wishes.contains("-race") { SampleDay.race.lay(on: sample) }
+            if wishes.contains("-crash") { SampleDay.crash.lay(on: sample) }
             return sample
         }
         #endif

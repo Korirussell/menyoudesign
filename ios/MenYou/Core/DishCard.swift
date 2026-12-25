@@ -30,8 +30,8 @@ struct DishPicture: View {
 }
 
 extension Dish {
-    func mark(_ slot: Int, size: BiteSize, on outline: FoodOutline) -> Bite {
-        isCutout ? outline.bite(slot, size: DishPicture.foodSize, scale: size.scale) : .photo(slot, in: DishPicture.size, scale: size.scale)
+    func marks(in feed: Feed?, on outline: FoodOutline) -> [Bite] {
+        isDrink ? [] : bites.enumerated().map { bite($0, by: $1, in: feed, on: outline, page: isCutout ? CGSize(width: DishPicture.foodSize, height: DishPicture.foodSize) : DishPicture.size, scale: 1) }
     }
 }
 

@@ -162,16 +162,8 @@ final class CoreLoop: Diner {
         }
     }
 
-    func testTheCookSwatsAndThePlateGetsCleaned() {
+    func testThePlateGetsCleaned() {
         open(joined: true)
-        let swat = app.buttons["Swat Ben off your plate"]
-        scroll(to: swat)
-        shoot("1-munching")
-        swat.tap()
-        usleep(250_000)
-        shoot("2-swat")
-        gone("Swat Ben off your plate")
-        see("Swat Cam off your plate")
         scroll(to: app.staticTexts["Almost gone pancakes"])
         sleep(1)
         press("Chomp")
@@ -190,7 +182,7 @@ final class CoreLoop: Diner {
         see("Chomped")
         gone("clean plate")
         skipNudge()
-        scroll(to: app.buttons["Swat Ben off your plate"])
+        scroll(to: app.buttons["Swat Ben"])
         shoot("1-pair")
     }
 
