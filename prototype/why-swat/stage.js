@@ -15,7 +15,7 @@ export async function open(file, PLAYS) {
   const [days, cutouts, words] = await Promise.all(["conversation-days", "food-cutouts", file].map(load));
   const phone = $("#phone"), desk = $("#desk"), scene = $("#scene"), skip = $("#skip"), oops = $("#oops");
 
-  let run = 0, toastTimer, dishes = [], size = "seven";
+  let run = 0, toastTimer, dishes = [], size = Object.keys(words.groups)[0];
 
   const app = {
     people: Object.fromEntries(days.people.map((p) => [p.id, p])),

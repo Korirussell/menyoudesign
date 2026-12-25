@@ -1,0 +1,211 @@
+{
+  "cookName": "Kori",
+  "groups": {
+    "six": {
+      "name": "Maple Street",
+      "people": 6,
+      "mine": {
+        "friends": [
+          "ben",
+          "sam",
+          "noor",
+          "cam",
+          "dee"
+        ],
+        "early": [
+          "ben",
+          "cam"
+        ],
+        "late": [
+          "sam",
+          "noor"
+        ]
+      },
+      "theirs": {
+        "friends": [
+          "you",
+          "ben",
+          "sam",
+          "noor",
+          "cam"
+        ],
+        "early": [
+          "ben",
+          "noor"
+        ],
+        "late": [
+          "sam",
+          "cam"
+        ]
+      },
+      "potluck": {
+        "friends": [
+          "you",
+          "sam",
+          "noor",
+          "cam",
+          "ben",
+          "dee"
+        ],
+        "late": [
+          "sam",
+          "noor"
+        ]
+      }
+    }
+  },
+  "dishes": {
+    "mine": {
+      "id": "w1",
+      "who": "you",
+      "name": "Banana croffle",
+      "photo": "croffle_cutout",
+      "sauce": "#B5702E",
+      "posted": 18.4
+    },
+    "theirs": {
+      "id": "w2",
+      "who": "dee",
+      "name": "Strawberry cake, day two",
+      "photo": "cake_strawberry_cutout",
+      "sauce": "#D8344A",
+      "posted": 19.1
+    },
+    "potluck": {
+      "id": "w3",
+      "who": "you",
+      "name": "The potluck",
+      "photo": "cake_strawberry_cutout",
+      "sauce": "#B5702E",
+      "posted": 0
+    }
+  },
+  "said": {
+    "ben": "okay this looks illegal",
+    "cam": "I would eat this off the floor",
+    "dee": "save me the crunchy bit",
+    "tre": "ten out of ten, no notes",
+    "noor": "is that caramel? marry me",
+    "sam": "I'm coming over"
+  },
+  "versions": [
+    {
+      "id": "golden",
+      "name": "Golden Plate",
+      "score": "Claude's pick",
+      "why": "Once a week the app turns one dish's plate gold, and nobody knows whose. The whole group has 24 hours to finish it.",
+      "how": "Everybody who ate can send one box to one friend.",
+      "back": "The gold plate, kept by everyone who ate, with everybody's bite in it.",
+      "risk": "A plate can turn gold on a day when half the group is busy.",
+      "last": "There's one a week at most, so everybody knows when it matters. Next week it's somebody else's.",
+      "kept": {
+        "tries": 9,
+        "of": "weeks",
+        "sum": "Everybody's bite is on it",
+        "shelf": [
+          {
+            "who": "tre",
+            "name": "Birthday ramen",
+            "eaters": 6,
+            "gold": true
+          },
+          {
+            "who": "ben",
+            "name": "Burger night",
+            "eaters": 6,
+            "gold": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "race",
+      "name": "The Race",
+      "score": "Simplest",
+      "why": "Every dish can be a clean plate, if the whole group eats it in 24 hours.",
+      "how": "Only the cook gets a box, one a dish, for one friend.",
+      "back": "A plate in the cook's color, with everybody's bite in it.",
+      "risk": "A small group would get these all the time, so it might not stay rare.",
+      "last": "Nobody loses anything and nobody gets named. The next dish is a fresh try.",
+      "kept": {
+        "tries": 64,
+        "of": "dishes",
+        "sum": "Everybody's bite is on it",
+        "shelf": [
+          {
+            "who": "dee",
+            "name": "Lucky pasta",
+            "eaters": 6
+          },
+          {
+            "who": "cam",
+            "name": "Snow day tacos",
+            "eaters": 6
+          },
+          {
+            "who": "ben",
+            "name": "3 am pancakes",
+            "eaters": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "pass-the-box",
+      "name": "Pass the Box",
+      "score": "Most leftovers",
+      "why": "The cook sends one box. You eat your bite, then pick who gets it next. It has to reach everybody in 24 hours.",
+      "how": "The leftovers are the whole game. One box, passed from friend to friend.",
+      "back": "A plate everybody carried a piece of the way.",
+      "risk": "One busy friend can hold it up. If they don't open it in 3 hours, it should go back so you can pick somebody else.",
+      "last": "The box comes home with a bite still in it. It doesn't say who had it.",
+      "kept": {
+        "tries": 12,
+        "of": "boxes",
+        "sum": "Everybody passed it on",
+        "shelf": [
+          {
+            "who": "cam",
+            "name": "Dumpling run",
+            "eaters": 6
+          },
+          {
+            "who": "dee",
+            "name": "Lucky pasta",
+            "eaters": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "potluck",
+      "name": "Potluck",
+      "score": "Rarest",
+      "why": "One big plate for the whole week. Everybody cooks once to fill it, then you all eat it together.",
+      "how": "If a friend is too busy to cook, your leftovers can fill their spot. You can cover one friend a week.",
+      "back": "One plate for the whole group's week.",
+      "risk": "It asks people to cook, so some groups might never fill one.",
+      "last": "It starts over on Monday with an empty plate.",
+      "kept": {
+        "tries": 9,
+        "of": "weeks",
+        "sum": "Everybody cooked and everybody ate",
+        "shelf": [
+          {
+            "who": "noor",
+            "name": "Finals week",
+            "eaters": 6
+          }
+        ]
+      }
+    }
+  ],
+  "potluck": {
+    "you": "croffle_cutout",
+    "sam": "pasta_vodka_cutout",
+    "noor": "cake_strawberry_cutout",
+    "cam": "tacos_home_cutout",
+    "ben": "pancakes_banana_cutout",
+    "dee": "ramen_kimchi_cutout"
+  }
+}

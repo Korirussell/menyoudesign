@@ -1,0 +1,28 @@
+@media (min-width: 760px) { #versions { grid-template-columns: 1fr; } #versions button { padding: 0 14px; font-size: 16px; } }
+.close .from { color: #B3230A; }
+.food { transition: filter .6s, opacity .18s !important; }
+.food.cold { filter: grayscale(.85) brightness(.86); }
+.ghost.asleep { pointer-events: auto; }
+.shelf { padding: 62px 16px 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .13) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .035) 0 1px, transparent 1px 4px), var(--cloth); color: #1A1A1A; }
+.shelf h3 { margin: 0; font-weight: 900; font-stretch: 88%; font-size: 60px; line-height: .84; letter-spacing: -.058em; }
+.shelf p { margin: 14px 2px 0; min-height: 44px; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.rows { margin-top: 26px; }
+.plank { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 26px; padding: 0 8px; border-bottom: 12px solid #B97A3C; box-shadow: 0 2px 0 #1A1A1A, inset 0 -2px 0 #1A1A1A; }
+.kept { margin: 0; text-align: center; }
+.kept svg { display: block; width: 100%; aspect-ratio: 1; }
+.kept figcaption { height: 24px; font-weight: 700; font-size: 14px; letter-spacing: -.03em; white-space: nowrap; }
+.kept.new { animation: set-down .38s cubic-bezier(.5, 0, .9, .6); }
+.space { display: block; padding: 5px 5px 29px; }
+.space::before { content: ""; display: block; aspect-ratio: 1; border: 2px dashed rgba(26, 26, 26, .3); border-radius: 50%; }
+@keyframes set-down { from { transform: translateY(-620px) rotate(-50deg); } }
+.box.unnamed b { font-size: 18px; }
+.chomp[hidden] { display: none; }
+.gold .plate { transform-origin: 50% 50%; }
+.gold .plate circle:first-child { fill: #F5C445; }
+.gold .plate circle:nth-child(2) { fill: #FFDF85; stroke: #C48A12; }
+.gold .shine circle { fill: #FFE9A8; }
+.potluck .avatar { visibility: hidden; }
+.potluck .by { margin-left: -44px; }
+.stage.full { cursor: pointer; animation: beg-plate .7s infinite alternate ease-in-out; }
+@keyframes beg-plate { to { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .stage.full { animation: none; } }
