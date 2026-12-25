@@ -23,7 +23,8 @@ final class Sundays: Diner {
     }
 
     func testAWeekWithoutGold() {
-        open(joined: true, with: ["-sunday", "-nogold"], expecting: "first bite")
+        open(joined: true, with: ["-sunday", "-nogold", "-nameless"], expecting: "first bite")
+        see("3 people spent their Devour on Dee's plate")
         sleep(1)
         shoot("sunday no gold")
         press("Done")

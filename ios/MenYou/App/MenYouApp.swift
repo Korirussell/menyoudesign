@@ -65,6 +65,7 @@ struct MenYouApp: App {
             if wishes.contains("-slowday") { SampleDay.slow.lay(on: sample) }
             if wishes.contains("-sunday") { SampleDay.sunday.lay(on: sample); AppState.pretendsSunday = true; AppState.forgetTheWeek() }
             sample.hasNoGold = wishes.contains("-nogold")
+            sample.isNameless = wishes.contains("-nameless")
             sample.isNew = wishes.contains("-nostats")
             if wishes.contains("-race") { SampleDay.race.lay(on: sample) }
             if wishes.contains("-crash") { SampleDay.crash.lay(on: sample) }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct Stats: Codable, Equatable {
-    struct Fastest: Codable, Equatable { let dish, name, at: String, seconds: Double }
+    struct Fastest: Codable, Equatable { let dish: String, name: String?, at: String, seconds: Double }
     struct Time: Codable, Equatable { let part: String, plates: Int, usual: Double }
     let fastest: Fastest?
     let usual: Double?
@@ -43,7 +43,7 @@ struct YourStats: View {
             if stats.isEmpty {
                 Text("Nothing to count yet. Post something and see how fast it goes.").font(.archivo(17, 600)).lineSpacing(2)
             } else {
-                if let fastest = stats.fastest { row("Your fastest plate", fastest.name, fastest.seconds.short) }
+                if let fastest = stats.fastest { row("Your fastest plate", fastest.name.flatMap { $0.isEmpty ? nil : $0 } ?? "The one with no name", fastest.seconds.short) }
                 if let usual = stats.usual { row("Your usual plate", "The middle one of your last 30 days", usual.short) }
                 row("First bites", "You got there before anyone", ("\(stats.firstBites)", ""))
                 row("Devours you got", "You gave out \(stats.devoursGiven)", ("\(stats.devoursGot)", ""))

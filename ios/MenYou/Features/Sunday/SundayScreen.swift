@@ -54,7 +54,7 @@ private struct GoldReplay: View {
                 .frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(x: room.middle.x, y: room.middle.y + Self.lower * room.unit)
                 VStack(alignment: .leading, spacing: 18) {
                     if isOver {
-                        TimeCard(result: TimeCard.Result(dish: dish.id, seconds: gold.seconds, isGold: true, small: "\(gold.name), \(dish.isDrink ? "finished" : "eaten") in", more: cooked + "Nobody has beaten it all week."))
+                        TimeCard(result: TimeCard.Result(dish: dish.id, seconds: gold.seconds, isGold: true, small: "\(gold.name.isEmpty ? "" : gold.name + ", ")\(dish.isDrink ? "finished" : "eaten") in", more: cooked + "Nobody has beaten it all week."))
                     } else { GiantName(name: gold.name, width: room.nameWide) }
                     if isOver { Button(next, action: go).buttonStyle(.main) } else { Button("Skip", action: go).buttonStyle(.clear) }
                 }
@@ -73,7 +73,7 @@ private struct GoldReplay: View {
     private func play() async {
         for _ in 0..<Self.waitsForFood where app.pantry.images[gold.photo] == nil { try? await Task.sleep(for: .milliseconds(250)) }
         try? await Task.sleep(for: Self.starts)
-        let bites = gold.bites.sorted { $0.after < $1.after }, rate = max(Self.quicker, (bites.last?.after ?? 0) / Self.longest)
+        let bites = (gold.bites ?? []).sorted { $0.after < $1.after }, rate = max(Self.quicker, (bites.last?.after ?? 0) / Self.longest)
         var passed = 0.0
         for bite in bites {
             try? await Task.sleep(for: .seconds(max(0, bite.after - passed) / rate))
@@ -90,7 +90,7 @@ private struct GoldReplay: View {
 private extension Week.Plate {
     var replay: Dish {
         var dish = Dish(id: "replay-" + self.dish, who: who, name: name, photo: photo, at: Date.now.ISO8601Format(), source: .cooked, daysAgo: 0, bites: [], biteSizes: [:], plate: "porcelain", stickers: [], reviews: [], story: nil, serving: serving, setting: [])
-        dish.tableFor = bites.map(\.who)
+        dish.tableFor = bites?.map(\.who) ?? []
         dish.clean = false
         return dish
     }

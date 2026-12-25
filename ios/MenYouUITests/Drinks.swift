@@ -10,9 +10,9 @@ final class Drinks: Diner {
 
     func testADrinkIsSipped() {
         reachTheTea()
-        see("3 sips")
+        see("3 of 6 sipped")
         press("Sip")
-        see("4 sips")
+        see("4 of 6 sipped")
         see("Sipped")
         sleep(2)
         shoot("sipped")
@@ -24,7 +24,7 @@ final class Drinks: Diner {
     func testHoldToChug() {
         reachTheTea()
         app.buttons["Sip"].firstMatch.press(forDuration: 1.3)
-        see("4 sips")
+        see("4 of 6 sipped")
         shoot("chug")
     }
 

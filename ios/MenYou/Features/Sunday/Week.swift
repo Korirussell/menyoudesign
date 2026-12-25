@@ -6,10 +6,10 @@ struct Week: Codable, Equatable {
         let dish, who, name, photo: String
         let serving: Fare?
         let seconds: Double
-        let bites: [Bite]
+        let bites: [Bite]?
     }
     struct FirstBite: Codable, Equatable { let who: String, count: Int }
-    struct Devoured: Codable, Equatable { let who, dish, name: String, count: Int }
+    struct Devoured: Codable, Equatable { let who, dish: String, name: String?, count: Int }
     struct Comeback: Codable, Equatable { let who: String, faster: Double }
     let monday: String
     var gold: Plate?
@@ -32,9 +32,10 @@ struct Week: Codable, Equatable {
     @MainActor func awards(for app: AppState) -> [Award] {
         func name(_ who: String) -> String { who == app.feed?.me ? "You" : app.name(of: who) }
         func whose(_ who: String) -> String { who == app.feed?.me ? "your" : "\(app.name(of: who))'s" }
+        func plate(_ name: String?) -> String { name.flatMap { $0.isEmpty ? nil : $0.lowercased() } ?? "plate" }
         return [
             firstBite.map { Award(who: $0.who, title: "first bite", why: "\(name($0.who)) got there first \($0.count == 1 ? "once" : "\($0.count) times")") },
-            mostDevoured.map { Award(who: $0.who, title: "most devoured", why: "\($0.count == 1 ? "1 person" : "\($0.count) people") spent their Devour on \(whose($0.who)) \($0.name.lowercased())") },
+            mostDevoured.map { Award(who: $0.who, title: "most devoured", why: "\($0.count == 1 ? "1 person" : "\($0.count) people") spent their Devour on \(whose($0.who)) \(plate($0.name))") },
             comeback.map { Award(who: $0.who, title: "comeback plate", why: "\(whose($0.who).capitalizedFirst) usual plate got \($0.faster.spoken) faster") }
         ].compactMap { $0 }.filter { app.member($0.who) != nil }
     }

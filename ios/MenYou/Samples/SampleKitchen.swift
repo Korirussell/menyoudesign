@@ -27,7 +27,7 @@ final class SampleKitchen: Kitchen {
     var devourLeft: Bool?
     var gold: Gold?
     var answers: [String: () throws -> Data] = [:]
-    var isSlow = false, hasNoGold = false, isNew = false
+    var isSlow = false, hasNoGold = false, isNew = false, isNameless = false
     var devouredElsewhere = false
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 

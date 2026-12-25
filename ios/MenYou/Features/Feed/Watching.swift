@@ -33,6 +33,8 @@ extension AppState {
         ChefKey.saved = nil
         watching?.cancel()
         nudging?.cancel()
+        weekTask?.cancel()
+        (week, stats, watchingTheWeek, wantsStats) = (nil, nil, false, false)
         hush()
         pantry.empty()
         sheet = nil
