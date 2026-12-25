@@ -5,6 +5,7 @@ enum Effects {
     static let pop = mix(0.14) { tone(&$0, 320, 760, 0.1, 0.16, .sine) }
     static let swat = mix(0.2) { hiss(&$0, 0.12, 0.9, 1500); tone(&$0, 200, 60, 0.16, 0.3, .triangle) }
     static let thud = mix(0.34) { tone(&$0, 130, 38, 0.32, 0.7, .sine); hiss(&$0, 0.09, 0.6, 700) }
+    static let chime = mix(0.9) { for (i, note) in [784.0, 988, 1175, 1568].enumerated() { tone(&$0, note, note, 0.5, 0.16, .triangle, after: Double(i) * 0.09) } }
     static let click = mix(0.05) { hiss(&$0, 0.03, 0.5, 3200); tone(&$0, 1500, 900, 0.03, 0.1, .square) }
 
     static let spit = mix(0.16) { hiss(&$0, 0.09, 0.4, 2300); tone(&$0, 700, 340, 0.1, 0.1, .sine) }

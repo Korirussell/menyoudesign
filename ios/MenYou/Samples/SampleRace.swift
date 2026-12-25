@@ -16,8 +16,20 @@ extension SampleDay {
         dish.setTable(for: kitchen.people.map(\.0))
         if wanted > 0 { dish.tableFor = Array(dish.tableFor!.prefix(wanted)) }
         kitchen.dishes[0] = dish
+        kitchen.isSlow = ProcessInfo.processInfo.arguments.contains("-slowplate")
+        if let best = UserDefaults.standard.string(forKey: "best").flatMap(Double.init), let old = kitchen.gold { kitchen.gold = Gold(dish: old.dish, who: old.who, name: old.name, photo: old.photo, serving: old.serving, seconds: best) }
         let wait = UserDefaults.standard.double(forKey: "wait"), friends = dish.tableFor!.filter { $0 != "me" }
-        kitchen.race = SampleKitchen.Race(dish: id, coming: friends.enumerated().map { i, friend in (who: friend, after: wait + Self.steps[min(i * Self.steps.count / max(1, friends.count), 5)] + Double(i) * 0.1, size: friend == "noor" ? .devour : .chomp) })
+        kitchen.race = SampleKitchen.Race(dish: id, coming: friends.enumerated().map { i, friend in (who: friend, after: wait + Self.steps[min(i * Self.steps.count / max(1, friends.count), 5)] + Double(i) * 0.1, size: friend == "noor" ? .devour : .chomp) }, wait: wait)
+    }
+}
+
+extension SampleKitchen {
+    func serveGold() {
+        guard let i = dishes.firstIndex(where: { $0.id == "f8" }), let table = dishes[i].tableFor else { return }
+        dishes[i].bites += table.filter { !dishes[i].bites.contains($0) }
+        dishes[i].clean = true
+        dishes[i].cleanIn = 19
+        gold = Gold(dish: "f8", who: dishes[i].who, name: dishes[i].name, photo: dishes[i].photo, serving: nil, seconds: 19)
     }
 }
 

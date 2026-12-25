@@ -24,7 +24,7 @@ extension AppState {
         }
     }
 
-    private var seesRace: Bool {
+    var seesRace: Bool {
         guard watchingTheFeed, let dish = feed?.dishes.first(where: { $0.id == front }) ?? feed?.dishes.first, dish.clean == false, let called = dish.called else { return false }
         return Self.races.contains(Date.now.timeIntervalSince(called))
     }
@@ -59,6 +59,7 @@ extension AppState {
     private func serve() {
         guard let served else { return }
         pantry.stock(served, from: kitchen)
+        rememberBest(before: feed, now: served)
         feed = served
         for (dish, size) in biting { putBite(size, on: dish) }
     }

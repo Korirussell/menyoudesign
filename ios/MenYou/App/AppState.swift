@@ -62,6 +62,9 @@ final class AppState {
     var scrollTo: String?
     var linkedDish: String?
 
+    var card: TimeCard.Result?
+    @ObservationIgnored var cardTask: Task<Void, Never>?
+    @ObservationIgnored var beaten: Double?
     @ObservationIgnored var toastTask: Task<Void, Never>?
     @ObservationIgnored var playTask: Task<Void, Never>?
     @ObservationIgnored var undoTask: Task<Void, Never>?

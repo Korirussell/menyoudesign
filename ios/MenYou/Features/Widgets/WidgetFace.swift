@@ -32,7 +32,7 @@ struct WidgetFace<Mark: View>: View {
 
     private var picture: some View {
         let outline = image.map(FoodOutline.init) ?? .rough
-        return DishPicture(image: image, plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.marks(in: feed, on: outline), clean: clean, dregs: dish.isDrink ? Color(hex: outline.sauce) : nil)
+        return DishPicture(image: image, plate: dish.plateStyle, stickers: clean ? [] : dish.stickers ?? [], bites: dish.marks(in: feed, on: outline), clean: clean, gold: feed?.gold?.dish == dish.id, dregs: dish.isDrink ? Color(hex: outline.sauce) : nil)
     }
 
     @ViewBuilder private var plate: some View {

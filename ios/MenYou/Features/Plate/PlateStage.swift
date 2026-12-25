@@ -23,7 +23,7 @@ final class PlateStage: UIView {
     var turn = 0
     var heads: [String: Head] = [:]
     let clean = StillLayer(), garnish = StillLayer()
-    private let plate = StillLayer()
+    let plate = StillLayer()
     private var garnished: [Sticker] = []
     private var worn: [String: UIImage?] = [:]
     private var served: UIImage?, poured: UInt32?

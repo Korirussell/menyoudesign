@@ -25,6 +25,8 @@ final class SampleKitchen: Kitchen {
     var group = "Maple Street"
     var race: Race?
     var devourLeft: Bool?
+    var gold: Gold?
+    var isSlow = false
     var devouredElsewhere = false
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
@@ -92,6 +94,7 @@ final class SampleKitchen: Kitchen {
             let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             feed.devourLeft = devourLeft
+            feed.gold = gold
             let packer = JSONEncoder()
             packer.outputFormatting = .sortedKeys
             feed.hidden?.sort()
@@ -174,7 +177,7 @@ final class SampleKitchen: Kitchen {
         return path
     }
 
-    struct Race { let dish: String; var coming: [(who: String, after: Double, size: BiteSize)]; var began: Date? }
+    struct Race { let dish: String; var coming: [(who: String, after: Double, size: BiteSize)]; let wait: Double; var began: Date? }
 
     private func run() {
         guard var race, let i = dishes.firstIndex(where: { $0.id == race.dish }) else { return }
@@ -191,7 +194,10 @@ final class SampleKitchen: Kitchen {
         dishes[i].biteSizes?[who] = size
         guard let friends = dishes[i].tableFor, dishes[i].clean == false, friends.count >= Share.fewest, friends.allSatisfy(dishes[i].bites.contains) else { return }
         dishes[i].clean = true
-        dishes[i].cleanIn = after.flatMap { $0 <= 3600 ? $0 : nil }
+        guard !isSlow, let after, let race else { return }
+        let seconds = max(1, after - race.wait), dish = dishes[i]
+        dishes[i].cleanIn = seconds
+        if seconds < gold?.seconds ?? .infinity { gold = Gold(dish: dish.id, who: dish.who, name: dish.name, photo: dish.photo, serving: dish.serving, seconds: seconds) }
     }
 
     private func bite(_ i: Int, _ size: String?) -> Data {

@@ -197,6 +197,12 @@ struct Dish: Codable, Identifiable {
     }
 }
 
+struct Gold: Codable, Equatable {
+    let dish, who, name, photo: String
+    let serving: Fare?
+    let seconds: Double
+}
+
 struct Feed: Codable {
     let me, group, code: String
     let anyFoodFrom: String?
@@ -207,6 +213,7 @@ struct Feed: Codable {
     var hidden: [String]?
     var version: String?
     var devourLeft: Bool?
+    var gold: Gold?
 
     static func isSame(_ answer: Data) -> Bool {
         struct Same: Decodable { let same: Bool }

@@ -76,11 +76,18 @@ final class Crumbs {
         }
     }
 
-    func burst(from spot: CGPoint, _ count: Int, power: Double = 1) {
+    func burst(from spot: CGPoint, _ count: Int, power: Double = 1, lands: Bool = true) {
         for i in 0..<count {
             let a = Double.random(in: 0..<6.3), v = Double.random(in: 60...260) * power
-            flying.append(Flying(layer: crumb(.random(in: 2...6), on: air, spot.x, spot.y), x: spot.x, y: spot.y, vx: cos(a) * v, vy: sin(a) * v - 90 * power, life: .random(in: 0.5...0.95), lands: i % 2 == 0))
+            flying.append(Flying(layer: crumb(.random(in: 2...6), on: air, spot.x, spot.y), x: spot.x, y: spot.y, vx: cos(a) * v, vy: sin(a) * v - 90 * power, life: .random(in: 0.5...0.95), lands: lands && i % 2 == 0))
         }
+    }
+
+    func gild(from spot: CGPoint) {
+        let usual = pictures
+        pictures = [Self.speck(UIColor(red: 0.96, green: 0.77, blue: 0.27, alpha: 1))]
+        burst(from: spot, 34, power: 1.6, lands: false)
+        pictures = usual
     }
 
     func spray(from: CGPoint, to: CGPoint, _ count: Int) {

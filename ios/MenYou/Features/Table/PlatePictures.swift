@@ -16,8 +16,14 @@ final class PlatePictures {
         for dish in dishes {
             guard let photo = app.pantry.images[dish.photo] else { continue }
             let stains = app.feed?.isClean(dish) == true ? [] : dish.stains(for: app, cloth: app.feed?.cloth(of: dish.who) ?? Cloth.plain, dark: dark)
-            let faces = dish.bites.map(app.face), look = "\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(dish.tableFor ?? [])\(stains.hashValue)"
+            let isClean = app.feed?.isClean(dish) == true, gold = app.feed?.gold?.dish == dish.id
+            let faces = dish.bites.map(app.face), look = "\(isClean)\(gold)\(dish.plateStyle)\(dish.bites.map { "\($0)\(dish.bite(by: $0))" })\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)\(dish.tableFor ?? [])\(stains.hashValue)"
             guard drawn[dish.id] != look else { continue }
+            if isClean, let bare = PlateStage.finished(for: dish, app: app, gold: gold) {
+                pictures[dish.id] = (Self.draw(bare), UIImage(), [])
+                drawn[dish.id] = look
+                continue
+            }
             let plate = PlateStage.picture(of: dish.plateStyle)
             let glass = dish.glass(in: app.feed, app.pantry.outlines[dish.photo]).map { glass in (glass, Double(dish.bites.filter { app.feed.map(dish.sharers)?.contains($0) == true }.count) / Double(glass.sharers)) }
             let food = dish.isCutout ? Food.cutSize : Food.photoSize, bites = dish.isDrink ? [] : dish.bites.enumerated().map { PlateStage.bite($0, of: dish, by: $1, app: app) }
@@ -54,6 +60,12 @@ final class PlatePictures {
             if let picture = maker.uiImage { tiles[dish.id] = (tileLook(of: dish, app: app, dark: dark), picture) }
         }
         isLaid = true
+    }
+
+    nonisolated private static func draw(_ bare: CGImage) -> UIImage {
+        let paper = UIGraphicsImageRendererFormat(), grown = PlateStage.polishGrown / 2, size = CGSize(width: Double(bare.width) * grown, height: Double(bare.height) * grown)
+        paper.scale = sharpness
+        return UIGraphicsImageRenderer(size: Self.size, format: paper).image { _ in UIImage(cgImage: bare).draw(in: CGRect(x: PlateStage.middle.x / 2 - size.width / 2, y: PlateStage.middle.y / 2 - size.height / 2, width: size.width, height: size.height)) }
     }
 
     nonisolated private static func draw(_ photo: UIImage, on plate: (image: CGImage, size: CGSize)?, fills: Bool, _ nibbles: [CGRect], _ glass: (Food.Glass, gone: Double)?, _ eaters: [Eater]) -> (plate: UIImage, heads: UIImage) {

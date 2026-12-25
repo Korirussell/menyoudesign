@@ -8,12 +8,13 @@ struct DishPicture: View {
     var stickers: [Sticker] = []
     var bites: [Bite] = []
     var clean = false
+    var gold = false
     var dregs: Color?
 
     var body: some View {
         ZStack {
             if clean {
-                CleanPlate(dregs: dregs)
+                CleanPlate(dregs: dregs, gold: gold)
             } else if plate != .photo {
                 PlateView(style: plate)
                 BittenFood(image: image, bites: bites, fills: false)

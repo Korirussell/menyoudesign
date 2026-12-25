@@ -1,29 +1,38 @@
 import SwiftUI
 
 extension PlateStage {
+    nonisolated static let polishGrown = 300 / 256 / 3.6
     private static let fades = 0.45, glints = 0.9
-    private static let shiny = polished(nil)
+    private static var polished: [String: CGImage] = [:]
 
-    private static func polished(_ dregs: Color?) -> CGImage? {
-        let maker = ImageRenderer(content: CleanPlate(dregs: dregs).compositingGroup().shadow(color: Color(hex: 0x280F00).opacity(0.22), radius: 5.5, y: 11).padding(44))
+    static func finished(for dish: Dish, app: AppState, gold: Bool) -> CGImage? {
+        let sauce = dish.isDrink ? app.pantry.outlines[dish.photo]?.sauce ?? FoodOutline.gravy : nil, look = "\(gold)\(sauce ?? 0)"
+        if polished[look] == nil { polished[look] = polish(sauce.map { Color(hex: $0) }, gold: gold) }
+        return polished[look]
+    }
+
+    private static func polish(_ dregs: Color?, gold: Bool) -> CGImage? {
+        let maker = ImageRenderer(content: CleanPlate(dregs: dregs, gold: gold).compositingGroup().shadow(color: Color(hex: 0x280F00).opacity(0.22), radius: 5.5, y: 11).padding(44))
         maker.scale = 3.6
         return maker.cgImage
     }
 
     func shine() {
-        guard phase == .look, !shined, !foodIsBack, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = dish.isDrink ? Self.polished(Color(hex: app.pantry.outlines[dish.photo]?.sauce ?? FoodOutline.gravy)) : Self.shiny else { return }
+        guard phase == .look, !shined, !foodIsBack, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = Self.finished(for: dish, app: app, gold: app.feed?.gold?.dish == dish.id && hasTurnedGold) else { return }
         shined = true
         clean.contents = picture
-        clean.bounds.size = CGSize(width: Double(picture.width) / 3.6 * 300 / 256, height: Double(picture.height) / 3.6 * 300 / 256)
+        clean.bounds.size = CGSize(width: Double(picture.width) * Self.polishGrown, height: Double(picture.height) * Self.polishGrown)
         clean.position = Self.middle
         show(clean: true)
         if !UIAccessibility.isReduceMotionEnabled { glint() }
         for who in heads.keys where who != dish.who && !flying.contains(who) { settle(who) }
+        celebrate()
     }
 
     func bringFoodBack(staying: Bool = true) {
         guard shined else { return }
         shined = false
+        if app.card?.dish == dish.id { app.putCardAway() }
         foodIsBack = staying
         show(clean: false)
         for who in dish.bites {

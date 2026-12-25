@@ -141,22 +141,31 @@ private struct Scallops: Shape {
 
 struct CleanPlate: View {
     var dregs: Color?
+    var gold = false
     private static let sparkle = VectorPath("M20 2Q22 18 38 20Q22 22 20 38Q18 22 2 20Q18 18 20 2Z", in: CGSize(width: 40, height: 40))
 
     var body: some View {
-        PlateView(style: .porcelain)
-            .overlay {
-                Circle().fill(Color(hex: 0xEDF4F8)).frame(width: 252, height: 252).blendMode(.multiply)
-            }
+        dish
             .overlay { if let dregs { EmptyGlass(color: dregs).scaleEffect(0.95).offset(y: -20) } }
-            .overlay { Text(dregs == nil ? "clean plate" : "all gone").font(Font(Archivo.giant(29))).tracking(-1.7).foregroundStyle(Color.pen).offset(y: dregs == nil ? 0 : 76) }
+            .overlay { Text(gold ? "golden plate" : dregs == nil ? "clean plate" : "all gone").font(Font(Archivo.giant(29))).tracking(-1.7).foregroundStyle(Color.pen).offset(y: dregs == nil ? 0 : 76) }
             .overlay { sparkle(34).offset(x: 78, y: -70) }
             .overlay { sparkle(20).offset(x: 102, y: -38) }
             .overlay { sparkle(24).offset(x: -84, y: 66) }
     }
 
+    @ViewBuilder private var dish: some View {
+        if gold {
+            Circle().fill(Color(hex: 0xF5C445)).overlay { Circle().strokeBorder(Color.pen, lineWidth: 1.4) }
+                .overlay { Circle().fill(Color(hex: 0xFFDF85)).overlay { Circle().strokeBorder(Color(hex: 0xC48A12), lineWidth: 1.6) }.padding(24) }
+                .overlay { Circle().trim(from: 0.55, to: 0.7).stroke(Color(hex: 0xFFF3CC), style: StrokeStyle(lineWidth: 7, lineCap: .round)).padding(12) }
+                .frame(width: 256, height: 256)
+        } else {
+            PlateView(style: .porcelain).overlay { Circle().fill(Color(hex: 0xEDF4F8)).frame(width: 252, height: 252).blendMode(.multiply) }
+        }
+    }
+
     private func sparkle(_ size: Double) -> some View {
-        Self.sparkle.fill(Color.mango).overlay { Self.sparkle.stroke(Color.pen, lineWidth: 1.2) }
+        Self.sparkle.fill(gold ? .white : Color.mango).overlay { Self.sparkle.stroke(Color.pen, lineWidth: 1.2) }
             .frame(width: size, height: size)
     }
 }

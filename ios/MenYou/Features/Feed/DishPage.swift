@@ -16,16 +16,22 @@ struct DishPage: View {
                 .frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
             TableSetting(dish: dish, room: room) { app.hush(); lifted = $0; app.lookingClose = true }
             header.padding(.top, room.top + 54)
+            if let card = app.card, card.dish == dish.id {
+                TimeCard(result: card).padding(.leading, Self.side).padding(.trailing, Self.side).padding(.bottom, 116)
+                    .frame(maxHeight: .infinity, alignment: .bottom).onTapGesture { app.putCardAway() }.zIndex(1)
+            }
             GiantName(name: dish.name, width: room.nameWide)
                 .padding(.leading, Self.side).padding(.bottom, Room.nameUp)
-                .frame(maxHeight: .infinity, alignment: .bottom).allowsHitTesting(false)
+                .frame(maxHeight: .infinity, alignment: .bottom).allowsHitTesting(false).opacity(isTimed ? 0 : 1)
             CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
-            foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom)
+            foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom).opacity(isTimed ? 0 : 1).allowsHitTesting(!isTimed)
             Unsent(dish: dish).padding(.horizontal, Self.side).padding(.top, room.top + 100)
             if let lifted { Closer(dish: dish, thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
         }
         .frame(width: room.size.width, height: room.size.height)
     }
+
+    private var isTimed: Bool { app.card?.dish == dish.id }
 
     private var header: some View {
         HStack(spacing: 10) {
@@ -44,7 +50,7 @@ struct DishPage: View {
         HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 if dish.homemade, dish.place == nil { Text("homemade").font(.archivo(15, 700)) }
-                Text(dish.tally(for: app.feed)).font(.archivo(15)).opacity(0.85)
+                Text(dish.tally(for: app.feed, told: app.room.hasHeard(dish.cleanLine))).font(.archivo(15)).opacity(0.85)
             }
             .lineLimit(2).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
@@ -55,9 +61,11 @@ struct DishPage: View {
 }
 
 extension Dish {
-    func tally(for feed: Feed?) -> String {
+    var cleanLine: String { "clean:" + id }
+
+    func tally(for feed: Feed?, told: Bool = true) -> String {
         let n = bites.count, mine = who == feed?.me, friends = feed.map(sharers) ?? []
-        if feed?.isClean(self) == true { return fare.allGone }
+        if feed?.isClean(self) == true, told || cleanIn == nil { return cleanIn.map { "\(isDrink ? "finished" : "eaten") in \($0.spoken)" } ?? fare.allGone }
         if !friends.isEmpty { return "\(friends.filter(bites.contains).count) of \(friends.count) \(isDrink ? "sipped" : "ate")" }
         if n == 0 { return mine ? "no \(fare.bite)s yet" : "first \(fare.bite)'s yours" }
         return mine ? "\(n) friend\(n == 1 ? "" : "s") \(fare.bitten)" : "\(n) \(fare.bite)\(n == 1 ? "" : "s")"

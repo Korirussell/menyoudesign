@@ -35,11 +35,11 @@ extension PlateStage {
         }
     }
 
-    func shout(_ word: String, color: Color = .tomato) {
+    func shout(_ word: String, color: Color = .tomato, edge: Color = .white) {
         if Self.shouts[word] == nil {
             let text = Text(word).font(Font(Archivo.giant(64))).tracking(-2.6)
             let maker = ImageRenderer(content: ZStack {
-                ForEach(0..<12) { i in text.foregroundStyle(.white).offset(x: cos(Double(i) * .pi / 6) * 5, y: sin(Double(i) * .pi / 6) * 5) }
+                ForEach(0..<12) { i in text.foregroundStyle(edge).offset(x: cos(Double(i) * .pi / 6) * 5, y: sin(Double(i) * .pi / 6) * 5) }
                 text.foregroundStyle(color)
             }.padding(14))
             maker.scale = 3

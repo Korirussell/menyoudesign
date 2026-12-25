@@ -28,7 +28,7 @@ extension AppState {
             do {
                 let answer = try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
                 biting[dish.id] = nil
-                learn(from: answer, about: dish.id, asked: size)
+                await learn(from: answer, about: dish.id, asked: size)
                 updateWidget()
                 tookPart()
             } catch {
@@ -48,13 +48,15 @@ extension AppState {
         if size == .devour { feed?.devourLeft = false }
     }
 
-    private func learn(from answer: Data, about dish: String, asked: BiteSize) {
+    private func learn(from answer: Data, about dish: String, asked: BiteSize) async {
         struct Bitten: Decodable { let size: BiteSize?; let devourLeft, clean: Bool?; let cleanIn: Double? }
         guard let me = feed?.me, let bitten = try? JSONDecoder().decode(Bitten.self, from: answer), let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
         if let left = bitten.devourLeft { feed?.devourLeft = left }
         if let size = bitten.size { feed?.dishes[i].biteSizes?[me] = size }
         if asked == .devour, bitten.size == .chomp { say(Self.devoured) }
         guard bitten.clean == true else { return }
+        await refreshQuietly()
+        guard let i = feed?.dishes.firstIndex(where: { $0.id == dish }), feed?.dishes[i].clean != true else { return }
         feed?.dishes[i].clean = true
         feed?.dishes[i].cleanIn = bitten.cleanIn
     }

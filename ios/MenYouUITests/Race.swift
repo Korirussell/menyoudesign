@@ -3,7 +3,7 @@ import XCTest
 final class Race: Diner {
     private func race(_ wishes: String..., mine: Bool = true) { open(joined: true, with: [mine ? "-race" : "-crash", "-wait", "5"] + wishes) }
 
-    private func watchItGo(_ friends: Int, _ ate: String = "ate", _ end: String = "clean plate") {
+    private func watchItGo(_ friends: Int, _ ate: String = "ate", _ end: String = "eaten in") {
         see("0 of \(friends) \(ate)")
         shoot("race \(friends) asleep")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[1-5] of \(friends) \(ate)")).firstMatch.waitForExistence(timeout: 20))
@@ -30,7 +30,7 @@ final class Race: Diner {
 
     func testADrinkGoesDownByShares() {
         race("-raced", "f12")
-        watchItGo(6, "sipped", "all gone")
+        watchItGo(6, "sipped", "finished in")
         sleep(2)
         shoot("drink gone")
     }
@@ -42,8 +42,8 @@ final class Race: Diner {
         sleep(2)
         shoot("last one left")
         press("Chomp")
-        see("clean plate")
-        sleep(3)
+        see("eaten in")
+        sleep(1)
         shoot("you finished it")
     }
 
@@ -57,7 +57,7 @@ final class Race: Diner {
         cam.swipeLeft(velocity: .fast)
         usleep(250_000)
         shoot("flicked")
-        see("clean plate")
+        see("eaten in")
         XCTAssertTrue(shown("Swat Ben").exists)
     }
 
@@ -75,7 +75,8 @@ final class Race: Diner {
     }
 
     func testOneDevourADay() {
-        race(mine: false)
+        open(joined: true, with: ["-fullday"])
+        quiet()
         shown("Chomp").press(forDuration: 1)
         usleep(650_000)
         shoot("devour")
@@ -109,5 +110,41 @@ final class Race: Diner {
         usleep(900_000)
         shoot("chug")
         see("Sipped")
+    }
+
+    func testTheFastestPlateTurnsGold() {
+        race()
+        see("fastest plate this week 11 seconds. The old best was 19 seconds.")
+        usleep(600_000)
+        shoot("time gold")
+        see("eaten in 11 seconds")
+        shoot("gold after")
+        press("See the whole table")
+        sleep(3)
+        shoot("gold on the table")
+    }
+
+    func testAPlateThatIsntGold() {
+        race("-best", "8")
+        see("eaten in 11 seconds. This week's gold is 8 seconds. Ben got the first chomp.")
+        usleep(600_000)
+        shoot("time not gold")
+    }
+
+    func testASlowPlateHasNoTime() {
+        race("-slowplate")
+        see("clean plate · everyone chomped")
+        sleep(4)
+        shoot("slow plate")
+        XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'eaten in'")).firstMatch.exists)
+    }
+
+    func testYouWinTheGold() {
+        race(mine: false)
+        see("5 of 6 ate")
+        press("Chomp")
+        see("fastest plate this week")
+        sleep(1)
+        shoot("you won it")
     }
 }

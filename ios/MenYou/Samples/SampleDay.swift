@@ -30,8 +30,10 @@ enum SampleDay: String, CaseIterable {
         kitchen.dishes = day.posts.map { dish($0, on: kitchen) }
         kitchen.race = nil
         kitchen.devourLeft = self == .slow ? nil : true
+        kitchen.gold = nil
         guard self != .slow else { return }
         for i in kitchen.dishes.indices { kitchen.dishes[i].setTable(for: kitchen.people.map(\.0)) }
+        kitchen.serveGold()
         if self != .full { startRace(on: kitchen) }
     }
 
