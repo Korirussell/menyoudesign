@@ -38,3 +38,4 @@ The demo food photos are other people's snapshots from Flickr, found through Goo
 | `tacos_home_cutout.webp` | [Asianish Tuna Fajita](https://www.flickr.com/photos/gimpbully/4915128324) | [gimpbully](https://www.flickr.com/people/gimpbully/) |
 | `tacos_paper_cutout.webp` | [Awesome tacos from Cocuyos](https://www.flickr.com/photos/bexwalton/17832733372) | [Bex Walton](https://www.flickr.com/people/bexwalton/) |
 | `tacos_truck_cutout.webp` | [Roasted Yam & Black Bean Tacos from a food truck in Vancouver - SweetOnVeg.com](https://www.flickr.com/photos/sweetonveg/7303656094) | [Jennifer](https://www.flickr.com/people/sweetonveg/) |
+| `drink_iced_tea_cutout.webp` | [Sweet Mint Tea](https://www.flickr.com/photos/briannalehman/3638590673) | [brianna.lehman](https://www.flickr.com/people/briannalehman/) |

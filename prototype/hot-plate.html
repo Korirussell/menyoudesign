@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="on" data-look="table-loud-below-mess">
+<head>
+<meta charset="utf-8">
+<title>MenYou hot plate</title>
+<meta name="claude:search" content="Playable phone mockup of the hot plate game for MenYou, a food app for friend groups. A plate stays hot for a day, the cook swats friends off it, swatted friends sneak back, the last chomp makes a clean plate with a replay video and a stack of plates. Also: reasons to come back, retention idea, swatting, group of 3, drinks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&display=swap">
+<link rel="stylesheet" href="conversation/styles.css">
+<link rel="stylesheet" href="conversation/looks.css">
+<link rel="stylesheet" href="conversation/tables.css">
+<link rel="stylesheet" href="conversation/cloth.css">
+<link rel="stylesheet" href="hot-plate/hot-plate.css">
+</head>
+<body>
+<main>
+  <div id="desk">
+    <div id="phone">
+      <div id="scene"></div>
+      <div id="top"><div class="clock">1:00</div><div class="logo">MenYou</div><div id="group"></div></div>
+      <div id="tip" role="status"></div>
+      <button type="button" id="skip" inert></button>
+      <div id="over"></div>
+      <div id="sent" role="status"></div>
+      <div id="toast" role="status"></div>
+      <button type="button" id="start"><b>hot plate</b><span>Tap to play, sound up</span></button>
+    </div>
+  </div>
+  <aside>
+    <h1>Finish it while it's hot</h1>
+    <fieldset class="which"><legend>Who are you?</legend><div class="sides"><button type="button" data-pick="side" value="cook">You cooked</button><button type="button" data-pick="side" value="friend">A friend cooked</button></div></fieldset>
+    <fieldset><legend>How big is the group?</legend><div class="sides"><button type="button" data-pick="size" value="six">7 of you</button><button type="button" data-pick="size" value="three">3 of you</button></div></fieldset>
+    <fieldset><legend>What got posted?</legend><div class="sides"><button type="button" data-pick="dish" value="food">Food</button><button type="button" data-pick="dish" value="drink">A drink</button></div></fieldset>
+    <button type="button" class="solo" id="go-cold">See it go cold</button>
+    <button type="button" class="solo" id="pick-sound" aria-pressed="false">Mute</button>
+    <fieldset><legend>Tilt the phone</legend><input id="tilt" type="range" min="-100" max="100" value="0" aria-label="Tilt the phone"></fieldset>
+    <p class="fine">The people and posts are made up, and a day goes by in a few taps. Tap the plate to see the food whole again.</p>
+    <details class="fine credits"><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/briannalehman/3638590673">brianna.lehman</a>, <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>
+  </aside>
+</main>
+<script type="module" src="hot-plate/app.js"></script>
+</body>
+</html>

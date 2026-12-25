@@ -1,0 +1,36 @@
+{
+  "hotFor": 24,
+  "cookName": "Kori",
+  "six": {
+    "group": "Maple Street",
+    "stack": 7,
+    "cook": {
+      "dish": { "id": "h1", "who": "you", "name": "Banana croffle", "photo": "croffle_cutout", "sauce": "#B5702E", "posted": 13 },
+      "waves": [{ "after": 0.4, "who": ["ben", "cam"] }, { "after": 3.5, "who": ["dee", "noor"] }, { "after": 7, "who": ["tre"] }],
+      "last": "sam", "lastAt": 9.5
+    },
+    "friend": {
+      "swat": { "id": "h2", "who": "tre", "name": "Garlic ramen", "photo": "ramen_garlic_cutout", "sauce": "#A9672C", "posted": 20.3, "after": 0.5, "chomps": ["cam", "sam"] },
+      "last": { "id": "h3", "who": "dee", "name": "Strawberry cake, day two", "photo": "cake_strawberry_cutout", "sauce": "#D8344A", "posted": 22, "after": 23.3, "chomps": ["ben", "noor", "sam", "cam", "tre"] }
+    }
+  },
+  "three": {
+    "group": "The Apartment",
+    "stack": 3,
+    "cook": {
+      "dish": { "id": "h4", "who": "you", "name": "Banana croffle", "photo": "croffle_cutout", "sauce": "#B5702E", "posted": 13 },
+      "waves": [{ "after": 0.4, "who": ["ben"] }],
+      "last": "dee", "lastAt": 6
+    },
+    "friend": {
+      "swat": { "id": "h5", "who": "ben", "name": "Lunch burger", "photo": "burger_fries_cutout", "sauce": "#C2391F", "posted": 13.2, "after": 0.5, "chomps": [] },
+      "last": { "id": "h6", "who": "dee", "name": "Banana pancakes", "photo": "pancakes_banana_cutout", "sauce": "#A9641F", "posted": 19.7, "after": 23.3, "chomps": ["ben"] }
+    }
+  },
+  "drink": { "name": "Iced tea, extra garden", "photo": "drink_iced_tea_cutout", "sauce": "#A9551C", "drink": true },
+  "swats": ["hey! save some for me", "HANDS off, that's mine", "you're going to finish it!"],
+  "chatter": ["so anyway, forty minute line...", "no you hang up. no YOU hang up", "and THEN they gave me extra", "wait, what was I saying?"],
+  "caught": ["I can SEE you", "nice try!", "I heard chewing"],
+  "after": "HEY! okay, that was good",
+  "cheer": ["you're the last one. no pressure!", "do it do it do it"]
+}
