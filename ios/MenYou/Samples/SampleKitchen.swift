@@ -68,14 +68,14 @@ final class SampleKitchen: Kitchen {
 
     private var lost: Set<String> = []
 
-    func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+    @MainActor func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         let answer = try await cook(what, body, files: files)
         let losable = what == "feed" ? !lost.isDisjoint(with: ["review", "comeback"]) : ["join", "signUp", "post", "leave", "review", "comeback"].contains(what)
         if signal == .loses, losable, lost.insert(what).inserted { throw Unreachable() }
         return answer
     }
 
-    private func cook(_ what: String, _ body: [String: Any], files: [Upload]) async throws -> Data {
+    @MainActor private func cook(_ what: String, _ body: [String: Any], files: [Upload]) async throws -> Data {
         if signal == .slow { try await Task.sleep(for: .seconds(4)) }
         if signal == .stumbles, what == "review", lost.insert(what).inserted { throw Unreachable() }
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }

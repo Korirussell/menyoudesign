@@ -76,6 +76,11 @@ final class SampleRecording {
     }
 
     private func write(_ line: [String: Any]) {
+        var line = line
+        if var body = line["body"] as? [String: Any], body["joinId"] != nil {
+            body["joinId"] = "hidden"
+            line["body"] = body
+        }
         guard let log, let data = try? JSONSerialization.data(withJSONObject: line, options: .sortedKeys) else { return }
         if !FileManager.default.fileExists(atPath: log.path()) { FileManager.default.createFile(atPath: log.path(), contents: nil) }
         guard let pen = try? FileHandle(forWritingTo: log) else { return }

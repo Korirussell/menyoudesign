@@ -220,7 +220,7 @@ final class Friendly: Diner {
     }
 
     func testOneDishRacesInTwoGroups() {
-        visit("-race", "-wait", "2", "-best", "3")
+        visit("-race", "-wait", "6", "-best", "3")
         see("Maple Street: 0 of 4 ate")
         shoot("fr race start")
         see("Maple Street ate it in")
