@@ -1,0 +1,33 @@
+{
+  "ask": "friends",
+  "body": {},
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "asks": [],
+    "asked": [
+      {
+        "id": "03df500f-ab51-4882-a3c7-d6dc57ddf858",
+        "hat": "classic",
+        "name": "Cal",
+        "common": 0,
+        "standing": "asked",
+        "username": "made_cal_12"
+      }
+    ],
+    "blocked": [],
+    "friends": [
+      {
+        "id": "bd7bb684-b14d-4959-a63f-b5d09e369ad3",
+        "hat": "classic",
+        "name": "Ben",
+        "common": 0,
+        "standing": "friends",
+        "username": "made_ben_11"
+      }
+    ],
+    "invites": [],
+    "findable": true,
+    "username": "made_me_10"
+  }
+}

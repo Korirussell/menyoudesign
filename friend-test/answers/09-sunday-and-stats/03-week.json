@@ -1,0 +1,25 @@
+{
+  "ask": "week",
+  "body": {
+    "group": "BUUJVCPJREEP"
+  },
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "gold": null,
+    "group": "BUUJVCPJREEP",
+    "monday": "2026-12-21",
+    "comeback": null,
+    "firstBite": {
+      "who": "3536e268-5769-4da0-b218-398aee4d73e7",
+      "count": 2
+    },
+    "mostDevoured": {
+      "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+      "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+      "name": "Fast soup",
+      "count": 1
+    },
+    "links": {}
+  }
+}

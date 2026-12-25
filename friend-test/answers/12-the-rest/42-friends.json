@@ -1,0 +1,24 @@
+{
+  "ask": "friends",
+  "body": {},
+  "at": "2026-12-25T11:39:42Z",
+  "status": 200,
+  "answer": {
+    "asks": [],
+    "asked": [],
+    "blocked": [],
+    "friends": [
+      {
+        "id": "d90aaace-6751-4f22-a4e4-b09487d25de2",
+        "hat": "classic",
+        "name": "Ben",
+        "common": 0,
+        "standing": "friends",
+        "username": "made_ben_45"
+      }
+    ],
+    "invites": [],
+    "findable": true,
+    "username": "made_me_44"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ask": "feed",
+  "body": {
+    "have": "bd6a1d07115d8d750a416197"
+  },
+  "at": "2026-12-25T11:39:39Z",
+  "status": 200,
+  "answer": {
+    "same": true,
+    "version": "bd6a1d07115d8d750a416197"
+  }
+}

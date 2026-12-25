@@ -1,0 +1,16 @@
+{
+  "ask": "bite",
+  "body": {
+    "dish": "d4c28da9-05ad-41b6-8793-623e5da66b1e",
+    "size": "devour"
+  },
+  "at": "2026-12-25T11:39:39Z",
+  "status": 200,
+  "answer": {
+    "won": [],
+    "size": "devour",
+    "clean": false,
+    "cleanIn": null,
+    "devourLeft": false
+  }
+}

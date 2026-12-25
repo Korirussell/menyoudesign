@@ -1,0 +1,16 @@
+{
+  "ask": "signUp",
+  "body": {
+    "name": "Ava",
+    "username": "made_ben_35",
+    "hat": "mango",
+    "timeZone": "America/Chicago",
+    "agreed": true,
+    "joinId": "3F34F3BD-93DD-469F-B706-4D31C46CF182"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "username_taken"
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "me": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+    "code": null,
+    "gold": {
+      "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+      "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+      "name": "Fast soup",
+      "photo": "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png",
+      "seconds": 9,
+      "serving": "food"
+    },
+    "more": false,
+    "group": "Made Full Group",
+    "dishes": [
+      {
+        "at": "2026-12-25T11:39:40.562421+00:00",
+        "id": "f47337fa-e627-432c-9b3c-7b7752ad2fce",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Fast soup",
+        "bites": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "clean": true,
+        "photo": "dishes/1f84d35b-8ba5-4919-b3e6-1faee44779d7.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 3,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 40,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 1,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 40,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-25T09:39:40.632373+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {
+          "3536e268-5769-4da0-b218-398aee4d73e7": "chomp",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0": "chomp",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef": "chomp"
+        },
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.47104+00:00",
+        "id": "9ffdc507-680c-450c-b366-b26f609ee584",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Fast soup",
+        "bites": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "clean": true,
+        "photo": "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 3,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 9,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 1,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 9,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-25T09:39:40.537831+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {
+          "3536e268-5769-4da0-b218-398aee4d73e7": "devour",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0": "chomp",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef": "chomp"
+        },
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.403794+00:00",
+        "id": "3bc58366-dd95-41c4-8260-dcad708d020f",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/cf8ffc4d-7993-4ca6-ae50-41f8e6a49506.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 470,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 470,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T17:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.330827+00:00",
+        "id": "75764c09-5892-44fb-b24c-b2b2e8e40c4c",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/595f425b-fd75-4e78-90fe-e854ed32d742.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 460,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 460,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T17:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.258601+00:00",
+        "id": "5cbe56d1-d114-4651-a3c6-f5bebe70fedc",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/c110885a-13c3-49d3-a8b0-9157041a65fc.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 450,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 450,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T17:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.182614+00:00",
+        "id": "728e1d9f-515c-42dd-9158-de3eefdc9c59",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/091399c8-5be5-45fd-88e9-a9f003a6da17.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 440,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 440,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T17:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.118456+00:00",
+        "id": "4be6e001-6744-4ad7-bb52-ff99e8486fd9",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/5f733f08-ba53-47d1-afb7-c29217141375.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 430,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 430,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T10:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.048139+00:00",
+        "id": "bfb8fc65-0764-4d19-8c00-8bdb366a81db",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/265fef14-f6c5-4766-9136-0ef23deb1ca9.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 420,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 420,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T10:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:39.981208+00:00",
+        "id": "79d044f3-3a12-4de1-b5cd-7e1d147714ad",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/3ab29e6d-03b9-44bb-9ee1-aae5c7f5a4e0.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 410,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 410,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T10:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:39.913773+00:00",
+        "id": "c05b0262-f80c-4380-b4ac-5550e2aab2a6",
+        "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "name": "Last week's soup",
+        "bites": [],
+        "clean": true,
+        "photo": "dishes/007e879f-3796-470b-a5be-98657a1b7016.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 3,
+            "clean": true,
+            "group": "5JQTADMQB8PW",
+            "cleanIn": 400,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7",
+              "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+              "fa483a48-1778-4228-96d1-839c3e2c81ef"
+            ]
+          },
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "BUUJVCPJREEP",
+            "cleanIn": null,
+            "tableFor": [
+              "3536e268-5769-4da0-b218-398aee4d73e7"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 400,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-18T10:00:00+00:00",
+        "stickers": [],
+        "tableFor": [
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": "5JQTADMQB8PW",
+        "code": null,
+        "gold": {
+          "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+          "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+          "name": "Fast soup",
+          "photo": "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png",
+          "seconds": 9,
+          "serving": "food"
+        },
+        "name": "Made Full Group",
+        "members": [
+          "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+          "3536e268-5769-4da0-b218-398aee4d73e7",
+          "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "fa483a48-1778-4228-96d1-839c3e2c81ef"
+        ],
+        "waiting": []
+      },
+      {
+        "id": "BUUJVCPJREEP",
+        "code": null,
+        "gold": null,
+        "name": "Made Empty Group",
+        "members": [
+          "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+          "3536e268-5769-4da0-b218-398aee4d73e7"
+        ],
+        "waiting": []
+      }
+    ],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "3536e268-5769-4da0-b218-398aee4d73e7",
+      "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+      "fa483a48-1778-4228-96d1-839c3e2c81ef"
+    ],
+    "members": [
+      {
+        "id": "3536e268-5769-4da0-b218-398aee4d73e7",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/852c38ba-5f84-447c-9ef1-c80efc77ea35.png",
+        "closed": "faces/4d85712a-dc0f-4050-a641-98b84ffd67fb.png",
+        "username": "made_ben_29"
+      },
+      {
+        "id": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/92e6277a-9c2b-4755-86b4-6bf74362471d.png",
+        "closed": "faces/3411c726-54b7-4006-bbaa-07c5bbd18886.png",
+        "username": "made_me_28"
+      },
+      {
+        "id": "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+        "hat": "classic",
+        "name": "Cal",
+        "open": "faces/f73420ca-9940-4925-95e0-f5fa31713df9.png",
+        "closed": "faces/c2d90d3a-a9c8-4366-8ca1-e052fb7fcfb4.png",
+        "username": "made_cal_30"
+      },
+      {
+        "id": "fa483a48-1778-4228-96d1-839c3e2c81ef",
+        "hat": "classic",
+        "name": "Dee",
+        "open": "faces/d5679fce-3629-4f0f-bc03-625dd41b20f9.png",
+        "closed": "faces/8a8d377e-eaa4-4e2e-9c25-e24b5d33153a.png",
+        "username": "made_dee_31"
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": "made_me_28",
+    "devourLeft": true,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "f7e4f0ae7d1807358afd7908",
+    "links": {
+      "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png": "/storage/v1/object/sign/kitchen/dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png?token=",
+      "faces/4d85712a-dc0f-4050-a641-98b84ffd67fb.png": "/storage/v1/object/sign/kitchen/faces/4d85712a-dc0f-4050-a641-98b84ffd67fb.png?token=",
+      "faces/852c38ba-5f84-447c-9ef1-c80efc77ea35.png": "/storage/v1/object/sign/kitchen/faces/852c38ba-5f84-447c-9ef1-c80efc77ea35.png?token=",
+      "faces/3411c726-54b7-4006-bbaa-07c5bbd18886.png": "/storage/v1/object/sign/kitchen/faces/3411c726-54b7-4006-bbaa-07c5bbd18886.png?token=",
+      "faces/92e6277a-9c2b-4755-86b4-6bf74362471d.png": "/storage/v1/object/sign/kitchen/faces/92e6277a-9c2b-4755-86b4-6bf74362471d.png?token=",
+      "faces/c2d90d3a-a9c8-4366-8ca1-e052fb7fcfb4.png": "/storage/v1/object/sign/kitchen/faces/c2d90d3a-a9c8-4366-8ca1-e052fb7fcfb4.png?token=",
+      "faces/f73420ca-9940-4925-95e0-f5fa31713df9.png": "/storage/v1/object/sign/kitchen/faces/f73420ca-9940-4925-95e0-f5fa31713df9.png?token=",
+      "faces/8a8d377e-eaa4-4e2e-9c25-e24b5d33153a.png": "/storage/v1/object/sign/kitchen/faces/8a8d377e-eaa4-4e2e-9c25-e24b5d33153a.png?token=",
+      "faces/d5679fce-3629-4f0f-bc03-625dd41b20f9.png": "/storage/v1/object/sign/kitchen/faces/d5679fce-3629-4f0f-bc03-625dd41b20f9.png?token=",
+      "dishes/1f84d35b-8ba5-4919-b3e6-1faee44779d7.png": "/storage/v1/object/sign/kitchen/dishes/1f84d35b-8ba5-4919-b3e6-1faee44779d7.png?token=",
+      "dishes/cf8ffc4d-7993-4ca6-ae50-41f8e6a49506.png": "/storage/v1/object/sign/kitchen/dishes/cf8ffc4d-7993-4ca6-ae50-41f8e6a49506.png?token=",
+      "dishes/595f425b-fd75-4e78-90fe-e854ed32d742.png": "/storage/v1/object/sign/kitchen/dishes/595f425b-fd75-4e78-90fe-e854ed32d742.png?token=",
+      "dishes/c110885a-13c3-49d3-a8b0-9157041a65fc.png": "/storage/v1/object/sign/kitchen/dishes/c110885a-13c3-49d3-a8b0-9157041a65fc.png?token=",
+      "dishes/091399c8-5be5-45fd-88e9-a9f003a6da17.png": "/storage/v1/object/sign/kitchen/dishes/091399c8-5be5-45fd-88e9-a9f003a6da17.png?token=",
+      "dishes/5f733f08-ba53-47d1-afb7-c29217141375.png": "/storage/v1/object/sign/kitchen/dishes/5f733f08-ba53-47d1-afb7-c29217141375.png?token=",
+      "dishes/265fef14-f6c5-4766-9136-0ef23deb1ca9.png": "/storage/v1/object/sign/kitchen/dishes/265fef14-f6c5-4766-9136-0ef23deb1ca9.png?token=",
+      "dishes/3ab29e6d-03b9-44bb-9ee1-aae5c7f5a4e0.png": "/storage/v1/object/sign/kitchen/dishes/3ab29e6d-03b9-44bb-9ee1-aae5c7f5a4e0.png?token=",
+      "dishes/007e879f-3796-470b-a5be-98657a1b7016.png": "/storage/v1/object/sign/kitchen/dishes/007e879f-3796-470b-a5be-98657a1b7016.png?token="
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ask": "useCode",
+  "body": {
+    "code": "JBHVGXER"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "own_code"
+  }
+}

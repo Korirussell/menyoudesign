@@ -1,0 +1,11 @@
+{
+  "ask": "befriend",
+  "body": {
+    "who": "971400c4-15f8-4101-93d4-441ada0d4cb9"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "unknown_person"
+  }
+}

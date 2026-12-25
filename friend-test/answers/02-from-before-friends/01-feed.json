@@ -1,0 +1,100 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "me": "438c00a5-fb5e-4a36-ac38-4b8b08ccf4f5",
+    "code": "SHB8RD",
+    "gold": null,
+    "more": false,
+    "group": "Made Old Table",
+    "dishes": [
+      {
+        "at": "2026-12-25T11:39:37.247535+00:00",
+        "id": "cb53b86d-df73-4c92-baa7-990281364d28",
+        "who": "19bc9b85-f013-4801-99b3-63987cad848d",
+        "name": "Old toast",
+        "bites": [],
+        "clean": null,
+        "photo": "dishes/f7920550-e3be-492c-a72a-c84fe56b606b.png",
+        "plate": null,
+        "races": [],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": null,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": null,
+        "stickers": [],
+        "tableFor": null,
+        "biteSizes": {},
+        "othersAte": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": "SHB8RD",
+        "code": "SHB8RD",
+        "gold": null,
+        "name": "Made Old Table",
+        "members": [
+          "438c00a5-fb5e-4a36-ac38-4b8b08ccf4f5",
+          "19bc9b85-f013-4801-99b3-63987cad848d",
+          "e96532cb-64e4-4f49-b0ba-00d99cd03b3a"
+        ],
+        "waiting": []
+      }
+    ],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "19bc9b85-f013-4801-99b3-63987cad848d",
+      "e96532cb-64e4-4f49-b0ba-00d99cd03b3a"
+    ],
+    "members": [
+      {
+        "id": "438c00a5-fb5e-4a36-ac38-4b8b08ccf4f5",
+        "hat": "tomato",
+        "name": "Ann",
+        "open": "faces/df16e4e3-9345-4e64-a8c7-38f4bdf1e97a.png",
+        "closed": "faces/cef2d502-db51-4d3d-9422-15f0a78fc890.png",
+        "username": null
+      },
+      {
+        "id": "19bc9b85-f013-4801-99b3-63987cad848d",
+        "hat": "tomato",
+        "name": "Bo",
+        "open": "faces/bf755c26-56bb-4d2f-8954-4d3dcad2b21a.png",
+        "closed": "faces/6e75a87f-59d9-4051-a4f5-9e792bc42795.png",
+        "username": null
+      },
+      {
+        "id": "e96532cb-64e4-4f49-b0ba-00d99cd03b3a",
+        "hat": "tomato",
+        "name": "Cy",
+        "open": "faces/0769c541-8ea8-4af2-b19e-fd0d52df06ca.png",
+        "closed": "faces/5079b350-2795-4139-b995-db6baaa17fb6.png",
+        "username": null
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": null,
+    "devourLeft": true,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "0464ec1d25d82947d5b38bba",
+    "links": {
+      "faces/cef2d502-db51-4d3d-9422-15f0a78fc890.png": "/storage/v1/object/sign/kitchen/faces/cef2d502-db51-4d3d-9422-15f0a78fc890.png?token=",
+      "faces/df16e4e3-9345-4e64-a8c7-38f4bdf1e97a.png": "/storage/v1/object/sign/kitchen/faces/df16e4e3-9345-4e64-a8c7-38f4bdf1e97a.png?token=",
+      "faces/6e75a87f-59d9-4051-a4f5-9e792bc42795.png": "/storage/v1/object/sign/kitchen/faces/6e75a87f-59d9-4051-a4f5-9e792bc42795.png?token=",
+      "faces/bf755c26-56bb-4d2f-8954-4d3dcad2b21a.png": "/storage/v1/object/sign/kitchen/faces/bf755c26-56bb-4d2f-8954-4d3dcad2b21a.png?token=",
+      "faces/5079b350-2795-4139-b995-db6baaa17fb6.png": "/storage/v1/object/sign/kitchen/faces/5079b350-2795-4139-b995-db6baaa17fb6.png?token=",
+      "faces/0769c541-8ea8-4af2-b19e-fd0d52df06ca.png": "/storage/v1/object/sign/kitchen/faces/0769c541-8ea8-4af2-b19e-fd0d52df06ca.png?token=",
+      "dishes/f7920550-e3be-492c-a72a-c84fe56b606b.png": "/storage/v1/object/sign/kitchen/dishes/f7920550-e3be-492c-a72a-c84fe56b606b.png?token="
+    }
+  }
+}

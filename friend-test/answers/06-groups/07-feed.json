@@ -1,0 +1,106 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "me": "19c2242f-b40f-4cf8-8a36-277740bc8bd2",
+    "code": null,
+    "gold": null,
+    "more": false,
+    "group": "Made Soup Club",
+    "dishes": [],
+    "groups": [
+      {
+        "id": "25FKP59RBG23",
+        "code": null,
+        "gold": null,
+        "name": "Made Soup Club",
+        "members": [
+          "19c2242f-b40f-4cf8-8a36-277740bc8bd2",
+          "ab7bdf1d-4f30-45aa-afda-0c64a7f8c7c3"
+        ],
+        "waiting": [
+          {
+            "id": "109a48cd-028b-41ba-b088-7b79dac1ff3a",
+            "hat": "classic",
+            "name": "Dee"
+          },
+          {
+            "id": "2a779fdc-3a75-46f8-a0cf-f1336e6922d6",
+            "hat": "classic",
+            "name": "Cal"
+          }
+        ]
+      }
+    ],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "109a48cd-028b-41ba-b088-7b79dac1ff3a",
+      "2a779fdc-3a75-46f8-a0cf-f1336e6922d6",
+      "ab7bdf1d-4f30-45aa-afda-0c64a7f8c7c3",
+      "c3a7edb3-1060-4c19-b514-bab8d0a1ef28"
+    ],
+    "members": [
+      {
+        "id": "19c2242f-b40f-4cf8-8a36-277740bc8bd2",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/26e1046a-513b-4c06-97e9-b2c93c105338.png",
+        "closed": "faces/b79a0abe-2a1d-4e6e-85ef-6c305d04a348.png",
+        "username": "made_me_13"
+      },
+      {
+        "id": "c3a7edb3-1060-4c19-b514-bab8d0a1ef28",
+        "hat": "classic",
+        "name": "Eli",
+        "open": "faces/b89067ce-0bc0-4f51-a191-62d96c5795c0.png",
+        "closed": "faces/9ba1fcbd-7eed-4038-bfad-8ca6dc7eef2d.png",
+        "username": "made_eli_17"
+      },
+      {
+        "id": "ab7bdf1d-4f30-45aa-afda-0c64a7f8c7c3",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/714a5c15-ef23-4700-8729-a83f8bf76e9b.png",
+        "closed": "faces/cea6aff1-e32e-4b8e-832a-21956d3d6094.png",
+        "username": "made_ben_14"
+      },
+      {
+        "id": "109a48cd-028b-41ba-b088-7b79dac1ff3a",
+        "hat": "classic",
+        "name": "Dee",
+        "open": "faces/6056bf72-84f8-41c3-8c00-2a704ee4b1b4.png",
+        "closed": "faces/503bd2b3-9c31-4d71-b6b0-a564b9d4a1a3.png",
+        "username": "made_dee_16"
+      },
+      {
+        "id": "2a779fdc-3a75-46f8-a0cf-f1336e6922d6",
+        "hat": "classic",
+        "name": "Cal",
+        "open": "faces/8d26977b-4b0b-4c90-be7d-1b95385399e0.png",
+        "closed": "faces/21a0d9aa-051d-49e7-b8ea-ab1cb64e5a30.png",
+        "username": "made_cal_15"
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": "made_me_13",
+    "devourLeft": true,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "36f92fad5b417ea9e9d2710d",
+    "links": {
+      "faces/b79a0abe-2a1d-4e6e-85ef-6c305d04a348.png": "/storage/v1/object/sign/kitchen/faces/b79a0abe-2a1d-4e6e-85ef-6c305d04a348.png?token=",
+      "faces/26e1046a-513b-4c06-97e9-b2c93c105338.png": "/storage/v1/object/sign/kitchen/faces/26e1046a-513b-4c06-97e9-b2c93c105338.png?token=",
+      "faces/9ba1fcbd-7eed-4038-bfad-8ca6dc7eef2d.png": "/storage/v1/object/sign/kitchen/faces/9ba1fcbd-7eed-4038-bfad-8ca6dc7eef2d.png?token=",
+      "faces/b89067ce-0bc0-4f51-a191-62d96c5795c0.png": "/storage/v1/object/sign/kitchen/faces/b89067ce-0bc0-4f51-a191-62d96c5795c0.png?token=",
+      "faces/cea6aff1-e32e-4b8e-832a-21956d3d6094.png": "/storage/v1/object/sign/kitchen/faces/cea6aff1-e32e-4b8e-832a-21956d3d6094.png?token=",
+      "faces/714a5c15-ef23-4700-8729-a83f8bf76e9b.png": "/storage/v1/object/sign/kitchen/faces/714a5c15-ef23-4700-8729-a83f8bf76e9b.png?token=",
+      "faces/503bd2b3-9c31-4d71-b6b0-a564b9d4a1a3.png": "/storage/v1/object/sign/kitchen/faces/503bd2b3-9c31-4d71-b6b0-a564b9d4a1a3.png?token=",
+      "faces/6056bf72-84f8-41c3-8c00-2a704ee4b1b4.png": "/storage/v1/object/sign/kitchen/faces/6056bf72-84f8-41c3-8c00-2a704ee4b1b4.png?token=",
+      "faces/21a0d9aa-051d-49e7-b8ea-ab1cb64e5a30.png": "/storage/v1/object/sign/kitchen/faces/21a0d9aa-051d-49e7-b8ea-ab1cb64e5a30.png?token=",
+      "faces/8d26977b-4b0b-4c90-be7d-1b95385399e0.png": "/storage/v1/object/sign/kitchen/faces/8d26977b-4b0b-4c90-be7d-1b95385399e0.png?token="
+    }
+  }
+}

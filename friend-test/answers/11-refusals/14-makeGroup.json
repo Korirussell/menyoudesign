@@ -1,0 +1,15 @@
+{
+  "ask": "makeGroup",
+  "body": {
+    "name": "Made Nope",
+    "who": [
+      "fae6a76e-6165-4ddd-ad5e-2be068cda401"
+    ],
+    "makeId": "6F5E6AB2-593D-43DD-95E1-1E302352E2B7"
+  },
+  "at": "2026-12-25T11:39:42Z",
+  "status": 400,
+  "answer": {
+    "error": "too_many_groups"
+  }
+}

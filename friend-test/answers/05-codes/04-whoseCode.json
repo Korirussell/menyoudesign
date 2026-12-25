@@ -1,0 +1,14 @@
+{
+  "ask": "whoseCode",
+  "body": {
+    "code": "PN6ZWJ4ARJD7F79UB66Z"
+  },
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "hat": "classic",
+    "kind": "scan",
+    "name": "Ben",
+    "username": "made_ben_11"
+  }
+}

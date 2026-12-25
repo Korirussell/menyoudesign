@@ -1,0 +1,17 @@
+{
+  "ask": "garnish",
+  "body": {
+    "dish": "d0bb6ad7-f2ad-4f58-b8bd-3bc588adcd54",
+    "stickers": [
+      {
+        "id": "sparkle",
+        "x": 284,
+        "y": 30,
+        "turn": 12
+      }
+    ]
+  },
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {}
+}

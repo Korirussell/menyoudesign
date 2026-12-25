@@ -1,0 +1,12 @@
+{
+  "ask": "bite",
+  "body": {
+    "dish": "a91051a4-b74d-41a1-afb7-5b9725b2ea1f",
+    "size": "chomp"
+  },
+  "at": "2026-12-25T11:39:42Z",
+  "status": 400,
+  "answer": {
+    "error": "unknown_dish"
+  }
+}

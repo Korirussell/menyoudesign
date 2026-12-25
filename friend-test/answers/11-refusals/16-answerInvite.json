@@ -1,0 +1,12 @@
+{
+  "ask": "answerInvite",
+  "body": {
+    "group": "NOTAGROUP123",
+    "yes": true
+  },
+  "at": "2026-12-25T11:39:42Z",
+  "status": 400,
+  "answer": {
+    "error": "unknown_group"
+  }
+}

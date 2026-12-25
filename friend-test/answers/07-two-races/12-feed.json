@@ -1,0 +1,240 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:39Z",
+  "status": 200,
+  "answer": {
+    "me": "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+    "code": null,
+    "gold": {
+      "who": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+      "dish": "baa26925-286f-4bd0-a3bb-74dc690e3357",
+      "name": "Garlic ramen",
+      "photo": "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png",
+      "seconds": 1,
+      "serving": "food"
+    },
+    "more": false,
+    "group": "Made Maple Street",
+    "dishes": [
+      {
+        "at": "2026-12-25T11:39:39.121244+00:00",
+        "id": "d4c28da9-05ad-41b6-8793-623e5da66b1e",
+        "who": "bb358b85-8490-4794-9bf1-9fd089e0d209",
+        "name": "Faraway curry",
+        "bites": [
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+        ],
+        "clean": null,
+        "photo": "dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png",
+        "plate": "porcelain",
+        "races": [],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": null,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-25T11:39:39.121244+00:00",
+        "stickers": [],
+        "tableFor": null,
+        "biteSizes": {
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523": "devour"
+        },
+        "othersAte": 1
+      },
+      {
+        "at": "2026-12-25T11:39:39.101615+00:00",
+        "id": "baa26925-286f-4bd0-a3bb-74dc690e3357",
+        "who": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+        "name": "Garlic ramen",
+        "bites": [
+          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+          "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+          "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+        ],
+        "clean": true,
+        "photo": "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 3,
+            "size": 3,
+            "clean": true,
+            "group": "AMBX7PCF9MCH",
+            "cleanIn": 1,
+            "tableFor": [
+              "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+              "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+              "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+            ]
+          },
+          {
+            "ate": 2,
+            "size": 3,
+            "clean": false,
+            "group": "H6UDMTS8VFCY",
+            "cleanIn": null,
+            "tableFor": [
+              "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+              "0f1d033c-5c0f-440a-8575-01655fdbec99",
+              "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+            ]
+          }
+        ],
+        "story": null,
+        "source": "cooked",
+        "cleanIn": 1,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-25T11:39:39.101615+00:00",
+        "stickers": [],
+        "tableFor": [
+          "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523"
+        ],
+        "biteSizes": {
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523": "chomp",
+          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc": "chomp",
+          "57fe99a4-0fc5-4913-aa33-c66ff976191d": "chomp",
+          "6aa97627-a8a6-4c2d-b206-4691738aaab2": "chomp"
+        },
+        "othersAte": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": "AMBX7PCF9MCH",
+        "code": null,
+        "gold": {
+          "who": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+          "dish": "baa26925-286f-4bd0-a3bb-74dc690e3357",
+          "name": "Garlic ramen",
+          "photo": "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png",
+          "seconds": 1,
+          "serving": "food"
+        },
+        "name": "Made Maple Street",
+        "members": [
+          "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+          "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+          "57fe99a4-0fc5-4913-aa33-c66ff976191d"
+        ],
+        "waiting": []
+      },
+      {
+        "id": "H6UDMTS8VFCY",
+        "code": null,
+        "gold": null,
+        "name": "Made Climbing Crew",
+        "members": [
+          "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+          "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+          "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+          "0f1d033c-5c0f-440a-8575-01655fdbec99"
+        ],
+        "waiting": []
+      }
+    ],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "0f1d033c-5c0f-440a-8575-01655fdbec99",
+      "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+      "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+      "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+      "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+      "bb358b85-8490-4794-9bf1-9fd089e0d209"
+    ],
+    "members": [
+      {
+        "id": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+        "hat": "classic",
+        "name": "Cook",
+        "open": "faces/c80b0140-61ce-41ba-891d-38af3f530058.png",
+        "closed": "faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png",
+        "username": "made_cook_18"
+      },
+      {
+        "id": "bb358b85-8490-4794-9bf1-9fd089e0d209",
+        "hat": "classic",
+        "name": "Faraway",
+        "open": "faces/adfeac4b-6407-426e-8526-496e9e399140.png",
+        "closed": "faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png",
+        "username": "made_faraway_24"
+      },
+      {
+        "id": "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+        "hat": "classic",
+        "name": "Dee",
+        "open": "faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png",
+        "closed": "faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png",
+        "username": "made_dee_22"
+      },
+      {
+        "id": "0f1d033c-5c0f-440a-8575-01655fdbec99",
+        "hat": "classic",
+        "name": "Eli",
+        "open": "faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png",
+        "closed": "faces/8b4bd0ad-a091-4113-9137-466031a48e10.png",
+        "username": "made_eli_23"
+      },
+      {
+        "id": "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+        "hat": "classic",
+        "name": "Cal",
+        "open": "faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png",
+        "closed": "faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png",
+        "username": "made_cal_21"
+      },
+      {
+        "id": "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/7149af1f-e033-4543-9361-95f273ac7124.png",
+        "closed": "faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png",
+        "username": "made_ben_20"
+      },
+      {
+        "id": "2d63f74d-7d85-45f0-aa6e-0c99d12c0523",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png",
+        "closed": "faces/3fb01abd-64d7-4084-be71-804122f50379.png",
+        "username": "made_me_19"
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": "made_me_19",
+    "devourLeft": false,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "b7559ff67adb7d956eee5790",
+    "links": {
+      "dishes/e3b55919-f538-4096-9940-6931eb2d661c.png": "/storage/v1/object/sign/kitchen/dishes/e3b55919-f538-4096-9940-6931eb2d661c.png?token=",
+      "faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png": "/storage/v1/object/sign/kitchen/faces/e29b54bf-46f6-431d-aee9-e901bbe0e1b1.png?token=",
+      "faces/c80b0140-61ce-41ba-891d-38af3f530058.png": "/storage/v1/object/sign/kitchen/faces/c80b0140-61ce-41ba-891d-38af3f530058.png?token=",
+      "faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png": "/storage/v1/object/sign/kitchen/faces/f146122b-c18e-4eae-a503-4faac2a29aa8.png?token=",
+      "faces/adfeac4b-6407-426e-8526-496e9e399140.png": "/storage/v1/object/sign/kitchen/faces/adfeac4b-6407-426e-8526-496e9e399140.png?token=",
+      "faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png": "/storage/v1/object/sign/kitchen/faces/3539f5f1-32d7-4eeb-9a8f-5e7379d29872.png?token=",
+      "faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png": "/storage/v1/object/sign/kitchen/faces/cbef7b34-97ff-433c-8f36-351ffe8b9143.png?token=",
+      "faces/8b4bd0ad-a091-4113-9137-466031a48e10.png": "/storage/v1/object/sign/kitchen/faces/8b4bd0ad-a091-4113-9137-466031a48e10.png?token=",
+      "faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png": "/storage/v1/object/sign/kitchen/faces/20158480-4f4b-46db-a6e7-2e43052bbcea.png?token=",
+      "faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png": "/storage/v1/object/sign/kitchen/faces/0b52b18c-8661-4b5d-b7c1-2e1172c04784.png?token=",
+      "faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png": "/storage/v1/object/sign/kitchen/faces/8b5e1f68-64f5-4bbe-8790-d0dc8403a785.png?token=",
+      "faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png": "/storage/v1/object/sign/kitchen/faces/7e4daf1b-8574-4d5d-8d31-20df2bf4c120.png?token=",
+      "faces/7149af1f-e033-4543-9361-95f273ac7124.png": "/storage/v1/object/sign/kitchen/faces/7149af1f-e033-4543-9361-95f273ac7124.png?token=",
+      "faces/3fb01abd-64d7-4084-be71-804122f50379.png": "/storage/v1/object/sign/kitchen/faces/3fb01abd-64d7-4084-be71-804122f50379.png?token=",
+      "faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png": "/storage/v1/object/sign/kitchen/faces/6ea36e14-e5be-420f-92d1-0119a19e9b34.png?token=",
+      "dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png": "/storage/v1/object/sign/kitchen/dishes/c67604da-8c6c-4ae6-9b9a-8b25ec426125.png?token="
+    }
+  }
+}

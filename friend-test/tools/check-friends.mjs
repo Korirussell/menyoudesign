@@ -55,6 +55,19 @@ const checks = {
     await refused("username_taken", "username", { key: other.key, username });
     assert.ok((await ask("username", { key: other.key, username: handle() })).ok);
   },
+  async "a username can be checked before the pictures, and guessing runs out"() {
+    const username = handle(), joinId = crypto.randomUUID();
+    assert.ok((await ask("nameFree", { username })).ok);
+    await signUp("Ava", { username, joinId });
+    await refused("username_taken", "nameFree", { username: `@${username}` });
+    assert.ok((await ask("nameFree", { username, joinId })).ok);
+    for (const [bad, reason] of [["ab", "bad_username"], ["", "bad_username"], ["admin", "username_taken"], ["so_kys_ok", "bad_words"]]) await refused(reason, "nameFree", { username: bad });
+    query(`insert into knocks (who) select encode(extensions.digest(timer_secret || 'guesser', 'sha256'), 'hex') from settings, generate_series(1, 100000)`);
+    assert.throws(() => query("select knock('guesser')"), /slow_down/);
+    query("update knocks set at = now() - interval '61 minutes' where who = (select encode(extensions.digest(timer_secret || 'guesser', 'sha256'), 'hex') from settings)");
+    query("select knock('guesser')");
+    assert.equal(query("select count(*) from knocks where who like '%guesser%' or who like '%127.0%'"), "0");
+  },
   async "both sides say yes before anybody sees anything"() {
     const [ava, ben] = await people("Ava", "Ben"), dish = await cook(ava.key, { name: "Secret stew" }), [photo] = [query(`select photo from dishes where id = '${dish}'`)];
     listen(ben);
@@ -170,7 +183,9 @@ const checks = {
   async "a link only asks, and a new link kills the old one"() {
     const [ava, ben, cal] = await people("Ava", "Ben", "Cal"), { code } = await ask("link", { key: ava.key });
     await ask("findable", { key: ava.key, on: false });
+    assert.match(code, /^[A-Z2-9]{8}$/);
     assert.equal((await ask("link", { key: ava.key })).code, code);
+    assert.equal((await ask("whoseCode", { code: `${code.slice(0, 4).toLowerCase()}-${code.slice(4)}` })).kind, "link");
     assert.equal((await ask("useCode", { key: ben.key, code })).standing, "asked");
     assert.deepEqual([(await feed(ben)).friends, (await page(ava)).asks.map((a) => a.name)], [[], ["Ben"]]);
     const { code: next } = await ask("link", { key: ava.key, fresh: true });
@@ -359,6 +374,11 @@ const checks = {
     query(`insert into dishes (member_id, name, source, photo, created_at) select '${ava.id}', 'Pals ' || i, 'cooked', 'none', now() - i * interval '1 minute' from generate_series(1, 35) i`);
     const first = await feed(ben), next = await ask("feed", { key: ben.key, before: first.dishes.at(-1).at });
     assert.deepEqual([first.dishes.length, first.more, next.dishes.length, next.more, next.dishes[0].name], [30, true, 5, false, "Pals 31"]);
+    const older = { key: ben.key, before: first.dishes.at(-1).at, have: next.version };
+    await tie(ben, await person("New"));
+    assert.deepEqual([(await ask("feed", older)).same, (await ask("feed", { key: ben.key, have: first.version })).same], [true, undefined]);
+    query(`update dishes set name = 'Renamed' where member_id = '${ava.id}' and name = 'Pals 33'`);
+    assert.equal((await ask("feed", older)).same, undefined);
     await refused("bad_time", "feed", { key: ben.key, before: "soon" });
     query(`insert into events (member_id, kind) select '${ava.id}', 'posted' from generate_series(1, 30)`);
     assert.equal((await ask("post", { key: ava.key, source: "cooked" }, { photo: picture() })).error, "slow_down");
@@ -386,5 +406,5 @@ const checks = {
   }
 };
 
-query("update settings set most_joins_an_hour = 100000");
+query("update settings set most_joins_an_hour = 100000, most_knocks_an_hour = 100000");
 await run(checks, "Pals");

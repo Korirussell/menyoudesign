@@ -19,7 +19,7 @@ const SETTING: Record<string, Record<string, number>> = { drink: {}, receipt: { 
 class Refused extends Error {}
 
 type Upload = [folder: string, file: File | null, family: string];
-type Ask = { do: string; key: string; [name: string]: any };
+type Ask = { address: string; do: string; key: string; [name: string]: any };
 
 async function sql(name: string, args: Record<string, unknown> = {}) {
   const { data, error } = await supabase.rpc(name, args);
@@ -91,16 +91,16 @@ async function tell(ask: Ask, dish: string, about: string, site: string, drink =
   await ringAll(to, NEWS[about](from, plate, drink), site, dish);
 }
 
-const HELLOS: Record<string, (from: string, group: string) => { title: string; body: string }> = {
+const HELLOS: Record<string, (from: string, group?: string) => { title: string; body: string }> = {
   told_ask: (from) => ({ title: `${from} wants to be friends`, body: "Say yes and you'll see each other's food." }),
   told_yes: (from) => ({ title: `You and ${from} are friends`, body: "Their food is in your feed now." }),
   told_invite: (from, group) => ({ title: `${from} saved you a seat`, body: `Join ${group}.` })
 };
 
-async function greet(key: string, who: string[], about: string, site: string, group = "") {
+async function greet(key: string, who: string[], about: string, site: string, group?: { id: string; name: string }) {
   if (!who.length) return;
-  const { from, to } = await sql("tell_person", { key, who, about });
-  if (to.length) await ringAll(to, HELLOS[about](from, group), site);
+  const { me, from, to } = await sql("tell_person", { key, who, about });
+  if (to.length) await ringAll(to, HELLOS[about](from, group?.name), site, undefined, { about: about.replace("told_", ""), who: me, group: group?.id });
 }
 
 async function meet(key: string, asking: Promise<any>, site: string) {
@@ -109,9 +109,9 @@ async function meet(key: string, asking: Promise<any>, site: string) {
   return tie;
 }
 
-async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
+async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string, opens?: object) {
   const phones = to.filter((ear: any) => ear.endpoint.startsWith(APPS)), browsers = to.filter((ear: any) => !ear.endpoint.startsWith(APPS));
-  await Promise.all([...phones.map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish))), tellBrowsers(browsers, words, dish, site)]);
+  await Promise.all([...phones.map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish, false, opens))), tellBrowsers(browsers, words, dish, site)]);
 }
 
 async function sendChompNotes(secret: string) {
@@ -195,6 +195,10 @@ function company(who: unknown) {
   return [...new Set(who.map((id) => givenId(id) as string))];
 }
 
+function typedCode(code: unknown) {
+  return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
 function username(given: unknown) {
   const wanted = String(given || "").trim().replace(/^@/, "").toLowerCase();
   if (OURS.includes(wanted)) throw new Refused("username_taken");
@@ -237,6 +241,10 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     await clear(replaced);
     return { key };
   },
+  nameFree: async (ask) => {
+    await sql("knock", { address: ask.address });
+    await sql("name_is_free", { username: username(ask.username), join_id: givenId(ask.joinId) });
+  },
   username: (ask) => sql("pick_username", { key: ask.key, username: username(ask.username) }),
   findable: ({ key, on }) => sql("set_findable", { key, findable: on === true }),
   friends: ({ key }) => sql("friends_page", { key }),
@@ -247,25 +255,28 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   unblock: async ({ key, who }) => sql("unblock", { key, who: await someone(who) }),
   scanCode: ({ key }) => sql("make_code", { key, kind: "scan" }),
   link: ({ key, fresh }) => sql("make_code", { key, kind: "link", fresh: fresh === true }),
-  whoseCode: async ({ code }) => (await sql("whose_code", { code: String(code || "") })) || Promise.reject(new Refused("unknown_code")),
-  useCode: ({ key, code }, _form, site) => meet(key, sql("use_code", { key, code: String(code || "") }), site),
+  whoseCode: async ({ code, address }) => (await sql("knock", { address })) || (await sql("whose_code", { code: typedCode(code) })) || Promise.reject(new Refused("unknown_code")),
+  useCode: async ({ key, code, address }, _form, site) => {
+    await sql("knock", { address });
+    return meet(key, sql("use_code", { key, code: typedCode(code) }), site);
+  },
   makeGroup: async ({ key, name, who, makeId }, _form, site) => {
     const title = clean(String(name || "").trim()).slice(0, GROUP_NAME);
     if (!title) throw new Refused("too_short");
     const { id, name: made, invited } = await sql("make_group", { key, name: title, who: company(who), make_id: givenId(makeId) });
-    later(greet(key, invited, "told_invite", site, made));
+    later(greet(key, invited, "told_invite", site, { id, name: made }));
     return { id };
   },
   invite: async ({ key, group, who }, _form, site) => {
     const { name, invited } = await sql("invite_to", { key, room: String(group || ""), who: company(who) });
-    later(greet(key, invited, "told_invite", site, name));
+    later(greet(key, invited, "told_invite", site, { id: group, name }));
   },
   answerInvite: ({ key, group, yes }) => sql("answer_invite", { key, room: String(group || ""), yes: yes === true }),
   leaveGroup: ({ key, group }) => sql("leave_group", { key, room: String(group || "") }),
   feed: async ({ key, have, before }) => {
     await pushKeys();
     if (before && Number.isNaN(Date.parse(before))) throw new Refused("bad_time");
-    const feed = await sql("read_feed", { key, before: before || null }), version = await versionOf(feed);
+    const feed = await sql("read_feed", { key, before: before || null }), version = await versionOf(before ? [feed.dishes, feed.more] : feed);
     return have === version ? { same: true, version } : { ...feed, version, links: await links(feed) };
   },
   past: async ({ key }) => {
@@ -355,6 +366,7 @@ Deno.serve(async (req) => {
   try {
     const plain = req.headers.get("content-type")?.startsWith("application/json"), form = plain ? new FormData() : await req.formData();
     const ask = (plain ? await req.json() : JSON.parse(String(form.get("ask")))) as Ask, answer = ANSWERS[ask.do];
+    ask.address = (req.headers.get("x-forwarded-for") || "nobody").split(",")[0].trim();
     if (!answer) return reply({ error: "unknown_ask" }, 400);
     const origin = req.headers.get("origin") || "", site = origin.startsWith("https://") ? origin : "https://example.com";
     return reply(await answer(ask, form, site));

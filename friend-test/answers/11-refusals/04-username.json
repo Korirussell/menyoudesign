@@ -1,0 +1,11 @@
+{
+  "ask": "username",
+  "body": {
+    "username": "no"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "bad_username"
+  }
+}

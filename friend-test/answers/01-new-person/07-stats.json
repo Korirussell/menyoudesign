@@ -1,0 +1,14 @@
+{
+  "ask": "stats",
+  "body": {},
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "times": [],
+    "usual": null,
+    "fastest": null,
+    "devoursGot": 0,
+    "firstBites": 0,
+    "devoursGiven": 0
+  }
+}

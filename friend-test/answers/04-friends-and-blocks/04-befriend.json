@@ -1,0 +1,13 @@
+{
+  "ask": "befriend",
+  "body": {
+    "who": "d30abd63-c324-4ad6-901f-42753dec45f0"
+  },
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "who": "d30abd63-c324-4ad6-901f-42753dec45f0",
+    "name": "Asker",
+    "standing": "friends"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "ask": "post",
+  "body": {
+    "name": "Garlic ramen",
+    "source": "takeout",
+    "plate": "porcelain",
+    "serving": "food",
+    "setting": [],
+    "storyKind": "voice",
+    "storyLevels": [
+      0.12,
+      0.55,
+      0.8
+    ],
+    "postId": "64FDA7BC-3DCA-4E69-AAB9-A8E5CC613506"
+  },
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "id": "4fa8bac5-1aca-4dd6-a219-f49d822a5df3"
+  }
+}

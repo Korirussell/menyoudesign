@@ -1,0 +1,54 @@
+{
+  "ask": "week",
+  "body": {
+    "group": "5JQTADMQB8PW"
+  },
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "gold": {
+      "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+      "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+      "name": "Fast soup",
+      "bites": [
+        {
+          "who": "3536e268-5769-4da0-b218-398aee4d73e7",
+          "size": "devour",
+          "after": 9
+        },
+        {
+          "who": "7f0c8d51-bbfe-4dd1-a99d-c1f140fd6ac0",
+          "size": "chomp",
+          "after": 9
+        },
+        {
+          "who": "fa483a48-1778-4228-96d1-839c3e2c81ef",
+          "size": "chomp",
+          "after": 9
+        }
+      ],
+      "photo": "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png",
+      "seconds": 9,
+      "serving": "food"
+    },
+    "group": "5JQTADMQB8PW",
+    "monday": "2026-12-21",
+    "comeback": {
+      "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+      "faster": 410
+    },
+    "firstBite": {
+      "who": "3536e268-5769-4da0-b218-398aee4d73e7",
+      "count": 2
+    },
+    "mostDevoured": {
+      "who": "e38c74c5-1f7d-4689-8aaf-175cef12ce8b",
+      "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+      "name": "Fast soup",
+      "count": 1
+    },
+    "links": {
+      "dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png": "/storage/v1/object/sign/kitchen/dishes/6df34d0c-004f-454a-bd43-dd27f3eee545.png?token="
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ask": "feed",
+  "body": {
+    "before": "soon"
+  },
+  "at": "2026-12-25T11:39:42Z",
+  "status": 400,
+  "answer": {
+    "error": "bad_time"
+  }
+}

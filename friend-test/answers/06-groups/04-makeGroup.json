@@ -1,0 +1,17 @@
+{
+  "ask": "makeGroup",
+  "body": {
+    "name": "Made Soup Club",
+    "who": [
+      "ab7bdf1d-4f30-45aa-afda-0c64a7f8c7c3",
+      "2a779fdc-3a75-46f8-a0cf-f1336e6922d6",
+      "109a48cd-028b-41ba-b088-7b79dac1ff3a"
+    ],
+    "makeId": "E102736E-04F1-4830-A0D2-C46DC17B638D"
+  },
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "id": "25FKP59RBG23"
+  }
+}

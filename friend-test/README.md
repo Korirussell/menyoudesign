@@ -18,6 +18,7 @@ tools/
   check-kitchen.mjs    checks the backend's rules
   check-friends.mjs    checks friends, groups, races and what a stranger can see
   checking.mjs         what both checks share
+  record-answers.mjs   records what the server says to every ask the iPhone app makes
   kitchen-admin.mjs    measures space, cleans up files, removes a person, wipes everything
   try-with-friends.mjs plays several friends in a real browser
 ```
@@ -96,6 +97,7 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 | Ask | Send | Get back |
 |---|---|---|
 | `signUp` | `name`, `hat`, `username`, `timeZone`, `agreed`, `joinId`, files `closed` and `open` | `key` |
+| `nameFree` | `username`, and `joinId` if you have one. No key needed | nothing if it's free, or the reason it isn't |
 | `username` | `username`: 3 to 20 letters, numbers or `_` | |
 | `findable` | `on` | |
 | `friends` | | `friends`, `asks` (waiting for your yes), `asked` (waiting for theirs), `invites`, `blocked`, `username`, `findable` |
@@ -112,11 +114,17 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 | `answerInvite` | `group`, `yes` | |
 | `leaveGroup` | `group` | |
 
-`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
+`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each page has its own `version` to send back as `have`, and an older page's version changes only when its own dishes do. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
+
+A link code is 8 letters and numbers, so it can be typed, with or without a dash. A scan code is 20, because it makes friends right away. Neither uses 0, 1, I, L or O.
+
+Notifications about friends carry `about` (`ask`, `yes` or `invite`), `who` sent it, and `group` for an invite. The ones about food still carry `dish`.
+
+`answers/` holds recorded answers for the iPhone app to play back, with made-up people. On a local copy, `node tools/record-answers.mjs` records them again. It empties that copy when it's done.
 
 New reasons for a no: `bad_username`, `username_taken`, `unknown_person`, `not_friends`, `unknown_code`, `own_code`, `empty_group`, `too_many_groups`, `slow_down`, `busy_kitchen`.
 
-Sign-up is open to anybody who finds the address, so the server takes at most 60 new people an hour. Change it with `update settings set most_joins_an_hour = 60`. One person can post 30 dishes and send 30 friend requests a day.
+Sign-up is open to anybody who finds the address, so the server takes at most 60 new people an hour. Change it with `update settings set most_joins_an_hour = 60`. Checking a username or a friend code works 120 times an hour from one internet address (`most_knocks_an_hour`). The address is only saved scrambled. One person can post 30 dishes and send 30 friend requests a day.
 
 ## The 30-minute note
 

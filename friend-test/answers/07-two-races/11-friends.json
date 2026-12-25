@@ -1,0 +1,64 @@
+{
+  "ask": "friends",
+  "body": {},
+  "at": "2026-12-25T11:39:39Z",
+  "status": 200,
+  "answer": {
+    "asks": [],
+    "asked": [],
+    "blocked": [],
+    "friends": [
+      {
+        "id": "51a4f8d3-f9bf-480d-bc71-02d6435eddcc",
+        "hat": "classic",
+        "name": "Ben",
+        "common": 2,
+        "standing": "friends",
+        "username": "made_ben_20"
+      },
+      {
+        "id": "57fe99a4-0fc5-4913-aa33-c66ff976191d",
+        "hat": "classic",
+        "name": "Cal",
+        "common": 2,
+        "standing": "friends",
+        "username": "made_cal_21"
+      },
+      {
+        "id": "747d3aa6-24e2-46a2-abd7-0439598a4d2b",
+        "hat": "classic",
+        "name": "Cook",
+        "common": 4,
+        "standing": "friends",
+        "username": "made_cook_18"
+      },
+      {
+        "id": "6aa97627-a8a6-4c2d-b206-4691738aaab2",
+        "hat": "classic",
+        "name": "Dee",
+        "common": 2,
+        "standing": "friends",
+        "username": "made_dee_22"
+      },
+      {
+        "id": "0f1d033c-5c0f-440a-8575-01655fdbec99",
+        "hat": "classic",
+        "name": "Eli",
+        "common": 2,
+        "standing": "friends",
+        "username": "made_eli_23"
+      },
+      {
+        "id": "bb358b85-8490-4794-9bf1-9fd089e0d209",
+        "hat": "classic",
+        "name": "Faraway",
+        "common": 0,
+        "standing": "friends",
+        "username": "made_faraway_24"
+      }
+    ],
+    "invites": [],
+    "findable": true,
+    "username": "made_me_19"
+  }
+}

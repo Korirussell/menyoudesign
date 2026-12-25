@@ -1,0 +1,21 @@
+{
+  "ask": "bite",
+  "body": {
+    "dish": "baa26925-286f-4bd0-a3bb-74dc690e3357",
+    "size": "chomp"
+  },
+  "at": "2026-12-25T11:39:39Z",
+  "status": 200,
+  "answer": {
+    "won": [
+      {
+        "group": "AMBX7PCF9MCH",
+        "cleanIn": 1
+      }
+    ],
+    "size": "chomp",
+    "clean": true,
+    "cleanIn": 1,
+    "devourLeft": true
+  }
+}

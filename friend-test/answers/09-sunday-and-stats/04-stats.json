@@ -1,0 +1,30 @@
+{
+  "ask": "stats",
+  "body": {},
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "times": [
+      {
+        "part": "afternoon",
+        "usual": 405,
+        "plates": 6
+      },
+      {
+        "part": "evening",
+        "usual": 455,
+        "plates": 4
+      }
+    ],
+    "usual": 425,
+    "fastest": {
+      "at": "2026-12-25T09:39:40.537831+00:00",
+      "dish": "9ffdc507-680c-450c-b366-b26f609ee584",
+      "name": "Fast soup",
+      "seconds": 9
+    },
+    "devoursGot": 1,
+    "firstBites": 0,
+    "devoursGiven": 0
+  }
+}

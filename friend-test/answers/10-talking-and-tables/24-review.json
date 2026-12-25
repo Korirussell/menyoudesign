@@ -1,0 +1,11 @@
+{
+  "ask": "review",
+  "body": {
+    "dish": "ecaef9af-39f9-4ab2-8c93-7fdaaec9b12f",
+    "kind": "typed",
+    "words": "so good"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 200,
+  "answer": {}
+}

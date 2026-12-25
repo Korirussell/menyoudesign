@@ -1,0 +1,15 @@
+{
+  "ask": "week",
+  "body": {},
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "gold": null,
+    "group": null,
+    "monday": "2026-12-21",
+    "comeback": null,
+    "firstBite": null,
+    "mostDevoured": null,
+    "links": {}
+  }
+}

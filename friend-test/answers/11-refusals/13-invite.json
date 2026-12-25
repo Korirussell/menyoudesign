@@ -1,0 +1,14 @@
+{
+  "ask": "invite",
+  "body": {
+    "group": "7FGXYFZ5YJBH",
+    "who": [
+      "fae6a76e-6165-4ddd-ad5e-2be068cda401"
+    ]
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "group_full"
+  }
+}

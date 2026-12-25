@@ -1,0 +1,13 @@
+{
+  "ask": "makeGroup",
+  "body": {
+    "name": "Made Nope",
+    "who": [],
+    "makeId": "C6FD415F-91A8-4C5B-BC56-E7243D4F2C00"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "empty_group"
+  }
+}

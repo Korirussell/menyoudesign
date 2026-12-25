@@ -1,0 +1,15 @@
+{
+  "ask": "friends",
+  "body": {},
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "asks": [],
+    "asked": [],
+    "blocked": [],
+    "friends": [],
+    "invites": [],
+    "findable": true,
+    "username": "made_ava_new"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "ask": "friends",
+  "body": {},
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "asks": [
+      {
+        "id": "707b6d7b-a22b-4b76-afe1-431cd07a32f0",
+        "hat": "classic",
+        "name": "Asker",
+        "common": 0,
+        "standing": "asks",
+        "username": "made_asker_3"
+      }
+    ],
+    "asked": [
+      {
+        "id": "004e2e01-9b6f-471d-8309-e34ba4f7d52a",
+        "hat": "classic",
+        "name": "Asked",
+        "common": 0,
+        "standing": "asked",
+        "username": "made_asked_4"
+      }
+    ],
+    "blocked": [
+      {
+        "id": "e944d34d-9280-4d87-aa24-6a1e8bcc0c39",
+        "name": "Blocked",
+        "username": "made_blocked_5"
+      }
+    ],
+    "friends": [
+      {
+        "id": "ee7bc7e4-cd5b-4802-96ba-100205762c98",
+        "hat": "classic",
+        "name": "Ben",
+        "common": 0,
+        "standing": "friends",
+        "username": "made_ben_2"
+      }
+    ],
+    "invites": [
+      {
+        "from": "Ben",
+        "name": "Made Soup Club",
+        "group": "YR5E7G8Q5J6H",
+        "people": [
+          {
+            "id": "ee7bc7e4-cd5b-4802-96ba-100205762c98",
+            "hat": "classic",
+            "name": "Ben",
+            "common": 0,
+            "standing": "friends",
+            "username": "made_ben_2"
+          },
+          {
+            "id": "2200a539-555c-404f-a22c-01023ea753ae",
+            "hat": "classic",
+            "name": "Stranger",
+            "common": 1,
+            "standing": "none",
+            "username": "made_stranger_6"
+          }
+        ]
+      }
+    ],
+    "findable": true,
+    "username": "made_me_1"
+  }
+}

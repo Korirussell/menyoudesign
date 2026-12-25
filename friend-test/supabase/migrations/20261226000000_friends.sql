@@ -3,6 +3,7 @@ alter table events add constraint events_kind_check check (kind in ('joined', 'o
   'looked_up', 'asked_friend', 'made_friend', 'made_group', 'joined_group', 'left_group', 'told_ask', 'told_yes', 'told_invite'));
 
 alter table settings add column most_joins_an_hour int not null default 60;
+alter table settings add column most_knocks_an_hour int not null default 120;
 alter table members add column username text unique check (username ~ '^[a-z0-9_]{3,20}$');
 alter table members add column findable boolean not null default true;
 alter table members add column time_zone text not null default 'America/Chicago';
@@ -54,6 +55,13 @@ create table blocks (
 );
 create index on blocks (who);
 
+create table knocks (
+  who text not null,
+  at timestamptz not null default now()
+);
+create index on knocks (who, at);
+create index on knocks (at);
+
 insert into seats (group_code, member_id, asked_at, joined_at) select group_code, id, agreed_at, agreed_at from members;
 insert into friendships (low, high, asked_by, asked_at, accepted_at)
   select a.id, b.id, a.id, greatest(a.agreed_at, b.agreed_at), greatest(a.agreed_at, b.agreed_at) from members a join members b on b.group_code = a.group_code and a.id < b.id;
@@ -61,7 +69,7 @@ insert into friendships (low, high, asked_by, asked_at, accepted_at)
 do $$
 declare thing text;
 begin
-  foreach thing in array array['seats', 'friendships', 'friend_codes', 'blocks'] loop
+  foreach thing in array array['seats', 'friendships', 'friend_codes', 'blocks', 'knocks'] loop
     execute format('alter table %I enable row level security', thing);
     execute format('revoke all on %I from anon, authenticated', thing);
     execute format('grant all on %I to service_role', thing);
@@ -116,6 +124,16 @@ create function safe_zone(zone text) returns text
 language sql stable as $$
   select coalesce((select z.name from pg_timezone_names z where z.name = zone), 'America/Chicago')
 $$;
+
+create function knock(address text) returns void
+language plpgsql volatile as $$
+declare visitor text;
+begin
+  select encode(extensions.digest(s.timer_secret || address, 'sha256'), 'hex') into visitor from settings s;
+  delete from knocks k where k.at < now() - interval '1 hour';
+  if (select count(*) from knocks k where k.who = visitor) >= (select most_knocks_an_hour from settings) then raise exception 'slow_down'; end if;
+  insert into knocks (who) values (visitor);
+end $$;
 
 create function room_for_one_more() returns void
 language plpgsql stable as $$
@@ -273,7 +291,7 @@ begin
   if make_code.kind = 'link' then select * into made from friend_codes c where c.member_id = me.id and c.kind = 'link'; end if;
   if made.code is null then
     if (select count(*) from friend_codes c where c.member_id = me.id) >= 60 then raise exception 'slow_down'; end if;
-    insert into friend_codes (code, member_id, kind, ends_at) values (random_code(20), me.id, make_code.kind, case when make_code.kind = 'scan' then now() + interval '10 minutes' end) returning * into made;
+    insert into friend_codes (code, member_id, kind, ends_at) values (random_code(case when make_code.kind = 'link' then 8 else 20 end), me.id, make_code.kind, case when make_code.kind = 'scan' then now() + interval '10 minutes' end) returning * into made;
   end if;
   return jsonb_build_object('code', made.code, 'endsAt', made.ends_at);
 end $$;
@@ -415,5 +433,5 @@ begin
     insert into events (member_id, kind) select id, about from ears returning member_id
   )
   select jsonb_agg(jsonb_build_object('endpoint', p.endpoint, 'keys', p.keys)) into told from push_subscriptions p join logged on logged.member_id = p.member_id;
-  return jsonb_build_object('from', me.name, 'to', coalesce(told, '[]'));
+  return jsonb_build_object('me', me.id, 'from', me.name, 'to', coalesce(told, '[]'));
 end $$;

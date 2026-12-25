@@ -1,0 +1,60 @@
+{
+  "ask": "find",
+  "body": {
+    "words": "made"
+  },
+  "at": "2026-12-25T11:39:37Z",
+  "status": 200,
+  "answer": {
+    "people": [
+      {
+        "id": "2200a539-555c-404f-a22c-01023ea753ae",
+        "hat": "classic",
+        "name": "Stranger",
+        "common": 1,
+        "standing": "none",
+        "username": "made_stranger_6"
+      },
+      {
+        "id": "438c00a5-fb5e-4a36-ac38-4b8b08ccf4f5",
+        "hat": "tomato",
+        "name": "Ann",
+        "common": 0,
+        "standing": "none",
+        "username": "made_ann"
+      },
+      {
+        "id": "004e2e01-9b6f-471d-8309-e34ba4f7d52a",
+        "hat": "classic",
+        "name": "Asked",
+        "common": 0,
+        "standing": "asked",
+        "username": "made_asked_4"
+      },
+      {
+        "id": "707b6d7b-a22b-4b76-afe1-431cd07a32f0",
+        "hat": "classic",
+        "name": "Asker",
+        "common": 0,
+        "standing": "asks",
+        "username": "made_asker_3"
+      },
+      {
+        "id": "d428fe70-1476-49c5-ac93-4a9d2e05078f",
+        "hat": "mango",
+        "name": "Ava",
+        "common": 0,
+        "standing": "none",
+        "username": "made_ava_new"
+      },
+      {
+        "id": "ee7bc7e4-cd5b-4802-96ba-100205762c98",
+        "hat": "classic",
+        "name": "Ben",
+        "common": 0,
+        "standing": "friends",
+        "username": "made_ben_2"
+      }
+    ]
+  }
+}

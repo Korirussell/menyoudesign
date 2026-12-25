@@ -1,0 +1,50 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "me": "419f67aa-61a9-458b-8c75-65a60c2f12a9",
+    "code": null,
+    "gold": null,
+    "more": false,
+    "group": null,
+    "dishes": [],
+    "groups": [],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "bd7bb684-b14d-4959-a63f-b5d09e369ad3"
+    ],
+    "members": [
+      {
+        "id": "419f67aa-61a9-458b-8c75-65a60c2f12a9",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/17402a52-b9ac-40bb-bc93-4426a8026dc4.png",
+        "closed": "faces/cdf0817b-c77d-43b5-a485-8891995a2cf3.png",
+        "username": "made_me_10"
+      },
+      {
+        "id": "bd7bb684-b14d-4959-a63f-b5d09e369ad3",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/3a0609f1-1ab4-4b0f-86ba-fb74e578dd55.png",
+        "closed": "faces/9226a090-7f23-4e9d-b84e-a13b2125644b.png",
+        "username": "made_ben_11"
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": "made_me_10",
+    "devourLeft": true,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "70bc58e2351c656edc52ac56",
+    "links": {
+      "faces/cdf0817b-c77d-43b5-a485-8891995a2cf3.png": "/storage/v1/object/sign/kitchen/faces/cdf0817b-c77d-43b5-a485-8891995a2cf3.png?token=",
+      "faces/17402a52-b9ac-40bb-bc93-4426a8026dc4.png": "/storage/v1/object/sign/kitchen/faces/17402a52-b9ac-40bb-bc93-4426a8026dc4.png?token=",
+      "faces/9226a090-7f23-4e9d-b84e-a13b2125644b.png": "/storage/v1/object/sign/kitchen/faces/9226a090-7f23-4e9d-b84e-a13b2125644b.png?token=",
+      "faces/3a0609f1-1ab4-4b0f-86ba-fb74e578dd55.png": "/storage/v1/object/sign/kitchen/faces/3a0609f1-1ab4-4b0f-86ba-fb74e578dd55.png?token="
+    }
+  }
+}

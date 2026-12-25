@@ -1,0 +1,11 @@
+{
+  "ask": "nameFree",
+  "body": {
+    "username": "made_ben_35"
+  },
+  "at": "2026-12-25T11:39:41Z",
+  "status": 400,
+  "answer": {
+    "error": "username_taken"
+  }
+}

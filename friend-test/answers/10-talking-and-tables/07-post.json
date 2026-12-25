@@ -1,0 +1,26 @@
+{
+  "ask": "post",
+  "body": {
+    "name": "Iced latte",
+    "source": "cooked",
+    "plate": "photo",
+    "serving": "drink",
+    "postId": "0E9C02AD-CDE5-4C7B-BF2E-5A28AB87B163",
+    "setting": [
+      {
+        "kind": "place",
+        "x": 0.4,
+        "y": 0.4,
+        "turn": 3,
+        "name": "homemade"
+      }
+    ],
+    "storyKind": "typed",
+    "storyWords": "best thing I made"
+  },
+  "at": "2026-12-25T11:39:40Z",
+  "status": 200,
+  "answer": {
+    "id": "999bfe8c-edbc-4646-8f73-3bae8c322484"
+  }
+}

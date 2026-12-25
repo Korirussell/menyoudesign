@@ -1,0 +1,242 @@
+{
+  "ask": "feed",
+  "body": {},
+  "at": "2026-12-25T11:39:41Z",
+  "status": 200,
+  "answer": {
+    "me": "93274229-9472-4cec-8e24-9262e5f39edb",
+    "code": null,
+    "gold": null,
+    "more": false,
+    "group": "Made Talkers",
+    "dishes": [
+      {
+        "at": "2026-12-25T11:39:40.953646+00:00",
+        "id": "999bfe8c-edbc-4646-8f73-3bae8c322484",
+        "who": "93274229-9472-4cec-8e24-9262e5f39edb",
+        "name": "Iced latte",
+        "bites": [],
+        "clean": false,
+        "photo": "dishes/c3f91188-992f-4695-984d-444584a87607.jpg",
+        "plate": "photo",
+        "races": [
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "ZWNTWJXBYHEH",
+            "cleanIn": null,
+            "tableFor": [
+              "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+            ]
+          }
+        ],
+        "story": {
+          "kind": "typed",
+          "words": "best thing I made",
+          "levels": null,
+          "recording": null
+        },
+        "source": "cooked",
+        "cleanIn": null,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "drink",
+        "setting": [
+          {
+            "x": 0.4,
+            "y": 0.4,
+            "kind": "place",
+            "name": "homemade",
+            "turn": 3
+          }
+        ],
+        "swatted": [],
+        "calledAt": "2026-12-25T11:39:40.953646+00:00",
+        "stickers": [],
+        "tableFor": [
+          "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.89818+00:00",
+        "id": "4fa8bac5-1aca-4dd6-a219-f49d822a5df3",
+        "who": "93274229-9472-4cec-8e24-9262e5f39edb",
+        "name": "Garlic ramen",
+        "bites": [],
+        "clean": false,
+        "photo": "dishes/065f0aec-a434-45f0-9f6b-90e9bb6cf354.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "ZWNTWJXBYHEH",
+            "cleanIn": null,
+            "tableFor": [
+              "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+            ]
+          }
+        ],
+        "story": {
+          "kind": "voice",
+          "words": null,
+          "levels": [
+            0.12,
+            0.55,
+            0.8
+          ],
+          "recording": "stories/e02c4670-a342-4a34-b529-af2744a8069b.m4a"
+        },
+        "source": "takeout",
+        "cleanIn": null,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [],
+        "swatted": [],
+        "calledAt": "2026-12-25T11:39:40.89818+00:00",
+        "stickers": [],
+        "tableFor": [
+          "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      },
+      {
+        "at": "2026-12-25T11:39:40.844461+00:00",
+        "id": "d0bb6ad7-f2ad-4f58-b8bd-3bc588adcd54",
+        "who": "93274229-9472-4cec-8e24-9262e5f39edb",
+        "name": "Garlic ramen",
+        "bites": [],
+        "clean": false,
+        "photo": "dishes/90a349a1-1dd5-4f4b-a46d-85785a8d84dc.png",
+        "plate": "porcelain",
+        "races": [
+          {
+            "ate": 0,
+            "size": 1,
+            "clean": false,
+            "group": "ZWNTWJXBYHEH",
+            "cleanIn": null,
+            "tableFor": [
+              "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+            ]
+          }
+        ],
+        "story": {
+          "kind": "voice",
+          "words": "I waited 40 minutes",
+          "levels": [
+            0.12,
+            0.55,
+            0.8
+          ],
+          "recording": "stories/d266fb04-0570-480d-9a9b-3f6ba6625af6.m4a"
+        },
+        "source": "takeout",
+        "cleanIn": null,
+        "daysAgo": 0,
+        "reviews": [],
+        "serving": "food",
+        "setting": [
+          {
+            "x": 0.41,
+            "y": 0.38,
+            "kind": "place",
+            "name": "Kizuna",
+            "turn": 6
+          },
+          {
+            "x": -0.44,
+            "y": 0.35,
+            "from": "Kizuna",
+            "kind": "receipt",
+            "turn": -7,
+            "total": "$18.50"
+          },
+          {
+            "x": -0.4,
+            "y": -0.4,
+            "kind": "photo",
+            "turn": -5,
+            "photo": "tables/8300d71a-8b2d-4ad8-ac5f-cf6e6fdd8a1d.jpg",
+            "caption": "we ordered two"
+          }
+        ],
+        "swatted": [],
+        "calledAt": "2026-12-25T11:39:40.844461+00:00",
+        "stickers": [
+          {
+            "x": 284,
+            "y": 30,
+            "id": "sparkle",
+            "turn": 12
+          }
+        ],
+        "tableFor": [
+          "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+        ],
+        "biteSizes": {},
+        "othersAte": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": "ZWNTWJXBYHEH",
+        "code": null,
+        "gold": null,
+        "name": "Made Talkers",
+        "members": [
+          "93274229-9472-4cec-8e24-9262e5f39edb",
+          "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+        ],
+        "waiting": []
+      }
+    ],
+    "hidden": [],
+    "pushOn": false,
+    "friends": [
+      "6751f7a4-0017-4cd4-a539-1bba205aa20b"
+    ],
+    "members": [
+      {
+        "id": "93274229-9472-4cec-8e24-9262e5f39edb",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/3b10a741-044a-4ebb-bb4e-f3866a40643a.png",
+        "closed": "faces/18fd1e3b-cd06-41fb-aa26-d6c267f5001e.png",
+        "username": "made_me_32"
+      },
+      {
+        "id": "6751f7a4-0017-4cd4-a539-1bba205aa20b",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/d9a45ea2-71fa-4d55-8144-915f51e1fce1.png",
+        "closed": "faces/dc53f3ff-da65-4e48-9e90-fa5b1fffefc3.png",
+        "username": "made_ben_33"
+      }
+    ],
+    "pushKey": "BIm9dEFFpYeenWF4vT59HgSGwMvuhLpYuP54tVIc-ShDHetjVPs_yQv3LAIZ38T8ENrIlmOTtkF6frKj3CPh3Mk",
+    "username": "made_me_32",
+    "devourLeft": true,
+    "asksWaiting": 0,
+    "cookingOnly": false,
+    "version": "d954fecd627134ca8186b9a3",
+    "links": {
+      "faces/18fd1e3b-cd06-41fb-aa26-d6c267f5001e.png": "/storage/v1/object/sign/kitchen/faces/18fd1e3b-cd06-41fb-aa26-d6c267f5001e.png?token=",
+      "faces/3b10a741-044a-4ebb-bb4e-f3866a40643a.png": "/storage/v1/object/sign/kitchen/faces/3b10a741-044a-4ebb-bb4e-f3866a40643a.png?token=",
+      "faces/dc53f3ff-da65-4e48-9e90-fa5b1fffefc3.png": "/storage/v1/object/sign/kitchen/faces/dc53f3ff-da65-4e48-9e90-fa5b1fffefc3.png?token=",
+      "faces/d9a45ea2-71fa-4d55-8144-915f51e1fce1.png": "/storage/v1/object/sign/kitchen/faces/d9a45ea2-71fa-4d55-8144-915f51e1fce1.png?token=",
+      "dishes/c3f91188-992f-4695-984d-444584a87607.jpg": "/storage/v1/object/sign/kitchen/dishes/c3f91188-992f-4695-984d-444584a87607.jpg?token=",
+      "dishes/065f0aec-a434-45f0-9f6b-90e9bb6cf354.png": "/storage/v1/object/sign/kitchen/dishes/065f0aec-a434-45f0-9f6b-90e9bb6cf354.png?token=",
+      "stories/e02c4670-a342-4a34-b529-af2744a8069b.m4a": "/storage/v1/object/sign/kitchen/stories/e02c4670-a342-4a34-b529-af2744a8069b.m4a?token=",
+      "dishes/90a349a1-1dd5-4f4b-a46d-85785a8d84dc.png": "/storage/v1/object/sign/kitchen/dishes/90a349a1-1dd5-4f4b-a46d-85785a8d84dc.png?token=",
+      "stories/d266fb04-0570-480d-9a9b-3f6ba6625af6.m4a": "/storage/v1/object/sign/kitchen/stories/d266fb04-0570-480d-9a9b-3f6ba6625af6.m4a?token=",
+      "tables/8300d71a-8b2d-4ad8-ac5f-cf6e6fdd8a1d.jpg": "/storage/v1/object/sign/kitchen/tables/8300d71a-8b2d-4ad8-ac5f-cf6e6fdd8a1d.jpg?token="
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ask": "useCode",
+  "body": {
+    "code": "PN6ZWJ4ARJD7F79UB66Z"
+  },
+  "at": "2026-12-25T11:39:38Z",
+  "status": 200,
+  "answer": {
+    "who": "bd7bb684-b14d-4959-a63f-b5d09e369ad3",
+    "name": "Ben",
+    "standing": "friends"
+  }
+}
