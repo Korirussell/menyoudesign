@@ -44,7 +44,7 @@ What building it settled:
 - If you say no to somebody, or remove them, their next request never reaches you. You can still ask them.
 - Removing a friend or leaving a group takes you off plates you haven't eaten yet, so nobody waits for you.
 - Joining a group doesn't make you friends with somebody in it who said no to you or blocked you.
-- A home-cooking-only group limits everything its people post, because one dish goes everywhere. So the plan to compare home-cooking groups with anything groups only works if nobody has friends in both.
+- A home-cooking-only group limits everything its people post, because one dish goes everywhere. So the February test doesn't compare home-cooking groups with anything groups. Every group posts anything.
 - Old builds of the app still work. Joining by code works for the groups made by hand, which keeps the January 18 way out open.
 
 ## 4. The 3 people already in

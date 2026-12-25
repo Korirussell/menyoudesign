@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | The February test no longer compares home-cooking groups with anything groups. Every group posts anything they eat, because a dish goes to all your friends. This reverses the cooking half of the 2026-12-22 friend test call. |
 | 2026-12-25 | With friends instead of group codes, a dish races by itself in every group you're in. Everybody in that group has to eat for its clean plate. Friends outside the group can eat and never hold it up. The rest of `docs/plan-friends.md` is still a proposal. |
 | 2026-12-25 | Clean plates are common, and the chase is the fastest one. No timer ever shows. A clean plate says how long it took, unless it was over an hour. The group's fastest plate of the week is the Golden Plate, gold right away until somebody beats it, and crowned on Sunday. The rules are in `docs/plan-fastest-plate.md`. |
 | 2026-12-25 | Each chomp takes that friend's share off the plate. Chomps are unlimited, one per dish, and everybody gets one Devour a day. |

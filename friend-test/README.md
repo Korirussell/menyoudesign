@@ -37,7 +37,7 @@ A free project pauses after a week without use, so open the Supabase dashboard b
 In the Supabase SQL editor:
 
 ```sql
-select add_group('Maple Street', 'cooking');
+select add_group('Maple Street', 'anything');
 select add_group('Oak House', 'anything');
 select add_group('Our friends', 'anything', practice => true);
 ```
@@ -46,7 +46,7 @@ For the 10 people who start on their own, make one group each, with `practice =>
 
 Each one returns a group code. The invite is `https://korirussell.github.io/menyoudesign/?g=<code>`. The time zone is Chicago unless you add `time_zone => 'America/New_York'`.
 
-A cooking group stays home cooking only for all 4 weeks. The start date is in `settings`:
+Every group in the test is an `'anything'` group. The start date is in `settings`:
 
 ```sql
 update settings set starts_on = '2027-02-01';
@@ -57,7 +57,6 @@ update settings set starts_on = '2027-02-01';
 | Is a group still going in week four? | `select * from week_four` |
 | Do talking heads stay fun? | `select * from by_week` |
 | Do dishes get an answer? | `select * from dishes_answered` |
-| Do cooking groups or anything groups do better? | `select * from cooking_or_anything` |
 | Does anyone look back at their food? | `select * from looked_back` |
 | Did people who joined make 2 friends within 3 days? | `select * from brought_friends` |
 | What did people report? | `select * from reports where handled_at is null` |
