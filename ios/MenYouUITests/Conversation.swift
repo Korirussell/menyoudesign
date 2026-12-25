@@ -52,7 +52,7 @@ final class Conversation: Diner {
         see("You chomped this")
     }
 
-    func testHoldForABiggerBite() {
+    func testHoldToDevour() {
         open(joined: true, with: ["-fullday"])
         quiet()
         app.buttons["Chomp"].firstMatch.press(forDuration: 1.4)

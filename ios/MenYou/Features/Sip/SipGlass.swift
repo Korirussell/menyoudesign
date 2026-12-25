@@ -43,8 +43,7 @@ struct SipGlass: View {
 extension BiteSize {
     var drained: Double {
         switch self {
-        case .nibble: 0.28
-        case .chomp: 0.6
+        case .chomp: 0.45
         case .devour: 0.95
         }
     }

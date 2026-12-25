@@ -3,10 +3,14 @@ import SwiftUI
 extension AppState {
     private static let biteTakes = Duration.milliseconds(1300), micGlows = Duration.milliseconds(3200)
 
-    func chomp(_ dish: Dish, size: BiteSize = .chomp) {
+    private static let devoured = "You used today's Devour"
+
+    func chomp(_ dish: Dish, size wanted: BiteSize = .chomp) {
         guard let me = feed?.me, chomping == nil, let i = feed?.dishes.firstIndex(where: { $0.id == dish.id }) else { return }
         if dish.who == me { return say(dish.fare.own) }
         if feed?.dishes[i].bites.contains(me) == true { return say("One \(dish.fare.bite) each · leave some for the others") }
+        if wanted == .devour, feed?.devourLeft == false { say(Self.devoured) }
+        let size: BiteSize = feed?.devourLeft == true ? wanted : .chomp
         hush()
         mouthFull = nil
         chomping = dish.id
@@ -24,7 +28,7 @@ extension AppState {
             do {
                 let answer = try await kitchen.ask("bite", ["dish": dish.id, "size": size.rawValue])
                 biting[dish.id] = nil
-                learn(from: answer, about: dish.id)
+                learn(from: answer, about: dish.id, asked: size)
                 updateWidget()
                 tookPart()
             } catch {
@@ -41,11 +45,16 @@ extension AppState {
         guard let me = feed?.me, let i = feed?.dishes.firstIndex(where: { $0.id == dish }), feed?.dishes[i].bites.contains(me) == false else { return }
         feed?.dishes[i].biteSizes?[me] = size
         feed?.dishes[i].bites.append(me)
+        if size == .devour { feed?.devourLeft = false }
     }
 
-    private func learn(from answer: Data, about dish: String) {
-        struct Bitten: Decodable { let size: BiteSize?; let clean: Bool?; let cleanIn: Double? }
-        guard let bitten = try? JSONDecoder().decode(Bitten.self, from: answer), bitten.clean == true, let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
+    private func learn(from answer: Data, about dish: String, asked: BiteSize) {
+        struct Bitten: Decodable { let size: BiteSize?; let devourLeft, clean: Bool?; let cleanIn: Double? }
+        guard let me = feed?.me, let bitten = try? JSONDecoder().decode(Bitten.self, from: answer), let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
+        if let left = bitten.devourLeft { feed?.devourLeft = left }
+        if let size = bitten.size { feed?.dishes[i].biteSizes?[me] = size }
+        if asked == .devour, bitten.size == .chomp { say(Self.devoured) }
+        guard bitten.clean == true else { return }
         feed?.dishes[i].clean = true
         feed?.dishes[i].cleanIn = bitten.cleanIn
     }
@@ -60,6 +69,7 @@ extension AppState {
     private func spitOut(_ dish: Dish, by me: String) {
         if mouthFull == dish.id { mouthFull = nil }
         guard let i = feed?.dishes.firstIndex(where: { $0.id == dish.id }) else { return }
+        if feed?.dishes[i].biteSizes?[me] == .devour { feed?.devourLeft = true }
         feed?.dishes[i].bites.removeAll { $0 == me }
         feed?.dishes[i].biteSizes?[me] = nil
     }

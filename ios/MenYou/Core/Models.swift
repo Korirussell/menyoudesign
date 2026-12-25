@@ -76,13 +76,12 @@ struct Review: Codable, Line {
 }
 
 enum BiteSize: String, Codable, CaseIterable {
-    case nibble, chomp, devour
+    case chomp, devour
 
     var name: String { rawValue.capitalized }
 
     var scale: Double {
         switch self {
-        case .nibble: 0.6
         case .chomp: 1
         case .devour: 1.45
         }
@@ -103,14 +102,11 @@ enum Fare: String, Codable, CaseIterable {
     var bitten: String { self == .drink ? "sipped" : "chomped" }
     var allGone: String { self == .drink ? "all gone · everyone sipped" : "clean plate · everyone chomped" }
     var own: String { self == .drink ? "That's your own drink. Go drink it!" : "That's your own food. Go eat it!" }
-    var quick: BiteSize { self == .drink ? .nibble : .chomp }
 
     func name(of size: BiteSize) -> String {
-        guard self == .drink else { return size.rawValue }
         switch size {
-        case .nibble: return "sip"
-        case .chomp: return "gulp"
-        case .devour: return "chug"
+        case .chomp: bite
+        case .devour: self == .drink ? "chug" : "devour"
         }
     }
 }
@@ -210,6 +206,7 @@ struct Feed: Codable {
     let links: [String: String]
     var hidden: [String]?
     var version: String?
+    var devourLeft: Bool?
 
     static func isSame(_ answer: Data) -> Bool {
         struct Same: Decodable { let same: Bool }

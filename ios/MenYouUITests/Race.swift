@@ -73,4 +73,41 @@ final class Race: Diner {
         open(joined: true, with: ["-fullday"])
         for i in 0..<9 { usleep(700_000); shoot("cough \(i)") }
     }
+
+    func testOneDevourADay() {
+        race(mine: false)
+        shown("Chomp").press(forDuration: 1)
+        usleep(650_000)
+        shoot("devour")
+        see("Chomped")
+        skipNudge()
+        app.swipeUp(velocity: .fast)
+        sleep(2)
+        shown("Chomp").press(forDuration: 1)
+        see("You used today's Devour")
+        shoot("second devour")
+        see("Chomped")
+    }
+
+    func testADevourUsedOnAnotherPhone() {
+        race("-devouredelsewhere", mine: false)
+        shown("Chomp").press(forDuration: 1)
+        see("You used today's Devour")
+        see("Chomped")
+    }
+
+    func testTodaysServerHasNoDevour() {
+        open(joined: true)
+        shown("Chomp").press(forDuration: 1)
+        see("Chomped")
+        gone("You used today's Devour")
+    }
+
+    func testChug() {
+        race("-raced", "f12", mine: false)
+        shown("Sip").press(forDuration: 1)
+        usleep(900_000)
+        shoot("chug")
+        see("Sipped")
+    }
 }

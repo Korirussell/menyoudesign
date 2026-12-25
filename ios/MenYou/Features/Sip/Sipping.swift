@@ -20,7 +20,7 @@ struct Sipping {
 }
 
 extension PlateStage {
-    private static let pulls: [BiteSize: Int] = [.nibble: 2, .chomp: 3, .devour: 6], gentle = UIImpactFeedbackGenerator(style: .soft)
+    private static let pulls: [BiteSize: Int] = [.chomp: 2, .devour: 6], gentle = UIImpactFeedbackGenerator(style: .soft)
 
     static func sipping(_ slot: Int, of dish: Dish, app: AppState, turns: Int, seat: Int? = nil) -> Sipping {
         Sipping(seat: seat ?? slot / turns % Sipping.most, turn: slot % turns, at: (app.pantry.outlines[dish.photo] ?? .rough).brim, food: dish.isCutout ? Food.cutSize : Food.photoSize)
@@ -52,7 +52,7 @@ extension PlateStage {
 
     func takeSip(by who: String, still: Bool) async {
         guard let head = heads[who], let slot = dish.bites.firstIndex(of: who) else { return }
-        let spot = sipping(slot), pulls = Self.pulls[dish.bite(by: who)] ?? 3
+        let spot = sipping(slot), pulls = Self.pulls[dish.bite(by: who)] ?? 2
         head.go(to: Head.Pose(x: spot.head.x + spot.side * 40, y: spot.head.y - 16, r: spot.side * 18, s: spot.head.s))
         try? await pause(230)
         dip(who)
@@ -61,10 +61,11 @@ extension PlateStage {
         cloth.eat(who)
         food.eat(who, true)
         app.speaker.effect { Effects.slurp(pulls: pulls) }
-        for _ in 0..<pulls {
+        for pull in 0..<pulls {
             head.suck(true)
             if who == me { Self.gentle.impactOccurred() }
             food.kick(0.5)
+            if pull == 2, isDevouring(who) { shout("chug") }
             try? await pause(125)
             head.suck(false)
             cloth.bite(who)

@@ -21,7 +21,7 @@ private struct ChompButton: View {
         if plated.chomped || plated.clean {
             mark(done: true).accessibilityElement().accessibilityLabel(fare.bitten.capitalized)
         } else {
-            Button(intent: ChompIntent(dish: plated.dish.id, size: fare.quick)) { mark(done: false).padding(8).contentShape(.rect) }
+            Button(intent: ChompIntent(dish: plated.dish.id, size: .chomp)) { mark(done: false).padding(8).contentShape(.rect) }
                 .buttonStyle(.plain).padding(-8).accessibilityLabel(fare.bite.capitalized)
         }
     }

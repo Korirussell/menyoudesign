@@ -21,7 +21,7 @@ extension PlateStage {
     }
 
     @objc private func tappedPlate() { shined ? bringFoodBack() : hearStory() }
-    @objc private func tappedTwice() { app.chomp(dish, size: dish.fare.quick) }
+    @objc private func tappedTwice() { app.chomp(dish) }
     @objc private func heldPlate(_ hold: UIGestureRecognizer) { if hold.state == .began { app.readWords(of: dish) } }
     @objc private func tappedHead(_ tap: UIGestureRecognizer) { if let head = head(at: tap.location(in: cast)) { poke(head.who) } }
 

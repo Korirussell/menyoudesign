@@ -24,6 +24,8 @@ final class SampleKitchen: Kitchen {
     private let signal: Signal
     var group = "Maple Street"
     var race: Race?
+    var devourLeft: Bool?
+    var devouredElsewhere = false
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
 
     init(alone: Bool = false, pair: Bool = false, crowd: Bool = false, full: Bool = false, signal: Signal = .good) {
@@ -89,6 +91,7 @@ final class SampleKitchen: Kitchen {
             let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2) }
             let dishes = seen, files = members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
+            feed.devourLeft = devourLeft
             let packer = JSONEncoder()
             packer.outputFormatting = .sortedKeys
             feed.hidden?.sort()
@@ -193,10 +196,11 @@ final class SampleKitchen: Kitchen {
 
     private func bite(_ i: Int, _ size: String?) -> Data {
         run()
-        let size = size.flatMap(BiteSize.init) ?? .chomp
+        let asked = size.flatMap(BiteSize.init) ?? .chomp, size: BiteSize = devouredElsewhere ? .chomp : asked
+        if asked == .devour, devourLeft != nil { devourLeft = false }
         eat(i, "me", size, after: race.flatMap { $0.dish == dishes[i].id ? $0.began.map { Date.now.timeIntervalSince($0) } : nil })
-        struct Bitten: Encodable { let size: BiteSize; let clean: Bool?; let cleanIn: Double? }
-        return try! JSONEncoder().encode(Bitten(size: size, clean: dishes[i].clean, cleanIn: dishes[i].cleanIn))
+        struct Bitten: Encodable { let size: BiteSize; let devourLeft, clean: Bool?; let cleanIn: Double? }
+        return try! JSONEncoder().encode(Bitten(size: size, devourLeft: devourLeft, clean: dishes[i].clean, cleanIn: dishes[i].cleanIn))
     }
 
     func file(_ link: String) async throws -> Data {

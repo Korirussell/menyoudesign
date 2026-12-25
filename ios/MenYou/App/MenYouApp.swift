@@ -65,6 +65,8 @@ struct MenYouApp: App {
             if wishes.contains("-slowday") { SampleDay.slow.lay(on: sample) }
             if wishes.contains("-race") { SampleDay.race.lay(on: sample) }
             if wishes.contains("-crash") { SampleDay.crash.lay(on: sample) }
+            if wishes.contains("-devoured") { sample.devourLeft = false }
+            sample.devouredElsewhere = wishes.contains("-devouredelsewhere")
             return sample
         }
         #endif

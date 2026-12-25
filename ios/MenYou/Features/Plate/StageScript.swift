@@ -6,7 +6,7 @@ extension PlateStage {
 
     private static let thump = UIImpactFeedbackGenerator(style: .heavy)
 
-    private var still: Bool { UIAccessibility.isReduceMotionEnabled }
+    var still: Bool { UIAccessibility.isReduceMotionEnabled }
     var mine: Bool { dish.who == me }
     var hostLine: String { "\(dish.id) story" }
     private func line(of review: Review) -> String { "\(dish.id) \(review.who) \(review.recording ?? review.words ?? "")" }
@@ -344,6 +344,13 @@ extension PlateStage {
         if dish.isDrink {
             Task {
                 await takeSip(by: who, still: still)
+                sitBackDown(who)
+            }
+            return
+        }
+        if isDevouring(who) {
+            Task {
+                await devour(who, head)
                 sitBackDown(who)
             }
             return
