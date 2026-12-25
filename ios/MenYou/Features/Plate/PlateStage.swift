@@ -20,7 +20,6 @@ final class PlateStage: UIView {
     let world = StillLayer(), people = StillLayer(), cast = Cast()
     let food: Food
     let crumbs = Crumbs(middle: PlateStage.middle), cloth = StainedCloth(), straws = Straws()
-    weak var box: StageBox?
     var visit = 0, isReplay = false, replayed = {}
     var heads: [String: Head] = [:]
     let clean = StillLayer(), garnish = StillLayer()
@@ -170,12 +169,6 @@ final class PlateStage: UIView {
         }
     }
 
-    var atButton: Head.Pose {
-        guard let biter = box?.biter, biter.window != nil, cast.window != nil else { return Head.Pose(x: Self.middle.x, y: Self.size.height + 90, r: 0, s: 0.5) }
-        let now = biter.head.now, spot = biter.convert(CGPoint(x: now.x, y: now.y), to: cast)
-        return Head.Pose(x: (spot.x - cast.bounds.midX) / scale + Self.middle.x, y: (spot.y - cast.bounds.midY) / scale + Self.middle.y, r: now.r, s: now.s / scale)
-    }
-
     static func bite(_ slot: Int, of dish: Dish, by who: String, app: AppState) -> Bite {
         dish.bite(slot, by: who, in: app.feed, on: app.pantry.outlines[dish.photo] ?? .rough, page: dish.isCutout ? Food.cutSize : Food.photoSize, scale: dish.isCutout ? 1.19 : 1.1)
     }
@@ -258,7 +251,6 @@ struct PlateStageView: UIViewRepresentable {
         let stage = PlateStage(dish: dish, app: app, room: room, sharpness: sharpness)
         if let replayed { (stage.isReplay, stage.replayed) = (true, replayed) }
         box.stage = stage
-        stage.box = box
         return stage
     }
 
@@ -277,7 +269,7 @@ final class StillLayer: CALayer {
 }
 
 @MainActor
-final class StageBox { weak var stage: PlateStage?, biter: Biter? }
+final class StageBox { weak var stage: PlateStage? }
 
 struct CastView: UIViewRepresentable {
     let box: StageBox

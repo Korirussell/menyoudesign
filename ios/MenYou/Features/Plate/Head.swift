@@ -14,8 +14,7 @@ final class Head {
     let who: String
     let layer = StillLayer()
     private let shut = StillLayer(), upper = StillLayer(), jaw = StillLayer(), hat = StillLayer(), dots: CALayer
-    private var closed, sucked, stuffed: CGImage?
-    private var fangs: Fangs?, loud = 0.0
+    private var closed, sucked: CGImage?
     var drinks = false
     private(set) var lips = CGPoint.zero
     private var cloud: CALayer?, reacting: Reaction?
@@ -53,19 +52,12 @@ final class Head {
 
     func wear(_ face: Face) {
         closed = face.closed?.cgImage
-        (sucked, stuffed) = (nil, nil)
+        sucked = nil
         if drinks, let closed { pinch(closed) }
         shut.contents = closed
         upper.contents = face.open?.cgImage
         jaw.contents = face.open?.cgImage
         hat.contents = Self.hat(face.hat)
-    }
-
-    func bare(_ grin: Grin?) {
-        fangs?.layer.removeFromSuperlayer()
-        fangs = grin.map { Fangs($0, on: Self.size) }
-        if let fangs { layer.insertSublayer(fangs.layer, below: hat) }
-        mouth(loud)
     }
 
     static func hat(_ hat: Hat) -> CGImage? {
@@ -121,17 +113,12 @@ final class Head {
         }
     }
 
-    nonisolated static func pinched(_ face: CGImage) -> CGImage? { squeezed(face, by: 0.3, around: lips, tall: 0.13) }
-
-    nonisolated static let roomy = 1.4
-
-    nonisolated private static func squeezed(_ face: CGImage, by much: Double, around middle: Double, tall band: Double) -> CGImage? {
-        let size = CGSize(width: much < 0 ? size.width * roomy : size.width, height: size.height), full = Self.size.width
+    nonisolated static func pinched(_ face: CGImage) -> CGImage? {
         let paper = UIGraphicsImageRendererFormat(), rows = 62, tall = size.height / Double(rows)
         paper.scale = 4
         return UIGraphicsImageRenderer(size: size, format: paper).image { page in
             for row in 0..<rows {
-                let y = Double(row) * tall, off = (Double(row) / Double(rows) - middle) / band, w = full * (1 - much * exp(-off * off))
+                let y = Double(row) * tall, off = (Double(row) / Double(rows) - lips) / 0.13, w = size.width * (1 - 0.3 * exp(-off * off))
                 page.cgContext.saveGState()
                 page.cgContext.clip(to: CGRect(x: 0, y: y, width: size.width, height: tall))
                 UIImage(cgImage: face).draw(in: CGRect(x: (size.width - w) / 2, y: 0, width: w, height: size.height))
@@ -140,28 +127,17 @@ final class Head {
         }.cgImage
     }
 
-    func stuff() {
-        mouth(0)
-        if stuffed == nil, let closed { stuffed = Self.squeezed(closed, by: -0.3, around: 0.72, tall: 0.14) }
-        shut.contents = stuffed
-        shut.frame = CGRect(x: Self.size.width * (1 - Self.roomy) / 2, y: 0, width: Self.size.width * Self.roomy, height: Self.size.height)
-    }
-
     func suck(_ on: Bool) {
         mouth(0)
         if on, let sucked { shut.contents = sucked }
     }
 
-    func mouth(_ loud: Double, clench: Double = 0) {
-        self.loud = loud
-        if sucked != nil || stuffed != nil { shut.contents = closed }
-        if stuffed != nil { shut.frame = CGRect(origin: .zero, size: Self.size) }
+    func mouth(_ loud: Double) {
+        if sucked != nil { shut.contents = closed }
         let open = loud > 0.08
         shut.isHidden = open
         upper.isHidden = !open
         jaw.isHidden = !open
-        fangs?.layer.isHidden = !open
-        if open { fangs?.show(open: 0.75 + loud * 0.4, clench: clench) }
         if open { jaw.setAffineTransform(CGAffineTransform(scaleX: 1, y: 0.75 + loud * 0.65)) }
     }
 

@@ -171,6 +171,8 @@ final class Friendly: Diner {
 
     private func everyDish() -> Set<String> {
         press("See the whole table")
+        sleep(1)
+        for _ in 0..<4 { app.swipeDown() }
         var seen: Set<String> = [], last = -1
         while seen.count != last {
             last = seen.count

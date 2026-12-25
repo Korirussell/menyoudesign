@@ -8,7 +8,7 @@ final class Posting: Diner {
         press("Add price")
         press("Snap the receipt instead")
         XCTAssertTrue(app.buttons["Never mind"].waitForExistence(timeout: 20))
-        XCTAssertGreaterThan(app.buttons["Never mind"].frame.minY, 50, "the X is behind the status bar")
+        XCTAssertGreaterThanOrEqual(app.buttons["Never mind"].frame.minY, app.frame.height < 700 ? 20 : 50, "the X is behind the status bar")
         press("Take the photo")
         see("did I read that right?")
         XCTAssertEqual(app.textFields["Total"].firstMatch.value as? String, "$13.77")

@@ -30,7 +30,5 @@ private struct ChompButton: View {
         }
     }
 
-    @ViewBuilder private func mark(done: Bool) -> some View {
-        if plated.dish.isDrink { SipGlass(gone: done ? plated.mine.drained : 0, done: done) } else { Teeth(shut: done) }
-    }
+    private func mark(done: Bool) -> some View { Heart.of(plated.dish, taken: done ? plated.mine : nil) }
 }

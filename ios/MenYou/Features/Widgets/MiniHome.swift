@@ -51,7 +51,7 @@ struct MiniHome: View {
 
     private var widget: some View {
         Group {
-            if let dish { WidgetFace(dish: dish, cook: app.name(of: dish.who), image: app.pantry.images[dish.photo], feed: app.feed) { if dish.isDrink { SipGlass() } else { Teeth(shut: false) } } } else { WidgetNote(title: "Kitchen's quiet", words: "Friends' new dishes land here") }
+            if let dish { WidgetFace(dish: dish, cook: app.name(of: dish.who), image: app.pantry.images[dish.photo], feed: app.feed) { Heart.of(dish, taken: nil) } } else { WidgetNote(title: "Kitchen's quiet", words: "Friends' new dishes land here") }
         }
         .frame(width: Self.widget, height: Self.widget).background { Cloth(color: dish.flatMap { app.feed?.cloth(of: $0.who) } ?? Cloth.plain) }.clipShape(.rect(cornerRadius: 26))
         .shadow(color: Color(hex: 0x280F00).opacity(0.2), radius: 5, y: 5)

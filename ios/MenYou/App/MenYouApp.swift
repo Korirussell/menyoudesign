@@ -69,7 +69,6 @@ struct MenYouApp: App {
                 ChefKey.forgetJoin()
                 Nudges.forget()
                 Door.forget()
-                UserDefaults.pocket.removeObject(forKey: KnownGrin.key)
                 UserDefaults.standard.removeObject(forKey: "heard-lines")
                 if !wishes.contains("-newhere") { Nudges.mark(Nudges.offeredWidget) }
             }
