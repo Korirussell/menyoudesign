@@ -7,14 +7,14 @@ struct HiddenPeople: View {
         let hidden = (app.feed?.hidden ?? []).compactMap(app.member)
         if !hidden.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Hidden people").font(.inter(16, .medium)).padding(.top, 28)
-                Text("You don't see their dishes, reviews or comebacks. They aren't told.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 6)
+                SheetTitle(words: "Hidden people", size: 28).padding(.top, 34)
+                Text("You don't see their dishes, reviews or comebacks. They aren't told.").font(.archivo(15)).foregroundStyle(Color.soft).padding(.top, 6)
                 ForEach(hidden) { person in
                     HStack(spacing: 10) {
                         ChefHead(face: app.face(person.id), size: 30)
-                        Text(person.name).font(.inter(14)).lineLimit(1)
+                        Text(person.name).font(.archivo(16, 600)).lineLimit(1)
                         Spacer()
-                        Button("Bring back") { app.bringBack(chef: person.id) }.font(.inter(13, .medium)).underline().frame(minHeight: 44)
+                        Button("Bring back") { app.bringBack(chef: person.id) }.buttonStyle(.plain).font(.archivo(15, 700)).underline().frame(minHeight: 44)
                             .accessibilityLabel("Bring back \(person.name)")
                     }
                     .padding(.top, 8)

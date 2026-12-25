@@ -18,15 +18,17 @@ struct SettingsScreen: View {
     }
 
     var body: some View {
+        let cloth = app.feed.map { $0.cloth(of: $0.me) } ?? Cloth.plain
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                VStack(spacing: 10) {
-                    PokeableHead(who: app.feed?.me ?? "", size: 96)
-                    Text(app.me?.name ?? "").font(.inter(17, .medium))
-                    Text(app.feed?.group ?? "").font(.inter(13)).foregroundStyle(Color.quiet)
-                    Button("Snap your face again") { app.changeFace() }.buttonStyle(.quiet).frame(width: 220).padding(.top, 6)
+                ZStack {
+                    ServedPlate(picture: nil, plate: .porcelain).scaleEffect(0.86)
+                    PokeableHead(who: app.feed?.me ?? "", size: 132).offset(y: 18)
                 }
-                .frame(maxWidth: .infinity).padding(.top, 60).padding(.bottom, 24)
+                .frame(minWidth: 0, maxWidth: .infinity).frame(height: 250).padding(.top, 24)
+                BigTitle(words: app.me?.name ?? "").padding(.top, 14)
+                Text(app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
+                Button("Snap your face again") { app.changeFace() }.buttonStyle(.second).padding(.top, 18).padding(.bottom, 22)
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
                 row("Widget on your home screen", "Show me how") {
                     Nudges.mark(Nudges.offeredWidget)
@@ -36,7 +38,7 @@ struct SettingsScreen: View {
                     UIPasteboard.general.string = ChefKey.saved
                     app.say("Chef key copied")
                 }
-                Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
+                Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.archivo(15)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 10)
                 InviteButton().padding(.top, 24)
                 HiddenPeople()
                 #if DEBUG
@@ -45,20 +47,22 @@ struct SettingsScreen: View {
                 row("Leave and delete everything", "") { app.sheet = .leave }.padding(.top, 20)
                 ContactLines(asking: "Something broken, or something not okay? Write to Kori.").padding(.top, 16)
             }
-            .padding(.horizontal, 18).padding(.bottom, 110)
+            .padding(.horizontal, 18).padding(.bottom, 130)
         }
+        .scrollIndicators(.hidden)
+        .clothBehindClock(cloth).onCloth(cloth)
     }
 
     private func row(_ name: String, _ value: String, _ tap: @escaping () -> Void) -> some View {
         Button(action: tap) {
             HStack {
-                Text(name).font(.inter(14)).multilineTextAlignment(.leading)
+                Text(name).font(.archivo(16, 600)).multilineTextAlignment(.leading)
                 Spacer()
-                Text(value).font(.inter(13)).foregroundStyle(Color.quiet)
+                Text(value).font(.archivo(15)).foregroundStyle(Color.soft).multilineTextAlignment(.trailing)
             }
-            .frame(minHeight: 52).contentShape(.rect)
+            .padding(.horizontal, 18).frame(minHeight: 56).background(Color.paper.opacity(0.6), in: .rect(cornerRadius: 20)).contentShape(.rect)
         }
-        .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+        .buttonStyle(.plain).padding(.bottom, 6)
     }
 }
 
@@ -67,7 +71,7 @@ struct InviteButton: View {
 
     var body: some View {
         ShareLink(item: "Join our table on MenYou. Open the app and type this group code: \(app.feed?.code ?? "")") { Text("Invite your group") }
-            .buttonStyle(.ink)
+            .buttonStyle(.main)
             .simultaneousGesture(TapGesture().onEnded { app.note("invited") })
     }
 }
@@ -77,10 +81,10 @@ struct LeaveSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Leave the test?").font(.inter(20, .medium))
-            Text("This deletes your face, dishes, reviews and history right away. It can't be undone.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
-            Button("Delete everything") { app.leaveTest() }.buttonStyle(.ink).padding(.top, 18)
-            Button("Stay") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
+            SheetTitle(words: "Leave the test?")
+            Text("This deletes your face, dishes, reviews and history right away. It can't be undone.").font(.archivo(16)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 12)
+            Button("Delete everything") { app.leaveTest() }.buttonStyle(.main).padding(.top, 22)
+            Button("Stay") { app.sheet = nil }.buttonStyle(.clear).padding(.top, 10)
         }
     }
 }

@@ -1,5 +1,7 @@
 import SwiftUI
 
+enum Course { static let code: UInt32 = 0xF4D888, rules: UInt32 = 0xC5D5A8, name: UInt32 = 0xF0B4CB, face: UInt32 = 0xAFCFE8 }
+
 struct CodeScreen: View {
     @Environment(AppState.self) private var app
 
@@ -7,25 +9,33 @@ struct CodeScreen: View {
         @Bindable var app = app
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("MenYou").font(.hand(64)).frame(maxWidth: .infinity).padding(.top, 40)
-                Text("What's your group code?").font(.inter(22, .medium)).padding(.top, 40)
-                Text("It's the 6 letters and numbers in your invite.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
-                TextField("Group code", text: $app.joining.code).codeField(size: 20).padding(.vertical, 14)
-                Button("Find my group") { app.findGroup() }.buttonStyle(.ink).disabled(ChefKey.tidy(app.joining.code).isEmpty)
-                Text("Already joined?").font(.inter(16, .medium)).padding(.top, 56)
-                Text("Use the chef key from your settings. If you don't have it, text Kori.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
-                TextField("Chef key", text: $app.joining.chefKey).codeField(size: 16).padding(.vertical, 14)
-                Button("Get back in") { app.comeBack() }.buttonStyle(.quiet).disabled(ChefKey.tidy(app.joining.chefKey).isEmpty)
+                HStack(alignment: .bottom) {
+                    Wordmark(size: 34)
+                    Spacer()
+                    Muncher(face: .drawn(hat: .tomato), size: 62)
+                }
+                .padding(.top, 34)
+                BigTitle(words: "What's your group code?").padding(.top, 26)
+                Text("It's the 6 letters and numbers in your invite.").font(.archivo(16)).padding(.top, 12)
+                TextField("Group code", text: $app.joining.code, prompt: Text("Group code").foregroundStyle(Color.quiet)).codeSlip(size: 34).padding(.top, 34).padding(.bottom, 22)
+                Button("Find my group") { app.findGroup() }.buttonStyle(.main).disabled(ChefKey.tidy(app.joining.code).isEmpty)
+                SheetTitle(words: "Already joined?", size: 28).padding(.top, 58)
+                Text("Use the chef key from your settings. If you don't have it, text Kori.").font(.archivo(16)).padding(.top, 8)
+                TextField("Chef key", text: $app.joining.chefKey, prompt: Text("Chef key").foregroundStyle(Color.quiet)).codeSlip(size: 18, turn: 0.8).padding(.top, 30).padding(.bottom, 20)
+                Button("Get back in") { app.comeBack() }.buttonStyle(.second).disabled(ChefKey.tidy(app.joining.chefKey).isEmpty)
             }
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 18).padding(.bottom, 30)
         }
-        .scrollDismissesKeyboard(.interactively)
+        .scrollDismissesKeyboard(.interactively).scrollIndicators(.hidden)
+        .clothBehindClock(Course.code)
+        .onCloth(Course.code)
     }
 }
 
 private extension View {
-    func codeField(size: CGFloat) -> some View {
-        inkField().font(.inter(size)).multilineTextAlignment(.center).textInputAutocapitalization(.characters).autocorrectionDisabled()
+    func codeSlip(size: Double, turn: Double = -1) -> some View {
+        font(.archivo(size, 800)).multilineTextAlignment(.center).textInputAutocapitalization(.characters).autocorrectionDisabled().textFieldStyle(.plain).tint(.tomato)
+            .padding(.horizontal, 14).frame(minHeight: 74).onPaperSlip(turn: turn)
     }
 }
 
@@ -42,26 +52,27 @@ struct AgreeScreen: View {
         @Bindable var app = app
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("You're joining \(app.joining.room)").font(.inter(22, .medium)).padding(.top, 36)
-                Text("Read this first. It's what you're saying yes to.").font(.inter(13)).foregroundStyle(Color.quiet).padding(.top, 8)
-                VStack(alignment: .leading, spacing: 10) { ForEach(promises, id: \.self) { Text($0).font(.inter(14)).lineSpacing(4) } }
+                BigTitle(words: "You're joining \(app.joining.room)").padding(.top, 34)
+                Text("Read this first. It's what you're saying yes to.").font(.archivo(16)).padding(.top, 12)
+                VStack(alignment: .leading, spacing: 12) { ForEach(promises, id: \.self) { Text($0).font(.archivo(15)).lineSpacing(3) } }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(16).overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Color.edge, lineWidth: 1.2) }.padding(.vertical, 16)
+                    .padding(.horizontal, 18).padding(.top, 26).padding(.bottom, 20).onPaperSlip(turn: -0.6).padding(.top, 34).padding(.bottom, 20)
                 Tick(words: "I'm 18 or older", on: $app.joining.isAdult)
                 Tick(words: "I agree to the test's rules", on: $app.joining.agreed)
                 ContactLines(asking: "Questions? Write to Kori.").padding(.top, 14)
             }
             .padding(.horizontal, 18).padding(.bottom, 16)
         }
-        .overlay(alignment: .top) { Color.paper.frame(height: 0).background { Color.paper.ignoresSafeArea(edges: .top) } }
+        .scrollIndicators(.hidden)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 10) {
-                Button("Next: your name") { app.screen = .name }.buttonStyle(.ink).disabled(!app.joining.isAdult || !app.joining.agreed)
-                Button("Not my group") { app.screen = .code }.buttonStyle(.quiet)
+                Button("Next: your name") { app.screen = .name }.buttonStyle(.main).disabled(!app.joining.isAdult || !app.joining.agreed)
+                Button("Not my group") { app.screen = .code }.buttonStyle(.clear)
             }
-            .padding(.horizontal, 18).padding(.vertical, 10).background(Color.paper)
-            .overlay(alignment: .top) { Color.line.frame(height: 1) }
+            .padding(.horizontal, 18).padding(.vertical, 10).background { Cloth(color: Course.rules).ignoresSafeArea() }
         }
+        .clothBehindClock(Course.rules)
+        .onCloth(Course.rules)
     }
 }
 
@@ -72,13 +83,14 @@ private struct Tick: View {
     var body: some View {
         Button { on.toggle() } label: {
             HStack(spacing: 12) {
-                RoundedRectangle(cornerRadius: 6).fill(on ? Color.ink : .paper).frame(width: 24, height: 24)
-                    .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, lineWidth: 1.2) }
-                    .overlay { if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(.paper) } }
-                Text(words).multilineTextAlignment(.leading)
+                RoundedRectangle(cornerRadius: 9).fill(on ? Color.ink : .paper.opacity(0.6)).frame(width: 30, height: 30)
+                    .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color.ink, lineWidth: 2) }
+                    .overlay { if on { Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy)).foregroundStyle(.paper) } }
+                Text(words).font(.archivo(17, 600)).multilineTextAlignment(.leading)
             }
-            .frame(minHeight: 44).contentShape(.rect)
+            .frame(minHeight: 48).contentShape(.rect)
         }
+        .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
@@ -89,13 +101,17 @@ struct NameScreen: View {
 
     var body: some View {
         @Bindable var app = app
-        VStack(spacing: 14) {
-            TopBar(title: "What do friends call you?") { app.screen = .agree }
-            TextField("Your name", text: $app.joining.name).inkField().font(.inter(17)).textContentType(.givenName).autocorrectionDisabled().padding(.horizontal, 18)
+        VStack(spacing: 0) {
+            TopBar { app.screen = .agree }
+            BigTitle(words: "What do friends call you?").padding(.top, 14)
+                .padding(.horizontal, 18)
+            TextField("Your name", text: $app.joining.name, prompt: Text("Your name").foregroundStyle(Color.quiet)).font(.archivo(34, 900)).tracking(-1.6).multilineTextAlignment(.center).textFieldStyle(.plain).tint(.tomato).textContentType(.givenName).autocorrectionDisabled()
+                .padding(.horizontal, 14).frame(minHeight: 84).onPaperSlip(turn: -1.4).padding(.horizontal, 34).padding(.top, 36).padding(.bottom, 26)
                 .onChange(of: app.joining.name) { _, name in app.joining.name = name.fitting(Self.longest) }
-            Button("Next: your face") { app.screen = .face }.buttonStyle(.ink).padding(.horizontal, 18)
+            Button("Next: your face") { app.screen = .face }.buttonStyle(.main).padding(.horizontal, 18)
                 .disabled(app.joining.name.trimmingCharacters(in: .whitespaces).isEmpty)
-            Spacer()
+            Spacer(minLength: 0)
         }
+        .onCloth(Course.name)
     }
 }

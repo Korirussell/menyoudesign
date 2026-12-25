@@ -21,7 +21,7 @@ struct MoreButton: View {
 
     var body: some View {
         Button { asking = true } label: {
-            Image("icon-more").foregroundStyle(Color.faint).frame(width: size, height: size).contentShape(.rect)
+            Image("icon-more").foregroundStyle(Color.quiet).frame(width: size, height: size).contentShape(.rect)
         }
         .accessibilityLabel(mine ? thing.kind == "dish" ? "Your dish" : "Delete your \(thing.kind)" : "Report or hide \(maker)'s \(thing.kind)")
         .confirmationDialog(question, isPresented: $asking, titleVisibility: .visible) {

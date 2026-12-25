@@ -55,10 +55,10 @@ struct PushSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Want to know when friends answer?").font(.inter(20, .medium))
-            Text("You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 8)
-            Button("Turn on notifications") { app.turnOnPush() }.buttonStyle(.ink).padding(.top, 18)
-            Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
+            SheetTitle(words: "Want to know when friends answer?")
+            Text("You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most.").font(.archivo(16)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 12)
+            Button("Turn on notifications") { app.turnOnPush() }.buttonStyle(.main).padding(.top, 22)
+            Button("Not now") { app.sheet = nil }.buttonStyle(.clear).padding(.top, 10)
         }
     }
 }

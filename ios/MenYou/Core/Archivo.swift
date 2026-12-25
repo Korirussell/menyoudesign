@@ -26,6 +26,11 @@ enum Archivo {
     }
 }
 
+extension String {
+    static let looseGap = " \u{2009}"
+    var loose: String { lowercased().split(whereSeparator: \.isWhitespace).joined(separator: Self.looseGap) }
+}
+
 extension Font {
     static func archivo(_ size: Double, _ weight: Double = 500) -> Font { Font(UIFontMetrics.default.scaledFont(for: Archivo.cut(size, weight: weight), maximumPointSize: size * 1.25)) }
 }

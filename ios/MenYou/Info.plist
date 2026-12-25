@@ -6,11 +6,13 @@
 	<string>Writes down what you say, on your phone only, so friends can read along in your chef's speech bubble.</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Inter-Light.ttf</string>
-		<string>Inter-Regular.ttf</string>
-		<string>Inter-Medium.ttf</string>
 		<string>NanumPenScript.ttf</string>
 		<string>Archivo[wdth,wght].ttf</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>tablecloth</string>
+	</dict>
 </dict>
 </plist>

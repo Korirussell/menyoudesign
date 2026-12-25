@@ -66,7 +66,7 @@ struct FeedScreen: View {
 
     private func top(_ room: Room) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("menyou").font(Font(Archivo.cut(30, weight: 900))).italic().tracking(-2.1).fixedSize()
+            Wordmark(size: 30)
             Spacer()
             Text(app.feed?.group ?? "").font(.archivo(13)).lineLimit(1)
         }
@@ -97,12 +97,10 @@ private struct NoKitchen: View {
     @Environment(AppState.self) private var app
 
     var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            Text("Couldn't reach the kitchen").font(.archivo(22, 700))
-            Button("Try again") { app.busyWith { try await app.refresh() } }.buttonStyle(.ink)
-            Spacer()
+        VStack(alignment: .leading, spacing: 24) {
+            BigTitle(words: "Couldn't reach the kitchen")
+            Button("Try again") { app.busyWith { try await app.refresh() } }.buttonStyle(.main)
         }
-        .padding(.horizontal, 40)
+        .padding(.horizontal, 30).onCloth(Cloth.plain)
     }
 }

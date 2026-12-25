@@ -16,7 +16,7 @@ struct ChompMark: View {
         Button { app.chomp(dish, size: size(after: since.map { Date.now.timeIntervalSince($0) } ?? 0)) } label: {
             TimelineView(.animation(paused: since == nil)) { clock in
                 let held = since.map { clock.date.timeIntervalSince($0) } ?? 0, growing = held >= Self.wakes, grown = growing ? min(Self.most, held / Self.growsFor) : 0, size = size(after: held)
-                mark
+                mark(growing ? size : nil)
                     .frame(width: 66, height: 66).scaleEffect(1 + grown).frame(width: 78, height: 72)
                     .overlay(alignment: .top) {
                         if growing {
@@ -39,9 +39,9 @@ struct ChompMark: View {
         }
     }
 
-    @ViewBuilder private var mark: some View {
-        let biting = app.chomping == dish.id && !still
-        if dish.isDrink { SipMouth(done: mine || chomped, sipping: biting) } else { Teeth(shut: mine || chomped, biting: biting) }
+    @ViewBuilder private func mark(_ growing: BiteSize?) -> some View {
+        let biting = app.chomping == dish.id && !still, taken = chomped ? dish.bite(by: app.feed?.me ?? "") : growing
+        if dish.isDrink { SipGlass(gone: taken?.drained ?? 0, done: mine || chomped, sipping: biting) } else { Teeth(shut: mine || chomped, biting: biting) }
     }
 }
 

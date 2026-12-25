@@ -8,7 +8,7 @@ struct EverythingSaid: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            Text("everything said").font(Font(Archivo.cut(38, weight: 900))).tracking(-2.1).accessibilityAddTraits(.isHeader)
+            SheetTitle(words: "everything said", size: 38)
             if let now {
                 if let story = now.story { row(Spoken(who: now.who, story: story)) }
                 ForEach(now.reviews, id: \.who) { review in

@@ -28,7 +28,7 @@ struct TableThing: View {
             Text(name.lowercased()).font(Font(Archivo.cut(long ? 12.5 : 14, weight: 800))).tracking(-0.56).lineSpacing(-3).minimumScaleFactor(0.6).multilineTextAlignment(.center).lineLimit(3).frame(maxWidth: 66)
         }
         .foregroundStyle(Color.pen).padding(6).frame(width: 84, height: 84)
-        .background { Circle().fill(Color(hex: 0xFFF9EC)).overlay { Circle().inset(by: 4.75).stroke(Color.pen, lineWidth: 1.5) } }
+        .background { Circle().fill(Color.coaster).overlay { Circle().inset(by: 4.75).stroke(Color.pen, lineWidth: 1.5) } }
     }
 
     private var polaroid: some View {
@@ -37,7 +37,7 @@ struct TableThing: View {
             Text(thing.caption ?? "").font(.custom("NanumPen-Regular", fixedSize: 15)).foregroundStyle(Color.pen).lineLimit(1).minimumScaleFactor(0.6).frame(height: 20)
         }
         .padding([.horizontal, .top], 6).frame(width: 92).background(.white)
-        .overlay(alignment: .top) { Color(hex: 0xF7E2A0).opacity(0.82).frame(width: 42, height: 17).rotationEffect(.degrees(-3)).offset(y: -9) }
+        .overlay(alignment: .top) { Tape().rotationEffect(.degrees(-3)).offset(y: -9) }
     }
 }
 

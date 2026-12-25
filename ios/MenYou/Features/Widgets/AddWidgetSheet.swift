@@ -28,16 +28,16 @@ struct AddWidgetSheet: View {
                 let step = Int((clock.date.timeIntervalSince(opened) / Self.stepSeconds).rounded()) % Self.steps.count
                 VStack(spacing: 0) {
                     MiniHome(step: step, dish: friends)
-                    Text(friends == nil ? "When a friend posts, it lands on your home screen" : "Friends' food, right on your home screen").font(.inter(20, .medium)).padding(.top, 18)
-                    Text("New dishes and chomps show up there without opening the app.").font(.inter(13)).foregroundStyle(Color.quiet).lineSpacing(4).padding(.top, 6).padding(.bottom, 8)
+                    SheetTitle(words: friends == nil ? "When a friend posts, it lands on your home screen" : "Friends' food, right on your home screen").padding(.top, 20)
+                    Text("New dishes and chomps show up there without opening the app.").font(.archivo(16)).foregroundStyle(Color.soft).lineSpacing(3).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8).padding(.bottom, 12)
                     ForEach(Self.steps.indices, id: \.self) { i in
                         HStack(spacing: 12) {
-                            Text("\(i + 1)").font(.inter(12)).frame(width: 24, height: 24).overlay { Circle().strokeBorder(lineWidth: 1.2) }
-                            Text(Self.steps[i]).font(.inter(13.5))
+                            Text("\(i + 1)").font(.archivo(14, 800)).foregroundStyle(i == step ? .white : Color.ink).frame(width: 30, height: 30).background(i == step ? Color.tomato : .ink.opacity(0.08), in: .circle)
+                            Text(Self.steps[i]).font(.archivo(16, i == step ? 700 : 500))
                             Spacer(minLength: 0)
                         }
-                        .foregroundStyle(i == step ? Color.ink : Color.pale)
-                        .padding(.vertical, 7).padding(.horizontal, 4)
+                        .foregroundStyle(i == step ? Color.ink : Color.quiet)
+                        .padding(.vertical, 6)
                         .accessibilityElement(children: .combine)
                     }
                 }
@@ -47,9 +47,8 @@ struct AddWidgetSheet: View {
                 app.sheet = nil
                 app.say("Swipe up to your home screen and hold an empty spot")
             }
-            .buttonStyle(.ink).padding(.top, 14)
-            Button("Not now") { app.sheet = nil }.buttonStyle(.quiet).padding(.top, 10)
+            .buttonStyle(.main).padding(.top, 14)
+            Button("Not now") { app.sheet = nil }.buttonStyle(.clear).padding(.top, 10)
         }
-        .multilineTextAlignment(.center)
     }
 }

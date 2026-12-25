@@ -78,7 +78,7 @@ struct SetTable: View {
                 add(.place, "Place", .pin) { adding = .place }
                 add(.photo, "Photo", .picture) { caption = Date.now.formatted(.dateTime.month(.abbreviated).day()).lowercased(); adding = .photo }
             }
-            Button(action: next) { Text("Next").font(.archivo(18, 800)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 56).background(Color.tomato, in: .capsule).contentShape(.capsule) }
+            Button("Next", action: next).buttonStyle(.main)
         }
         .buttonStyle(.plain)
     }

@@ -27,21 +27,20 @@ struct StickerSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Stickers").font(.inter(17, .medium))
-                Spacer()
-                Text("\(stickers.count) of \(Self.most)").font(.inter(12)).foregroundStyle(Color.faint)
+                SheetTitle(words: "Stickers")
+                Text("\(stickers.count) of \(Self.most)").font(.archivo(15, 600)).foregroundStyle(Color.soft)
             }
             stage
-            Text("Drag to move · tap one to take it off").font(.inter(12)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
+            Text("Drag to move · tap one to take it off").font(.archivo(14)).foregroundStyle(Color.soft).frame(maxWidth: .infinity)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
                 ForEach(Sticker.all, id: \.self) { id in
                     Button { add(id) } label: {
-                        Image("sticker-" + id).resizable().scaledToFit().padding(8).frame(height: 52).frame(maxWidth: .infinity).background(Color.sheet, in: .rect(cornerRadius: 12))
+                        Image("sticker-" + id).resizable().scaledToFit().padding(8).frame(height: 52).frame(maxWidth: .infinity).background(Color.tray, in: .rect(cornerRadius: 16))
                     }
                     .accessibilityLabel("Add \(id)").opacity(stickers.contains { $0.id == id } ? 0.35 : 1)
                 }
             }
-            Button(app.busy ? "Saving…" : "Done") { app.garnish(dish, with: stickers) { dismiss() } }.buttonStyle(.ink)
+            Button(app.busy ? "Saving…" : "Done") { app.garnish(dish, with: stickers) { dismiss() } }.buttonStyle(.main)
         }
     }
 
@@ -63,7 +62,7 @@ struct StickerSheet: View {
                     .scaleEffect(space.size.width / DishPicture.size.width, anchor: .topLeading)
                 }
             }
-            .clipShape(.rect(cornerRadius: 4))
+            .background { Cloth(color: app.feed?.cloth(of: dish.who) ?? Cloth.plain) }.clipShape(.rect(cornerRadius: 28))
     }
 
     private func add(_ id: String) {

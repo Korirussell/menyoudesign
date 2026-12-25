@@ -7,7 +7,7 @@ struct FreshFromTheKitchen: Widget {
         StaticConfiguration(kind: "FreshFromTheKitchen", provider: Waiter()) { serving in
             ServingView(moment: serving.moment)
                 .foregroundStyle(Color.ink).dynamicTypeSize(.large)
-                .containerBackground(Color.card, for: .widget)
+                .containerBackground(for: .widget) { Cloth(color: serving.moment.cloth) }
         }
         .configurationDisplayName("Fresh from the kitchen")
         .description("Your friends' newest dish. Take a chomp right here.")
@@ -31,7 +31,10 @@ struct Waiter: TimelineProvider {
 }
 
 struct Serving: TimelineEntry {
-    enum Moment { case dish(Plated), quiet, signedOut }
+    enum Moment {
+        case dish(Plated), quiet, signedOut
+        var cloth: UInt32 { if case .dish(let plated) = self { plated.cloth } else { Cloth.plain } }
+    }
     let date = Date.now
     let moment: Moment
 }
@@ -40,5 +43,7 @@ struct Plated {
     let dish: Dish
     let cook: String
     let image: UIImage?
+    let cloth: UInt32
+    let mine: BiteSize
     let chomped, clean: Bool
 }

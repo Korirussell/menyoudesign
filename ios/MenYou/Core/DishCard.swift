@@ -12,19 +12,16 @@ struct DishPicture: View {
 
     var body: some View {
         ZStack {
-            Color.card
             if clean {
-                Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
                 CleanPlate(dregs: dregs)
             } else if plate != .photo {
-                Image("crayon-mango").resizable().frame(width: 260, height: 210).opacity(0.55).offset(y: 9)
                 PlateView(style: plate)
                 BittenFood(image: image, bites: bites, fills: false)
                     .frame(width: Self.foodSize, height: Self.foodSize)
                     .rotationEffect(.degrees(-6))
                     .shadow(color: .black.opacity(0.14), radius: 4, y: 6)
             } else {
-                BittenFood(image: image, bites: bites, fills: true)
+                BittenFood(image: image, bites: bites, fills: true).clipShape(.rect(cornerRadius: 28))
             }
             ForEach(stickers) { StickerView(sticker: $0) }
         }

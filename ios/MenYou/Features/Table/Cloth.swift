@@ -1,6 +1,7 @@
 import SwiftUI
 
 extension Hat {
+    var cloth: UInt32 { cloths[0] }
     fileprivate var cloths: [UInt32] {
         switch self {
         case .classic: [0xEFE3CF, 0xDDD0E8]
@@ -54,4 +55,9 @@ struct Cloth: View {
             }
         }
     }
+}
+
+extension View {
+    func onCloth(_ color: UInt32) -> some View { frame(maxWidth: .infinity, maxHeight: .infinity).background(Cloth(color: color).ignoresSafeArea()) }
+    func clothBehindClock(_ color: UInt32) -> some View { overlay(alignment: .top) { Color.clear.frame(height: 0).background { Cloth(color: color).ignoresSafeArea(edges: .top) } } }
 }

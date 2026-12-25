@@ -81,7 +81,7 @@ struct CameraView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> Preview {
         let view = Preview()
-        view.backgroundColor = UIColor(Color.card)
+        view.backgroundColor = UIColor(Color.pen)
         view.video.videoGravity = .resizeAspectFill
         view.video.session = camera.session
         return view

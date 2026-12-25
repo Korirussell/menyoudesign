@@ -101,6 +101,7 @@ See `docs/decide-on-device.md`: face cut-out, spotting an open mouth, blocking p
 
 ## On iPhone
 
+- **Joining is a walk across tablecloths:** mango for the code, matcha for the rules, pink for your name, sky for your face. Your chef then lands on a plate, on the cloth of the hat you pick, and the cloth changes as you try hats. What you type goes on a taped paper slip, and so do the rules.
 - The guide is a head outline with ears: "Your whole head in the outline, hair and ears too."
 - Each head is cut out along its real outline, without neck, shoulders or background. Hair past the jaw stays, trimmed round at the chin.
 - The two pictures are levelled and lined up by the eyes, so the head doesn't jump when the mouth opens. The open mouth sits where the head splits to talk. The hair above the hat line is rounded off, since the hat covers it, so the face fills the sticker and stays readable at 24 points.

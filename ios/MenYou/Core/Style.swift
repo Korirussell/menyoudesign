@@ -8,13 +8,9 @@ extension Color {
     static let ink = Color(light: 0x1A1A1A, dark: 0xFBF1E4)
     static let soft = Color(light: 0x555555, dark: 0xE3D2C1)
     static let quiet = Color(light: 0x757575, dark: 0xCDB7A4)
-    static let faint = Color(light: 0x9A9A9A, dark: 0xB9A08C)
-    static let pale = Color(light: 0xB0B0B0, dark: 0xA08674)
-    static let edge = Color(light: 0xD8D8D8, dark: 0x7A5E4F)
-    static let line = Color(light: 0xEFEFEF, dark: 0x5E4538)
-    static let card = Color(light: 0xF7F7F7, dark: 0x553D32)
-    static let sheet = Color(light: 0xF7F7F7, dark: 0xE9E2D8)
+    static let tray = Color(light: 0xF7F7F7, dark: 0xE9E2D8)
     static let pen = Color(hex: 0x1A1A1A)
+    static let coaster = Color(hex: 0xFFF9EC)
     static let mango = Color(hex: 0xF7DA92)
     static let tomato = Color(light: 0xFF4526, dark: 0xF47A5E)
 }
@@ -23,49 +19,55 @@ extension ShapeStyle where Self == Color {
     static var paper: Color { Color.paper }
 }
 
-extension Font {
-    enum Heft: String { case light = "Inter-Light", regular = "Inter-Regular", medium = "Inter-Medium" }
-    static func inter(_ size: CGFloat, _ heft: Heft = .regular) -> Font { .custom(heft.rawValue, size: size) }
-    static func hand(_ size: CGFloat) -> Font { .custom("NanumPen-Regular", size: size) }
-}
-
 extension RangeExpression where Self == PartialRangeThrough<DynamicTypeSize> {
     static var readable: Self { ...DynamicTypeSize.xxLarge }
 }
 
 struct PillButton: ButtonStyle {
-    enum Kind { case ink, outline, quiet }
-    var kind = Kind.ink
+    enum Kind { case main, second, clear }
+    var kind = Kind.main
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.inter(kind == .quiet ? 14 : kind == .outline ? 15 : 16, .medium))
-            .foregroundStyle(kind == .ink ? .paper : Color.ink)
-            .frame(maxWidth: .infinity, minHeight: kind == .quiet ? 46 : 50)
-            .background(kind == .ink ? Color.ink : .paper, in: .capsule)
-            .overlay { Capsule().strokeBorder(kind == .outline ? Color.ink : kind == .quiet ? Color.edge : .clear, lineWidth: 1.2) }
+            .font(kind == .main ? .archivo(18, 800) : kind == .second ? .archivo(17, 700) : .archivo(16, 600))
+            .foregroundStyle(kind == .main ? .white : kind == .second ? .paper : Color.ink)
+            .frame(maxWidth: .infinity, minHeight: kind == .main ? 56 : kind == .second ? 52 : 48)
+            .background(kind == .main ? Color.tomato : kind == .second ? .ink : .ink.opacity(0.08), in: .capsule)
             .contentShape(.capsule)
             .opacity(enabled ? configuration.isPressed ? 0.8 : 1 : 0.35)
     }
 }
 
 extension ButtonStyle where Self == PillButton {
-    static var ink: PillButton { PillButton() }
-    static var outline: PillButton { PillButton(kind: .outline) }
-    static var quiet: PillButton { PillButton(kind: .quiet) }
+    static var main: PillButton { PillButton() }
+    static var second: PillButton { PillButton(kind: .second) }
+    static var clear: PillButton { PillButton(kind: .clear) }
+}
+
+struct SheetTitle: View {
+    let words: String
+    var size = 34.0
+
+    var body: some View {
+        Text(words.loose).font(Font(Archivo.cut(size, weight: 900))).tracking(size * -0.048).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityLabel(words).accessibilityAddTraits(.isHeader)
+    }
+}
+
+struct Wordmark: View {
+    let size: Double
+    var body: some View { Text("menyou").font(Font(Archivo.cut(size, weight: 900))).italic().tracking(size * -0.07).fixedSize().accessibilityLabel("MenYou") }
 }
 
 struct Bubble: View {
     let text: String
-    var size: CGFloat = 13
-    private static let long = 40
 
     var body: some View {
-        Text(text).font(.inter(text.count > Self.long ? size * 0.82 : size)).multilineTextAlignment(.center).foregroundStyle(Color.ink)
-            .padding(.horizontal, size > 13 ? 16 : 12).padding(.vertical, size > 13 ? 8 : 5)
-            .background(.paper, in: .rect(cornerRadius: 14))
-            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.ink, lineWidth: 1.2) }
+        Text(text).font(.archivo(16, 700)).multilineTextAlignment(.center).foregroundStyle(.paper)
+            .padding(.horizontal, 16).padding(.vertical, 9)
+            .background(Color.ink, in: .rect(cornerRadius: 20))
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -77,30 +79,28 @@ struct Chip: View {
 
     var body: some View {
         Button(action: pick) {
-            Text(label).font(.inter(12.5)).foregroundStyle(on ? .paper : Color.ink)
-                .frame(maxWidth: .infinity, minHeight: 30)
-                .background(on ? Color.ink : .paper, in: .capsule)
-                .overlay { Capsule().strokeBorder(Color.ink, lineWidth: 1.2) }
+            Text(label).font(.archivo(14, 600)).foregroundStyle(on ? .paper : Color.ink)
+                .frame(maxWidth: .infinity, minHeight: 38)
+                .background(on ? Color.ink : .ink.opacity(0.08), in: .capsule).padding(.vertical, 3).contentShape(.rect)
         }
+        .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
 struct TopBar: View {
-    let title: String
+    var title = ""
     var note = ""
     let back: () -> Void
 
     var body: some View {
-        HStack(spacing: 6) {
-            Button(action: back) { Image("icon-back").frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Back")
-            Text(title).font(.inter(17, .medium))
+        HStack {
+            Button(action: back) { Icon.back.frame(width: 24, height: 24).frame(width: 44, height: 44).background(Color.paper.opacity(0.6), in: .circle).contentShape(.circle) }.buttonStyle(.plain).accessibilityLabel("Back")
             Spacer()
-            Text(note).font(.inter(12)).foregroundStyle(Color.faint).padding(.trailing, 8)
+            Text(note).font(.archivo(14, 600)).foregroundStyle(Color.soft)
         }
-        .padding(.horizontal, 10)
-        .frame(height: 50)
-        .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
+        .overlay { Text(title).font(.archivo(17, 700)) }
+        .padding(.horizontal, 16).frame(height: 50)
     }
 }
 
@@ -121,9 +121,9 @@ struct ToastView: View {
     var body: some View {
         VStack {
             if !text.isEmpty {
-                Text(text).font(.inter(13)).foregroundStyle(.paper).multilineTextAlignment(.center)
-                    .padding(.horizontal, 16).padding(.vertical, 9)
-                    .background(Color.ink, in: .rect(cornerRadius: 18))
+                Text(text).font(.archivo(14, 600)).foregroundStyle(.paper).multilineTextAlignment(.center)
+                    .padding(.horizontal, 17).padding(.vertical, 10)
+                    .background(Color.ink, in: .rect(cornerRadius: 20))
                     .shadow(color: .black.opacity(0.18), radius: 9, y: 6)
             }
             Spacer()
@@ -134,12 +134,19 @@ struct ToastView: View {
     }
 }
 
-struct InkField: ViewModifier {
-    @FocusState private var typing: Bool
+struct Tape: View {
+    var width = 42.0
+    var body: some View { Color(hex: 0xF7E2A0).opacity(0.82).frame(width: width, height: width * 0.4) }
+}
+
+private struct PaperSlip: ViewModifier {
+    let turn: Double
 
     func body(content: Content) -> some View {
-        content.focused($typing).textFieldStyle(.plain).padding(.horizontal, 12).frame(height: 50)
-            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(typing ? Color.ink : Color.edge, lineWidth: 1.2) }
+        content.frame(maxWidth: .infinity)
+            .background { Rectangle().fill(.paper).shadow(color: Color(hex: 0x280F00).opacity(0.2), radius: 5, y: 7) }
+            .overlay(alignment: .top) { Tape(width: 64).rotationEffect(.degrees(-3)).offset(y: -13).allowsHitTesting(false) }
+            .rotationEffect(.degrees(turn))
     }
 }
 
@@ -148,18 +155,18 @@ private struct FittedSheet: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(.horizontal, 18).padding(.top, 26).padding(.bottom, 12)
+            .padding(.horizontal, 22).padding(.top, 30).padding(.bottom, 12)
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
             .presentationDetents([.height(height)])
             .presentationDragIndicator(.visible)
-            .presentationCornerRadius(18)
+            .presentationCornerRadius(38)
             .presentationBackground(.paper)
     }
 }
 
 extension View {
-    func inkField() -> some View { modifier(InkField()) }
+    func onPaperSlip(turn: Double = -1) -> some View { modifier(PaperSlip(turn: turn)) }
     func shrinksToFit(_ size: CGSize) -> some View {
         GeometryReader { space in
             scaleEffect(min(1, space.size.height / size.height)).position(x: space.size.width / 2, y: space.size.height / 2)

@@ -9,9 +9,7 @@
 	</dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Inter-Regular.ttf</string>
-		<string>Inter-Medium.ttf</string>
-		<string>NanumPenScript.ttf</string>
+		<string>Archivo[wdth,wght].ttf</string>
 	</array>
 </dict>
 </plist>

@@ -7,6 +7,7 @@ struct FaceScreen: View {
     @State private var flash = false
     @State private var first: Snap?
     @State private var misses = 0
+    private static let plate = CGSize(width: 320, height: 320)
     private enum Step { case closed, open, off, got }
     private struct Snap { let photo: UIImage, head: SnappedHead? }
 
@@ -24,6 +25,8 @@ struct FaceScreen: View {
             case .got: got
             }
         }
+        .onCloth(step == .got ? app.joining.hat.cloth : Course.face)
+        .animation(.easeInOut(duration: 0.3), value: app.joining.hat)
         .task { await open() }
         .onDisappear { camera.stop() }
     }
@@ -36,12 +39,12 @@ struct FaceScreen: View {
                 if app.kitchen is SampleKitchen { Image(uiImage: SampleKitchen.selfie(open: step == .open)).resizable().scaledToFill().frame(width: CameraView.window.width, height: CameraView.window.height) }
                 #endif
                 FaceGuide().frame(width: CameraView.window.width, height: CameraView.window.height)
-                Bubble(text: app.busy ? "cutting you out…" : step == .closed ? "mouth closed" : "now say ahh!", size: 15).padding(.top, 22)
+                Bubble(text: app.busy ? "cutting you out…" : step == .closed ? "mouth closed" : "now say ahh!").padding(.top, 22)
                 Color.white.opacity(flash ? 1 : 0).allowsHitTesting(false)
             }
             .frame(width: CameraView.window.width, height: CameraView.window.height)
-            .clipShape(.rect(cornerRadius: 4)).shrinksToFit(CameraView.window)
-            Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.inter(12.5)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+            .clipShape(.rect(cornerRadius: 28)).shrinksToFit(CameraView.window)
+            Text("Your whole head in the outline, hair and ears too.\nLive camera only, so every chef is really them.").font(.archivo(14)).multilineTextAlignment(.center).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Shutter(label: step == .closed ? "Snap 1 of 2: mouth closed" : "Snap 2 of 2: mouth open") { snap() }
             Spacer(minLength: 0)
@@ -52,34 +55,34 @@ struct FaceScreen: View {
     private var off: some View {
         VStack(spacing: 10) {
             Spacer()
-            ChefHead(face: .drawn(hat: app.joining.hat), size: 120)
-            Text("The camera is off").font(.inter(20, .medium)).padding(.top, 14)
-            Text("Turn it on for MenYou in Settings, or start with a drawn face and snap yours later.").font(.inter(13)).foregroundStyle(Color.quiet).multilineTextAlignment(.center).padding(.horizontal, 40)
+            ChefHead(face: .drawn(hat: app.joining.hat), size: 150)
+            BigTitle(words: "The camera is off").padding(.top, 30)
+            Text("Turn it on for MenYou in Settings, or start with a drawn face and snap yours later.").font(.archivo(16)).frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
-            Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(.ink)
-            Button("Use a drawn face for now") { keep(Face.drawn(hat: .classic).closed, Face.drawn(hat: .classic).open) }.buttonStyle(.quiet).padding(.bottom, 10)
+            Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(.main)
+            Button("Use a drawn face for now") { keep(Face.drawn(hat: .classic).closed, Face.drawn(hat: .classic).open) }.buttonStyle(.clear).padding(.bottom, 10)
         }
         .padding(.horizontal, 18)
     }
 
     private var got: some View {
         VStack(spacing: 0) {
-            ZStack(alignment: .top) {
-                Color.card
-                Text("hello, chef").font(.hand(28)).foregroundStyle(Color.quiet).padding(.top, 14)
-                ChefHead(face: chef, size: 168).padding(.top, 104)
+            BigTitle(words: "hello, chef").padding(.vertical, 10)
+            ZStack {
+                ServedPlate(picture: nil, plate: .porcelain)
+                ChefHead(face: chef, size: 168).offset(y: 26)
             }
-            .frame(height: 330).clipShape(.rect(cornerRadius: 4)).padding(.top, 13)
-            HStack {
-                Text("Pick a hat").font(.inter(13, .medium))
+            .frame(width: Self.plate.width, height: Self.plate.height).shrinksToFit(Self.plate).frame(maxWidth: .infinity)
+            HStack(alignment: .firstTextBaseline) {
+                Text("Pick a hat").font(.archivo(18, 800))
                 Spacer()
-                Text("change it anytime").font(.inter(11.5)).foregroundStyle(Color.faint)
+                Text("change it anytime").font(.archivo(14)).foregroundStyle(Color.soft)
             }
             .padding(.vertical, 12)
             HatPicker()
-            Spacer()
-            Button(app.joining.changingFace ? "Keep this face" : "That's my chef") { app.keepFace() }.buttonStyle(.ink)
-            Button("Snap it again") { Task { await open() } }.buttonStyle(.quiet).padding(.vertical, 10)
+            Spacer(minLength: 14)
+            Button(app.joining.changingFace ? "Keep this face" : "That's my chef") { app.keepFace() }.buttonStyle(.main)
+            Button("Snap it again") { Task { await open() } }.buttonStyle(.clear).padding(.vertical, 10)
         }
         .padding(.horizontal, 16)
     }
@@ -141,13 +144,14 @@ private struct HatPicker: View {
         HStack(spacing: 6) {
             ForEach(Hat.allCases, id: \.self) { hat in
                 Button { app.joining.hat = hat } label: {
-                    VStack(spacing: 4) {
-                        HatView(color: hat.color).frame(width: 40, height: 36)
-                        Text(hat.rawValue.capitalized).font(.inter(10)).lineLimit(1).minimumScaleFactor(0.8)
+                    VStack(spacing: 6) {
+                        HatView(color: hat.color).frame(width: 36, height: 32).frame(width: 54, height: 54).background(Color.coaster, in: .circle)
+                            .overlay { Circle().inset(by: 2.5).stroke(app.joining.hat == hat ? Color.tomato : .clear, lineWidth: 5) }
+                        Text(hat.rawValue.capitalized).font(.archivo(12, app.joining.hat == hat ? 800 : 500)).lineLimit(1).minimumScaleFactor(0.8)
                     }
-                    .padding(.top, 12).padding(.bottom, 8).frame(maxWidth: .infinity)
-                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(app.joining.hat == hat ? Color.ink : Color.line, lineWidth: 1.2) }
+                    .frame(maxWidth: .infinity).contentShape(.rect)
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel("\(hat.rawValue) hat")
             }
         }

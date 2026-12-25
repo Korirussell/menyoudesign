@@ -86,7 +86,7 @@ struct SampleDaySwitch: View {
 
     var body: some View {
         HStack {
-            Text("Sample day").font(.inter(14))
+            Text("Sample day").font(.archivo(16, 600))
             Spacer()
             ForEach(SampleDay.allCases, id: \.self) { day in
                 Chip(label: day.rawValue, on: false) {

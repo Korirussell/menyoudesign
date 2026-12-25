@@ -29,7 +29,7 @@ struct RootView: View {
             if app.sheet?.onTheTable != false { ToastView(text: app.toast) }
         }
         .foregroundStyle(Color.ink)
-        .font(.inter(15))
+        .font(.archivo(15))
         .sheet(item: Binding { app.sheet.flatMap { $0.onTheTable ? nil : $0 } } set: { if $0 == nil, app.sheet?.onTheTable == false { app.sheet = nil } }) { sheet in
             Group {
                 switch sheet {
@@ -59,7 +59,8 @@ struct RootView: View {
 
 private struct OpeningScreen: View {
     var body: some View {
-        Muncher(face: .drawn(hat: .classic), size: 72)
+        Muncher(face: .drawn(hat: .classic), size: 96)
+            .onCloth(Cloth.plain)
             .accessibilityElement().accessibilityLabel("Opening the kitchen")
     }
 }

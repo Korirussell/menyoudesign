@@ -76,29 +76,29 @@ struct UndoBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Text((outgoing.replacing ? "New review goes out" : "Your review goes out") + " in a sec").font(.inter(13.5)).lineLimit(1).minimumScaleFactor(0.8)
+            Text((outgoing.replacing ? "New review goes out" : "Your review goes out") + " in a sec").font(.archivo(15, 600)).lineLimit(1).minimumScaleFactor(0.8)
             Spacer(minLength: 6)
             button("Hear it") { app.hearOutgoing() }
             button("Undo") { app.takeBack() }.underline()
         }
         .foregroundStyle(.paper)
-        .padding(.leading, 16).padding(.trailing, 4).padding(.vertical, 4)
+        .padding(.leading, 18).padding(.trailing, 6).padding(.vertical, 5)
         .background(Color.ink)
         .overlay(alignment: .bottomLeading) { timeLeft }
-        .clipShape(.rect(cornerRadius: 14))
+        .clipShape(.rect(cornerRadius: 24))
         .shadow(color: .black.opacity(0.18), radius: 9, y: 6)
         .padding(.horizontal, 16).padding(.bottom, 26)
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
     private func button(_ name: String, _ tap: @escaping () -> Void) -> some View {
-        Button(action: tap) { Text(name).font(.inter(13, .medium)).padding(.horizontal, 11).frame(minHeight: 44).contentShape(.rect) }
+        Button(action: tap) { Text(name).font(.archivo(15, 800)).padding(.horizontal, 11).frame(minHeight: 44).contentShape(.rect) }
     }
 
     private var timeLeft: some View {
         TimelineView(.animation(paused: outgoing.closes == nil)) { clock in
             let left = outgoing.closes.map { max(0, $0.timeIntervalSince(clock.date)) / outgoing.seconds } ?? 1
-            Color(hex: 0xE8837A).frame(height: 3).scaleEffect(x: min(1, left), anchor: .leading)
+            Color.tomato.frame(height: 3).scaleEffect(x: min(1, left), anchor: .leading)
         }
         .frame(height: 3)
     }

@@ -149,7 +149,7 @@ struct CleanPlate: View {
                 Circle().fill(Color(hex: 0xEDF4F8)).frame(width: 252, height: 252).blendMode(.multiply)
             }
             .overlay { if let dregs { EmptyGlass(color: dregs).scaleEffect(0.95).offset(y: -20) } }
-            .overlay { Text(dregs == nil ? "clean plate" : "all gone").font(.hand(34)).foregroundStyle(Color.pen).offset(y: dregs == nil ? 0 : 76) }
+            .overlay { Text(dregs == nil ? "clean plate" : "all gone").font(Font(Archivo.giant(29))).tracking(-1.7).foregroundStyle(Color.pen).offset(y: dregs == nil ? 0 : 76) }
             .overlay { sparkle(34).offset(x: 78, y: -70) }
             .overlay { sparkle(20).offset(x: 102, y: -38) }
             .overlay { sparkle(24).offset(x: -84, y: 66) }

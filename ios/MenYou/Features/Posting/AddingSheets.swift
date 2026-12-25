@@ -1,11 +1,6 @@
 import PhotosUI
 import SwiftUI
 
-private struct Title: View {
-    let words: String
-    var body: some View { Text(words).font(Font(Archivo.cut(30, weight: 900))).tracking(-1.65).frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader) }
-}
-
 private struct Field: View {
     let label, hint: String
     @Binding var text: String
@@ -17,10 +12,6 @@ private struct Field: View {
             .onChange(of: text) { _, now in text = now.fitting(longest) }
             .accessibilityLabel(label)
     }
-}
-
-private struct Big: ViewModifier {
-    func body(content: Content) -> some View { content.font(.archivo(17, 700)).foregroundStyle(.paper).frame(maxWidth: .infinity, minHeight: 52).background(Color.ink, in: .capsule).contentShape(.capsule) }
 }
 
 struct AskSheet: View {
@@ -37,7 +28,7 @@ struct AskSheet: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Title(words: title)
+            SheetTitle(words: title)
             HStack(spacing: 8) {
                 Field(label: title, hint: hint, text: $words, longest: longest, keys: keys).focused($typing).onSubmit { if !tidy.isEmpty { done(tidy) } }
                 Button { done(tidy) } label: { Icon.play.frame(width: 20, height: 20).foregroundStyle(.paper).frame(width: 52, height: 52).background(Color.ink, in: .circle) }
@@ -56,11 +47,11 @@ struct CheckReceipt: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Title(words: "did I read that right?")
+            SheetTitle(words: "did I read that right?")
             Field(label: "Total", hint: "the total", text: $receipt.total, longest: Serving.longestTotal, keys: .numbersAndPunctuation)
             Field(label: "Place on the receipt", hint: "the place (you can skip this)", text: $receipt.from, longest: Serving.longestPlace)
             Text("Read on your phone. The picture is already gone, only these two are kept.").font(.archivo(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity, alignment: .leading)
-            Button { done(receipt) } label: { Text("Put it on the table").modifier(Big()) }.disabled(blank).opacity(blank ? 0.35 : 1)
+            Button("Put it on the table") { done(receipt) }.buttonStyle(.main).disabled(blank)
         }
         .buttonStyle(.plain)
     }
@@ -77,9 +68,9 @@ struct TapePhoto: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Title(words: "tape a photo down")
+            SheetTitle(words: "tape a photo down")
             Field(label: "Caption", hint: "write on it (you can skip this)", text: $caption, longest: Serving.longestCaption)
-            Button(action: snap) { Text("Take one now").modifier(Big()) }
+            Button("Take one now", action: snap).buttonStyle(.main)
             PhotosPicker(selection: $choice, matching: .images) { Text("Pick from your photos").font(.archivo(16, 600)).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect) }
             Text("Only your group can see this photo").font(.archivo(14)).foregroundStyle(Color.quiet)
         }

@@ -36,9 +36,10 @@ struct FixCutOut: View {
                 case .tap(let spot): pick(spot)
                 }
             }
+            .clipShape(.rect(cornerRadius: 28)).padding(.horizontal, 16).padding(.top, 8)
             tools
         }
-        .background(Color.paper.ignoresSafeArea())
+        .onCloth(app.feed.map { $0.cloth(of: $0.me) } ?? Cloth.plain)
     }
 
     private var tools: some View {
@@ -47,7 +48,7 @@ struct FixCutOut: View {
                 ForEach(CuttingBoard.Tool.allCases.filter { $0 != .pick || shot.things != nil }, id: \.self) { one in Chip(label: one.rawValue, on: tool == one) { tool = one } }
             }
             if tool == .pick {
-                Text("Tap anything in the photo to add it or take it off").font(.inter(12.5)).foregroundStyle(Color.quiet).frame(height: 34)
+                Text("Tap anything in the photo to add it or take it off").font(.archivo(14)).frame(height: 34)
             } else {
                 HStack(spacing: 12) {
                     Circle().fill(Color.ink).frame(width: 7, height: 7)
@@ -57,19 +58,18 @@ struct FixCutOut: View {
                 .frame(height: 34)
             }
             HStack(spacing: 8) {
-                Button("Undo") { if let last = past.popLast() { show(last) } }.buttonStyle(.quiet).disabled(past.isEmpty)
+                Button("Undo") { if let last = past.popLast() { show(last) } }.buttonStyle(.clear).disabled(past.isEmpty)
                 Button("Start over") {
                     change(to: found)
                     fresh += 1
                 }
-                .buttonStyle(.quiet).disabled(!changed)
-                Button(finishing ? "Cutting…" : "Done") { finish() }.buttonStyle(.ink)
+                .buttonStyle(.clear).disabled(!changed)
+                Button(finishing ? "Cutting…" : "Done") { finish() }.buttonStyle(.main)
             }
             .disabled(finishing)
-            Text("Two fingers to zoom and move").font(.inter(11.5)).foregroundStyle(Color.faint)
+            Text("Two fingers to zoom and move").font(.archivo(14)).foregroundStyle(Color.soft)
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
-        .overlay(alignment: .top) { Color.line.frame(height: 1) }
     }
 
     private func change(to new: CutMask) {

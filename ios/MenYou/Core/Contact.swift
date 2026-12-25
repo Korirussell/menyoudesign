@@ -11,12 +11,12 @@ struct ContactLines: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(asking).font(.inter(13)).foregroundStyle(Color.quiet)
+            Text(asking).font(.archivo(15)).foregroundStyle(Color.soft)
             Group {
                 Link(Contact.email, destination: Contact.mail)
                 Link("Privacy and your data", destination: Contact.privacy)
             }
-            .font(.inter(13, .medium)).underline().tint(Color.ink).frame(minHeight: 44)
+            .font(.archivo(15, 600)).underline().tint(Color.ink).frame(minHeight: 44)
         }
     }
 }

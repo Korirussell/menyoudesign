@@ -67,14 +67,18 @@ struct CameraScreen: View {
     }
 
     private var off: some View {
-        VStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             TopBar(title: "Snap your dish") { app.closeCamera() }
             Spacer()
-            Text("The camera is off").font(.archivo(20, 700))
-            Text("Turn it on for MenYou in Settings to post a dish.").font(.archivo(15)).foregroundStyle(Color.quiet)
+            Group {
+                BigTitle(words: "The camera is off")
+                Text("Turn it on for MenYou in Settings to post a dish.").font(.archivo(16))
+            }
+            .padding(.horizontal, 18)
             Spacer()
-            Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(.ink).padding(18)
+            Button("Open Settings") { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }.buttonStyle(.main).padding(18)
         }
+        .onCloth(app.feed.map { $0.cloth(of: $0.me) } ?? Cloth.plain)
     }
 
     private func cutting(_ photo: UIImage) -> some View {
