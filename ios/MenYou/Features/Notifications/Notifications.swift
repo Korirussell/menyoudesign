@@ -9,9 +9,18 @@ struct NoToken: LocalizedError {
     var errorDescription: String? { "Notifications didn't turn on. Try again in a minute" }
 }
 
+struct Hello {
+    let about, who: String, group: String?
+
+    init?(_ note: [AnyHashable: Any]) {
+        guard let about = note["about"] as? String, let who = note["who"] as? String else { return nil }
+        (self.about, self.who, group) = (about, who, note["group"] as? String)
+    }
+}
+
 final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var onTap: (() -> Void)?
-    private var tappedDish: String?, tappedHello = false
+    private var tappedDish: String?, tappedHello: Hello?
     private let token = Reply<String>()
     private static let patience = Duration.seconds(10)
     #if DEBUG
@@ -40,8 +49,8 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
         return tappedDish
     }
 
-    func takeTappedHello() -> Bool {
-        defer { tappedHello = false }
+    func takeTappedHello() -> Hello? {
+        defer { tappedHello = nil }
         return tappedHello
     }
 
@@ -54,8 +63,9 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions { [.banner, .sound] }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        tappedDish = response.notification.request.content.userInfo["dish"] as? String
-        tappedHello = tappedDish == nil
+        let note = response.notification.request.content.userInfo
+        tappedDish = note["dish"] as? String
+        tappedHello = Hello(note)
         onTap?()
     }
 }

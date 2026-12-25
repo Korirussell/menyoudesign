@@ -57,4 +57,4 @@ Above the rest: reviews from your link (**Look**, see `weblink/SPEC.md`), friend
 - If Apple doesn't answer in 10 seconds, it says "Notifications didn't turn on. Try again in a minute" and the buttons work again. The time you spend on Apple's own question doesn't count.
 - **It asks once**, after your first post, review or chomp, whichever comes first, and only when nothing else is going on. If the widget guide is due too, that goes first and this waits for your next visit. Two sheets never open in one visit.
 - Review, comeback and new dish are the only ones for now, under one switch. There's no notifications screen yet.
-- Friend requests, a yes and group invites have no dish in them, so tapping one opens Friends.
+- **Friend requests, a yes and group invites** open Friends, scrolled to that person or invite, which lights up for a moment. If you're already in the group, its page opens. In the middle of something, it waits like a dish does.

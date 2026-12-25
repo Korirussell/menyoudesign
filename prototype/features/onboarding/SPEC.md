@@ -113,7 +113,7 @@ See `docs/decide-on-device.md`: face cut-out, spotting an open mouth, blocking p
 
 ### Without a group code
 
-- Before anything shows, the app asks the server whether it signs people up without codes. If not, the code screen stays.
+- Before anything shows, the app asks the server whether it signs people up without codes. If not, the code screen stays. It remembers a yes for a day.
 - Welcome → the rules and both ticks → name and username → face and hat → the feed.
-- The username is only checked at the very end. If somebody has it, you're back on the name screen with your face kept.
+- The username is checked when you leave its box, before your face. If somebody has it, the line under the box says so and you stay there. It's checked again at the very end; if somebody took it meanwhile, you're back on the name screen with your face kept. No connection, or too many checks, never stops you here.
 - People already in pick a username the next time they open the app. You can change it in You.

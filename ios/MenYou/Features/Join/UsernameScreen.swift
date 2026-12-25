@@ -12,14 +12,19 @@ extension Joining {
 
 struct UsernameSlip: View {
     @Environment(AppState.self) private var app
+    @FocusState private var typing: Bool
 
     var body: some View {
         @Bindable var app = app
         HStack(spacing: 2) {
             Text("@").foregroundStyle(Color.quiet)
             TextField("Username", text: $app.joining.username, prompt: Text("username").foregroundStyle(Color.quiet)).textFieldStyle(.plain).tint(.tomato)
-                .textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username).keyboardType(.asciiCapable).accessibilityLabel("Username")
-                .onChange(of: app.joining.username) { _, words in app.joining.username = Joining.tidy(username: words) }
+                .textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username).keyboardType(.asciiCapable).accessibilityLabel("Username").focused($typing)
+                .onChange(of: app.joining.username) { old, words in
+                    app.joining.username = Joining.tidy(username: words)
+                    if old != app.joining.username { app.joining.trouble = "" }
+                }
+                .onChange(of: typing) { if !typing { Task { await app.checkUsername() } } }
         }
         .font(.archivo(24, 800)).tracking(-0.8)
         .padding(.horizontal, 20).frame(minHeight: 68).onPaperSlip(turn: 0.9)

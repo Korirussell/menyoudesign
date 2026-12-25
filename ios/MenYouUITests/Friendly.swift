@@ -25,15 +25,16 @@ final class Friendly: Diner {
         sleep(1)
         shoot("fr name")
         app.keyboards.buttons["return"].firstMatch.tap()
+        see("Somebody has that username. Try another")
+        shoot("fr taken")
+        press("Next: your face")
+        XCTAssertFalse(app.buttons["Snap 1 of 2: mouth closed"].waitForExistence(timeout: 3))
+        type("_2", into: "Username")
+        app.keyboards.buttons["return"].firstMatch.tap()
         press("Next: your face")
         press("Snap 1 of 2: mouth closed")
         press("Snap 2 of 2: mouth open")
         see("hello, chef")
-        press("That's my chef")
-        see("Somebody has that username. Try another")
-        shoot("fr taken")
-        type("_2", into: "Username")
-        app.keyboards.buttons["return"].firstMatch.tap()
         press("That's my chef")
         see("Nobody's eating yet")
         sleep(1)
@@ -121,6 +122,64 @@ final class Friendly: Diner {
         shoot("fr met")
         press("Done")
         see("Wants to be friends")
+    }
+
+    func testTypeACode() {
+        friendsScreen("-nocamera")
+        press("Scan a code")
+        type("nope", into: "Friend's code")
+        press("Add")
+        see("Codes are 8 letters and numbers")
+        type(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "leel-ee22", into: "Friend's code")
+        shoot("fr typed code")
+        press("Add")
+        see("when Lee says yes")
+        sleep(1)
+        shoot("fr typed code asked")
+    }
+
+    func testFriendNotifications() {
+        for (hello, sight) in [("ask,jo", "Say yes to Jo"), ("invite,ben,soup", "Join Sunday Soup"), ("yes,ben", "Remove or block Ben")] {
+            visit("-hello", hello)
+            see("Let people find me")
+            XCTAssertTrue(app.buttons[sight].firstMatch.waitForExistence(timeout: 20), "never reached \(sight)")
+            sleep(2)
+            XCTAssertTrue(app.buttons[sight].firstMatch.isHittable, "\(sight) is off the screen")
+            shoot("fr hello " + hello.prefix(3))
+        }
+        visit("-hello", "invite,ben,maple")
+        see("Fastest plate this week")
+        shoot("fr hello group")
+    }
+
+    func testANewDishKeepsTheOlderPages() {
+        visit("-pages")
+        let before = everyDish()
+        press("Back to one dish")
+        press("Post a dish")
+        press("Take photo")
+        see("Porcelain · swipe to change")
+        postIt()
+        see("On the menu")
+        skipNudge()
+        sleep(32)
+        let after = everyDish()
+        XCTAssertGreaterThan(before.count, 8)
+        XCTAssertEqual(before.subtracting(after), [])
+    }
+
+    private func everyDish() -> Set<String> {
+        press("See the whole table")
+        var seen: Set<String> = [], last = -1
+        while seen.count != last {
+            last = seen.count
+            for _ in 0..<2 {
+                sleep(1)
+                seen.formUnion(app.buttons.allElementsBoundByIndex.map(\.label).filter { $0.contains(", by ") })
+                app.swipeUp()
+            }
+        }
+        return seen
     }
 
     func testMakeAGroup() {

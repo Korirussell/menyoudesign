@@ -1,5 +1,13 @@
 import SwiftUI
 
+struct Page {
+    let before: String?
+    let feed: Feed
+    var isPatch = false
+    var end: String? { feed.dishes.last?.at }
+    var goesOn: Bool { feed.more == true && end != nil }
+}
+
 extension AppState {
     private static let calmEvery = 30.0, raceEvery = 3.0, races = 0.0..<120, visitGap = 5 * 60.0
 
@@ -53,20 +61,24 @@ extension AppState {
 
     func refresh() async throws {
         let old = pages, isStale = feed.map(pantry.needsLinks) == true
-        var fresh: [Feed] = []
-        for i in 0..<max(1, old.count) where i == 0 || fresh.last?.more == true {
-            fresh.append(try await page(before: fresh.last?.dishes.last?.at, old: isStale || i >= old.count ? nil : old[i]))
+        func again(_ page: Page) async throws -> Page { Page(before: page.before, feed: try await self.page(before: page.before, old: isStale ? nil : page.feed), isPatch: page.isPatch) }
+        var fresh = [Page(before: nil, feed: try await page(before: nil, old: isStale ? nil : old.first?.feed))]
+        for one in old.dropFirst() where !one.isPatch || one.before == fresh.last?.end {
+            while let last = fresh.last, last.goesOn, let end = last.end, let before = one.before, end > before { fresh.append(Page(before: end, feed: try await page(before: end, old: nil), isPatch: true)) }
+            guard fresh.last?.goesOn == true else { break }
+            fresh.append(try await again(one))
         }
-        pages = fresh + pages.dropFirst(max(1, old.count))
+        let known = Set(old.compactMap(\.before))
+        pages = fresh + pages.dropFirst().filter { !known.contains($0.before ?? "") }
         serve()
     }
 
     func turnThePage() async {
-        guard !isTurning, let last = pages.last, last.more == true, let at = last.dishes.last?.at else { return }
+        guard !isTurning, let last = pages.last, last.goesOn, let at = last.end else { return }
         isTurning = true
         defer { isTurning = false }
-        guard let next = try? await page(before: at, old: nil), pages.last?.dishes.last?.at == at else { return }
-        pages.append(next)
+        guard let next = try? await page(before: at, old: nil), pages.last?.end == at else { return }
+        pages.append(Page(before: at, feed: next))
         serve()
     }
 
@@ -81,11 +93,11 @@ extension AppState {
     }
 
     private func serve() {
-        guard var served = pages.first else { return }
+        guard var served = pages.first?.feed else { return }
         for page in pages.dropFirst() {
             let there = Set(served.dishes.map(\.id))
-            served.dishes += page.dishes.filter { !there.contains($0.id) }
-            served.links.merge(page.links) { new, _ in new }
+            served.dishes += page.feed.dishes.filter { !there.contains($0.id) }
+            served.links.merge(page.feed.links) { new, _ in new }
         }
         pantry.stock(served, from: kitchen)
         rememberBest(before: feed, now: served)
@@ -95,7 +107,7 @@ extension AppState {
     }
 
     func serveLeftovers() {
-        pages = pantry.lastFeed().map { [$0] } ?? []
+        pages = pantry.lastFeed().map { [Page(before: nil, feed: $0)] } ?? []
         serve()
         if feed != nil { screen = .home }
     }
@@ -138,11 +150,30 @@ extension AppState {
         }
     }
 
+    private func meetGreeting() {
+        guard let hello = greeting, feed?.isByFriends == true else { return }
+        if handsFull {
+            if screen == .home { say("Got it · that opens when you're done here") }
+            return
+        }
+        greeting = nil
+        hush()
+        (sheet, visit, tab) = (nil, nil, .friends)
+        Task {
+            await catchUp()
+            if hello.about == "invite", let group = hello.group {
+                if crew(group) != nil { visit = .group(group) } else { pointedAt = group }
+            } else { pointedAt = hello.who }
+        }
+    }
+
     func openTappedDish() {
         if let dish = notifications?.takeTappedDish() {
             note("tapped_push", dish: dish)
             linkedDish = dish
-        } else if notifications?.takeTappedHello() == true, feed?.isByFriends == true, !handsFull { tab = .friends }
+        }
+        if let hello = notifications?.takeTappedHello() { greeting = hello }
+        meetGreeting()
         guard let dish = linkedDish else { return }
         if handsFull {
             if screen == .home { say("Got it · that dish opens when you're done here") }

@@ -140,9 +140,9 @@ struct NameScreen: View {
                 .onChange(of: app.joining.name) { _, name in app.joining.name = name.fitting(Self.longest) }
             if app.joining.isByFriends {
                 UsernameSlip().padding(.horizontal, 34).padding(.bottom, 12)
-                Text("Friends find you by your username.").font(.archivo(15)).padding(.bottom, 22)
+                Text(app.joining.trouble.isEmpty ? "Friends find you by your username." : app.joining.trouble).font(.archivo(15, app.joining.trouble.isEmpty ? 400 : 800)).padding(.bottom, 22)
             }
-            Button(hasFace ? "That's my chef" : "Next: your face") { hasFace ? app.keepFace() : (app.screen = .face) }.buttonStyle(.main).padding(.horizontal, 18)
+            Button(hasFace ? "That's my chef" : "Next: your face") { hasFace ? app.keepFace() : app.leaveName() }.buttonStyle(.main).padding(.horizontal, 18)
                 .disabled(app.joining.name.trimmingCharacters(in: .whitespaces).isEmpty || app.joining.isByFriends && !app.joining.hasUsername)
             Spacer(minLength: 0)
         }

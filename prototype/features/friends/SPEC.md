@@ -65,8 +65,9 @@ Only when the server has friends (`feed` answers with `friends`). On today's ser
 - **Friends:** search, **Scan a code**, **My code**, "Wants to be friends" (No / Say yes / ⋯), invites, "Waiting for a yes" (tap **Asked** to take it back), your groups, your friends, blocked people, **Let people find me**.
 - **Search** starts at 3 letters. It shows a drawn chef, never a face, and how many friends you share.
 - **⋯** removes, blocks or reports. Nobody is told.
-- **My code:** a QR code that renews itself before its 10 minutes are up. **Send my code instead** shares your username and a code to paste. **Make the one I sent stop working** swaps it.
-- **Scan a code:** a scan makes you friends at once. A pasted code only asks.
+- **My code:** a QR code that renews itself before its 10 minutes are up. **Send my code instead** shares your username and a short code, shown in two halves like ABCD-EFGH. **Make the one I sent stop working** swaps it.
+- **Scan a code:** a scan makes you friends at once. Got a code in a message? Type it or paste it there. Dashes, spaces and small letters are fine, and it only asks.
 - **New group:** name it, tap up to 7 friends, and they sit down at the table. The hint counts how many more a race needs (4 people).
 - **Group:** who's in, who hasn't said yes (faded), this week's fastest plate, invite a friend, leave. Leaving keeps your friends.
+- If search is told to slow down, the sentence takes the place of "Looking…".
 - Left out for now: "You might know", contacts, and links that open the app.

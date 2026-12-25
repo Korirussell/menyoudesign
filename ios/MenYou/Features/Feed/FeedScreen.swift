@@ -74,8 +74,8 @@ struct FeedScreen: View {
         .padding(.leading, 18).padding(.trailing, 74).padding(.top, room.top + 5).padding(.bottom, 12)
         .background { if app.wholeTable { LinearGradient(stops: [.init(color: .paper, location: 0.84), .init(color: .paper.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom) } }
         .allowsHitTesting(false)
-        .overlay(alignment: .topTrailing) { if app.feed?.isByFriends == true { FriendsDoor().padding(.trailing, 78).padding(.top, room.top) } }
         .overlay(alignment: .topTrailing) { PullCord().frame(width: PullCord.size.width, height: PullCord.size.height).offset(x: PullCord.past) }
+        .overlay(alignment: .topTrailing) { if app.feed?.isByFriends == true { FriendsDoor().padding(.trailing, 78).padding(.top, room.top) } }
     }
 }
 

@@ -6,6 +6,7 @@ struct ScanScreen: View {
     @State private var isOff = false
     @State private var tie: AppState.Tie?
     @State private var refused = ""
+    @State private var typed = ""
     private static let window = CGSize(width: 354, height: 354)
 
     var body: some View {
@@ -35,12 +36,16 @@ struct ScanScreen: View {
             .frame(width: Self.window.width, height: Self.window.height).clipShape(.rect(cornerRadius: 28)).shrinksToFit(Self.window)
             Text("Ask a friend to open Friends, then My code. Point your camera at it.").font(.archivo(17, 600)).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading)
             Spacer(minLength: 0)
-            PasteButton(payloadType: String.self) { words in
-                guard let code = words.lazy.compactMap(FriendCode.read).first else { return app.say("That isn't a MenYou code") }
-                use(code)
+            Text("Got a code in a message? Type it here.").font(.archivo(15, 600)).frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 8) {
+                TextField("Friend's code", text: $typed, prompt: Text("ABCD-EFGH").foregroundStyle(Color.quiet)).font(.archivo(22, 800)).textFieldStyle(.plain).tint(.tomato)
+                    .textInputAutocapitalization(.characters).autocorrectionDisabled().keyboardType(.asciiCapable).submitLabel(.go).accessibilityLabel("Friend's code")
+                    .padding(.horizontal, 16).frame(minHeight: 60).background(.paper).onSubmit { read(typed) }
+                if typed.isEmpty {
+                    PasteButton(payloadType: String.self) { read($0.joined(separator: " ")) }.labelStyle(.iconOnly).buttonBorderShape(.capsule).tint(Color.ink).accessibilityLabel("Paste a code")
+                } else { Button("Add") { read(typed) }.buttonStyle(Pill(hot: true)) }
             }
-            .buttonBorderShape(.capsule).tint(Color.ink).accessibilityLabel("Paste a code")
-            Text("Got a code in a message? Copy it, then paste it here.").font(.archivo(14)).padding(.bottom, 20)
+            .padding(.bottom, 20)
         }
         .padding(.horizontal, 18).padding(.top, 10)
     }
@@ -63,13 +68,18 @@ struct ScanScreen: View {
             use(code)
         }
         #if DEBUG
-        if app.kitchen is SampleKitchen {
+        if let sample = app.kitchen as? SampleKitchen {
             try? await Task.sleep(for: .seconds(2))
-            if !Task.isCancelled { reader.onCode(SampleFriends.heldUp.link) }
+            if !Task.isCancelled, sample.hasCamera { reader.onCode(SampleFriends.heldUp.link) }
             return
         }
         #endif
         isOff = await !reader.start()
+    }
+
+    private func read(_ words: String) {
+        guard let code = FriendCode.read(words) else { return app.say("Codes are 8 letters and numbers, like ABCD-EFGH") }
+        use(code)
     }
 
     private func use(_ code: String) {

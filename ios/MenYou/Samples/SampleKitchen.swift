@@ -29,8 +29,9 @@ final class SampleKitchen: Kitchen {
     var answers: [String: () throws -> Data] = [:]
     var social: ((String, [String: Any]) throws -> Data?)?
     var season: ((inout Feed, [String: Any]) -> Void)?
+    var pictures: ((String) -> Data?)?
     var won: ((Dish) -> [String: Double])?
-    private static let friendly = ["whoseCode", "signUp", "username", "friends"]
+    private static let friendly = ["whoseCode", "nameFree", "signUp", "username", "friends"]
     private(set) var ateAfter: [String: Double] = [:]
     var isSlow = false, hasNoGold = false, isNew = false, isNameless = false
     var devouredElsewhere = false
@@ -226,7 +227,8 @@ final class SampleKitchen: Kitchen {
     func file(_ link: String) async throws -> Data {
         if let face = faces[link] { return face }
         if link.hasPrefix("faces/"), let face = Bundle.main.url(forResource: "sample-" + link.dropFirst(6), withExtension: "png").flatMap({ try? Data(contentsOf: $0) }) { return face }
-        if link.hasPrefix("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
+        if let picture = pictures?(link) { return picture }
+        if link.contains("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
         return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!
     }
 

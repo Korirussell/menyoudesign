@@ -2,8 +2,8 @@
 import Foundation
 
 final class SampleFriends {
-    static let heldUp = FriendCode(code: "MRTNRTNRTNRTNRTNRTN2", endsAt: nil)
-    private static let link = "KYSRNKYSRNKYSRNKYSRN", taken = ["taken", "kori"], answers = 4.0, handles = ["me": "ana"]
+    static var heldUp = FriendCode(code: "MRTNRTNRTNRTNRTNRTN2", endsAt: nil)
+    private static let link = "KYSRNKYS", taken = ["taken", "kori"], answers = 4.0, handles = ["me": "ana"]
     struct Room { let id: String; var name: String; var members: [String]; var waiting: [String] = [] }
     struct Seat { let group, name, from: String, people: [String] }
     unowned let kitchen: SampleKitchen
@@ -88,6 +88,7 @@ final class SampleFriends {
         let who = body["who"] as? String ?? "", group = body["group"] as? String, words = (body["words"] as? String ?? "").lowercased()
         switch what {
         case "whoseCode": throw Refused(reason: "unknown_code")
+        case "nameFree": try check(body["username"] as? String ?? "")
         case "signUp":
             try check(body["username"] as? String ?? "")
             username = body["username"] as? String
@@ -119,6 +120,10 @@ final class SampleFriends {
         case "link": return try JSONEncoder().encode(FriendCode(code: Self.link, endsAt: nil))
         case "useCode":
             let code = body["code"] as? String
+            if code == "LEELEE22" {
+                if standing("lee") == .none { asked.append("lee") }
+                return try tie("lee")
+            }
             if code == Self.link { throw Refused(reason: "own_code") }
             guard code == Self.heldUp.code else { throw Refused(reason: "unknown_code") }
             meet("max")

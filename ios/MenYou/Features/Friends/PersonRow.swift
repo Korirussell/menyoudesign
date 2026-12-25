@@ -27,6 +27,7 @@ struct PersonRow<Buttons: View>: View {
             buttons
         }
         .frame(minHeight: 70)
+        .background { RoundedRectangle(cornerRadius: 22).fill(.paper.opacity(app.pointedAt == person.id ? 0.7 : 0)).padding(.horizontal, -10) }
     }
 }
 

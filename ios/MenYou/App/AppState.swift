@@ -64,6 +64,8 @@ final class AppState {
     var unkind: ReviewDraft?
     var scrollTo: String?
     var linkedDish: String?
+    var greeting: Hello?
+    var pointedAt: String?
 
     var card: TimeCard.Result?
     var weeks: [Week] = []
@@ -80,7 +82,7 @@ final class AppState {
     @ObservationIgnored var undoTask: Task<Void, Never>?
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
-    @ObservationIgnored var pages: [Feed] = []
+    @ObservationIgnored var pages: [Page] = []
     @ObservationIgnored var isTurning = false
     @ObservationIgnored var biting: [String: BiteSize] = [:]
     @ObservationIgnored var leftAt: Date?

@@ -5,10 +5,19 @@ struct Joining {
     static let byFriendsId = "friends"
     var code = "", chefKey = "", name = "", room = "", username = ""
     var isByFriends = false
+    var free = "", trouble = ""
     var isAdult = false, agreed = false
     var hat = Hat.classic
     var closed, open: UIImage?
     var changingFace = false
+}
+
+enum Door {
+    private static let seen = "signs-up-by-friends", lasts = 24 * 3600.0
+
+    static var isByFriends: Bool { (UserDefaults.standard.object(forKey: seen) as? Date).map { 0..<lasts ~= Date.now.timeIntervalSince($0) } ?? false }
+    static func remember() { UserDefaults.standard.set(Date.now, forKey: seen) }
+    static func forget() { UserDefaults.standard.removeObject(forKey: seen) }
 }
 
 extension AppState {
@@ -27,8 +36,27 @@ extension AppState {
     }
 
     private func signsUpByFriends() async throws -> Bool {
-        do { _ = try await kitchen.ask("whoseCode", ["code": ""], files: [], key: nil) } catch let error as Refused { return error.reason != "unknown_ask" }
+        if Door.isByFriends { return true }
+        do { _ = try await kitchen.ask("whoseCode", ["code": ""], files: [], key: nil) } catch let error as Refused where error.reason == "unknown_ask" { return false } catch is Refused {}
+        Door.remember()
         return true
+    }
+
+    func checkUsername() async {
+        let name = joining.username
+        guard joining.isByFriends, joining.hasUsername, joining.free != name else { return }
+        do { try await kitchen.ask("nameFree", ["username": name, "joinId": ChefKey.joinId(for: Joining.byFriendsId)], files: [], key: nil) } catch let error as Refused where Joining.nameAgain.contains(error.reason) {
+            if joining.username == name { joining.trouble = error.localizedDescription }
+            return
+        } catch { return }
+        joining.free = name
+    }
+
+    func leaveName() {
+        busyWith {
+            await self.checkUsername()
+            if self.joining.trouble.isEmpty { self.screen = .face }
+        }
     }
 
     func comeIn() {
@@ -84,7 +112,11 @@ extension AppState {
             } else {
                 do { try await new.isByFriends ? self.signUp(as: new, faces) : self.join(as: new, faces) } catch let error as Refused where new.isByFriends && Joining.nameAgain.contains(error.reason) {
                     self.screen = .name
+                    if error.reason.hasSuffix("username") || error.reason == "username_taken" { return self.joining.trouble = error.localizedDescription }
                     throw error
+                } catch let error as Refused where new.isByFriends && error.reason == "unknown_ask" {
+                    Door.forget()
+                    return await self.findDoor()
                 }
             }
             self.joining = Joining()

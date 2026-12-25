@@ -5,11 +5,27 @@ struct FriendsScreen: View {
     @Environment(AppState.self) private var app
     @State private var words = ""
     @State private var found: (words: String, people: [Person])?
-    private static let shortest = 3, typing = Duration.milliseconds(450), looksAgain = Duration.seconds(10)
+    @State private var trouble = ""
+    private static let shortest = 3, typing = Duration.milliseconds(450), looksAgain = Duration.seconds(10), settles = Duration.milliseconds(350), points = Duration.seconds(2.5)
 
     private var wanted: String { words.trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: "@"))) }
 
     var body: some View {
+        ScrollViewReader { reel in page.onChange(of: app.contacts) { point(in: reel) }.onChange(of: app.pointedAt, initial: true) { point(in: reel) } }
+    }
+
+    private func point(in reel: ScrollViewProxy) {
+        guard let who = app.pointedAt, app.contacts?.knows(who) == true else { return }
+        words = ""
+        Task {
+            try? await Task.sleep(for: Self.settles)
+            withAnimation { reel.scrollTo(who, anchor: .center) }
+            try? await Task.sleep(for: Self.points)
+            if app.pointedAt == who { withAnimation { app.pointedAt = nil } }
+        }
+    }
+
+    private var page: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 BigTitle(words: "friends").padding(.top, 14).padding(.bottom, 24)
@@ -45,20 +61,21 @@ struct FriendsScreen: View {
         if wanted.count < Self.shortest { line("Type at least 3 letters.") } else if let found, found.words == wanted {
             VStack(spacing: 0) { ForEach(found.people) { person in PersonRow(person: person) { StandingButton(person: person) } } }.padding(.top, 10)
             if found.people.isEmpty { line("Nobody by that name. Ask them for their username, or send them your code.") }
-        } else { line("Looking…") }
+        } else { line(trouble.isEmpty ? "Looking…" : trouble) }
     }
 
     private func line(_ words: String) -> some View { Text(words).font(.archivo(16, 600)).lineSpacing(3).padding(.vertical, 18) }
 
     private func look() async {
         let wanted = wanted
+        trouble = ""
         guard wanted.count >= Self.shortest else { return found = nil }
         try? await Task.sleep(for: Self.typing)
         guard !Task.isCancelled else { return }
         do {
             let people = try await app.find(wanted)
             if !Task.isCancelled { found = (wanted, people) }
-        } catch { if !Task.isCancelled { app.say(error.localizedDescription) } }
+        } catch { if !Task.isCancelled { trouble = error.localizedDescription } }
     }
 }
 
@@ -83,7 +100,7 @@ private struct FriendsList: View {
                     }
                 }
             }
-            ForEach(contacts.invites) { InviteCard(invite: $0).padding(.top, 24) }
+            ForEach(contacts.invites) { InviteCard(invite: $0).scaleEffect(app.pointedAt == $0.group ? 1.03 : 1).padding(.top, 24) }
             if !contacts.asked.isEmpty {
                 title("Waiting for a yes")
                 ForEach(contacts.asked) { person in PersonRow(person: person) { StandingButton(person: person) } }

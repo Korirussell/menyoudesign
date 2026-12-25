@@ -33,6 +33,11 @@ struct MenYouApp: App {
                         while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }
                         NotificationCenter.default.post(name: AVAudioSession.interruptionNotification, object: nil, userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue])
                     }
+                    if app.kitchen is SampleKitchen, let hello = UserDefaults.standard.string(forKey: "hello")?.split(separator: ",").map(String.init) {
+                        try? await Task.sleep(for: .seconds(4))
+                        app.greeting = Hello(["about": hello[0], "who": hello[1], "group": hello.last!])
+                        app.openTappedDish()
+                    }
                     if app.kitchen is SampleKitchen, let dish = UserDefaults.standard.string(forKey: "tapped") {
                         try? await Task.sleep(for: .seconds(12))
                         app.open(URL(string: "menyou://dish/" + dish)!)
@@ -44,6 +49,7 @@ struct MenYouApp: App {
 
     #if DEBUG
     private static var friends: SampleFriends?
+    private static var recording: SampleRecording?
     #endif
 
     private static func startingKitchen() -> any Kitchen {
@@ -56,6 +62,7 @@ struct MenYouApp: App {
             if !wishes.contains("-kept") {
                 ChefKey.forgetJoin()
                 Nudges.forget()
+                Door.forget()
                 UserDefaults.standard.removeObject(forKey: "heard-lines")
                 if !wishes.contains("-newhere") { Nudges.mark(Nudges.offeredWidget) }
             }
@@ -75,6 +82,10 @@ struct MenYouApp: App {
             if wishes.contains("-crash") { SampleDay.crash.lay(on: sample) }
             if wishes.contains("-devoured") { sample.devourLeft = false }
             if wishes.contains("-friends") { Self.friends = SampleFriends(in: sample, wishes: wishes) }
+            if let folder = UserDefaults.standard.string(forKey: "answers") {
+                Self.recording = try! SampleRecording(in: sample, folder: folder, refusing: UserDefaults.standard.string(forKey: "refusing"), log: UserDefaults.standard.string(forKey: "asked"))
+                print("MISREAD", Self.recording!.readAll())
+            }
             sample.devouredElsewhere = wishes.contains("-devouredelsewhere")
             return sample
         }
