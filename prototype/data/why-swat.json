@@ -1,0 +1,23 @@
+{
+  "cookName": "Kori",
+  "groups": {
+    "seven": { "name": "Maple Street", "mine": ["ben", "cam", "dee", "tre", "noor", "sam"], "munching": ["ben", "cam", "tre"], "theirs": ["you", "ben", "cam", "tre", "noor", "sam"], "stack": 7, "votes": { "ben": 3, "cam": 1, "tre": 1 } },
+    "three": { "name": "The Apartment", "mine": ["ben", "dee"], "munching": ["ben", "dee"], "theirs": ["you", "ben"], "stack": 3, "votes": { "ben": 3, "dee": 1 } }
+  },
+  "dishes": {
+    "mine": { "id": "w1", "who": "you", "name": "Banana croffle", "photo": "croffle_cutout", "sauce": "#B5702E", "posted": 18.4 },
+    "theirs": { "id": "w2", "who": "dee", "name": "Strawberry cake, day two", "photo": "cake_strawberry_cutout", "sauce": "#D8344A", "posted": 19.1 }
+  },
+  "shooLines": ["get your own croffle", "that was MINE", "who invited you?"],
+  "spoken": "hands off my croffle, I waited twenty minutes for that",
+  "stock": "hands off.",
+  "shooed": { "you": "hands off my cake, Kori. I can SEE you", "ben": "Ben. that was the good strawberry", "cam": "who invited Cam?" },
+  "said": { "ben": "okay this looks illegal", "cam": "I would eat this off the floor", "dee": "save me the crunchy bit", "tre": "ten out of ten, no notes", "noor": "is that caramel? marry me", "sam": "I'm coming over" },
+  "versions": [
+    { "id": "shoo-line", "name": "Shoo Line", "score": 72.5, "why": "You get to say something funny to one friend, out loud, in your own voice.", "back": "Your friend gets a note that you shooed them, and taps to hear why.", "risk": "It's only as good as the lines. If people skip talking, it's just a poke." },
+    { "id": "last-bite", "name": "Last Bite", "score": 68.5, "why": "There's no swatting. You save the last bite for the friend who's missing.", "back": "A note with their name on it, and one tap finishes the plate.", "risk": "It only happens when one friend is left, so some weeks it never will." },
+    { "id": "food-thief", "name": "Food Thief", "score": 59, "why": "Every shoo is a vote for the food thief of the week.", "back": "A reveal every Sunday, and a mask on the winner's hat all week.", "risk": "The same friend could keep winning and start to feel picked on." },
+    { "id": "caught-you", "name": "Caught You", "score": 54, "why": "Your friend finds a spatula in their hat the next time they look.", "back": "Nothing. No note goes out.", "risk": "Most people never scroll back, so most never see it." },
+    { "id": "fought-over", "name": "Fought-Over Plates", "score": 52, "why": "A plate you defended turns into a rarer one on everyone's stack.", "back": "Only the clean plate at the end.", "risk": "If one friend never shows up, there's no plate and no payoff." }
+  ]
+}
