@@ -62,8 +62,8 @@ async function storeAll(wanted: Upload[]) {
 
 const storeFaces = (form: FormData) => storeAll([["faces", file(form, "closed"), "image/"], ["faces", file(form, "open"), "image/"]]);
 
-async function links({ members = [], dishes }: any) {
-  const paths = [...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
+async function links({ members = [], dishes = [], gold }: any) {
+  const paths = [gold?.photo, ...members.flatMap((m: any) => [m.closed, m.open]), ...dishes.flatMap((d: any) => [d.photo, d.story?.recording, ...d.setting.map((t: any) => t.photo), ...d.reviews.flatMap((r: any) => [r.recording, ...(r.comebacks || []).map((c: any) => c.recording)])])].filter(Boolean);
   if (!paths.length) return {};
   const { data, error } = await kitchen.createSignedUrls(paths, HOUR);
   if (error) throw error;
@@ -79,14 +79,15 @@ async function pushKeys() {
 
 const NEWS: Record<string, (from: string, plate: string, drink: boolean) => { title: string; body: string }> = {
   told_review: (from, plate) => ({ title: `${from} reviewed ${plate || "your dish"}`, body: "Their head is on your plate. Tap to hear it." }),
-  told_post: (from, plate, drink) => ({ title: `${from} posted ${plate || (drink ? "a drink" : "a dish")}`, body: `Take a ${drink ? "sip" : "bite"} before it's gone.` }),
+  told_post: (from, plate, drink) => ({ title: `${from} put ${drink ? "a drink" : "food"} up`, body: `${plate ? plate + ". " : ""}Come and get it.` }),
+  told_devour: (from, plate, drink) => ({ title: `${from} ${drink ? "chugged" : "devoured"} ${plate || (drink ? "your drink" : "your dish")}`, body: `You got today's only ${drink ? "chug" : "Devour"}.` }),
   told_comeback: (from, plate) => ({ title: `${from} answered you`, body: plate ? `On ${plate}. Tap to hear it.` : "Tap to hear it." })
 };
 
-async function tell(ask: Ask, dish: string, about: string, site: string) {
+async function tell(ask: Ask, dish: string, about: string, site: string, drink = false) {
   const { from, dish: plate, to } = await (about === "told_comeback" ? sql("tell_comeback", { key: ask.key, dish, review_by: ask.review }) : sql("tell_about", { key: ask.key, dish, about }));
   if (!to.length) return;
-  await ringAll(to, NEWS[about](from, plate, ask.serving === "drink"), site, dish);
+  await ringAll(to, NEWS[about](from, plate, drink), site, dish);
 }
 
 async function ringAll(to: any[], words: { title: string; body: string }, site: string, dish?: string) {
@@ -102,6 +103,11 @@ async function sendChompNotes(secret: string) {
       : { title: `${listed(friends)} chomped ${name || "your dish"}`, body: "Tap to see the bite marks." };
     return to.filter((ear: any) => ear.endpoint.startsWith(APPS)).map((ear: any) => ring(ear, () => tellPhone(ear.endpoint, words, dish, true)));
   }));
+}
+
+async function sendLateCalls(secret: string, site: string) {
+  const calls = await sql("late_calls", { secret: String(secret) });
+  await Promise.all(calls.map(({ id, from, dish, serving, to }: any) => ringAll(to, NEWS.told_post(from, dish, serving === "drink"), site, id)));
 }
 
 function listed(names: string[]) {
@@ -205,9 +211,9 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     const { spoken, words } = kind ? said(kind, ask.storyWords, 90, 2) : { spoken: false, words: null }, levels = spoken ? loudness(ask.storyLevels) : null;
     const paths = await storeAll([["dishes", file(form, "photo"), "image/"], ...pictured.map((t): Upload => ["tables", file(form, PICTURES[t.kind]), "image/"]), ...(spoken ? [["stories", file(form, "story"), "audio/"] as Upload] : [])]);
     pictured.forEach((t, i) => { t.photo = paths[i + 1]; });
-    const { id, repeat, replaced } = await keeping(paths, () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo: paths[0], plate: ask.plate || null, post_id, setting, story_kind: kind, story_words: words, story_recording: spoken ? paths.at(-1) : null, story_levels: levels, serving: ask.serving || "food" }));
+    const { id, repeat, held, replaced } = await keeping(paths, () => sql("post_dish", { key: ask.key, name: ask.name || "", source: ask.source, photo: paths[0], plate: ask.plate || null, post_id, setting, story_kind: kind, story_words: words, story_recording: spoken ? paths.at(-1) : null, story_levels: levels, serving: ask.serving || "food" }));
     await clear(replaced);
-    if (!repeat) later(tell(ask, id, "told_post", site));
+    if (!repeat && !held) later(tell(ask, id, "told_post", site, ask.serving === "drink"));
     return { id };
   },
   garnish: ({ key, dish, stickers }) => {
@@ -215,10 +221,18 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
     if (!good) throw new Refused("bad_stickers");
     return sql("garnish", { key, dish, stickers: stickers.map(({ id, x, y, turn }) => ({ id, x, y, turn })) });
   },
-  bite: ({ key, dish, size = "chomp" }) => {
+  bite: async (ask, _form, site) => {
+    const { key, dish, size = "chomp" } = ask;
     if (!BITES.includes(size)) throw new Refused("bad_bite");
-    return sql("add_sized_bite", { key, dish, size });
+    const { fresh, serving, ...bite } = await sql("add_sized_bite", { key, dish, size });
+    if (fresh && bite.size === "devour") later(tell(ask, dish, "told_devour", site, serving === "drink"));
+    return bite;
   },
+  week: async ({ key }) => {
+    const week = await sql("week_awards", { key });
+    return { ...week, links: await links(week) };
+  },
+  stats: ({ key }) => sql("my_stats", { key }),
   swat: ({ key, dish, who }) => sql("swat", { key, dish, who }),
   comeback: async (ask, form, site) => {
     await sql("who_is", { key: ask.key });
@@ -240,7 +254,7 @@ const ANSWERS: Record<string, (ask: Ask, form: FormData, site: string) => Promis
   report: async (ask, _form, site) => later(ringAll(await sql("report", thing(ask)), NEW_REPORT, site)),
   hide: (ask) => sql("hide", thing(ask)),
   unhide: ({ key, who }) => sql("show_chef", { key, who: givenId(who) }),
-  chompNotes: async ({ secret }) => { await sendChompNotes(secret); },
+  chompNotes: async ({ secret }, _form, site) => { await Promise.all([sendChompNotes(secret), sendLateCalls(secret, site)]); },
   untape: async ({ key, dish }) => clear(await sql("remove_photo", { key, dish: givenId(dish) })),
   unpost: async ({ key, dish }) => clear(await sql("remove_dish", { key, dish })),
   face: async (ask, form) => {

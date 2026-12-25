@@ -21,6 +21,12 @@ async function ask(what, body = {}, files = {}) {
 const refused = async (reason, ...args) => assert.equal((await ask(...args)).error, reason);
 const join = (code, name) => ask("join", { code, name, hat: "classic", agreed: true }, { closed: picture(), open: picture() }).then((r) => (assert.ok(r.key, JSON.stringify(r)), r.key));
 const stored = (paths) => Number(query(`select count(*) from storage.objects where bucket_id = 'kitchen' and name in (${paths.map((p) => `'${p}'`)})`));
+const zoneAt = (hour) => { const ahead = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return `Etc/GMT${ahead > 0 ? "-" : "+"}${Math.abs(ahead)}`; };
+const room = (name, hour = 13) => query(`select add_group('${name}', 'anything', time_zone => '${zoneAt(hour)}')`);
+const crowd = (code, size) => Promise.all(Array.from({ length: size }, (_, i) => join(code, "Chef " + i)));
+const cook = async (key, more = {}) => (await ask("post", { key, name: "Pie", source: "cooked", ...more }, { photo: picture() })).id;
+const idOf = async (key) => (await ask("feed", { key })).me;
+const plateOf = async (key, id) => (await ask("feed", { key })).dishes.find((d) => d.id === id);
 const files = () => Number(query("select count(*) from storage.objects where bucket_id = 'kitchen'"));
 
 const checks = {
@@ -382,12 +388,12 @@ const checks = {
     await refused("bad_words", "join", { code, name: "kys", hat: "classic", agreed: true }, { closed: picture(), open: picture() });
   },
   async "the cook gets one silent note, 30 minutes after posting, if anyone chomped"() {
-    const code = query("select add_group('Check X', 'anything')"), [ivo, jan, kim] = await Promise.all([join(code, "Ivo"), join(code, "Jan"), join(code, "Kim")]);
+    const code = room("Check X"), [ivo, jan, kim] = await Promise.all([join(code, "Ivo"), join(code, "Jan"), join(code, "Kim")]);
     const post = async (serving) => (await ask("post", { key: ivo, name: "Curry", source: "cooked", serving }, { photo: picture() })).id, [eaten, lonely, fresh] = [await post("drink"), await post(), await post()];
     const me = (await ask("feed", { key: ivo })).me, told = () => query(`select string_agg(dish_id::text, ',') from events where member_id = '${me}' and kind = 'told_chomps'`), secret = query("select timer_secret from settings");
     query(`insert into push_subscriptions (endpoint, member_id, keys) values ('apns:sandbox:${me}', '${me}', '{}')`);
     for (const key of [jan, kim]) for (const dish of [eaten, fresh]) await ask("bite", { key, dish });
-    query(`update dishes set created_at = now() - interval '31 minutes' where id in ('${eaten}', '${lonely}')`);
+    query(`update dishes set created_at = now() - interval '31 minutes', called_at = now() - interval '31 minutes' where id in ('${eaten}', '${lonely}')`);
     await refused("unknown_ask", "chompNotes", { secret: "guess" });
     await refused("unknown_ask", "chompNotes");
     assert.equal(told(), "");
@@ -410,6 +416,121 @@ const checks = {
     assert.deepEqual([await servings(), (await ask("past", { key: tom })).dishes.map((d) => d.serving).sort()], [["drink", "food"], ["drink", "food"]]);
     await serve({ serving: "food", postId });
     assert.deepEqual(await servings(), ["food", "food"]);
+  },
+  async "the last bite stops the clock once, even when two land together"() {
+    const code = room("Check AC"), [chef, ...eaters] = await crowd(code, 5), dish = await cook(chef);
+    const start = await plateOf(chef, dish);
+    assert.deepEqual([start.tableFor.length, start.clean, start.cleanIn, Date.parse(start.calledAt)], [4, false, null, Date.parse(start.at)]);
+    for (const key of eaters.slice(2)) assert.equal((await ask("bite", { key, dish })).clean, false);
+    const last = await Promise.all(eaters.slice(0, 2).map((key) => ask("bite", { key, dish })));
+    assert.deepEqual(last.map((b) => b.clean).sort(), [false, true]);
+    const done = await plateOf(chef, dish), { gold } = await ask("feed", { key: chef });
+    assert.ok(done.clean && done.cleanIn >= 1 && done.cleanIn < 60);
+    assert.deepEqual([gold.dish, gold.seconds, query(`select count(*) from events where kind = 'cleaned_plate' and dish_id = '${dish}'`)], [dish, done.cleanIn, "1"]);
+    await join(code, "Late");
+    assert.deepEqual([(await plateOf(chef, dish)).clean, (await plateOf(chef, dish)).tableFor.length], [true, 4]);
+  },
+  async "only friends who are around count, and leaving stops counting"() {
+    const code = room("Check AD"), [chef, a, b, c, gone, away, hider] = await crowd(code, 7), [awayId, chefId] = [await idOf(away), await idOf(chef)];
+    query(`update events set at = now() - interval '8 days' where member_id = '${awayId}'; insert into events (member_id, kind) values ('${awayId}', 'told_post')`);
+    await ask("hide", { key: hider, about: "chef", who: chefId });
+    const dish = await cook(chef), late = await join(code, "Late");
+    assert.equal((await plateOf(chef, dish)).tableFor.length, 4);
+    for (const key of [a, b, c, late, away]) await ask("bite", { key, dish });
+    assert.equal((await plateOf(chef, dish)).clean, false);
+    await ask("leave", { key: gone });
+    const plate = await plateOf(chef, dish);
+    assert.deepEqual([plate.clean, plate.tableFor.length], [true, 3]);
+    await ask("leave", { key: a });
+    assert.equal((await plateOf(chef, dish)).clean, true);
+  },
+  async "one Devour a day, and the next one is a chomp"() {
+    const code = room("Check AE"), [chef, eater] = await crowd(code, 2), dishes = [await cook(chef), await cook(chef), await cook(chef)], [chefId, eaterId] = [await idOf(chef), await idOf(eater)];
+    query(`insert into push_subscriptions (endpoint, member_id, keys) values ('apns:sandbox:${chefId}', '${chefId}', '{}')`);
+    assert.equal((await ask("feed", { key: eater })).devourLeft, true);
+    const both = await Promise.all(dishes.slice(0, 2).map((dish) => ask("bite", { key: eater, dish, size: "devour" })));
+    assert.deepEqual([both.map((b) => b.size).sort(), (await ask("feed", { key: eater })).devourLeft], [["chomp", "devour"], false]);
+    const again = await ask("bite", { key: eater, dish: dishes[both.findIndex((b) => b.size === "devour")], size: "devour" });
+    assert.deepEqual([again.size, again.devourLeft], ["devour", false]);
+    await new Promise((done) => setTimeout(done, 500));
+    assert.equal(query(`select count(*) from events where member_id = '${chefId}' and kind = 'told_devour'`), "1");
+    query(`update events set at = at - interval '1 day' where member_id = '${eaterId}' and kind = 'bit'`);
+    assert.equal((await ask("bite", { key: eater, dish: dishes[2], size: "devour" })).size, "devour");
+  },
+  async "a dish from the night waits for 9 AM, for the note and the clock"() {
+    const code = room("Check AF", 5), [chef, ...eaters] = await crowd(code, 4), [dish, early, half] = [await cook(chef), await cook(chef), await cook(chef)], eater = await idOf(eaters[0]);
+    query(`insert into push_subscriptions (endpoint, member_id, keys) values ('apns:sandbox:${eater}', '${eater}', '{}')`);
+    const told = () => query(`select string_agg(dish_id::text, ',') from events where member_id = '${eater}' and kind = 'told_post'`), secret = query("select timer_secret from settings");
+    const { calledAt } = await plateOf(chef, dish);
+    assert.deepEqual([query(`select to_char('${calledAt}'::timestamptz at time zone '${zoneAt(5)}', 'HH24:MI:SS')`), Date.parse(calledAt) > Date.now()], ["09:00:00", true]);
+    for (const key of eaters) await ask("bite", { key, dish: early });
+    await ask("bite", { key: eaters[1], dish: half });
+    assert.deepEqual([(await plateOf(chef, early)).clean, (await plateOf(chef, early)).cleanIn], [true, null]);
+    await ask("chompNotes", { secret });
+    assert.equal(told(), "");
+    query(`update dishes set called_at = now() - interval '1 second' where id in ('${dish}', '${early}')`);
+    query(`update bites set created_at = now() - interval '1 hour' where dish_id = '${half}'; update dishes set called_at = now() - interval '1 second' where id = '${half}'`);
+    for (let i = 0; i < 2; i++) assert.ok((await ask("chompNotes", { secret })).ok);
+    assert.deepEqual([told().split(",").sort(), query(`select count(*) from dishes where waiting and id in ('${dish}', '${early}', '${half}')`)], [[dish, half].sort(), "0"]);
+    for (const id of [dish, half]) for (const key of eaters) await ask("bite", { key, dish: id });
+    assert.ok((await plateOf(chef, dish)).cleanIn >= 1);
+    assert.deepEqual([(await plateOf(chef, half)).clean, (await plateOf(chef, half)).cleanIn], [true, null]);
+  },
+  async "gold is this week's fastest, the earlier one on a tie, and the next one if it's deleted"() {
+    const code = room("Check AG"), [chef, other, a, b] = await crowd(code, 4), zone = zoneAt(13);
+    const race = async (key, seconds, called = "now() - interval '2 hours'") => {
+      const id = await cook(key);
+      for (const eater of [chef, other, a, b].filter((k) => k !== key)) await ask("bite", { key: eater, dish: id });
+      query(`update dishes set called_at = ${called} where id = '${id}'; update dishes set cleaned_at = called_at + interval '${seconds} seconds' where id = '${id}'; update bites set created_at = (select called_at from dishes where id = '${id}') + interval '1 second' where dish_id = '${id}'`);
+      return id;
+    };
+    const gold = async (key = chef) => (await ask("feed", { key })).gold?.dish, monday = `(monday_of(now(), '${zone}') + time '04:00') at time zone '${zone}'`;
+    const slow = await race(chef, 4000), before = await race(chef, 5, `${monday} - interval '1 minute'`);
+    assert.deepEqual([await gold(), (await plateOf(chef, slow)).clean, (await plateOf(chef, slow)).cleanIn], [undefined, true, null]);
+    const third = await race(chef, 40), second = await race(other, 20), first = await race(chef, 20, "now() - interval '3 hours'");
+    assert.equal(await gold(), first);
+    await ask("unpost", { key: chef, dish: first });
+    assert.equal(await gold(), second);
+    const { gold: shown, links } = await ask("week", { key: a });
+    assert.deepEqual([shown.dish, shown.seconds, shown.bites.length, shown.bites[0].after], [second, 20, 3, 1]);
+    assert.equal((await fetch(HOST + links[shown.photo])).status, 200);
+    await ask("hide", { key: a, about: "chef", who: await idOf(other) });
+    assert.deepEqual([await gold(a), (await ask("week", { key: a })).gold, await gold(b)], [undefined, null, second]);
+    await ask("unpost", { key: other, dish: second });
+    assert.equal(await gold(), third);
+    assert.equal(query(`select id from golden('${code}', monday_of(now(), '${zone}') - 7, '${zone}')`), before);
+  },
+  async "awards need a clear winner, and stats are only your own"() {
+    const code = room("Check AH"), [chef, a, b, c] = await crowd(code, 4), zone = zoneAt(13), ids = await Promise.all([chef, a, b, c].map(idOf));
+    const plates = async (key, list) => {
+      const made = await Promise.all(list.map(() => cook(key)));
+      for (const [i, [called, seconds]] of list.entries()) query(`update dishes set called_at = ${called}, cleaned_at = ${called} + interval '${seconds} seconds' where id = '${made[i]}'`);
+      return made;
+    };
+    const noon = (back) => `((food_day(now(), '${zone}') - ${back} + time '12:00') at time zone '${zone}')`, evening = (back) => `((food_day(now(), '${zone}') - ${back} + time '19:00') at time zone '${zone}')`;
+    const empty = await ask("stats", { key: chef });
+    assert.deepEqual([empty.fastest, empty.usual, empty.firstBites, empty.times], [null, null, 0, []]);
+    const [today] = await plates(chef, [[noon(0), 100], [noon(0), 300], [noon(7), 5000], [noon(7), 7000], [evening(7), 20], [evening(7), 30], [evening(7), 40], [evening(7), 50]]);
+    const mine = await ask("stats", { key: chef });
+    assert.deepEqual([mine.fastest.seconds, mine.usual, mine.times.map((t) => [t.part, t.plates, t.usual])], [20, 75, [["evening", 4, 35], ["afternoon", 4, 2650]]]);
+    assert.equal((await ask("stats", { key: a })).fastest, null);
+    await refused("unknown_chef", "stats", { key: ids[0] });
+    await refused("unknown_chef", "week", { key: "NOPE" });
+    const other = await cook(chef);
+    query(`update dishes set called_at = ${noon(0)} where id = '${other}'`);
+    await ask("bite", { key: a, dish: today, size: "devour" });
+    await ask("bite", { key: b, dish: other, size: "devour" });
+    let week = await ask("week", { key: c });
+    assert.deepEqual([week.firstBite, week.mostDevoured, week.comeback], [null, null, null]);
+    await ask("bite", { key: c, dish: today, size: "devour" });
+    const third = await cook(b);
+    await ask("bite", { key: a, dish: third });
+    week = await ask("week", { key: c });
+    assert.deepEqual([week.firstBite, week.mostDevoured.dish, week.mostDevoured.count], [{ who: ids[1], count: 2 }, today, 2]);
+    const got = await ask("stats", { key: chef }), gave = await ask("stats", { key: a });
+    assert.deepEqual([got.devoursGot, got.devoursGiven, gave.devoursGiven, gave.firstBites], [3, 0, 1, 2]);
+    query(`update dishes set called_at = called_at - interval '30 days', cleaned_at = cleaned_at - interval '30 days' where member_id = '${ids[0]}' and cleaned_at - called_at < interval '1 minute'`);
+    assert.deepEqual((await ask("week", { key: c })).comeback, { who: ids[0], faster: 5800 });
   },
   async "the admin script lists first, and removes only what it should"() {
     const code = query("select add_group('Check O', 'anything')"), [oli, pam] = await Promise.all([join(code, "Oli"), join(code, "Pam")]);
