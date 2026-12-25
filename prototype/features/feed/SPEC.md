@@ -74,3 +74,10 @@ Posts (author, dish, caption and its kind, image, view, background, stickers, la
 - On a tall drink, bites and heads go down both sides of the glass, so you can still see it.
 - When a dish stops in the middle, whoever is eating coughs and sits down, and then the cook tells the story once, with their head on the plate. It doesn't start on its own with VoiceOver on.
 - With Reduce Motion on, faces and bites change place without moving, and no crumbs fly.
+
+## On iPhone: friends in the feed
+
+- One feed with every friend's food, 30 dishes at a time. The next 30 load before you reach the end.
+- The count line has one line per group you share with the cook, up to 3: "Maple Street: 3 of 4 ate". The group's name is left out if you're only in one.
+- No shared group: your friends by name and the rest as a number, "Noor and 2 of Sam's friends ate".
+- No friends yet: "Nobody's eating yet" and **Find friends**.

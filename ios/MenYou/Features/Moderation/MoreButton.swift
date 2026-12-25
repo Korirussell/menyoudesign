@@ -10,7 +10,7 @@ struct MoreButton: View {
     private var maker: String { app.name(of: thing.maker) }
 
     private var question: String {
-        guard mine else { return "Reports go to Kori. Nobody in the group is told." }
+        guard mine else { return "Reports go to Kori. Nobody else is told." }
         switch thing {
         case .dish: return "Your dish"
         case .review: return "Delete your review? The comebacks under it go too."

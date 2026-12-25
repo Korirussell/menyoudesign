@@ -27,6 +27,11 @@ final class SampleKitchen: Kitchen {
     var devourLeft: Bool?
     var gold: Gold?
     var answers: [String: () throws -> Data] = [:]
+    var social: ((String, [String: Any]) throws -> Data?)?
+    var season: ((inout Feed, [String: Any]) -> Void)?
+    var won: ((Dish) -> [String: Double])?
+    private static let friendly = ["whoseCode", "signUp", "username", "friends"]
+    private(set) var ateAfter: [String: Double] = [:]
     var isSlow = false, hasNoGold = false, isNew = false, isNameless = false
     var devouredElsewhere = false
     var people: [(String, String, Hat)] = [("me", "Ana", .classic), ("ben", "Ben", .mango), ("cam", "Cam", .blueberry), ("dee", "Dee", .tomato), ("eli", "Eli", .pepper)]
@@ -64,7 +69,7 @@ final class SampleKitchen: Kitchen {
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
         let answer = try await cook(what, body, files: files)
-        let losable = what == "feed" ? !lost.isDisjoint(with: ["review", "comeback"]) : ["join", "post", "leave", "review", "comeback"].contains(what)
+        let losable = what == "feed" ? !lost.isDisjoint(with: ["review", "comeback"]) : ["join", "signUp", "post", "leave", "review", "comeback"].contains(what)
         if signal == .loses, losable, lost.insert(what).inserted { throw Unreachable() }
         return answer
     }
@@ -75,7 +80,9 @@ final class SampleKitchen: Kitchen {
         if signal == .none || signal == .drops && what != "feed" { throw Unreachable() }
         if left, ["leave", "feed", "post"].contains(what) { throw Refused(reason: "unknown_chef") }
         if isOld, ["report", "hide", "unhide", "unreview"].contains(what) { throw Refused(reason: "unknown_ask") }
-        if ["post", "review", "comeback", "join"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")\(body["storyWords"] ?? "")\(body["setting"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
+        if ["post", "review", "comeback", "join", "signUp", "makeGroup"].contains(what), "\(body["words"] ?? "")\(body["name"] ?? "")\(body["storyWords"] ?? "")\(body["setting"] ?? "")".lowercased().contains("rude") { throw Refused(reason: "bad_words") }
+        if social == nil, Self.friendly.contains(what) { throw Refused(reason: "unknown_ask") }
+        if let answer = try social?(what, body) { return answer }
         switch what {
         case "week", "stats":
             guard let answer = answers[what] else { throw Refused(reason: "unknown_ask") }
@@ -83,7 +90,7 @@ final class SampleKitchen: Kitchen {
         case "group":
             guard body["code"] as? String == "SAMPLE" else { throw Refused(reason: "unknown_group") }
             return Data(#"{"name":"\#(group)","size":\#(full ? 8 : 4)}"#.utf8)
-        case "join":
+        case "join", "signUp":
             left = false
             if joinIds.insert(body["joinId"] as? String ?? "").inserted, joinIds.count > 1 { people.append(("twin", "Ana again", .classic)) }
             for file in files { faces["faces/me-" + file.name] = file.data }
@@ -99,9 +106,10 @@ final class SampleKitchen: Kitchen {
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             feed.devourLeft = devourLeft
             feed.gold = gold
+            season?(&feed, body)
+            feed.hidden?.sort()
             let packer = JSONEncoder()
             packer.outputFormatting = .sortedKeys
-            feed.hidden?.sort()
             feed.version = String(try packer.encode(feed).hashValue)
             if let version = feed.version, body["have"] as? String == version { return Data(#"{"same":true,"version":"\#(version)"}"#.utf8) }
             return try packer.encode(feed)
@@ -195,6 +203,7 @@ final class SampleKitchen: Kitchen {
     private func eat(_ i: Int, _ who: String, _ size: BiteSize, after: Double?) {
         guard !dishes[i].bites.contains(who) else { return }
         dishes[i].bites.append(who)
+        ateAfter[who] = after
         dishes[i].biteSizes?[who] = size
         guard let friends = dishes[i].tableFor, dishes[i].clean == false, friends.count >= Share.fewest, friends.allSatisfy(dishes[i].bites.contains) else { return }
         dishes[i].clean = true
@@ -209,8 +218,9 @@ final class SampleKitchen: Kitchen {
         let asked = size.flatMap(BiteSize.init) ?? .chomp, size: BiteSize = devouredElsewhere ? .chomp : asked
         if asked == .devour, devourLeft != nil { devourLeft = false }
         eat(i, "me", size, after: race.flatMap { $0.dish == dishes[i].id ? $0.began.map { Date.now.timeIntervalSince($0) } : nil })
-        struct Bitten: Encodable { let size: BiteSize; let devourLeft, clean: Bool?; let cleanIn: Double? }
-        return try! JSONEncoder().encode(Bitten(size: size, devourLeft: devourLeft, clean: dishes[i].clean, cleanIn: dishes[i].cleanIn))
+        struct Bitten: Encodable { let size: BiteSize; let devourLeft, clean: Bool?; let cleanIn: Double?; let won: [Won] }
+        struct Won: Encodable { let group: String, cleanIn: Double }
+        return try! JSONEncoder().encode(Bitten(size: size, devourLeft: devourLeft, clean: dishes[i].clean, cleanIn: dishes[i].cleanIn, won: (won?(dishes[i]) ?? [:]).map { Won(group: $0, cleanIn: $1) }))
     }
 
     func file(_ link: String) async throws -> Data {

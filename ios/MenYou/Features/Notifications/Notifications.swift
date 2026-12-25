@@ -11,7 +11,7 @@ struct NoToken: LocalizedError {
 
 final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var onTap: (() -> Void)?
-    private var tappedDish: String?
+    private var tappedDish: String?, tappedHello = false
     private let token = Reply<String>()
     private static let patience = Duration.seconds(10)
     #if DEBUG
@@ -40,6 +40,11 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
         return tappedDish
     }
 
+    func takeTappedHello() -> Bool {
+        defer { tappedHello = false }
+        return tappedHello
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken token: Data) {
         self.token.give(token.map { String(format: "%02x", $0) }.joined())
     }
@@ -50,6 +55,7 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         tappedDish = response.notification.request.content.userInfo["dish"] as? String
+        tappedHello = tappedDish == nil
         onTap?()
     }
 }

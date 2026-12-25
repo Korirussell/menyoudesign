@@ -12,7 +12,7 @@ final class PlateStage: UIView {
     var dish: Dish
     let app: AppState
     let scale: Double
-    var phase = Phase.wait, isTalking = false, shined = false
+    var phase = Phase.wait, isTalking = false, shined = false, isCelebrating = false
     var eaten: Set<String> = [], eating: Set<String> = [], flying: Set<String> = []
     var script: Task<Void, Never>?, hostAway: Task<Void, Never>?
     var saying: (speech: Speech, head: Head, began: Double?)?
@@ -142,7 +142,7 @@ final class PlateStage: UIView {
         for who in before.bites where !now.bites.contains(who) { settle(who) }
         let hungry = now.bites.filter { !before.bites.contains($0) }
         crashIn(phase == .look ? hungry : hungry.filter { $0 == me })
-        if now.clean == true, before.clean == false { shine() }
+        if now.tables.filter(\.clean).count > before.tables.filter(\.clean).count { shined ? celebrate() : shine() }
         showUnheard()
     }
 

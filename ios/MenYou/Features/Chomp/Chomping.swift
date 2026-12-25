@@ -48,7 +48,8 @@ extension AppState {
     }
 
     private func learn(from answer: Data, about dish: String, asked: BiteSize) async {
-        struct Bitten: Decodable { let size: BiteSize?; let devourLeft, clean: Bool?; let cleanIn: Double? }
+        struct Bitten: Decodable { let size: BiteSize?; let devourLeft, clean: Bool?; let cleanIn: Double?; let won: [Won]? }
+        struct Won: Decodable { let group: String, cleanIn: Double? }
         guard let me = feed?.me, let bitten = try? JSONDecoder().decode(Bitten.self, from: answer), let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
         if let left = bitten.devourLeft { feed?.devourLeft = left }
         if let size = bitten.size {
@@ -56,9 +57,16 @@ extension AppState {
             feed?.dishes[i].biteSizes?[me] = size
         }
         if asked == .devour, bitten.size == .chomp { say(Self.devoured) }
-        guard bitten.clean == true else { return }
+        let won = bitten.won ?? []
+        guard bitten.clean == true || !won.isEmpty else { return }
         await refreshQuietly()
-        guard let i = feed?.dishes.firstIndex(where: { $0.id == dish }), feed?.dishes[i].clean != true else { return }
+        guard let i = feed?.dishes.firstIndex(where: { $0.id == dish }) else { return }
+        for win in won {
+            guard let k = feed?.dishes[i].races?.firstIndex(where: { $0.group == win.group && !$0.clean }) else { continue }
+            feed?.dishes[i].races?[k].clean = true
+            feed?.dishes[i].races?[k].cleanIn = win.cleanIn
+        }
+        guard feed?.dishes[i].races == nil, feed?.dishes[i].clean != true else { return }
         feed?.dishes[i].clean = true
         feed?.dishes[i].cleanIn = bitten.cleanIn
     }

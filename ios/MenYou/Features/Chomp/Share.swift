@@ -26,7 +26,10 @@ struct Share {
 }
 
 extension Dish {
-    func sharers(in feed: Feed) -> [String] { (tableFor ?? []).filter { friend in friend != who && feed.members.contains { $0.id == friend } } }
+    func sharers(in feed: Feed) -> [String] {
+        var seen: Set<String> = [who]
+        return tables.flatMap(\.tableFor).filter { friend in seen.insert(friend).inserted && feed.members.contains { $0.id == friend } }
+    }
 
     func shares(in feed: Feed) -> [String: Share] {
         Share.cut(for: sharers(in: feed).map { friend in (friend, feed.members.firstIndex { $0.id == friend } ?? 0) })

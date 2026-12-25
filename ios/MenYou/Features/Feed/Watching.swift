@@ -7,6 +7,7 @@ extension AppState {
         do { try await refresh() } catch let error as Refused where error.reason == "unknown_chef" {
             return backToTheDoor()
         } catch { say(error.localizedDescription) }
+        guard feed?.isByFriends != true || feed?.username != nil else { return screen = .username }
         screen = .home
         Ears.warmUp()
         startVisit()
@@ -25,7 +26,7 @@ extension AppState {
     }
 
     var seesRace: Bool {
-        guard watchingTheFeed, let dish = feed?.dishes.first(where: { $0.id == front }) ?? feed?.dishes.first, dish.clean == false, let called = dish.called else { return false }
+        guard watchingTheFeed, let dish = feed?.dishes.first(where: { $0.id == front }) ?? feed?.dishes.first, dish.tables.contains(where: { !$0.clean }), let called = dish.called else { return false }
         return Self.races.contains(Date.now.timeIntervalSince(called))
     }
 
@@ -34,32 +35,58 @@ extension AppState {
         watching?.cancel()
         nudging?.cancel()
         weekTask?.cancel()
-        (week, stats, watchingTheWeek, wantsStats) = (nil, nil, false, false)
+        (weeks, stats, watchingTheWeek, wantsStats) = ([], nil, false, false)
+        (visit, contacts) = (nil, nil)
         hush()
         pantry.empty()
         sheet = nil
         feed = nil
-        served = nil
+        pages = []
         dropOutgoing()
         drafts = []
         joining = Joining()
         tab = .feed
-        screen = .code
+        screen = .opening
+        Task { await findDoor() }
         updateWidget()
     }
 
     func refresh() async throws {
-        let have = served.flatMap { pantry.needsLinks(for: $0) ? nil : $0.version }
-        let answer = try await kitchen.ask("feed", have.map { ["have": $0] } ?? [:])
-        if !Feed.isSame(answer) {
-            served = try JSONDecoder().decode(Feed.self, from: answer)
-            pantry.keep(answer)
+        let old = pages, isStale = feed.map(pantry.needsLinks) == true
+        var fresh: [Feed] = []
+        for i in 0..<max(1, old.count) where i == 0 || fresh.last?.more == true {
+            fresh.append(try await page(before: fresh.last?.dishes.last?.at, old: isStale || i >= old.count ? nil : old[i]))
         }
+        pages = fresh + pages.dropFirst(max(1, old.count))
         serve()
     }
 
+    func turnThePage() async {
+        guard !isTurning, let last = pages.last, last.more == true, let at = last.dishes.last?.at else { return }
+        isTurning = true
+        defer { isTurning = false }
+        guard let next = try? await page(before: at, old: nil), pages.last?.dishes.last?.at == at else { return }
+        pages.append(next)
+        serve()
+    }
+
+    private func page(before: String?, old: Feed?) async throws -> Feed {
+        var question: [String: Any] = [:]
+        question["before"] = before
+        question["have"] = old?.version
+        let answer = try await kitchen.ask("feed", question)
+        if let old, Feed.isSame(answer) { return old }
+        if before == nil { pantry.keep(answer) }
+        return try JSONDecoder().decode(Feed.self, from: answer)
+    }
+
     private func serve() {
-        guard let served else { return }
+        guard var served = pages.first else { return }
+        for page in pages.dropFirst() {
+            let there = Set(served.dishes.map(\.id))
+            served.dishes += page.dishes.filter { !there.contains($0.id) }
+            served.links.merge(page.links) { new, _ in new }
+        }
         pantry.stock(served, from: kitchen)
         rememberBest(before: feed, now: served)
         feed = served
@@ -68,7 +95,7 @@ extension AppState {
     }
 
     func serveLeftovers() {
-        served = pantry.lastFeed()
+        pages = pantry.lastFeed().map { [$0] } ?? []
         serve()
         if feed != nil { screen = .home }
     }
@@ -115,7 +142,7 @@ extension AppState {
         if let dish = notifications?.takeTappedDish() {
             note("tapped_push", dish: dish)
             linkedDish = dish
-        }
+        } else if notifications?.takeTappedHello() == true, feed?.isByFriends == true, !handsFull { tab = .friends }
         guard let dish = linkedDish else { return }
         if handsFull {
             if screen == .home { say("Got it · that dish opens when you're done here") }
@@ -126,6 +153,7 @@ extension AppState {
             await refreshQuietly()
             if handsFull { return linkedDish = dish }
             sheet = nil
+            visit = nil
             tab = .feed
             scrollTo = dish
         }

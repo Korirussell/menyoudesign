@@ -145,6 +145,14 @@ extension KeyedDecodingContainer {
     }
 }
 
+struct Heat: Codable, Equatable {
+    var group: String?
+    var tableFor: [String]
+    var size, ate: Int?
+    var clean: Bool
+    var cleanIn: Double?
+}
+
 struct Dish: Codable, Identifiable {
     let id: String
     var who: String
@@ -163,10 +171,13 @@ struct Dish: Codable, Identifiable {
     var tableFor: [String]?
     var clean: Bool?
     var cleanIn: Double?
+    var races: [Heat]?
+    var othersAte: Int?
     @Lenient var setting: [Setting] = []
 
     var place: String? { setting.first { $0.kind == .place }?.name }
     var homemade: Bool { source == .cooked }
+    var tables: [Heat] { races ?? clean.map { [Heat(tableFor: tableFor ?? [], clean: $0, cleanIn: cleanIn)] } ?? [] }
     var fare: Fare { serving ?? .food }
     var isDrink: Bool { fare == .drink }
 
@@ -203,17 +214,36 @@ struct Gold: Codable, Equatable {
     let seconds: Double
 }
 
+struct Crew: Codable, Identifiable {
+    struct Guest: Codable, Identifiable { let id, name: String, hat: Hat }
+    static let most = 8
+    let id, name: String
+    var gold: Gold?
+    let members: [String]
+    let waiting: [Guest]
+
+    var isFull: Bool { members.count + waiting.count >= Self.most }
+}
+
 struct Feed: Codable {
-    let me, group, code: String
+    let me: String
+    let group, code: String?
     let anyFoodFrom: String?
     let cookingOnly, pushOn: Bool
     let members: [Member]
     var dishes: [Dish]
-    let links: [String: String]
+    var links: [String: String]
     var hidden: [String]?
     var version: String?
     var devourLeft: Bool?
     var gold: Gold?
+    var username: String?
+    var friends: [String]?
+    var asksWaiting: Int?
+    var more: Bool?
+    var groups: [Crew]?
+
+    var isByFriends: Bool { friends != nil }
 
     static func isSame(_ answer: Data) -> Bool {
         struct Same: Decodable { let same: Bool }
@@ -229,10 +259,14 @@ struct Feed: Codable {
     private static let crowd = 3
 
     func isClean(_ dish: Dish) -> Bool {
-        if let clean = dish.clean { return clean }
+        if isByFriends || dish.clean != nil { return dish.tables.contains(where: \.clean) }
         let friends = members.map(\.id).filter { $0 != dish.who }
         return friends.count >= Self.crowd && friends.allSatisfy(dish.bites.contains)
     }
+
+    func gold(in heat: Heat) -> Gold? { groups.map { $0.first { $0.id == heat.group }?.gold } ?? gold }
+    func isGold(_ dish: Dish) -> Bool { groups?.contains { $0.gold?.dish == dish.id } ?? (gold?.dish == dish.id) }
+    func name(of heat: Heat) -> String? { groups.flatMap { $0.count > 1 ? $0.first { $0.id == heat.group }?.name : nil } }
 
     var ruleWords: String {
         guard let anyFoodFrom, let day = try? Date(anyFoodFrom, strategy: .iso8601.year().month().day()) else { return "Home cooking only for now." }

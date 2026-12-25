@@ -50,9 +50,9 @@ struct DishPage: View {
         HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 if dish.homemade, dish.place == nil { Text("homemade").font(.archivo(15, 700)) }
-                Text(dish.tally(for: app.feed, told: app.room.hasHeard(dish.cleanLine))).font(.archivo(15)).opacity(0.85)
+                Text(dish.tally(for: app.feed) { app.room.hasHeard(dish.cleanLine(of: $0)) }).font(.archivo(15)).opacity(0.85)
             }
-            .lineLimit(2).minimumScaleFactor(0.8)
+            .lineLimit(3).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
             Acts(dish: dish)
         }
@@ -61,12 +61,27 @@ struct DishPage: View {
 }
 
 extension Dish {
-    var cleanLine: String { "clean:" + id }
+    private static let linesKept = 3
 
-    func tally(for feed: Feed?, told: Bool = true) -> String {
-        let n = bites.count, mine = who == feed?.me, friends = feed.map(sharers) ?? []
-        if feed?.isClean(self) == true, told || cleanIn == nil { return cleanIn.map { "\(isDrink ? "finished" : "eaten") in \($0.spoken)" } ?? fare.allGone }
-        if !friends.isEmpty { return "\(friends.filter(bites.contains).count) of \(friends.count) \(isDrink ? "sipped" : "ate")" }
+    func cleanLine(of heat: Heat) -> String { "clean:" + id + (heat.group.map { ":" + $0 } ?? "") }
+
+    private func score(of heat: Heat, in feed: Feed?, told: Bool) -> String {
+        let group = feed?.name(of: heat), ate = isDrink ? "sipped" : "ate", friends = heat.tableFor.filter { friend in feed?.members.contains { $0.id == friend } != false }
+        let score = !heat.clean || !told && heat.cleanIn != nil ? "\(max(heat.ate ?? 0, friends.filter(bites.contains).count)) of \(heat.size ?? friends.count) \(ate)"
+            : heat.cleanIn.map { "\(isDrink ? "finished" : "eaten") in \($0.spoken)" } ?? (group == nil ? fare.allGone : isDrink ? "all gone" : "clean plate")
+        return group.map { "\($0): \(score)" } ?? score
+    }
+
+    private func crowd(of others: Int, in feed: Feed) -> String {
+        let known = bites.compactMap { who in who == feed.me ? "you" : feed.members.first { $0.id == who }?.name }, cook = feed.members.first { $0.id == who }?.name ?? ""
+        return (known + ["\(others) of \(cook)'s friends"]).formatted(.list(type: .and)) + (isDrink ? " sipped" : " ate")
+    }
+
+    func tally(for feed: Feed?, told: (Heat) -> Bool = { _ in true }) -> String {
+        let n = bites.count, mine = who == feed?.me, heats = tables.filter { $0.clean || !$0.tableFor.isEmpty }
+        if !heats.isEmpty { return heats.prefix(Self.linesKept).map { score(of: $0, in: feed, told: told($0)) }.joined(separator: "\n") }
+        if feed?.isClean(self) == true { return fare.allGone }
+        if let feed, let othersAte, othersAte > 0 { return crowd(of: othersAte, in: feed) }
         if n == 0 { return mine ? "no \(fare.bite)s yet" : "first \(fare.bite)'s yours" }
         return mine ? "\(n) friend\(n == 1 ? "" : "s") \(fare.bitten)" : "\(n) \(fare.bite)\(n == 1 ? "" : "s")"
     }

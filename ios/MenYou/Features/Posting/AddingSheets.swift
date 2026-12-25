@@ -72,7 +72,7 @@ struct TapePhoto: View {
             Field(label: "Caption", hint: "write on it (you can skip this)", text: $caption, longest: Serving.longestCaption)
             Button("Take one now", action: snap).buttonStyle(.main)
             PhotosPicker(selection: $choice, matching: .images) { Text("Pick from your photos").font(.archivo(16, 600)).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect) }
-            Text("Only your group can see this photo").font(.archivo(14)).foregroundStyle(Color.quiet)
+            Text(app.feed?.isByFriends == true ? "Only people in your groups can see this photo" : "Only your group can see this photo").font(.archivo(14)).foregroundStyle(Color.quiet)
         }
         .buttonStyle(.plain)
         .onChange(of: choice) { _, choice in

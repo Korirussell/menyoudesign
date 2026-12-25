@@ -17,6 +17,8 @@ struct SettingsScreen: View {
         return Swift.stride(from: 0, to: key.count, by: 4).map { String(key[$0..<min($0 + 4, key.count)]) }.joined(separator: "-")
     }
 
+    private var byFriends: Bool { app.feed?.isByFriends == true }
+
     var body: some View {
         let cloth = app.feed.map { $0.cloth(of: $0.me) } ?? Cloth.plain
         ScrollViewReader { page in ScrollView {
@@ -27,11 +29,19 @@ struct SettingsScreen: View {
                 }
                 .frame(minWidth: 0, maxWidth: .infinity).frame(height: 250).padding(.top, 24)
                 BigTitle(words: app.me?.name ?? "").padding(.top, 14)
-                Text(app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
-                InviteButton().padding(.top, 18)
+                Text(byFriends ? "@" + (app.feed?.username ?? "") : app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
+                if byFriends { Button("Friends and groups") { app.tab = .friends }.buttonStyle(.main).padding(.top, 18) } else { InviteButton().padding(.top, 18) }
                 Button("Snap your face again") { app.changeFace() }.buttonStyle(.clear).padding(.top, 10).padding(.bottom, 22)
                 if let stats = app.stats { YourStats(stats: stats).padding(.top, 10).padding(.bottom, 26).id("stats") }
-                if app.week != nil { row("The week's plates", "Watch") { app.openTheWeek() } }
+                if app.weeks.count == 1 { row("The week's plates", "Watch") { app.openTheWeek() } }
+                if app.weeks.count > 1 { ForEach(app.weeks, id: \.group) { week in row("\(app.crew(week.group ?? "")?.name ?? "The")'s week", "Watch") { app.openTheWeek(week) } } }
+                if byFriends {
+                    row("Username", "@" + (app.feed?.username ?? "")) {
+                        app.joining = Joining()
+                        app.joining.username = app.feed?.username ?? ""
+                        app.screen = .username
+                    }
+                }
                 row("Notifications", app.feed?.pushOn == true ? "On" : "Off") { app.feed?.pushOn == true ? app.turnOffPush() : app.turnOnPush() }
                 row("Widget on your home screen", "Show me how") {
                     Nudges.mark(Nudges.offeredWidget)

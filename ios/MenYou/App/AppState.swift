@@ -3,8 +3,9 @@ import WidgetKit
 
 @Observable @MainActor
 final class AppState {
-    enum Screen { case opening, code, agree, name, face, home }
-    enum Tab { case feed, you }
+    enum Screen { case opening, code, welcome, agree, name, username, face, home }
+    enum Tab { case feed, friends, you }
+    enum Visit: Equatable { case myCode, scan, newGroup, group(String) }
     enum Sheet: Identifiable {
         case say(Dish, to: String?, words: String), words(Dish), mine(Dish), stickers(Dish), push, addWidget, leave
         var onTheTable: Bool {
@@ -37,6 +38,8 @@ final class AppState {
     var tab = Tab.feed
     var sheet: Sheet?
     var cameraOpen = false
+    var visit: Visit?
+    var contacts: Contacts?
     var serving: Serving?
     var wholeTable = false
     let platePictures = PlatePictures()
@@ -63,20 +66,22 @@ final class AppState {
     var linkedDish: String?
 
     var card: TimeCard.Result?
-    var week: Week?
+    var weeks: [Week] = []
+    var reel: [Week] = []
     var stats: Stats?
     var watchingTheWeek = false
     var wantsStats = false
     @ObservationIgnored var weekTask: Task<Void, Never>?
     @ObservationIgnored var weekIsComing = false
     @ObservationIgnored var cardTask: Task<Void, Never>?
-    @ObservationIgnored var beaten: Double?
+    @ObservationIgnored var beaten: [String: Double] = [:]
     @ObservationIgnored var toastTask: Task<Void, Never>?
     @ObservationIgnored var playTask: Task<Void, Never>?
     @ObservationIgnored var undoTask: Task<Void, Never>?
     @ObservationIgnored var recordTask: Task<Void, Never>?
     @ObservationIgnored var watching: Task<Void, Never>?
-    @ObservationIgnored var served: Feed?
+    @ObservationIgnored var pages: [Feed] = []
+    @ObservationIgnored var isTurning = false
     @ObservationIgnored var biting: [String: BiteSize] = [:]
     @ObservationIgnored var leftAt: Date?
     @ObservationIgnored var nudging: Task<Void, Never>?

@@ -37,11 +37,12 @@ extension Double {
 extension AppState {
     private static let cardStays = Duration.milliseconds(5200)
 
-    func showTime(of dish: Dish) {
-        guard let seconds = dish.cleanIn, let feed else { return }
-        let isGold = feed.gold?.dish == dish.id, small = isGold ? "fastest plate this week" : dish.isDrink ? "finished in" : "eaten in"
+    func showTime(of dish: Dish, in heat: Heat) {
+        guard let seconds = heat.cleanIn, let feed else { return }
+        let gold = feed.gold(in: heat), isGold = gold?.dish == dish.id, done = dish.isDrink ? "finished" : "ate", group = feed.name(of: heat)
+        let small = isGold ? (group.map { "\($0)'s fastest this week" } ?? "fastest plate this week") : group.map { "\($0) \(done) it in" } ?? (dish.isDrink ? "finished in" : "eaten in")
         let first = dish.bites.first.map { "\($0 == feed.me ? "You" : name(of: $0)) got the first \(dish.fare.bite)." } ?? ""
-        let more = isGold ? (beaten.map { "The old best was \($0.spoken). " } ?? "") + "It stays gold until somebody beats it." : (feed.gold.map { "This week's gold is \($0.seconds.spoken). " } ?? "") + first
+        let more = isGold ? (beaten[heat.group ?? ""].map { "The old best was \($0.spoken). " } ?? "") + "It stays gold until somebody beats it." : (gold.map { "This week's gold is \($0.seconds.spoken). " } ?? "") + first
         cardTask?.cancel()
         withAnimation(.spring(duration: 0.45, bounce: 0.3)) { card = TimeCard.Result(dish: dish.id, seconds: seconds, isGold: isGold, small: small, more: more) }
         cardTask = Task {
@@ -56,7 +57,10 @@ extension AppState {
     }
 
     func rememberBest(before: Feed?, now: Feed) {
-        guard let old = before?.gold, let new = now.gold, old.dish != new.dish, new.seconds < old.seconds else { return }
-        beaten = old.seconds
+        func golds(_ feed: Feed?) -> [(group: String, gold: Gold)] { feed?.groups?.compactMap { crew in crew.gold.map { (crew.id, $0) } } ?? (feed?.gold.map { [("", $0)] } ?? []) }
+        for (group, new) in golds(now) {
+            guard let old = golds(before).first(where: { $0.group == group })?.gold, old.dish != new.dish, new.seconds < old.seconds else { continue }
+            beaten[group] = old.seconds
+        }
     }
 }

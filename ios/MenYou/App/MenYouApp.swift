@@ -42,6 +42,10 @@ struct MenYouApp: App {
         }
     }
 
+    #if DEBUG
+    private static var friends: SampleFriends?
+    #endif
+
     private static func startingKitchen() -> any Kitchen {
         #if DEBUG
         let wishes = ProcessInfo.processInfo.arguments
@@ -70,6 +74,7 @@ struct MenYouApp: App {
             if wishes.contains("-race") { SampleDay.race.lay(on: sample) }
             if wishes.contains("-crash") { SampleDay.crash.lay(on: sample) }
             if wishes.contains("-devoured") { sample.devourLeft = false }
+            if wishes.contains("-friends") { Self.friends = SampleFriends(in: sample, wishes: wishes) }
             sample.devouredElsewhere = wishes.contains("-devouredelsewhere")
             return sample
         }

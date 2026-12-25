@@ -56,3 +56,17 @@ Opens from the friends pill on the feed or Invite friends.
 
 ## Open questions
 
+
+## On iPhone: friends, no codes
+
+Only when the server has friends (`feed` answers with `friends`). On today's server none of this shows, and groups work by code as before.
+
+- **The way in:** the pill with heads on the feed, top right. A red number counts requests plus invites. No friends yet: "Add friends".
+- **Friends:** search, **Scan a code**, **My code**, "Wants to be friends" (No / Say yes / ⋯), invites, "Waiting for a yes" (tap **Asked** to take it back), your groups, your friends, blocked people, **Let people find me**.
+- **Search** starts at 3 letters. It shows a drawn chef, never a face, and how many friends you share.
+- **⋯** removes, blocks or reports. Nobody is told.
+- **My code:** a QR code that renews itself before its 10 minutes are up. **Send my code instead** shares your username and a code to paste. **Make the one I sent stop working** swaps it.
+- **Scan a code:** a scan makes you friends at once. A pasted code only asks.
+- **New group:** name it, tap up to 7 friends, and they sit down at the table. The hint counts how many more a race needs (4 people).
+- **Group:** who's in, who hasn't said yes (faded), this week's fastest plate, invite a friend, leave. Leaving keeps your friends.
+- Left out for now: "You might know", contacts, and links that open the app.

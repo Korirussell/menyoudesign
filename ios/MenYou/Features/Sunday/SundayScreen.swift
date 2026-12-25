@@ -2,23 +2,33 @@ import SwiftUI
 
 struct SundayScreen: View {
     @Environment(AppState.self) private var app
-    let week: Week
+    let weeks: [Week]
     @State private var showsAwards = false
+    @State private var at = 0
+
+    private var next: Week? { weeks.dropFirst(at + 1).first }
+    private func group(_ week: Week) -> String? { app.feed?.groups.flatMap { $0.count > 1 ? $0.first { $0.id == week.group }?.name : nil } }
 
     var body: some View {
-        let awards = week.awards(for: app)
-        Group {
-            if let gold = week.gold, !showsAwards {
-                GoldReplay(gold: gold, next: awards.isEmpty ? "Done" : "More awards") { if awards.isEmpty { close() } else { withAnimation { showsAwards = true } } }
-            } else {
-                Awards(title: week.gold == nil ? "this week" : "and also", awards: awards, close: close) {
-                    close()
-                    app.wantsStats = true
-                    app.tab = .you
-                }
+        Group { if weeks.indices.contains(at) { page(weeks[at]).id(at) } }.foregroundStyle(Color.ink)
+    }
+
+    @ViewBuilder private func page(_ week: Week) -> some View {
+        let awards = week.awards(for: app), after = next.flatMap(group).map { "Next: \($0)" } ?? "Done"
+        if let gold = week.gold, !showsAwards {
+            GoldReplay(gold: gold, group: group(week), next: awards.isEmpty ? after : "More awards") { if awards.isEmpty { turn() } else { withAnimation { showsAwards = true } } }
+        } else {
+            Awards(title: week.gold == nil ? "this week" : "and also", group: group(week), awards: awards, next: after, close: turn) {
+                close()
+                app.wantsStats = true
+                app.tab = .you
             }
         }
-        .foregroundStyle(Color.ink)
+    }
+
+    private func turn() {
+        guard next != nil else { return close() }
+        withAnimation { (at, showsAwards) = (at + 1, false) }
     }
 
     private func close() { app.watchingTheWeek = false }
@@ -28,6 +38,7 @@ private struct GoldReplay: View {
     @Environment(AppState.self) private var app
     @Environment(\.colorScheme) private var scheme
     let gold: Week.Plate
+    let group: String?
     let next: String
     let go: () -> Void
     @State private var dish: Dish
@@ -35,8 +46,8 @@ private struct GoldReplay: View {
     @State private var box = StageBox()
     private static let quicker = 1.6, longest = 11.0, lower = 30.0, starts = Duration.milliseconds(1700), waitsForFood = 20
 
-    init(gold: Week.Plate, next: String, go: @escaping () -> Void) {
-        (self.gold, self.next, self.go) = (gold, next, go)
+    init(gold: Week.Plate, group: String?, next: String, go: @escaping () -> Void) {
+        (self.gold, self.group, self.next, self.go) = (gold, group, next, go)
         _dish = State(initialValue: gold.replay)
     }
 
@@ -46,7 +57,10 @@ private struct GoldReplay: View {
             let room = Room(size: CGSize(width: space.size.width, height: space.size.height + space.safeAreaInsets.top + space.safeAreaInsets.bottom), top: space.safeAreaInsets.top)
             ZStack(alignment: .topLeading) {
                 Cloth(color: cloth)
-                GiantName(name: "golden plate of the week", width: 300).padding(.leading, Room.side).padding(.top, room.top + 10)
+                VStack(alignment: .leading, spacing: 6) {
+                    if let group { Text(group).font(.archivo(17, 700)) }
+                    GiantName(name: "golden plate of the week", width: 300)
+                }.padding(.leading, Room.side).padding(.top, room.top + 10)
                 Group {
                     PlateStageView(dish: dish, stains: dish.stains(for: app, cloth: cloth, dark: scheme == .dark), room: room, box: box) { withAnimation(.spring(duration: 0.45, bounce: 0.3)) { isOver = true } }
                     CastView(box: box).allowsHitTesting(false)
@@ -100,14 +114,17 @@ private struct Awards: View {
     @Environment(AppState.self) private var app
     @Environment(\.accessibilityReduceMotion) private var still
     let title: String
+    let group: String?
     let awards: [Award]
+    let next: String
     let close, seeStats: () -> Void
     @State private var shown = 0
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                BigTitle(words: title).padding(.top, 24).padding(.bottom, 18)
+                if let group { Text(group).font(.archivo(17, 700)).padding(.top, 24) }
+                BigTitle(words: title).padding(.top, group == nil ? 24 : 0).padding(.bottom, 18)
                 ForEach(Array(awards.enumerated()), id: \.element.id) { i, award in
                     card(award).opacity(i < shown ? 1 : 0).offset(y: i < shown || still ? 0 : 50).rotationEffect(.degrees(i < shown || still ? 0 : 3))
                 }
@@ -117,7 +134,7 @@ private struct Awards: View {
         .scrollIndicators(.hidden)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 6) {
-                Button("Done", action: close).buttonStyle(.main)
+                Button(next, action: close).buttonStyle(.main)
                 Button("See your own stats", action: seeStats).buttonStyle(.clear)
             }
             .padding(.horizontal, Room.side).padding(.bottom, 8)

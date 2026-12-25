@@ -65,3 +65,8 @@ The haptic on the bite, the crunch volume, where exactly in the scroll they get 
 - **Drink stains** are drips, rings and splashes in the drink's colour. They come and go the same way.
 - With Reduce Motion on, sippers fade over to the glass and back, the same 4 stay there, and no drops fall. The straws fade where they are.
 - Not built yet: the silent count 30 minutes after posting.
+
+### One dish, several groups
+
+- One bite counts in every group you share. The food is cut into a share for everybody who has to eat, across all of them.
+- The plate shines when the first group finishes. Each group gets its own time card, one after the other, and its own golden plate.

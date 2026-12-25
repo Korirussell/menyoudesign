@@ -1,24 +1,33 @@
 import SwiftUI
 
 extension PlateStage {
-    private static let spins = 1.1, turnsAt = 0.56
+    private static let spins = 1.1, turnsAt = 0.56, between = 5500.0
 
     func celebrate() {
-        let first = isReplay || !app.room.hasHeard(dish.cleanLine)
-        guard first else { return }
+        guard isReplay || justFinished != nil, !isCelebrating else { return }
+        isCelebrating = true
         Task {
+            defer { isCelebrating = false }
             try? await pause(850)
             guard shined else { return }
-            if isGold { await gild() }
-            guard shined else { return }
-            guard !isReplay else { return replayed() }
-            app.room.hear(dish.cleanLine)
-            app.showTime(of: dish)
+            if isReplay {
+                await gild()
+                if shined { replayed() }
+                return
+            }
+            while shined, let heat = justFinished {
+                if isGold(in: heat), !hasTurnedGold { await gild() }
+                guard shined else { return }
+                app.room.hear(dish.cleanLine(of: heat))
+                app.showTime(of: dish, in: heat)
+                if justFinished != nil { try? await pause(Self.between) }
+            }
         }
     }
 
-    var isGold: Bool { isReplay || app.feed?.gold?.dish == dish.id }
-    var hasTurnedGold: Bool { app.room.hasHeard(dish.cleanLine) }
+    private var justFinished: Heat? { dish.tables.first { $0.clean && !app.room.hasHeard(dish.cleanLine(of: $0)) } }
+    private func isGold(in heat: Heat) -> Bool { app.feed?.gold(in: heat)?.dish == dish.id }
+    var hasTurnedGold: Bool { dish.tables.contains { isGold(in: $0) && app.room.hasHeard(dish.cleanLine(of: $0)) } }
 
     private func gild() async {
         app.speaker.effect(Effects.chime)

@@ -219,7 +219,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = MenYou;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Snap your dishes, and your own face for your talking chef.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Snap your dishes and your own face for your talking chef, and scan a friend's code.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record voice reviews that your chef says on a friend's plate.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -243,7 +243,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = MenYou;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Snap your dishes, and your own face for your talking chef.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Snap your dishes and your own face for your talking chef, and scan a friend's code.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record voice reviews that your chef says on a friend's plate.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

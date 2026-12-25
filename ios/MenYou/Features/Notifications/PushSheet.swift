@@ -56,7 +56,7 @@ struct PushSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SheetTitle(words: "Want to know when friends answer?")
-            Text("You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most.").font(.archivo(16)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 12)
+            Text("You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most.\(app.feed?.isByFriends == true ? " Friend requests and group invites too." : "")").font(.archivo(16)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 12)
             Button("Turn on notifications") { app.turnOnPush() }.buttonStyle(.main).padding(.top, 22)
             Button("Not now") { app.sheet = nil }.buttonStyle(.clear).padding(.top, 10)
         }

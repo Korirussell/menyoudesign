@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct Joining {
-    static let seats = 8, faceSide = 480
-    var code = "", chefKey = "", name = "", room = ""
+    static let seats = 8, faceSide = 480, nameAgain = ["username_taken", "bad_username", "bad_words", "too_short"]
+    static let byFriendsId = "friends"
+    var code = "", chefKey = "", name = "", room = "", username = ""
+    var isByFriends = false
     var isAdult = false, agreed = false
     var hat = Hat.classic
     var closed, open: UIImage?
@@ -11,9 +13,37 @@ struct Joining {
 
 extension AppState {
     func openDoor() async {
-        guard ChefKey.saved != nil else { return screen = .code }
+        guard ChefKey.saved != nil else { return await findDoor() }
         serveLeftovers()
         await enterKitchen()
+    }
+
+    func findDoor() async {
+        joining = Joining()
+        do {
+            joining.isByFriends = try await signsUpByFriends()
+            screen = joining.isByFriends ? .welcome : .code
+        } catch { screen = .welcome }
+    }
+
+    private func signsUpByFriends() async throws -> Bool {
+        do { _ = try await kitchen.ask("whoseCode", ["code": ""], files: [], key: nil) } catch let error as Refused { return error.reason != "unknown_ask" }
+        return true
+    }
+
+    func comeIn() {
+        busyWith {
+            self.joining.isByFriends = try await self.signsUpByFriends()
+            self.screen = self.joining.isByFriends ? .agree : .code
+        }
+    }
+
+    func pickUsername() {
+        busyWith {
+            try await self.kitchen.ask("username", ["username": self.joining.username])
+            self.joining = Joining()
+            await self.enterKitchen()
+        }
     }
 
     func findGroup() {
@@ -52,18 +82,27 @@ extension AppState {
             if new.changingFace {
                 try await self.kitchen.ask("face", ["hat": new.hat.rawValue], files: faces)
             } else {
-                try await self.join(as: new, faces)
+                do { try await new.isByFriends ? self.signUp(as: new, faces) : self.join(as: new, faces) } catch let error as Refused where new.isByFriends && Joining.nameAgain.contains(error.reason) {
+                    self.screen = .name
+                    throw error
+                }
             }
             self.joining = Joining()
             await self.enterKitchen()
         }
     }
 
+    private func signUp(as new: Joining, _ faces: [Upload]) async throws {
+        let answer = try await kitchen.ask("signUp", ["name": new.name.trimmingCharacters(in: .whitespaces), "username": new.username, "hat": new.hat.rawValue, "timeZone": TimeZone.current.identifier, "agreed": true, "joinId": ChefKey.joinId(for: Joining.byFriendsId)], files: faces, key: nil)
+        ChefKey.saved = try JSONDecoder().decode(Joined.self, from: answer).key
+    }
+
+    private struct Joined: Decodable { let key: String }
+
     private func join(as new: Joining, _ faces: [Upload]) async throws {
         let code = ChefKey.tidy(new.code)
         do {
             let answer = try await kitchen.ask("join", ["code": code, "name": new.name.trimmingCharacters(in: .whitespaces), "hat": new.hat.rawValue, "agreed": true, "joinId": ChefKey.joinId(for: code)], files: faces, key: nil)
-            struct Joined: Decodable { let key: String }
             ChefKey.saved = try JSONDecoder().decode(Joined.self, from: answer).key
         } catch let error as Refused where ["group_full", "unknown_group"].contains(error.reason) {
             ChefKey.forgetJoin()

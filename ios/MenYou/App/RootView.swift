@@ -12,8 +12,10 @@ struct RootView: View {
             switch app.screen {
             case .opening: OpeningScreen()
             case .code: CodeScreen()
+            case .welcome: WelcomeScreen()
             case .agree: AgreeScreen()
             case .name: NameScreen()
+            case .username: UsernameScreen()
             case .face: FaceScreen()
             case .home: HomeScreen()
             }
@@ -45,7 +47,8 @@ struct RootView: View {
             .overlay { ToastView(text: app.toast) }
         }
         .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
-        .fullScreenCover(isPresented: $app.watchingTheWeek) { if let week = app.week { SundayScreen(week: week).environment(app).dynamicTypeSize(.readable) } }
+        .fullScreenCover(isPresented: $app.watchingTheWeek) { SundayScreen(weeks: app.reel).environment(app).dynamicTypeSize(.readable) }
+        .fullScreenCover(isPresented: Binding { app.visit != nil } set: { if !$0 { app.visit = nil } }) { VisitScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
         .dynamicTypeSize(.readable)
         .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
         .onChange(of: app.handsFull) { _, full in if !full { app.openTappedDish() } }
@@ -71,7 +74,11 @@ struct HomeScreen: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            if app.tab == .feed { FeedScreen() } else { SettingsScreen() }
+            switch app.tab {
+            case .feed: FeedScreen()
+            case .friends: FriendsScreen()
+            case .you: SettingsScreen()
+            }
             VStack(spacing: 0) {
                 if let outgoing = app.outgoing { UndoBar(outgoing: outgoing) }
                 Dock()

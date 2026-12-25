@@ -12,6 +12,7 @@ struct Week: Codable, Equatable {
     struct Devoured: Codable, Equatable { let who, dish: String, name: String?, count: Int }
     struct Comeback: Codable, Equatable { let who: String, faster: Double }
     let monday: String
+    var group: String?
     var gold: Plate?
     var firstBite: FirstBite?
     var mostDevoured: Devoured?
@@ -61,26 +62,32 @@ extension AppState {
     var isSunday: Bool { Self.pretendsSunday || Calendar.current.component(.weekday, from: .now) == 1 }
 
     func lookBackAtTheWeek() {
-        guard isSunday else { return week = nil }
+        guard isSunday else { return weeks = [] }
         weekTask?.cancel()
         weekIsComing = true
         weekTask = Task {
             defer { weekIsComing = false }
-            guard let answer = try? await kitchen.ask("week"), let all = try? JSONDecoder().decode(Week.self, from: answer), let feed else { return }
-            let mine = all.without(feed.hidden ?? [])
-            guard !mine.isEmpty else { return week = nil }
-            week = mine
-            pantry.borrow(mine.links ?? [:], for: feed, from: kitchen)
-            guard UserDefaults.standard.string(forKey: Self.seenWeek) != mine.monday else { return }
+            guard let groups = feed.map({ $0.groups.map { $0.map(\.id) } ?? [nil] }) else { return }
+            var all: [Week] = []
+            for group in groups {
+                guard let answer = try? await kitchen.ask("week", group.map { ["group": $0] } ?? [:]), let one = try? JSONDecoder().decode(Week.self, from: answer), let feed else { continue }
+                all.append(one.without(feed.hidden ?? []))
+            }
+            guard !Task.isCancelled, let feed else { return }
+            weeks = all.filter { !$0.isEmpty }
+            guard let newest = weeks.map(\.monday).max() else { return }
+            pantry.borrow(weeks.reduce(into: [:]) { $0.merge($1.links ?? [:]) { one, _ in one } }, for: feed, from: kitchen)
+            guard UserDefaults.standard.string(forKey: Self.seenWeek) != newest else { return }
             await waitForCalm()
             if !Task.isCancelled { openTheWeek() }
         }
     }
 
-    func openTheWeek() {
-        guard let week else { return }
+    func openTheWeek(_ week: Week? = nil) {
+        reel = week.map { [$0] } ?? weeks
+        guard let newest = reel.map(\.monday).max() else { return }
         hush()
-        UserDefaults.standard.set(week.monday, forKey: Self.seenWeek)
+        UserDefaults.standard.set(newest, forKey: Self.seenWeek)
         watchingTheWeek = true
     }
 

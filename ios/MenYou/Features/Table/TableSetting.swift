@@ -37,7 +37,7 @@ struct Closer: View {
                 .accessibilityElement().accessibilityLabel(view.name).accessibilityHint("Tap to put it back").accessibilityAddTraits([.isButton, .isModal])
             if photo {
                 VStack(spacing: 4) {
-                    Text("Only your group can see this photo").font(.archivo(15))
+                    Text(app.feed?.isByFriends == true ? "Only people in your groups can see this photo" : "Only your group can see this photo").font(.archivo(15))
                     Button(mine ? "Take it off the table" : "Ask to take this photo down") {
                         lower()
                         mine ? app.delete(.photo(dish)) : app.report(.photo(dish))

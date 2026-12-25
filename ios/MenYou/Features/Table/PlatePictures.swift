@@ -16,7 +16,7 @@ final class PlatePictures {
     func draw(_ dishes: [Dish], for app: AppState) async {
         for dish in dishes {
             guard let photo = app.pantry.images[dish.photo] else { continue }
-            let isClean = app.feed?.isClean(dish) == true, gold = app.feed?.gold?.dish == dish.id
+            let isClean = app.feed?.isClean(dish) == true, gold = app.feed?.isGold(dish) == true
             let guests = dish.guests(in: app.feed), faces = guests.map(app.face), look = "\(isClean)\(gold)\(dish.plateStyle)\(guests)\(dish.setting)\(faces.map { $0.closed != nil })\(app.pantry.outlines[dish.photo] != nil)"
             guard drawn[dish.id] != look else { continue }
             if isClean, let bare = PlateStage.finished(for: dish, app: app, gold: gold) {

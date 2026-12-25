@@ -11,7 +11,10 @@ struct Refused: LocalizedError {
         "unknown_group": "That code doesn't match a group", "group_full": "That group is full", "unknown_chef": "That chef key doesn't match anyone",
         "unknown_dish": "That dish is gone", "three_a_day": "3 dishes a day max · the day ends at 4 am", "cooking_only": "Your group is home cooking only for now",
         "too_short": "Type a little more", "unknown_review": "That review is gone", "your_turn_is_over": "Wait for someone to answer you first", "bad_file": "That didn't save right. Try again",
-        "bad_words": "Let's keep it kind. Try other words", "unknown_thing": "That's already gone", "bad_story": "That story didn't save right. Say it again", "bad_setting": "Something on the table didn't save right. Take it off and add it again", "bad_levels": "That didn't record right. Try again", "unknown_ask": "That doesn't work yet. Text Kori instead"
+        "bad_words": "Let's keep it kind. Try other words", "unknown_thing": "That's already gone", "bad_story": "That story didn't save right. Say it again", "bad_setting": "Something on the table didn't save right. Take it off and add it again", "bad_levels": "That didn't record right. Try again", "unknown_ask": "That doesn't work yet. Text Kori instead",
+        "bad_username": "Usernames are 3 to 20 letters, numbers or _", "username_taken": "Somebody has that username. Try another", "unknown_person": "Couldn't find that person", "not_friends": "You have to be friends first",
+        "unknown_code": "That code doesn't work anymore. Ask for a new one", "own_code": "That's your own code", "empty_group": "Pick at least one friend", "too_many_groups": "20 groups is the most. Leave one first", "gone_group": "That group's gone",
+        "slow_down": "That's a lot at once. Try again later", "busy_kitchen": "Lots of people are joining right now. Try again in an hour", "must_agree": "Tick both boxes first", "bad_id": "That didn't save right. Try again", "bad_time": "The rest didn't load. Try again"
     ]
     var errorDescription: String? { Self.words[reason] }
 }

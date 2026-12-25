@@ -39,3 +39,7 @@ The demo doesn't start on a Sunday. Settings → Demo → "Make it Sunday" puts 
 - With no gold plate the replay is skipped and the awards are called "this week". With nothing at all, nothing opens.
 - "See your own stats" goes to your stats on the You screen.
 - While the server doesn't know `week`, nothing opens and nothing is said.
+
+### More than one group
+
+Each group with something to show gets its own replay and awards, one after the other, with its name on top. You has a row to watch each one again.

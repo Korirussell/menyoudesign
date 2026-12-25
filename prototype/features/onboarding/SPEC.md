@@ -110,3 +110,10 @@ See `docs/decide-on-device.md`: face cut-out, spotting an open mouth, blocking p
 - **A full group stops you at the code screen:** "That group is full". A group has 8 seats.
 - **Joining twice makes one person.** The app picks a random join ID the first time you tap **That's my chef** and keeps it in the keychain until your chef key is saved. If the answer gets lost, or you force quit, trying again finds the same person and keeps your newest name, hat and face. A half-done join also gets past the full-group check, because one of the 8 seats may be yours. The ID can fetch your chef key, so it's never logged.
 - **Before joining** you read what's saved, who sees it and the rules, then tick two boxes: "I'm 18 or older" and "I agree to the test's rules". The page scrolls and **Next: your name** stays at the bottom, grey until both are ticked. Kori's email and the privacy page are linked there and in the You tab.
+
+### Without a group code
+
+- Before anything shows, the app asks the server whether it signs people up without codes. If not, the code screen stays.
+- Welcome → the rules and both ticks → name and username → face and hat → the feed.
+- The username is only checked at the very end. If somebody has it, you're back on the name screen with your face kept.
+- People already in pick a username the next time they open the app. You can change it in You.
