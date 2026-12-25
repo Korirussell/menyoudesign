@@ -1,5 +1,7 @@
 # Plan: the fixes before TestFlight
 
+**Replaced on December 25, 2026.** Kori chose about 2 days of testing with friends, then the App Store, on a short launch checklist. The dates below no longer apply. The findings and the iPhone checklist still do.
+
 Written December 23, 2026, from the outside review of commit 7f21f8d. The app and server code haven't changed since then. The only later commit adds pictures.
 
 Kori said yes to starting number 1, and to suggestions 1 to 5, on December 23. Kori also said no to paying for Supabase, so the plan now fits its free plan.
