@@ -77,7 +77,7 @@ extension AppState {
             weeks = all.filter { !$0.isEmpty }
             guard let newest = weeks.map(\.monday).max() else { return }
             pantry.borrow(weeks.reduce(into: [:]) { $0.merge($1.links ?? [:]) { one, _ in one } }, for: feed, from: kitchen)
-            guard UserDefaults.standard.string(forKey: Self.seenWeek) != newest else { return }
+            guard UserDefaults.pocket.string(forKey: Self.seenWeek) != newest else { return }
             await waitForCalm()
             if !Task.isCancelled { openTheWeek() }
         }
@@ -87,9 +87,9 @@ extension AppState {
         reel = week.map { [$0] } ?? weeks
         guard let newest = reel.map(\.monday).max() else { return }
         hush()
-        UserDefaults.standard.set(newest, forKey: Self.seenWeek)
+        UserDefaults.pocket.set(newest, forKey: Self.seenWeek)
         watchingTheWeek = true
     }
 
-    static func forgetTheWeek() { UserDefaults.standard.removeObject(forKey: seenWeek) }
+    static func forgetTheWeek() { UserDefaults.pocket.removeObject(forKey: seenWeek) }
 }

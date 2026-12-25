@@ -35,7 +35,7 @@ extension SampleKitchen {
 
 extension SampleKitchen {
     var week: Week {
-        let mine = dishes.first { $0.id == "f4" }!, times = [1.6, 3, 4.8, 7.4, 9.5, 11.2], friends = people.map(\.0).filter { $0 != "me" }
+        let mine = dishes.first { $0.id == "f4" } ?? dishes.first { $0.who == "me" } ?? dishes[0], times = [1.6, 3, 4.8, 7.4, 9.5, 11.2], friends = people.map(\.0).filter { $0 != "me" }
         let bites = zip(friends, times).map { Week.Bite(who: $0, size: $0 == "noor" ? .devour : .chomp, after: $1) }
         let gold = Week.Plate(dish: mine.id, who: mine.who, name: mine.name, photo: mine.photo, serving: nil, seconds: 11.2, bites: bites)
         return Week(monday: "2026-12-21", gold: hasNoGold ? nil : gold, firstBite: Week.FirstBite(who: "ben", count: 6), mostDevoured: Week.Devoured(who: "dee", dish: "f2", name: isNameless ? "" : "Strawberry cake", count: 3), comeback: Week.Comeback(who: "cam", faster: 1240), links: [mine.photo: mine.photo])

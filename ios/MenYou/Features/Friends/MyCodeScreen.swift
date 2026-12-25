@@ -41,7 +41,9 @@ struct MyCodeScreen: View {
                     Text("A friend scans this and you're friends right away. It changes every 10 minutes.").font(.archivo(17, 600)).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 30).padding(.bottom, 20)
                     Button("Scan a friend's code") { app.visit = .scan }.buttonStyle(.main)
                     if let link {
-                        ShareLink(item: "Eat with me on MenYou. Open Friends in the app and search \(handle), or type this code: \(link.spoken)") { Text("Send my code instead") }.buttonStyle(.second).padding(.top, 10)
+                        if app.isMadeUp { Button("Send my code instead") { app.say("This code is made up. Don't send it to anybody") }.buttonStyle(.second).padding(.top, 10) } else {
+                            ShareLink(item: "Eat with me on MenYou. Open Friends in the app and search \(handle), or type this code: \(link.spoken)") { Text("Send my code instead") }.buttonStyle(.second).padding(.top, 10)
+                        }
                         Text(link.spoken).font(.archivo(24, 900)).tracking(1).textSelection(.enabled).accessibilityLabel("Your code to send, \(link.spoken)").padding(.top, 18)
                         Text("You say yes to each person who uses a code you sent, because messages get passed around.").font(.archivo(15)).lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
                         Button("Make the one I sent stop working") { renew() }.buttonStyle(.plain).font(.archivo(15, 700)).underline().frame(minHeight: 44)

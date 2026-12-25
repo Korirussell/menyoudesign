@@ -36,7 +36,7 @@ struct FaceScreen: View {
             ZStack(alignment: .top) {
                 CameraView(camera: camera)
                 #if DEBUG
-                if app.kitchen is SampleKitchen { Image(uiImage: SampleKitchen.selfie(open: step == .open)).resizable().scaledToFill().frame(width: CameraView.window.width, height: CameraView.window.height) }
+                if app.standsIn { Image(uiImage: SampleKitchen.selfie(open: step == .open)).resizable().scaledToFill().frame(width: CameraView.window.width, height: CameraView.window.height) }
                 #endif
                 FaceGuide().frame(width: CameraView.window.width, height: CameraView.window.height)
                 Bubble(text: app.busy ? "cutting you out…" : step == .closed ? "mouth closed" : "now say ahh!").padding(.top, 22)
@@ -91,7 +91,7 @@ struct FaceScreen: View {
         step = .closed
         misses = 0
         #if DEBUG
-        if let sample = app.kitchen as? SampleKitchen, sample.hasCamera { return }
+        if app.standsIn, (app.kitchen as? SampleKitchen)?.hasCamera != false { return }
         #endif
         if await !camera.start() { step = .off }
     }
@@ -103,7 +103,7 @@ struct FaceScreen: View {
             withAnimation(.easeOut(duration: 0.3)) { flash = false }
             let head = await FaceCut.head(in: photo)
             #if DEBUG && targetEnvironment(simulator)
-            if head == nil, app.kitchen is SampleKitchen {
+            if head == nil, app.standsIn {
                 if step == .closed { return step = .open }
                 return keep(UIImage(named: "sample-me-closed"), UIImage(named: "sample-me-open"))
             }
@@ -125,7 +125,7 @@ struct FaceScreen: View {
 
     private func photo() async -> UIImage? {
         #if DEBUG
-        if app.kitchen is SampleKitchen, !Camera.sticks { return SampleKitchen.selfie(open: step == .open) }
+        if app.standsIn, !Camera.sticks { return SampleKitchen.selfie(open: step == .open) }
         #endif
         return await camera.snap()
     }

@@ -40,6 +40,7 @@ final class Notifications: NSObject, UIApplicationDelegate, UNUserNotificationCe
         }
         #endif
         guard (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true else { throw TurnedOff() }
+        if ChefKey.isMadeUp { return "made-up" }
         guard let given = await token.wait(Self.patience, for: UIApplication.shared.registerForRemoteNotifications) else { throw NoToken() }
         return given
     }

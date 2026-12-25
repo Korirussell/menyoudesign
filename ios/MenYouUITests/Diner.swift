@@ -87,6 +87,7 @@ class Diner: XCTestCase {
         let box = app.descendants(matching: .any).matching(NSPredicate(format: "(label == %@ OR placeholderValue == %@) AND (elementType == %d OR elementType == %d)", field, field, XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)).firstMatch
         XCTAssertTrue(box.waitForExistence(timeout: 20), "no field \(field)")
         box.tap()
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 10) { box.tap() }
         box.typeText(words)
     }
 

@@ -13,7 +13,7 @@ final class DiningRoom: NSObject {
     @ObservationIgnored private var last = 0.0
     @ObservationIgnored private var restless = 0.0
     @ObservationIgnored private var spot: (stage: ObjectIdentifier, y: Double)?
-    @ObservationIgnored private var heard = UserDefaults.standard.stringArray(forKey: heardKey) ?? []
+    @ObservationIgnored private var heard = UserDefaults.pocket.stringArray(forKey: heardKey) ?? []
 
     func stage(_ dish: String) -> PlateStage? { stages.allObjects.first { $0.dish.id == dish } }
 
@@ -47,7 +47,7 @@ final class DiningRoom: NSObject {
         clock = nil
     }
 
-    var isServing: Bool { stages.allObjects.contains { $0.phase == .full || $0.phase == .feast } }
+    var isServing: Bool { stages.allObjects.contains { $0.phase == .full || $0.phase == .feast || !$0.eating.isEmpty || $0.isCelebrating } }
     var isBusy: Bool { talking != nil || stages.allObjects.contains { $0.phase == .feast } || restless < Self.restMs * 3 }
 
     func waitForStillness() async {
@@ -65,12 +65,12 @@ final class DiningRoom: NSObject {
     func hear(_ line: String) {
         guard !heard.contains(line) else { return }
         heard = (heard + [line]).suffix(Self.lineupKept)
-        UserDefaults.standard.set(heard, forKey: Self.heardKey)
+        UserDefaults.pocket.set(heard, forKey: Self.heardKey)
     }
 
     func forget() {
         heard = []
-        UserDefaults.standard.removeObject(forKey: Self.heardKey)
+        UserDefaults.pocket.removeObject(forKey: Self.heardKey)
     }
 
     @objc private func tick(_ link: CADisplayLink) {

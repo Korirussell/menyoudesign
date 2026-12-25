@@ -10,10 +10,14 @@ struct MenYouApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .id(ObjectIdentifier(app))
                 .environment(app)
                 .preferredColorScheme(lightsOn ? .light : .dark)
                 .onOpenURL { app.open($0) }
-                .task {
+                .task(id: ObjectIdentifier(app)) {
+                    #if DEBUG
+                    app.reopen = { app = AppState(kitchen: ChefKey.isMadeUp ? MadeUpKitchen() : Self.startingKitchen()) }
+                    #endif
                     app.notifications = notifications
                     notifications.onTap = { app.openTappedDish() }
                     await app.openDoor()
@@ -52,13 +56,15 @@ struct MenYouApp: App {
     private static var recording: SampleRecording?
     #endif
 
-    private static func startingKitchen() -> any Kitchen {
+    @MainActor private static func startingKitchen() -> any Kitchen {
         #if DEBUG
         let wishes = ProcessInfo.processInfo.arguments
+        #if targetEnvironment(simulator)
         if wishes.contains("-sample") {
+            if !wishes.contains("-kept") { MadeUpKitchen.forget() }
             if !wishes.contains("-kept") { Pantry.clear() }
             if !wishes.contains("-kept") { UserDefaults.standard.set(!wishes.contains("-dark"), forKey: Lights.key) }
-            ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil
+            if wishes.contains("-joined") || !wishes.contains("-kept") { ChefKey.saved = wishes.contains("-joined") ? SampleKitchen.key : nil }
             if !wishes.contains("-kept") {
                 ChefKey.forgetJoin()
                 Nudges.forget()
@@ -89,6 +95,8 @@ struct MenYouApp: App {
             sample.devouredElsewhere = wishes.contains("-devouredelsewhere")
             return sample
         }
+        #endif
+        if ChefKey.isMadeUp { return MadeUpKitchen() }
         #endif
         return LiveKitchen()
     }

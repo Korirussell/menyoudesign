@@ -3,9 +3,9 @@ import SwiftUI
 enum Nudges {
     static let offeredWidget = "offered-widget", askedPush = "asked-push", tookPart = "took-part", heardSomeone = "heard-someone", visits = "visits", peeked = "peeked"
 
-    static func did(_ thing: String) -> Bool { UserDefaults.standard.bool(forKey: thing) }
-    static func mark(_ thing: String) { UserDefaults.standard.set(true, forKey: thing) }
-    static func forget() { [offeredWidget, askedPush, tookPart, heardSomeone, visits, peeked].forEach(UserDefaults.standard.removeObject) }
+    static func did(_ thing: String) -> Bool { UserDefaults.pocket.bool(forKey: thing) }
+    static func mark(_ thing: String) { UserDefaults.pocket.set(true, forKey: thing) }
+    static func forget() { [offeredWidget, askedPush, tookPart, heardSomeone, visits, peeked].forEach(UserDefaults.pocket.removeObject) }
 }
 
 extension AppState {
@@ -16,7 +16,7 @@ extension AppState {
     func startVisit() {
         note("opened")
         nudged = false
-        UserDefaults.standard.set(UserDefaults.standard.integer(forKey: Nudges.visits) + 1, forKey: Nudges.visits)
+        UserDefaults.pocket.set(UserDefaults.pocket.integer(forKey: Nudges.visits) + 1, forKey: Nudges.visits)
         lookBackAtTheWeek()
         nudge()
     }
@@ -55,7 +55,7 @@ extension AppState {
     }
 
     private func nextNudge() async -> Sheet? {
-        let ready = Nudges.did(Nudges.heardSomeone) || UserDefaults.standard.integer(forKey: Nudges.visits) > 1
+        let ready = Nudges.did(Nudges.heardSomeone) || UserDefaults.pocket.integer(forKey: Nudges.visits) > 1
         if ready, !Nudges.did(Nudges.offeredWidget), await !widgetIsPlaced() { return .addWidget }
         return Nudges.did(Nudges.tookPart) && !Nudges.did(Nudges.askedPush) && feed?.pushOn == false ? .push : nil
     }

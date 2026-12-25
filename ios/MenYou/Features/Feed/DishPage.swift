@@ -68,7 +68,7 @@ extension Dish {
     private func score(of heat: Heat, in feed: Feed?, told: Bool) -> String {
         let group = feed?.name(of: heat), ate = isDrink ? "sipped" : "ate", friends = heat.tableFor.filter { friend in feed?.members.contains { $0.id == friend } != false }
         let score = !heat.clean || !told && heat.cleanIn != nil ? "\(max(heat.ate ?? 0, friends.filter(bites.contains).count)) of \(heat.size ?? friends.count) \(ate)"
-            : heat.cleanIn.map { "\(isDrink ? "finished" : "eaten") in \($0.spoken)" } ?? (group == nil ? fare.allGone : isDrink ? "all gone" : "clean plate")
+            : heat.cleanIn.map { (group == nil ? isDrink ? "finished in " : "eaten in " : "") + $0.spoken } ?? (group == nil ? fare.allGone : isDrink ? "all gone" : "clean plate")
         return group.map { "\($0): \(score)" } ?? score
     }
 

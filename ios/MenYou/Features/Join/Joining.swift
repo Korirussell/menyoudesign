@@ -15,9 +15,9 @@ struct Joining {
 enum Door {
     private static let seen = "signs-up-by-friends", lasts = 24 * 3600.0
 
-    static var isByFriends: Bool { (UserDefaults.standard.object(forKey: seen) as? Date).map { 0..<lasts ~= Date.now.timeIntervalSince($0) } ?? false }
-    static func remember() { UserDefaults.standard.set(Date.now, forKey: seen) }
-    static func forget() { UserDefaults.standard.removeObject(forKey: seen) }
+    static var isByFriends: Bool { (UserDefaults.pocket.object(forKey: seen) as? Date).map { 0..<lasts ~= Date.now.timeIntervalSince($0) } ?? false }
+    static func remember() { UserDefaults.pocket.set(Date.now, forKey: seen) }
+    static func forget() { UserDefaults.pocket.removeObject(forKey: seen) }
 }
 
 extension AppState {
@@ -29,6 +29,10 @@ extension AppState {
 
     func findDoor() async {
         joining = Joining()
+        if isMadeUp {
+            joining.isByFriends = true
+            return screen = .name
+        }
         do {
             joining.isByFriends = try await signsUpByFriends()
             screen = joining.isByFriends ? .welcome : .code
@@ -50,6 +54,13 @@ extension AppState {
             return
         } catch { return }
         joining.free = name
+    }
+
+    func leaveNaming() {
+        #if DEBUG
+        if isMadeUp { return leaveMadeUp() }
+        #endif
+        screen = .agree
     }
 
     func leaveName() {

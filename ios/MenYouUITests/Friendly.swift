@@ -228,7 +228,7 @@ final class Friendly: Diner {
         see("3am Kitchen's fastest this week")
         shoot("fr race two")
         sleep(7)
-        see("3am Kitchen: eaten in")
+        see("3am Kitchen: ")
         shoot("fr race over")
     }
 

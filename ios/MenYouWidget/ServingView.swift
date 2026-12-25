@@ -5,6 +5,10 @@ struct ServingView: View {
     let moment: Serving.Moment
 
     var body: some View {
+        serving.overlay(alignment: .topTrailing) { if ChefKey.isMadeUp { Text("made up").font(.archivo(10, 700)).padding(.horizontal, 6).padding(.vertical, 2).background(Color.paper, in: .capsule).padding(8) } }
+    }
+
+    @ViewBuilder private var serving: some View {
         switch moment {
         case .dish(let plated): WidgetFace(dish: plated.dish, cook: plated.cook, image: plated.image, feed: plated.feed, clean: plated.clean) { ChompButton(plated: plated) }.widgetURL(URL(string: "menyou://dish/" + plated.dish.id))
         case .quiet: WidgetNote(title: "Kitchen's quiet", words: "Friends' new dishes land here")

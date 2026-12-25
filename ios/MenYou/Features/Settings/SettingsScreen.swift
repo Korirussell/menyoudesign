@@ -32,6 +32,9 @@ struct SettingsScreen: View {
                 Text(byFriends ? "@" + (app.feed?.username ?? "") : app.feed?.group ?? "").font(.archivo(17, 600)).padding(.top, 4)
                 if byFriends { Button("Friends and groups") { app.tab = .friends }.buttonStyle(.main).padding(.top, 18) } else { InviteButton().padding(.top, 18) }
                 Button("Snap your face again") { app.changeFace() }.buttonStyle(.clear).padding(.top, 10).padding(.bottom, 22)
+                #if DEBUG
+                MadeUpSwitch().padding(.bottom, 22)
+                #endif
                 if let stats = app.stats { YourStats(stats: stats).padding(.top, 10).padding(.bottom, 26).id("stats") }
                 if app.weeks.count == 1 { row("The week's plates", "Watch") { app.openTheWeek() } }
                 if app.weeks.count > 1 { ForEach(app.weeks, id: \.group) { week in row("\(app.crew(week.group ?? "")?.name ?? "The")'s week", "Watch") { app.openTheWeek(week) } } }
@@ -47,11 +50,13 @@ struct SettingsScreen: View {
                     Nudges.mark(Nudges.offeredWidget)
                     app.sheet = .addWidget
                 }
-                row("Chef key", chefKey) {
-                    UIPasteboard.general.string = ChefKey.saved
-                    app.say("Chef key copied")
+                if !app.isMadeUp {
+                    row("Chef key", chefKey) {
+                        UIPasteboard.general.string = ChefKey.saved
+                        app.say("Chef key copied")
+                    }
+                    Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.archivo(15)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 10)
                 }
-                Text("Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.").font(.archivo(15)).foregroundStyle(Color.soft).lineSpacing(3).padding(.top, 10)
                 HiddenPeople()
                 #if DEBUG
                 if app.kitchen is SampleKitchen { SampleDaySwitch() }

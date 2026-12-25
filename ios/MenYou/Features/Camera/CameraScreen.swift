@@ -96,7 +96,7 @@ struct CameraScreen: View {
     private func open() async {
         step = .snap
         #if DEBUG
-        if let sample = app.kitchen as? SampleKitchen, sample.hasCamera { return }
+        if app.standsIn, (app.kitchen as? SampleKitchen)?.hasCamera != false { return }
         #endif
         CutOut.warmUp()
         if await !camera.start() { step = .off }
@@ -104,7 +104,7 @@ struct CameraScreen: View {
 
     private func photo() async -> UIImage? {
         #if DEBUG
-        if app.kitchen is SampleKitchen, !Camera.sticks { return SampleKitchen.photo }
+        if app.standsIn, !Camera.sticks { return SampleKitchen.photo }
         #endif
         guard let raw = await camera.snap() else { return nil }
         return await CutOut.framed(raw)
@@ -112,7 +112,7 @@ struct CameraScreen: View {
 
     private func cutOut(_ photo: UIImage) async -> Shot {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return await SampleKitchen.cut(photo) }
+        if app.standsIn { return await SampleKitchen.cut(photo) }
         #endif
         return await CutOut.make(from: photo)
     }

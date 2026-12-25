@@ -1,6 +1,16 @@
 #if DEBUG
 import UIKit
 
+extension AppState {
+    var standsIn: Bool {
+        #if targetEnvironment(simulator)
+        kitchen is SampleKitchen || isMadeUp
+        #else
+        kitchen is SampleKitchen
+        #endif
+    }
+}
+
 extension SampleKitchen {
     static func cut(_ photo: UIImage) async -> Shot {
         await Task.detached {

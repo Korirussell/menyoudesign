@@ -41,7 +41,7 @@ struct SnapThing: View {
 
     private func open() async {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return }
+        if app.standsIn { return }
         #endif
         off = await !camera.start()
     }
@@ -59,7 +59,7 @@ struct SnapThing: View {
 
     private func snap() {
         #if DEBUG
-        if app.kitchen is SampleKitchen { return leave(SampleKitchen.photo(of: kind)) }
+        if app.standsIn { return leave(SampleKitchen.photo(of: kind)) }
         #endif
         Task {
             guard let raw = await camera.snap() else { return app.say("The camera's still opening. Try again in a second") }

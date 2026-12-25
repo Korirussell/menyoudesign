@@ -1,12 +1,12 @@
 import UIKit
 
 enum WidgetKitchen {
-    private static let shelf = URL.cachesDirectory.appending(path: "widget")
+    private static var shelf: URL { URL.cachesDirectory.appending(path: ChefKey.isMadeUp ? "made-up-widget" : "widget") }
     private static let pictureSide = 400.0
 
     #if DEBUG
     private static let sample = SampleKitchen()
-    static var kitchen: any Kitchen { ChefKey.saved == SampleKitchen.key ? sample : LiveKitchen() }
+    static var kitchen: any Kitchen { ChefKey.isMadeUp || ChefKey.saved == SampleKitchen.key ? sample : LiveKitchen() }
     #else
     static let kitchen: any Kitchen = LiveKitchen()
     #endif

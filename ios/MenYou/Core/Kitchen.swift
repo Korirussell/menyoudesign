@@ -43,6 +43,7 @@ struct LiveKitchen: Kitchen {
     private static let door = URL(string: "https://shztjiprabaprzioqhrt.supabase.co/functions/v1/api")!
 
     func ask(_ what: String, _ body: [String: Any], files: [Upload], key: String?) async throws -> Data {
+        if ChefKey.isMadeUp { throw Unreachable() }
         var question = body
         question["do"] = what
         question["key"] = key
@@ -60,6 +61,7 @@ struct LiveKitchen: Kitchen {
     }
 
     func file(_ link: String) async throws -> Data {
+        if ChefKey.isMadeUp { throw Unreachable() }
         let (data, response) = try await URLSession.shared.data(from: URL(string: link, relativeTo: Self.door)!)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw Unreachable() }
         return data

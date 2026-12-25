@@ -22,6 +22,9 @@ struct WelcomeScreen: View {
                 Text("Use the chef key from your settings. If you don't have it, text Kori.").font(.archivo(16)).padding(.top, 8)
                 TextField("Chef key", text: $app.joining.chefKey, prompt: Text("Chef key").foregroundStyle(Color.quiet)).codeSlip(size: 18, turn: 0.8).padding(.top, 30).padding(.bottom, 20)
                 Button("Get back in") { app.comeBack() }.buttonStyle(.second).disabled(ChefKey.tidy(app.joining.chefKey).isEmpty)
+                #if DEBUG
+                MadeUpSwitch().padding(.top, 40)
+                #endif
             }
             .padding(.horizontal, 18).padding(.bottom, 30)
         }
@@ -52,6 +55,9 @@ struct CodeScreen: View {
                 Text("Use the chef key from your settings. If you don't have it, text Kori.").font(.archivo(16)).padding(.top, 8)
                 TextField("Chef key", text: $app.joining.chefKey, prompt: Text("Chef key").foregroundStyle(Color.quiet)).codeSlip(size: 18, turn: 0.8).padding(.top, 30).padding(.bottom, 20)
                 Button("Get back in") { app.comeBack() }.buttonStyle(.second).disabled(ChefKey.tidy(app.joining.chefKey).isEmpty)
+                #if DEBUG
+                MadeUpSwitch().padding(.top, 40)
+                #endif
             }
             .padding(.horizontal, 18).padding(.bottom, 30)
         }
@@ -132,7 +138,7 @@ struct NameScreen: View {
     var body: some View {
         @Bindable var app = app
         VStack(spacing: 0) {
-            TopBar { app.screen = .agree }
+            TopBar { app.leaveNaming() }
             BigTitle(words: "What do friends call you?").padding(.top, 14)
                 .padding(.horizontal, 18)
             TextField("Your name", text: $app.joining.name, prompt: Text("Your name").foregroundStyle(Color.quiet)).font(.archivo(34, 900)).tracking(-1.6).multilineTextAlignment(.center).textFieldStyle(.plain).tint(.tomato).textContentType(.givenName).autocorrectionDisabled()

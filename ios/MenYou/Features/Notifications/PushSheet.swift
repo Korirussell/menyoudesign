@@ -35,15 +35,15 @@ extension AppState {
 
     private func givePush(_ token: String) async throws {
         let endpoint = "apns:\(Self.server):\(token)"
-        guard feed?.pushOn != true || UserDefaults.standard.string(forKey: Self.pushedTo) != endpoint else { return }
+        guard feed?.pushOn != true || UserDefaults.pocket.string(forKey: Self.pushedTo) != endpoint else { return }
         try await kitchen.ask("pushOn", ["endpoint": endpoint, "keys": [String: String]()])
-        UserDefaults.standard.set(endpoint, forKey: Self.pushedTo)
+        UserDefaults.pocket.set(endpoint, forKey: Self.pushedTo)
     }
 
     func turnOffPush() {
         busyWith {
             try await self.kitchen.ask("pushOff")
-            UserDefaults.standard.removeObject(forKey: Self.pushedTo)
+            UserDefaults.pocket.removeObject(forKey: Self.pushedTo)
             await self.refreshQuietly()
             self.say("Notifications are off")
         }

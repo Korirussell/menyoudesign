@@ -2,7 +2,19 @@ import Foundation
 import Security
 
 enum ChefKey {
-    private static func slot(_ name: String) -> [CFString: Any] { [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.korirussell.menyou", kSecAttrAccount: name] }
+    #if DEBUG
+    private static let madeUp = "made-up"
+    static var isMadeUp: Bool {
+        get { read(madeUp) != nil }
+        set { write(newValue ? madeUp : nil, as: madeUp) }
+    }
+    private static func own(_ name: String) -> String { name != madeUp && isMadeUp ? madeUp + "-" + name : name }
+    #else
+    static let isMadeUp = false
+    private static func own(_ name: String) -> String { name }
+    #endif
+
+    private static func slot(_ name: String) -> [CFString: Any] { [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.korirussell.menyou", kSecAttrAccount: own(name)] }
 
     private static func read(_ name: String) -> String? {
         var found: CFTypeRef?

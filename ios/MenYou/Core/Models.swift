@@ -159,7 +159,7 @@ struct Dish: Codable, Identifiable {
     let name, photo: String
     var at: String
     let source: FoodSource
-    let daysAgo: Int
+    var daysAgo: Int
     var bites: [String]
     var biteSizes: [String: BiteSize]?
     let plate: String?
@@ -229,7 +229,8 @@ struct Feed: Codable {
     let me: String
     let group, code: String?
     let anyFoodFrom: String?
-    let cookingOnly, pushOn: Bool
+    let cookingOnly: Bool
+    var pushOn: Bool
     let members: [Member]
     var dishes: [Dish]
     var links: [String: String]

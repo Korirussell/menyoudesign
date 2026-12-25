@@ -30,6 +30,7 @@ struct RootView: View {
             .id(app.sheet?.id)
             if app.sheet?.onTheTable != false { ToastView(text: app.toast) }
         }
+        .madeUpTag()
         .foregroundStyle(Color.ink)
         .font(.archivo(15))
         .sheet(item: Binding { app.sheet.flatMap { $0.onTheTable ? nil : $0 } } set: { if $0 == nil, app.sheet?.onTheTable == false { app.sheet = nil } }) { sheet in
@@ -46,9 +47,9 @@ struct RootView: View {
             .foregroundStyle(Color.ink)
             .overlay { ToastView(text: app.toast) }
         }
-        .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
-        .fullScreenCover(isPresented: $app.watchingTheWeek) { SundayScreen(weeks: app.reel).environment(app).dynamicTypeSize(.readable) }
-        .fullScreenCover(isPresented: Binding { app.visit != nil } set: { if !$0 { app.visit = nil } }) { VisitScreen().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
+        .fullScreenCover(isPresented: $app.cameraOpen) { CameraScreen().madeUpTag().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
+        .fullScreenCover(isPresented: $app.watchingTheWeek) { SundayScreen(weeks: app.reel).madeUpTag().environment(app).dynamicTypeSize(.readable) }
+        .fullScreenCover(isPresented: Binding { app.visit != nil } set: { if !$0 { app.visit = nil } }) { VisitScreen().madeUpTag().environment(app).dynamicTypeSize(.readable).foregroundStyle(Color.ink) }
         .dynamicTypeSize(.readable)
         .onChange(of: app.sheet?.id) { _, opened in if opened != nil { app.toast = "" } }
         .onChange(of: app.handsFull) { _, full in if !full { app.openTappedDish() } }

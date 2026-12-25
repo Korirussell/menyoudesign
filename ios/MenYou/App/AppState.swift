@@ -91,6 +91,13 @@ final class AppState {
 
     init(kitchen: any Kitchen) { self.kitchen = kitchen }
 
+    #if DEBUG
+    @ObservationIgnored var reopen: (() -> Void)?
+    var isMadeUp: Bool { kitchen is MadeUpKitchen }
+    #else
+    let isMadeUp = false
+    #endif
+
     var me: Member? { feed.flatMap { feed in feed.members.first { $0.id == feed.me } } }
     func member(_ id: String) -> Member? { feed?.members.first { $0.id == id } }
     func name(of id: String) -> String { id == feed?.me ? "you" : member(id)?.name ?? "" }

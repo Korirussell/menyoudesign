@@ -3,15 +3,22 @@ import Foundation
 
 final class SampleFriends {
     static var heldUp = FriendCode(code: "MRTNRTNRTNRTNRTNRTN2", endsAt: nil)
-    private static let link = "KYSRNKYS", taken = ["taken", "kori"], answers = 4.0, handles = ["me": "ana"]
-    struct Room { let id: String; var name: String; var members: [String]; var waiting: [String] = [] }
-    struct Seat { let group, name, from: String, people: [String] }
+    private static let link = "KYSRNKYS", answers = 4.0, handles = ["me": "ana"]
+    struct Room: Codable { let id: String; var name: String; var members: [String]; var waiting: [String] = [] }
+    struct Seat: Codable { let group, name, from: String, people: [String] }
     unowned let kitchen: SampleKitchen
     private let strangers: [(id: String, name: String, hat: Hat, common: Int)] = [("mika", "Mika", .mango, 2), ("jo", "Jo", .pepper, 1), ("lee", "Lee", .matcha, 3), ("ava", "Ava", .tomato, 2), ("max", "Max", .blueberry, 0), ("zoe", "Zoe", .classic, 1)]
     private var username: String?, findable = true
     private var friends: [String], asks: [String], asked: [String], blocked: [String] = [], invites: [Seat]
     private(set) var groups: [Room]
-    private var promised: [(who: String, group: String?, at: Date)] = []
+    struct Promise: Codable { let who: String, group: String?, at: Date }
+    struct Memory: Codable {
+        var username: String?, findable = true
+        var friends: [String], asks: [String], asked: [String], blocked: [String], invites: [Seat], groups: [Room]
+        var promised: [Promise] = [], times: [String: Double] = [:], finished: Set<String> = []
+    }
+    var taken = ["taken", "kori"]
+    private var promised: [Promise] = []
     private var times: [String: Double] = [:]
     private var finished: Set<String> = []
     private let page: Int
@@ -37,7 +44,12 @@ final class SampleFriends {
         if let gold = kitchen.gold { for group in groups { times[gold.dish + group.id] = gold.seconds } }
     }
 
-    private func name(_ id: String) -> String { kitchen.people.first { $0.0 == id }?.1 ?? strangers.first { $0.id == id }?.name ?? "" }
+    var memory: Memory {
+        get { Memory(username: username, findable: findable, friends: friends, asks: asks, asked: asked, blocked: blocked, invites: invites, groups: groups, promised: promised, times: times, finished: finished) }
+        set { (username, findable, friends, asks, asked, blocked, invites, groups, promised, times, finished) = (newValue.username, newValue.findable, newValue.friends, newValue.asks, newValue.asked, newValue.blocked, newValue.invites, newValue.groups, newValue.promised, newValue.times, newValue.finished) }
+    }
+
+    func name(_ id: String) -> String { kitchen.people.first { $0.0 == id }?.1 ?? strangers.first { $0.id == id }?.name ?? "" }
     private func hat(_ id: String) -> Hat { kitchen.people.first { $0.0 == id }?.2 ?? strangers.first { $0.id == id }?.hat ?? .classic }
 
     private func standing(_ id: String) -> Person.Standing { friends.contains(id) ? .friends : asks.contains(id) ? .asks : asked.contains(id) ? .asked : .none }
@@ -72,7 +84,7 @@ final class SampleFriends {
 
     private func check(_ username: String) throws {
         guard username.wholeMatch(of: /[a-z0-9_]{3,20}/) != nil else { throw Refused(reason: "bad_username") }
-        if Self.taken.contains(username) { throw Refused(reason: "username_taken") }
+        if taken.contains(username) { throw Refused(reason: "username_taken") }
     }
 
     private func seat(_ who: [String], in i: Int) throws {
@@ -80,7 +92,7 @@ final class SampleFriends {
         let new = who.filter { !groups[i].members.contains($0) && !groups[i].waiting.contains($0) }
         guard groups[i].members.count + groups[i].waiting.count + new.count <= Crew.most else { throw Refused(reason: "group_full") }
         groups[i].waiting += new
-        promised += new.enumerated().map { (who: $1, group: groups[i].id, at: .now + Double($0)) }
+        promised += new.enumerated().map { Promise(who: $1, group: groups[i].id, at: .now + Double($0)) }
     }
 
     private func answer(_ what: String, _ body: [String: Any]) throws -> Data? {
@@ -107,7 +119,7 @@ final class SampleFriends {
         case "befriend":
             if standing(who) == .asks { meet(who) } else if standing(who) == .none {
                 asked.insert(who, at: 0)
-                promised.append((who: who, group: nil, at: .now))
+                promised.append(Promise(who: who, group: nil, at: .now))
             }
             return try tie(who)
         case "letGo": part(from: who)
@@ -161,7 +173,7 @@ final class SampleFriends {
         guard dish.tableFor != nil else { return [] }
         return groups.filter { $0.members.contains(dish.who) && $0.members.contains("me") }.map { group in
             let table = group.members.filter { $0 != dish.who }, ate = table.filter(dish.bites.contains).count, isClean = table.count >= Share.fewest && ate == table.count, key = dish.id + group.id
-            if isClean, finished.insert(key).inserted, let race = kitchen.race, race.dish == dish.id { times[key] = max(1, ((table.compactMap { kitchen.ateAfter[$0] }.max() ?? 0) - race.wait).rounded(.down)) }
+            if isClean, finished.insert(key).inserted, let last = table.compactMap({ kitchen.ateAfter[dish.id]?[$0] }).max() { times[key] = max(1, (last - (kitchen.race?.wait ?? 0)).rounded(.down)) }
             return Heat(group: group.id, tableFor: table, size: table.count, ate: ate, clean: isClean, cleanIn: isClean ? times[key] : nil)
         }
     }
