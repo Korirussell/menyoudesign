@@ -3,7 +3,6 @@ import SwiftUI
 struct SipGlass: View {
     var gone = 0.0
     var done = false
-    var sipping = false
     private static let box = CGSize(width: 64, height: 64)
     private static let glass = VectorPath("M9 21H55L48.5 57Q48 60 45 60H19Q16 60 15.5 57Z", in: box), straw = VectorPath("M28 52L35.5 7.5L51 4", in: box)
 
@@ -18,9 +17,6 @@ struct SipGlass: View {
             }
         }
         .aspectRatio(1, contentMode: .fit)
-        .keyframeAnimator(initialValue: 1.0, trigger: sipping) { glass, wide in glass.scaleEffect(x: wide, y: 2 - wide, anchor: .bottom) } keyframes: { _ in
-            for wide in sipping ? [0.9, 1, 0.9, 1, 0.9, 1] : [1] { CubicKeyframe(wide, duration: 0.12) }
-        }
         .animation(.spring(duration: 0.3, bounce: 0.3), value: gone)
         .animation(.spring(duration: 0.18, bounce: 0.4), value: done)
     }

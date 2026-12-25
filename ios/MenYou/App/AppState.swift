@@ -61,6 +61,7 @@ final class AppState {
     var chomping: String?
     var recording: Recording?
     var mouthFull: String?
+    var knownGrin: KnownGrin?
     var outgoing: Outgoing?
     var drafts: [ReviewDraft] = []
     var unkind: ReviewDraft?

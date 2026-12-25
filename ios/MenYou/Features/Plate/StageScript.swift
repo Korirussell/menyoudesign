@@ -2,7 +2,7 @@ import SwiftUI
 
 extension PlateStage {
     private static let hostDoor = Head.Pose(x: 36, y: -28, r: 0, s: 0.6), hostSeat = Head.Pose(x: 195, y: 318, r: 0, s: 1.55)
-    private static let apart = 380.0, flung = 330.0, talkingSize = 1.7, spielSize = 2.75
+    private static let apart = 380.0, flung = 330.0, talkingSize = 1.7, spielSize = 2.75, inFront = 0.2
 
     private static let thump = UIImpactFeedbackGenerator(style: .heavy)
 
@@ -263,7 +263,8 @@ extension PlateStage {
         eating.insert(who)
         eaten.insert(who)
         if isMe {
-            head.jump(to: Head.Pose(x: Self.middle.x, y: Self.size.height + 90, r: 0, s: 0.5))
+            head.bare(dish.isDrink ? nil : app.myGrin)
+            head.jump(to: atButton)
         }
         head.stack(12)
         if dish.isDrink {
@@ -307,6 +308,7 @@ extension PlateStage {
     }
 
     private func sitBackDown(_ who: String, _ visit: Int) async {
+        heads[who]?.bare(nil)
         guard visit == self.visit else { return }
         try? await throwUp(who)
         guard visit == self.visit else { return }
@@ -374,6 +376,7 @@ extension PlateStage {
             head.tick(dt, lean: lean, sway: who == dish.who || flying.contains(who) ? 0 : kept(head, leaning: lean, swaying: still ? 0 : tilt.push * 26), still: still)
         }
         straws.tick(dt, heads, still: still)
+        box?.biter?.tick(dt, isCalm: !isTalking && eating.isEmpty && phase != .feast && abs(offCentre ?? 1) < Self.inFront, still: still)
         crumbs.tick(dt, tilt: app.room.tilt.push, eating: dish.isDrink || !eating.isEmpty)
     }
 }

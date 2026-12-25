@@ -85,10 +85,10 @@ final class Tube {
     let layer = StillLayer(), color = CAShapeLayer()
     private let edge = CAShapeLayer()
 
-    init() {
+    init(wide: Double = wide) {
         edge.strokeColor = UIColor(Color.pen).cgColor
-        edge.lineWidth = Self.wide
-        color.lineWidth = Self.wide - 2.6
+        edge.lineWidth = wide
+        color.lineWidth = wide - 2.6
         for line in [edge, color] {
             line.fillColor = nil
             line.lineJoin = .round

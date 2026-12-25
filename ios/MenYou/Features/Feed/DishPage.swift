@@ -23,7 +23,7 @@ struct DishPage: View {
             GiantName(name: dish.name, width: room.nameWide)
                 .padding(.leading, Self.side).padding(.bottom, Room.nameUp)
                 .frame(maxHeight: .infinity, alignment: .bottom).allowsHitTesting(false).opacity(isTimed ? 0 : 1)
-            CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle)
+            CastView(box: box).frame(width: room.size.width, height: PlateStage.size.height * room.unit).position(room.middle).zIndex(app.chomping == dish.id ? 2 : 0)
             foot.padding(.bottom, 112).frame(maxHeight: .infinity, alignment: .bottom).opacity(isTimed ? 0 : 1).allowsHitTesting(!isTimed)
             Unsent(dish: dish).padding(.horizontal, Self.side).padding(.top, room.top + 100)
             if let lifted { Closer(dish: dish, thing: lifted, room: room) { self.lifted = nil; app.lookingClose = false } }
@@ -54,7 +54,7 @@ struct DishPage: View {
             }
             .lineLimit(3).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
-            Acts(dish: dish)
+            Acts(dish: dish, box: box)
         }
         .padding(.leading, 20).padding(.trailing, 14)
     }
@@ -90,6 +90,7 @@ extension Dish {
 struct Acts: View {
     @Environment(AppState.self) private var app
     let dish: Dish
+    let box: StageBox
 
     private var mine: Bool { dish.who == app.feed?.me }
     private var spoke: Bool { dish.reviews.contains { $0.who == app.feed?.me } }
@@ -101,7 +102,7 @@ struct Acts: View {
                 button(.talk, spoke ? "Say it again" : "Say something") { app.openReview(dish) }
                     .modifier(FullMouth(on: app.mouthFull == dish.id))
             }
-            ChompMark(dish: dish)
+            ChompMark(dish: dish, box: box)
             if !dish.reviews.isEmpty || dish.story != nil { button(playing ? .stop : .play, playing ? "Stop" : "Hear everyone") { app.room.stage(dish.id)?.hearEveryone() } }
         }
         .buttonStyle(.plain)
