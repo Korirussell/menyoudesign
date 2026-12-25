@@ -1,0 +1,194 @@
+{
+  "cookName": "Kori",
+  "groups": {
+    "seven": {
+      "name": "Maple Street",
+      "mine": [
+        "ben",
+        "sam",
+        "dee",
+        "cam",
+        "tre",
+        "noor"
+      ],
+      "munching": [
+        "ben",
+        "cam",
+        "tre"
+      ],
+      "theirs": [
+        "you",
+        "ben",
+        "sam",
+        "tre",
+        "noor",
+        "cam"
+      ],
+      "missing": {
+        "mine": "sam",
+        "theirs": "sam"
+      },
+      "stack": 7
+    },
+    "three": {
+      "name": "The Apartment",
+      "mine": [
+        "ben",
+        "dee"
+      ],
+      "munching": [
+        "ben",
+        "dee"
+      ],
+      "theirs": [
+        "you",
+        "ben"
+      ],
+      "missing": {
+        "mine": "dee",
+        "theirs": "ben"
+      },
+      "stack": 3
+    }
+  },
+  "dishes": {
+    "mine": {
+      "id": "w1",
+      "who": "you",
+      "name": "Banana croffle",
+      "photo": "croffle_cutout",
+      "sauce": "#B5702E",
+      "posted": 18.4
+    },
+    "theirs": {
+      "id": "w2",
+      "who": "dee",
+      "name": "Strawberry cake, day two",
+      "photo": "cake_strawberry_cutout",
+      "sauce": "#D8344A",
+      "posted": 19.1
+    }
+  },
+  "said": {
+    "ben": "okay this looks illegal",
+    "cam": "I would eat this off the floor",
+    "dee": "save me the crunchy bit",
+    "tre": "ten out of ten, no notes",
+    "noor": "is that caramel? marry me",
+    "sam": "I'm coming over"
+  },
+  "versions": [
+    {
+      "id": "chomp-back",
+      "name": "Chomp Back",
+      "score": 88.0,
+      "why": "They chomped your food, so your food chomps them. It's one tap, same as theirs.",
+      "back": "“Kori's croffle chomped you back.” They go look at what's left of their hat.",
+      "risk": "It's only one bite a dish, so the food needs different ways to chew.",
+      "last": "A chomp is how they say they like it. This is how you say it back."
+    },
+    {
+      "id": "food-fight",
+      "name": "Food Fight",
+      "score": 83.0,
+      "why": "You throw food at a friend, because it's funny and there's plenty.",
+      "back": "The splat stays on their hat, on every plate, until they throw one back.",
+      "risk": "Two friends could go back and forth and leave everyone else out.",
+      "last": "Somebody always owes somebody one, so there's a reason to open it tomorrow."
+    },
+    {
+      "id": "leftovers",
+      "name": "Leftovers",
+      "score": 81.5,
+      "why": "The friend who missed it still gets some. Just not nicely.",
+      "back": "A box with their name on it. It blows up in their face, and that's their chomp.",
+      "risk": "The surprise is best the first time.",
+      "last": "It works a day late, which is when friends really open the app."
+    },
+    {
+      "id": "shake-down",
+      "name": "Shake Down",
+      "score": 80.0,
+      "why": "You shake a friend and everything they ate this week falls out.",
+      "back": "They get their own week of food, coughed up on a plate.",
+      "risk": "It needs a full week of chomps before it's any good.",
+      "last": "The cough-up turns into a little recap of what your friends ate."
+    },
+    {
+      "id": "dinner-bell",
+      "name": "Dinner Bell",
+      "score": 80.0,
+      "why": "Ring it and everybody comes running and crashes into your plate.",
+      "back": "Only the friend who hasn't eaten gets a note.",
+      "risk": "It's the same crash every time.",
+      "last": "One tap for the whole group, and nobody gets singled out."
+    },
+    {
+      "id": "chain-reaction",
+      "name": "Chain Reaction",
+      "score": 79.5,
+      "why": "One friend throws up and sets off the next one, all the way around.",
+      "back": "The friend who started it gets to watch.",
+      "risk": "With 3 of you it's over in two seconds.",
+      "last": "The more people who ate your food, the longer it goes."
+    },
+    {
+      "id": "stuff-them",
+      "name": "Stuff Them",
+      "score": 78.5,
+      "why": "You keep feeding them until they can't take any more.",
+      "back": "A note that you stuffed their face, and they get to watch it.",
+      "risk": "It's the same three hits every time, so it needs new endings.",
+      "last": "This is the cough-up with a reason. They had too much."
+    },
+    {
+      "id": "face-plant",
+      "name": "Face Plant",
+      "score": 77.5,
+      "why": "It gets the friend who hasn't eaten into the food.",
+      "back": "They wake up to a note that they got dunked, and one tap chomps it for real.",
+      "risk": "If everybody eats, nobody gets dunked.",
+      "last": "It helps you get the clean plate, but only when somebody's missing."
+    },
+    {
+      "id": "airplane",
+      "name": "Airplane",
+      "score": 76.5,
+      "why": "You fly the spoon around and all their mouths follow it.",
+      "back": "A note that you did the airplane with them.",
+      "risk": "The fun is in your hand, so the friend gets less of it.",
+      "last": "The best one to play with, and the weakest at getting friends back."
+    },
+    {
+      "id": "back-slap",
+      "name": "Back Slap",
+      "score": 75.5,
+      "why": "One smack, and they cough it up and go back for a bigger bite.",
+      "back": "A note that you smacked them. That's about it.",
+      "risk": "Nothing changes after, so it could get old in a week.",
+      "last": "The closest to swatting. They come back for more instead of leaving."
+    }
+  ],
+  "week": [
+    {
+      "photo": "ramen_garlic_cutout",
+      "name": "Mon"
+    },
+    {
+      "photo": "burger_fries_cutout",
+      "name": "Tue"
+    },
+    {
+      "photo": "pancakes_banana_cutout",
+      "name": "Wed"
+    },
+    {
+      "photo": "croffle_cutout",
+      "name": "Thu"
+    },
+    {
+      "photo": "cake_strawberry_cutout",
+      "name": "Fri"
+    }
+  ]
+}

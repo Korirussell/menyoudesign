@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-lights="on" data-look="table-loud-below-mess">
+<head>
+<meta charset="utf-8">
+<title>MenYou eat more</title>
+<meta name="claude:search" content="Ten playable phone mockups for MenYou, a food app for friend groups, where the slapstick of swatting means eat more: Chomp Back, Food Fight, Leftovers, Shake Down, Dinner Bell, Chain Reaction, Stuff Them, Face Plant, Airplane and Back Slap. Switch versions and play as the cook, the friend or the group. Also: throwing food, chomp, clean plate, comparison, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&display=swap">
+<link rel="stylesheet" href="conversation/styles.css">
+<link rel="stylesheet" href="conversation/looks.css">
+<link rel="stylesheet" href="conversation/tables.css">
+<link rel="stylesheet" href="conversation/cloth.css">
+<link rel="stylesheet" href="hot-plate/hot-plate.css">
+<link rel="stylesheet" href="why-swat/why-swat.css">
+<link rel="stylesheet" href="flick/flick.css">
+<link rel="stylesheet" href="come-eat/come-eat.css">
+<link rel="stylesheet" href="eat-more/eat-more.css">
+</head>
+<body>
+<main>
+  <div id="desk">
+    <div id="phone">
+      <div id="scene"></div>
+      <div id="top"><div class="clock">6:24</div><div class="logo">MenYou</div><div id="group"></div></div>
+      <div id="tip" role="status"></div>
+      <div id="oops"><span></span><button type="button">Undo</button></div>
+      <button type="button" id="skip" inert></button>
+      <div id="over"></div>
+      <div id="sent" role="status"></div>
+      <div id="toast" role="status"></div>
+      <button type="button" id="start"><b>eat more</b><span>Ten messy ways. Tap to play, sound up</span></button>
+    </div>
+  </div>
+  <aside>
+    <h1>Eat more</h1>
+    <div class="dials">
+      <fieldset><legend>Pick a version</legend><div id="versions"></div></fieldset>
+      <fieldset><legend>Who are you?</legend><div id="sides"><button type="button" data-side="cook">You cooked</button><button type="button" data-side="friend">You chomped</button><button type="button" data-side="group">Just looking</button></div></fieldset>
+    </div>
+    <dl id="about"><dt>Why do it</dt><dd data-about="why"></dd><dt>What brings people back</dt><dd data-about="back"></dd><dt>What could go wrong</dt><dd data-about="risk"></dd></dl>
+    <fieldset><legend>How big is the group?</legend><div class="sides"><button type="button" data-size="seven">7 of you</button><button type="button" data-size="three">3 of you</button></div></fieldset>
+    <button type="button" class="solo" id="pick-sound" aria-pressed="false">Mute</button>
+    <p class="fine">Grades are Claude's own guesses out of 100, on the research's scale. The people and posts are made up.</p>
+    <details class="fine credits"><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/briannalehman/3638590673">brianna.lehman</a>, <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>
+  </aside>
+</main>
+<script type="module" src="eat-more/app.js"></script>
+</body>
+</html>

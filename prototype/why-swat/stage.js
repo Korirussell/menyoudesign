@@ -111,6 +111,8 @@ export async function open(file, PLAYS) {
 
   function marked() {
     for (const b of $$("[data-version]")) b.setAttribute("aria-pressed", String(b.dataset.version === app.version.id));
+    const at = $("#versions [aria-pressed=true]");
+    if (at) $("#versions").scrollLeft = at.offsetLeft - 130;
     for (const b of $$("[data-side]")) b.setAttribute("aria-pressed", String(b.dataset.side === app.side));
     for (const b of $$("[data-size]")) b.setAttribute("aria-pressed", String(b.dataset.size === size));
     for (const dd of $$("#about dd")) dd.textContent = app.version[dd.dataset.about];
