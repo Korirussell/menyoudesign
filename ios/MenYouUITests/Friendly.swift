@@ -137,8 +137,6 @@ final class Friendly: Diner {
         shoot("fr group waiting")
         press("Back")
         press("Soup Club, waiting for 3")
-        sleep(5)
-        app.swipeDown()
         see("When everybody here eats a plate")
         sleep(1)
         shoot("fr group")

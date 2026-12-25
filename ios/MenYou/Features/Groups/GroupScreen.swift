@@ -2,6 +2,7 @@ import SwiftUI
 
 struct GroupScreen: View {
     static let cloth: UInt32 = 0xF0B09A
+    private static let looksAgain = Duration.seconds(4)
     @Environment(AppState.self) private var app
     @State private var isLeaving = false
     let id: String
@@ -12,6 +13,12 @@ struct GroupScreen: View {
             if let group = app.crew(id) { page(group) } else { BigTitle(words: "That group's gone").padding(18).frame(maxHeight: .infinity, alignment: .top) }
         }
         .onCloth(Self.cloth)
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Self.looksAgain)
+                if app.crew(id)?.waiting.isEmpty == false { await app.refreshQuietly() }
+            }
+        }
     }
 
     private func page(_ group: Crew) -> some View {
