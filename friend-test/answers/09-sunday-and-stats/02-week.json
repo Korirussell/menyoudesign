@@ -1,54 +1,54 @@
 {
   "ask": "week",
   "body": {
-    "group": "XJYXYQPB8ZPT"
+    "group": "YZG24MMWWGCC"
   },
-  "at": "2026-12-25T18:19:15Z",
+  "at": "2026-12-26T00:24:54Z",
   "status": 200,
   "answer": {
     "gold": {
-      "who": "c4d902d2-be82-4195-9d7d-c8f27155a0ec",
-      "dish": "88f1f287-fa0c-4c2f-9a87-afcebd975156",
+      "who": "a9d2caa9-1401-49e7-89bb-d3d0036148db",
+      "dish": "ef6ec8ce-d369-4952-bf61-eff15f17975c",
       "name": "Fast soup",
       "bites": [
         {
-          "who": "0c13aab8-f0c6-4011-95f8-86951ebd7e8b",
+          "who": "0da05efc-7b29-4240-855c-bc6180c5899e",
           "size": "devour",
           "after": 9
         },
         {
-          "who": "82299b37-2c00-474b-8d34-c1088609cba2",
+          "who": "a2befea7-d100-427e-b15c-76f5f659f8a0",
           "size": "chomp",
           "after": 9
         },
         {
-          "who": "905d38b3-b097-491b-a031-4155c2042724",
+          "who": "a6c0f910-dec2-498b-86cd-e4cb6abf3d18",
           "size": "chomp",
           "after": 9
         }
       ],
-      "photo": "dishes/a4f92b6b-3eb0-496b-b822-c27f1aaed8c2.png",
+      "photo": "dishes/4b9eda1f-8a23-49a8-9901-06ac4731e086.png",
       "seconds": 9,
       "serving": "food"
     },
-    "group": "XJYXYQPB8ZPT",
+    "group": "YZG24MMWWGCC",
     "monday": "2026-12-21",
     "comeback": {
-      "who": "c4d902d2-be82-4195-9d7d-c8f27155a0ec",
+      "who": "a9d2caa9-1401-49e7-89bb-d3d0036148db",
       "faster": 410
     },
     "firstBite": {
-      "who": "0c13aab8-f0c6-4011-95f8-86951ebd7e8b",
+      "who": "0da05efc-7b29-4240-855c-bc6180c5899e",
       "count": 2
     },
     "mostDevoured": {
-      "who": "c4d902d2-be82-4195-9d7d-c8f27155a0ec",
-      "dish": "88f1f287-fa0c-4c2f-9a87-afcebd975156",
+      "who": "a9d2caa9-1401-49e7-89bb-d3d0036148db",
+      "dish": "ef6ec8ce-d369-4952-bf61-eff15f17975c",
       "name": "Fast soup",
       "count": 1
     },
     "links": {
-      "dishes/a4f92b6b-3eb0-496b-b822-c27f1aaed8c2.png": "/storage/v1/object/sign/kitchen/dishes/a4f92b6b-3eb0-496b-b822-c27f1aaed8c2.png?token="
+      "dishes/4b9eda1f-8a23-49a8-9901-06ac4731e086.png": "/storage/v1/object/sign/kitchen/dishes/4b9eda1f-8a23-49a8-9901-06ac4731e086.png?token="
     }
   }
 }

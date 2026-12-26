@@ -1,12 +1,12 @@
 {
   "ask": "befriend",
   "body": {
-    "who": "0f213090-f3e6-4dbc-8a67-2c6138716e53"
+    "who": "7bccca27-27f4-4806-bd22-85e0d1469c46"
   },
-  "at": "2026-12-25T18:19:12Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
-    "who": "0f213090-f3e6-4dbc-8a67-2c6138716e53",
+    "who": "7bccca27-27f4-4806-bd22-85e0d1469c46",
     "name": "Asker",
     "standing": "friends"
   }

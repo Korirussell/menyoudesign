@@ -1,7 +1,7 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T18:19:12Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
     "asks": [],
@@ -9,7 +9,7 @@
     "blocked": [],
     "friends": [
       {
-        "id": "c58e5ec6-b69a-4e14-b352-df7804622800",
+        "id": "0d256cb8-a84b-4a60-afbc-a59fc82b4883",
         "hat": "tomato",
         "name": "Bo",
         "common": 1,
@@ -17,7 +17,7 @@
         "username": null
       },
       {
-        "id": "edcc8312-8655-4b42-b5de-0a4517143045",
+        "id": "82b3e0e7-8626-4f53-81fb-194e452cd455",
         "hat": "tomato",
         "name": "Cy",
         "common": 1,

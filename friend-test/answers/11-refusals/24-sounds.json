@@ -1,0 +1,13 @@
+{
+  "ask": "sounds",
+  "body": {
+    "drop": [
+      "zap"
+    ]
+  },
+  "at": "2026-12-26T00:24:55Z",
+  "status": 400,
+  "answer": {
+    "error": "bad_sound"
+  }
+}

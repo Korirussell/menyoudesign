@@ -6,6 +6,7 @@ alter table settings add column most_joins_an_hour int not null default 60;
 alter table settings add column most_knocks_an_hour int not null default 120;
 alter table members add column username text unique check (username ~ '^[a-z0-9_]{3,20}$');
 alter table members add column sounds jsonb check (jsonb_typeof(sounds) = 'object' and sounds ?& array['ba', 'ki', 'mo']);
+alter table members add column squeak int not null default 45 check (squeak between 0 and 100);
 alter table members add column findable boolean not null default true;
 alter table members add column time_zone text not null default 'America/Chicago';
 update members m set time_zone = g.time_zone from groups g where g.code = m.group_code;
@@ -177,15 +178,36 @@ begin
 exception when unique_violation then raise exception 'username_taken';
 end $$;
 
-create function set_sounds(key text, sounds jsonb) returns text[]
+create function set_sounds(key text, sounds jsonb, dropped text[] default '{}') returns text[]
+language plpgsql volatile as $$
+declare
+  me members := who_is(key);
+  old jsonb;
+  kept jsonb;
+begin
+  select m.sounds into old from members m where m.id = me.id for update;
+  kept := (coalesce(old, '{}') - dropped) || set_sounds.sounds;
+  if not kept ?& array['ba', 'ki', 'mo'] then raise exception 'first_three'; end if;
+  update members m set sounds = kept where m.id = me.id;
+  return array(select unnest(sound_files(old)) except select unnest(sound_files(kept)));
+end $$;
+
+create function drop_sounds(key text) returns text[]
 language plpgsql volatile as $$
 declare
   me members := who_is(key);
   old jsonb;
 begin
   select m.sounds into old from members m where m.id = me.id for update;
-  update members m set sounds = set_sounds.sounds where m.id = me.id;
+  update members m set sounds = null where m.id = me.id;
   return sound_files(old);
+end $$;
+
+create function set_squeak(key text, squeak int) returns void
+language plpgsql volatile as $$
+declare me members := who_is(key);
+begin
+  update members m set squeak = set_squeak.squeak where m.id = me.id;
 end $$;
 
 create function sound_files(sounds jsonb) returns text[]

@@ -1,10 +1,10 @@
 {
   "ask": "feed",
   "body": {},
-  "at": "2026-12-25T18:19:13Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
-    "me": "1c7d16de-b3b6-4ab8-8a4d-e71ce584d20c",
+    "me": "dd22cdb4-f042-4527-a886-02677b03144a",
     "code": null,
     "gold": null,
     "more": false,
@@ -14,39 +14,41 @@
     "hidden": [],
     "pushOn": false,
     "friends": [
-      "869f75d2-13fa-4fac-a860-6a032a4dc4f3"
+      "65e3fce7-36d9-4b2e-8e1b-24e8d8b7b362"
     ],
     "members": [
       {
-        "id": "1c7d16de-b3b6-4ab8-8a4d-e71ce584d20c",
+        "id": "dd22cdb4-f042-4527-a886-02677b03144a",
         "hat": "classic",
         "name": "Me",
-        "open": "faces/f8332617-78d1-4b45-8867-e9856fbc89aa.png",
-        "closed": "faces/8aa56d9f-71f9-46f8-baac-ef16ba87550a.png",
+        "open": "faces/04d958d1-7126-4ca2-80ba-b76f28f9a1ec.png",
+        "closed": "faces/2e50cb49-1a6b-4878-ae82-ac5ede8bcfc3.png",
         "sounds": null,
+        "squeak": 45,
         "username": "made_me_10"
       },
       {
-        "id": "869f75d2-13fa-4fac-a860-6a032a4dc4f3",
+        "id": "65e3fce7-36d9-4b2e-8e1b-24e8d8b7b362",
         "hat": "classic",
         "name": "Ben",
-        "open": "faces/3e7bab99-f77f-4632-b39d-ddd530c89fca.png",
-        "closed": "faces/3791f8b4-89b6-4b28-a7f5-1f679a2aa949.png",
+        "open": "faces/c0ece424-46fc-43c2-a908-026ac6171f9a.png",
+        "closed": "faces/1ff639d1-b9d2-403a-b4e6-e8297e9ee903.png",
         "sounds": null,
+        "squeak": 45,
         "username": "made_ben_11"
       }
     ],
-    "pushKey": "BCZsUBmraSSUFIrcrmZiduFSUow7BiQ7R9din2mN5bMGOUf_1wR9YvpbJ_2J4K5Kqf2mawaqfZZEaYycCptjMEU",
+    "pushKey": "BMmAwdEQZyBIQiYheFKH-8RqfYiAJv__fz-OnQ5Cjx0-XynYEedeF7AQsgE9i2SlPxVKtgtLFoBBzQLJjsEGzw4",
     "username": "made_me_10",
     "devourLeft": true,
     "asksWaiting": 0,
     "cookingOnly": false,
-    "version": "7bf25180b9ae232b9a06b865",
+    "version": "4281f80e4d1aed3eba63fd67",
     "links": {
-      "faces/8aa56d9f-71f9-46f8-baac-ef16ba87550a.png": "/storage/v1/object/sign/kitchen/faces/8aa56d9f-71f9-46f8-baac-ef16ba87550a.png?token=",
-      "faces/f8332617-78d1-4b45-8867-e9856fbc89aa.png": "/storage/v1/object/sign/kitchen/faces/f8332617-78d1-4b45-8867-e9856fbc89aa.png?token=",
-      "faces/3791f8b4-89b6-4b28-a7f5-1f679a2aa949.png": "/storage/v1/object/sign/kitchen/faces/3791f8b4-89b6-4b28-a7f5-1f679a2aa949.png?token=",
-      "faces/3e7bab99-f77f-4632-b39d-ddd530c89fca.png": "/storage/v1/object/sign/kitchen/faces/3e7bab99-f77f-4632-b39d-ddd530c89fca.png?token="
+      "faces/2e50cb49-1a6b-4878-ae82-ac5ede8bcfc3.png": "/storage/v1/object/sign/kitchen/faces/2e50cb49-1a6b-4878-ae82-ac5ede8bcfc3.png?token=",
+      "faces/04d958d1-7126-4ca2-80ba-b76f28f9a1ec.png": "/storage/v1/object/sign/kitchen/faces/04d958d1-7126-4ca2-80ba-b76f28f9a1ec.png?token=",
+      "faces/1ff639d1-b9d2-403a-b4e6-e8297e9ee903.png": "/storage/v1/object/sign/kitchen/faces/1ff639d1-b9d2-403a-b4e6-e8297e9ee903.png?token=",
+      "faces/c0ece424-46fc-43c2-a908-026ac6171f9a.png": "/storage/v1/object/sign/kitchen/faces/c0ece424-46fc-43c2-a908-026ac6171f9a.png?token="
     }
   }
 }

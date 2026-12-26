@@ -1,10 +1,10 @@
 {
   "ask": "feed",
   "body": {},
-  "at": "2026-12-25T18:19:12Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
-    "me": "9b1b3555-f3c2-4cf7-899b-a9acf54197e6",
+    "me": "f1633c34-355b-4297-aa08-fcb162955a45",
     "code": null,
     "gold": null,
     "more": false,
@@ -16,24 +16,25 @@
     "friends": [],
     "members": [
       {
-        "id": "9b1b3555-f3c2-4cf7-899b-a9acf54197e6",
+        "id": "f1633c34-355b-4297-aa08-fcb162955a45",
         "hat": "mango",
         "name": "Ava",
-        "open": "faces/3a06c900-42fe-478d-aadd-23dff9c32f27.png",
-        "closed": "faces/db191321-6c0a-41b7-a299-150873c09180.png",
+        "open": "faces/614db939-8ecc-4848-90a3-5788b17c51b0.png",
+        "closed": "faces/a166a6e9-4192-46a8-857c-e6eeffcb7a8c.png",
         "sounds": null,
+        "squeak": 45,
         "username": "made_ava_new"
       }
     ],
-    "pushKey": "BCZsUBmraSSUFIrcrmZiduFSUow7BiQ7R9din2mN5bMGOUf_1wR9YvpbJ_2J4K5Kqf2mawaqfZZEaYycCptjMEU",
+    "pushKey": "BMmAwdEQZyBIQiYheFKH-8RqfYiAJv__fz-OnQ5Cjx0-XynYEedeF7AQsgE9i2SlPxVKtgtLFoBBzQLJjsEGzw4",
     "username": "made_ava_new",
     "devourLeft": true,
     "asksWaiting": 0,
     "cookingOnly": false,
-    "version": "96229f62be4ac71a3558bc9e",
+    "version": "569c9c9a76e2efdecbe062c3",
     "links": {
-      "faces/db191321-6c0a-41b7-a299-150873c09180.png": "/storage/v1/object/sign/kitchen/faces/db191321-6c0a-41b7-a299-150873c09180.png?token=",
-      "faces/3a06c900-42fe-478d-aadd-23dff9c32f27.png": "/storage/v1/object/sign/kitchen/faces/3a06c900-42fe-478d-aadd-23dff9c32f27.png?token="
+      "faces/a166a6e9-4192-46a8-857c-e6eeffcb7a8c.png": "/storage/v1/object/sign/kitchen/faces/a166a6e9-4192-46a8-857c-e6eeffcb7a8c.png?token=",
+      "faces/614db939-8ecc-4848-90a3-5788b17c51b0.png": "/storage/v1/object/sign/kitchen/faces/614db939-8ecc-4848-90a3-5788b17c51b0.png?token="
     }
   }
 }

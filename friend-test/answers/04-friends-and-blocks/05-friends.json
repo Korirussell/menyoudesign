@@ -1,13 +1,13 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T18:19:12Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
     "asks": [],
     "asked": [
       {
-        "id": "c13d5a2e-3aa9-4ac5-b972-e9fa2621d7f8",
+        "id": "ed714690-d503-4906-9494-2bd37713275d",
         "hat": "classic",
         "name": "Ben",
         "common": 0,
@@ -18,7 +18,7 @@
     "blocked": [],
     "friends": [
       {
-        "id": "0f213090-f3e6-4dbc-8a67-2c6138716e53",
+        "id": "7bccca27-27f4-4806-bd22-85e0d1469c46",
         "hat": "classic",
         "name": "Asker",
         "common": 0,

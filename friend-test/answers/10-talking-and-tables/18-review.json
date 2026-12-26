@@ -1,7 +1,7 @@
 {
   "ask": "review",
   "body": {
-    "dish": "8dd387c8-98c2-437a-8756-6ea65dc61f58",
+    "dish": "f6fb44ee-8b06-4d41-98ba-293c3ae1b0ab",
     "kind": "voice",
     "levels": [
       0.1,
@@ -10,7 +10,7 @@
     ],
     "words": "so good"
   },
-  "at": "2026-12-25T18:19:15Z",
+  "at": "2026-12-26T00:24:55Z",
   "status": 200,
   "answer": {}
 }

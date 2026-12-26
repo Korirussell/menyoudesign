@@ -86,7 +86,7 @@ node tools/kitchen-admin.mjs sizes
 | Read what people reported, with links to the pictures and voices | `reports` |
 | Delete a reported dish, group photo, review or comeback | `takedown <report id>` |
 | Cross off a report without deleting anything | `handled <report id>` |
-| Delete one person's three sounds | `silence <id>` |
+| Delete one person's sounds | `silence <id>` |
 | Choose whose phone hears about new reports | `alerts <id>` |
 | Remove one person and all their files | `remove <id>` |
 | Delete everyone and everything, on April 1 | `wipe` |
@@ -99,7 +99,9 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 |---|---|---|
 | `signUp` | `name`, `hat`, `username`, `timeZone`, `agreed`, `joinId`, files `closed` and `open` | `key` |
 | `nameFree` | `username`, and `joinId` if you have one. No key needed | nothing if it's free, or the reason it isn't |
-| `sounds` | files `ba`, `ki` and `mo`, audio of up to 100 KB each. Sending again replaces them, and `none: true` deletes them | |
+| `sounds` | any of the files `ba`, `ki`, `mo`, `wee`, `nom`, `yah`, `boo` and `pip`, audio of up to 100 KB each. The first time needs `ba`, `ki` and `mo` together. After that, send only what changed. `drop: ["wee"]` deletes extras, and `none: true` deletes them all | |
+| `squeak` | `squeak`, a whole number from 0 to 100 | |
+| `eat` | `about` (`review`, `comeback` or `story`), `dish`, `who` wrote the review or the `comeback` id, and `on`: `true` to eat it, `false` to undo it | `eaten`, `iAte` |
 | `username` | `username`: 3 to 20 letters, numbers or `_` | |
 | `findable` | `on` | |
 | `friends` | | `friends`, `asks` (waiting for your yes), `asked` (waiting for theirs), `invites`, `blocked`, `username`, `findable` |
@@ -116,7 +118,7 @@ Not live yet. A row in `members` is a person now, not somebody's place in one gr
 | `answerInvite` | `group`, `yes` | |
 | `leaveGroup` | `group` | |
 
-`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each page has its own `version` to send back as `have`, and an older page's version changes only when its own dishes do. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. Each person in `members` has `sounds` (`ba`, `ki`, `mo`, as paths in `links`), or null for the house voice. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
+`feed` also gives `username`, `friends`, `asksWaiting`, `more` and `groups`, each with `members`, `waiting` and `gold`. Send `before` (the `at` of the last dish) for the next 30. Each page has its own `version` to send back as `have`, and an older page's version changes only when its own dishes do. Each dish has `races`, one for each group you share with the cook, and `othersAte`, how many people you don't know ate it. Each person in `members` has `squeak`, 45 until they change it, and `sounds`, the ones they recorded as paths in `links`, or null for the house voice. Each review, comeback and story has `eaten`, how many people ate it, and `iAte`. People you hid or blocked don't count, and nobody is told. Changing a review or a comeback starts its count again. `bite` answers with `won`, the groups whose plate that bite finished. `week` takes a `group`.
 
 A link code is 8 letters and numbers, so it can be typed, with or without a dash. A scan code is 20, because it makes friends right away. Neither uses 0, 1, I, L or O.
 
@@ -124,7 +126,7 @@ Notifications about friends carry `about` (`ask`, `yes` or `invite`), `who` sent
 
 `answers/` holds recorded answers for the iPhone app to play back, with made-up people. On a local copy, `node tools/record-answers.mjs` records them again. It empties that copy when it's done.
 
-New reasons for a no: `bad_username`, `username_taken`, `unknown_person`, `not_friends`, `unknown_code`, `own_code`, `empty_group`, `too_many_groups`, `slow_down`, `busy_kitchen`.
+New reasons for a no: `bad_username`, `username_taken`, `unknown_person`, `not_friends`, `unknown_code`, `own_code`, `empty_group`, `too_many_groups`, `slow_down`, `busy_kitchen`, `own_line`, `first_three`, `bad_sound`, `bad_squeak`.
 
 Sign-up is open to anybody who finds the address, so the server takes at most 60 new people an hour. Change it with `update settings set most_joins_an_hour = 60`. Checking a username or a friend code works 120 times an hour from one internet address (`most_knocks_an_hour`). The address is only saved scrambled. One person can post 30 dishes and send 30 friend requests a day.
 

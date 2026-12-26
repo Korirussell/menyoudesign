@@ -1,7 +1,7 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T18:19:13Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
     "asks": [],
@@ -9,7 +9,7 @@
     "blocked": [],
     "friends": [
       {
-        "id": "b11f77f9-fd3b-4fff-a5b9-f42fb051ae7b",
+        "id": "b727d1d8-e95c-4d6b-90fe-1bea0b81a997",
         "hat": "classic",
         "name": "Ben",
         "common": 0,
@@ -17,7 +17,7 @@
         "username": "made_ben_14"
       },
       {
-        "id": "c79c16e5-742c-45be-81c1-9ea6af404644",
+        "id": "01d55193-ed30-405d-9551-7bae134309f5",
         "hat": "classic",
         "name": "Cal",
         "common": 0,
@@ -25,7 +25,7 @@
         "username": "made_cal_15"
       },
       {
-        "id": "5a9592c1-0f26-438f-8e15-28a5dabb71d7",
+        "id": "dea57632-133c-431d-9747-5dd768946814",
         "hat": "classic",
         "name": "Dee",
         "common": 0,
@@ -33,7 +33,7 @@
         "username": "made_dee_16"
       },
       {
-        "id": "c28fba19-2833-4825-a2da-2378202e6ac2",
+        "id": "3d046453-d133-40a9-8a9c-c955c80353d4",
         "hat": "classic",
         "name": "Eli",
         "common": 0,
@@ -45,10 +45,10 @@
       {
         "from": "Ben",
         "name": "Made Rice Club",
-        "group": "SVATV88NPCZU",
+        "group": "GKF5VCAD6NGD",
         "people": [
           {
-            "id": "b11f77f9-fd3b-4fff-a5b9-f42fb051ae7b",
+            "id": "b727d1d8-e95c-4d6b-90fe-1bea0b81a997",
             "hat": "classic",
             "name": "Ben",
             "common": 0,

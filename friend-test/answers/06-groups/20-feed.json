@@ -1,10 +1,10 @@
 {
   "ask": "feed",
   "body": {},
-  "at": "2026-12-25T18:19:13Z",
+  "at": "2026-12-26T00:24:53Z",
   "status": 200,
   "answer": {
-    "me": "c1b25478-87bd-4685-86f3-fb05548b5e56",
+    "me": "7045fcff-f121-4268-b0d9-dde942398de3",
     "code": null,
     "gold": null,
     "more": false,
@@ -12,13 +12,13 @@
     "dishes": [],
     "groups": [
       {
-        "id": "GJEQ36KXMJ5G",
+        "id": "CK3Q5NXYKEWQ",
         "code": null,
         "gold": null,
         "name": "Made Toast Club",
         "members": [
-          "b11f77f9-fd3b-4fff-a5b9-f42fb051ae7b",
-          "c1b25478-87bd-4685-86f3-fb05548b5e56"
+          "b727d1d8-e95c-4d6b-90fe-1bea0b81a997",
+          "7045fcff-f121-4268-b0d9-dde942398de3"
         ],
         "waiting": []
       }
@@ -26,75 +26,80 @@
     "hidden": [],
     "pushOn": false,
     "friends": [
-      "5a9592c1-0f26-438f-8e15-28a5dabb71d7",
-      "b11f77f9-fd3b-4fff-a5b9-f42fb051ae7b",
-      "c28fba19-2833-4825-a2da-2378202e6ac2",
-      "c79c16e5-742c-45be-81c1-9ea6af404644"
+      "01d55193-ed30-405d-9551-7bae134309f5",
+      "3d046453-d133-40a9-8a9c-c955c80353d4",
+      "b727d1d8-e95c-4d6b-90fe-1bea0b81a997",
+      "dea57632-133c-431d-9747-5dd768946814"
     ],
     "members": [
       {
-        "id": "c28fba19-2833-4825-a2da-2378202e6ac2",
-        "hat": "classic",
-        "name": "Eli",
-        "open": "faces/4f451716-b566-4148-a34a-3a72a8888993.png",
-        "closed": "faces/a0f1e812-28ad-4eb7-bdf1-42d23467b5d4.png",
-        "sounds": null,
-        "username": "made_eli_17"
-      },
-      {
-        "id": "b11f77f9-fd3b-4fff-a5b9-f42fb051ae7b",
-        "hat": "classic",
-        "name": "Ben",
-        "open": "faces/dd5611be-5d57-4a6e-a63a-6ca917258b33.png",
-        "closed": "faces/87b90cb2-e6e1-4fad-9e58-be84c49a65b3.png",
-        "sounds": null,
-        "username": "made_ben_14"
-      },
-      {
-        "id": "c1b25478-87bd-4685-86f3-fb05548b5e56",
-        "hat": "classic",
-        "name": "Me",
-        "open": "faces/0bb1a644-1b0b-4634-b286-f4af39cc4d72.png",
-        "closed": "faces/dea2dabf-8219-41a0-8a6e-ff18c43ec0ca.png",
-        "sounds": null,
-        "username": "made_me_13"
-      },
-      {
-        "id": "c79c16e5-742c-45be-81c1-9ea6af404644",
+        "id": "01d55193-ed30-405d-9551-7bae134309f5",
         "hat": "classic",
         "name": "Cal",
-        "open": "faces/111dcaa6-80e1-458b-9719-ee2c35a4dee7.png",
-        "closed": "faces/16830aee-ca0f-4e6d-bb57-675b5ac79798.png",
+        "open": "faces/c9e88666-851e-4ad4-be68-6f2a65b19d74.png",
+        "closed": "faces/efd20388-8748-4e31-93e4-9d188e3d77d0.png",
         "sounds": null,
+        "squeak": 45,
         "username": "made_cal_15"
       },
       {
-        "id": "5a9592c1-0f26-438f-8e15-28a5dabb71d7",
+        "id": "7045fcff-f121-4268-b0d9-dde942398de3",
+        "hat": "classic",
+        "name": "Me",
+        "open": "faces/f4337fbc-22f3-4452-a9e4-099ed0bb83bb.png",
+        "closed": "faces/68b6a977-326d-46b0-b53d-165a8fc31b5a.png",
+        "sounds": null,
+        "squeak": 45,
+        "username": "made_me_13"
+      },
+      {
+        "id": "b727d1d8-e95c-4d6b-90fe-1bea0b81a997",
+        "hat": "classic",
+        "name": "Ben",
+        "open": "faces/8520beb6-6aa5-4cc4-91ab-c52da95e3ca6.png",
+        "closed": "faces/23c43507-5e40-4b2e-9cca-7d972f1c9db6.png",
+        "sounds": null,
+        "squeak": 45,
+        "username": "made_ben_14"
+      },
+      {
+        "id": "dea57632-133c-431d-9747-5dd768946814",
         "hat": "classic",
         "name": "Dee",
-        "open": "faces/adc3993a-7259-41c9-920b-e1b8a211abbf.png",
-        "closed": "faces/9c1db4b3-e3dc-44b7-8cd1-8829ba128e85.png",
+        "open": "faces/1753a4d5-e126-4a0e-bd39-64558b8e9bdb.png",
+        "closed": "faces/153a8af8-5b54-40d1-8b7b-b27fb6395076.png",
         "sounds": null,
+        "squeak": 45,
         "username": "made_dee_16"
+      },
+      {
+        "id": "3d046453-d133-40a9-8a9c-c955c80353d4",
+        "hat": "classic",
+        "name": "Eli",
+        "open": "faces/72027fca-08c7-4d5d-be5d-f2ef32aa0c34.png",
+        "closed": "faces/43d3fb6a-a0fd-4a72-b011-26a6f5193be3.png",
+        "sounds": null,
+        "squeak": 45,
+        "username": "made_eli_17"
       }
     ],
-    "pushKey": "BCZsUBmraSSUFIrcrmZiduFSUow7BiQ7R9din2mN5bMGOUf_1wR9YvpbJ_2J4K5Kqf2mawaqfZZEaYycCptjMEU",
+    "pushKey": "BMmAwdEQZyBIQiYheFKH-8RqfYiAJv__fz-OnQ5Cjx0-XynYEedeF7AQsgE9i2SlPxVKtgtLFoBBzQLJjsEGzw4",
     "username": "made_me_13",
     "devourLeft": true,
     "asksWaiting": 0,
     "cookingOnly": false,
-    "version": "985595b374c1782306f131d1",
+    "version": "46e8d7453d034b16f8c51da7",
     "links": {
-      "faces/a0f1e812-28ad-4eb7-bdf1-42d23467b5d4.png": "/storage/v1/object/sign/kitchen/faces/a0f1e812-28ad-4eb7-bdf1-42d23467b5d4.png?token=",
-      "faces/4f451716-b566-4148-a34a-3a72a8888993.png": "/storage/v1/object/sign/kitchen/faces/4f451716-b566-4148-a34a-3a72a8888993.png?token=",
-      "faces/87b90cb2-e6e1-4fad-9e58-be84c49a65b3.png": "/storage/v1/object/sign/kitchen/faces/87b90cb2-e6e1-4fad-9e58-be84c49a65b3.png?token=",
-      "faces/dd5611be-5d57-4a6e-a63a-6ca917258b33.png": "/storage/v1/object/sign/kitchen/faces/dd5611be-5d57-4a6e-a63a-6ca917258b33.png?token=",
-      "faces/dea2dabf-8219-41a0-8a6e-ff18c43ec0ca.png": "/storage/v1/object/sign/kitchen/faces/dea2dabf-8219-41a0-8a6e-ff18c43ec0ca.png?token=",
-      "faces/0bb1a644-1b0b-4634-b286-f4af39cc4d72.png": "/storage/v1/object/sign/kitchen/faces/0bb1a644-1b0b-4634-b286-f4af39cc4d72.png?token=",
-      "faces/16830aee-ca0f-4e6d-bb57-675b5ac79798.png": "/storage/v1/object/sign/kitchen/faces/16830aee-ca0f-4e6d-bb57-675b5ac79798.png?token=",
-      "faces/111dcaa6-80e1-458b-9719-ee2c35a4dee7.png": "/storage/v1/object/sign/kitchen/faces/111dcaa6-80e1-458b-9719-ee2c35a4dee7.png?token=",
-      "faces/9c1db4b3-e3dc-44b7-8cd1-8829ba128e85.png": "/storage/v1/object/sign/kitchen/faces/9c1db4b3-e3dc-44b7-8cd1-8829ba128e85.png?token=",
-      "faces/adc3993a-7259-41c9-920b-e1b8a211abbf.png": "/storage/v1/object/sign/kitchen/faces/adc3993a-7259-41c9-920b-e1b8a211abbf.png?token="
+      "faces/efd20388-8748-4e31-93e4-9d188e3d77d0.png": "/storage/v1/object/sign/kitchen/faces/efd20388-8748-4e31-93e4-9d188e3d77d0.png?token=",
+      "faces/c9e88666-851e-4ad4-be68-6f2a65b19d74.png": "/storage/v1/object/sign/kitchen/faces/c9e88666-851e-4ad4-be68-6f2a65b19d74.png?token=",
+      "faces/68b6a977-326d-46b0-b53d-165a8fc31b5a.png": "/storage/v1/object/sign/kitchen/faces/68b6a977-326d-46b0-b53d-165a8fc31b5a.png?token=",
+      "faces/f4337fbc-22f3-4452-a9e4-099ed0bb83bb.png": "/storage/v1/object/sign/kitchen/faces/f4337fbc-22f3-4452-a9e4-099ed0bb83bb.png?token=",
+      "faces/23c43507-5e40-4b2e-9cca-7d972f1c9db6.png": "/storage/v1/object/sign/kitchen/faces/23c43507-5e40-4b2e-9cca-7d972f1c9db6.png?token=",
+      "faces/8520beb6-6aa5-4cc4-91ab-c52da95e3ca6.png": "/storage/v1/object/sign/kitchen/faces/8520beb6-6aa5-4cc4-91ab-c52da95e3ca6.png?token=",
+      "faces/153a8af8-5b54-40d1-8b7b-b27fb6395076.png": "/storage/v1/object/sign/kitchen/faces/153a8af8-5b54-40d1-8b7b-b27fb6395076.png?token=",
+      "faces/1753a4d5-e126-4a0e-bd39-64558b8e9bdb.png": "/storage/v1/object/sign/kitchen/faces/1753a4d5-e126-4a0e-bd39-64558b8e9bdb.png?token=",
+      "faces/43d3fb6a-a0fd-4a72-b011-26a6f5193be3.png": "/storage/v1/object/sign/kitchen/faces/43d3fb6a-a0fd-4a72-b011-26a6f5193be3.png?token=",
+      "faces/72027fca-08c7-4d5d-be5d-f2ef32aa0c34.png": "/storage/v1/object/sign/kitchen/faces/72027fca-08c7-4d5d-be5d-f2ef32aa0c34.png?token="
     }
   }
 }

@@ -1,0 +1,14 @@
+{
+  "ask": "eat",
+  "body": {
+    "about": "story",
+    "dish": "2deebc09-49ef-467a-b7b7-c624098994d2",
+    "on": true
+  },
+  "at": "2026-12-26T00:24:56Z",
+  "status": 200,
+  "answer": {
+    "iAte": true,
+    "eaten": 2
+  }
+}

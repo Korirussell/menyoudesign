@@ -1,9 +1,9 @@
 {
   "ask": "useCode",
   "body": {
-    "code": "ZWWEJEYG"
+    "code": "Z9WJE6FG"
   },
-  "at": "2026-12-25T18:19:16Z",
+  "at": "2026-12-26T00:24:55Z",
   "status": 400,
   "answer": {
     "error": "own_code"

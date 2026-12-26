@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-26 | You like a comment by eating it: a review, a comeback or the cook's story. One bite each, never your own, and you can undo it. You can record more sounds than the first 3, and a slider sets how squeaky your gibberish is. |
 | 2026-12-25 | Typing is the main way to talk, and your head reads it out in your own gibberish, made from 3 short sounds you record in onboarding. Your real voice stays as a small extra. This reverses the 2026-12-23 call to save your own 3 sounds for later. |
 | 2026-12-25 | The February test no longer compares home-cooking groups with anything groups. Every group posts anything they eat, because a dish goes to all your friends. This reverses the cooking half of the 2026-12-22 friend test call. |
 | 2026-12-25 | With friends instead of group codes, a dish races by itself in every group you're in. Everybody in that group has to eat for its clean plate. Friends outside the group can eat and never hold it up. The rest of `docs/plan-friends.md` is still a proposal. |

@@ -11,7 +11,7 @@ const HELP = `node tools/kitchen-admin.mjs <what>
   takedown <id>     delete the dish, group photo, review or comeback in a report
   handled <id>      cross a report off without deleting anything
   alerts <id>       send "New report" notifications to this person
-  silence <id>      delete one person's three sounds, so they get the house voice
+  silence <id>      delete one person's sounds, so they get the house voice
   loose             delete files older than a day that nothing points to
   wipe              delete every group, person, dish, report and file
 
@@ -105,8 +105,8 @@ const JOBS = {
     if (!target) return console.log(HELP);
     const [chef] = await call(`/rest/v1/members?select=name,chef_key,sounds&id=eq.${encodeURIComponent(target)}`);
     if (!chef?.sounds) return console.log("Nobody with that id has sounds.");
-    if (sure) await throwOut(await call("/rest/v1/rpc/set_sounds", "POST", { key: chef.chef_key, sounds: null }));
-    console.log(`${chef.name}'s three sounds. ${ending()}`);
+    if (sure) await throwOut(await call("/rest/v1/rpc/drop_sounds", "POST", { key: chef.chef_key }));
+    console.log(`${chef.name}'s sounds. ${ending()}`);
   },
   async loose() {
     const all = await files(), needed = await pointedTo(), old = Date.now() - DAY;

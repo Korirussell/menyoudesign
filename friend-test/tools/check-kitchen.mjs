@@ -101,7 +101,7 @@ const checks = {
     const second = await plate(id);
     assert.deepEqual([stored([first.story.recording, first.photo]), stored([second.story.recording, second.photo])], [0, 2]);
     await serve({ postId, storyKind: "typed", storyWords: "x".repeat(100) });
-    assert.deepEqual([(await plate(id)).story, (await plate(id)).setting, stored([second.story.recording])], [{ kind: "typed", words: "x".repeat(90), recording: null, levels: null }, [], 0]);
+    assert.deepEqual([(await plate(id)).story, (await plate(id)).setting, stored([second.story.recording])], [{ kind: "typed", words: "x".repeat(90), recording: null, levels: null, eaten: 0, iAte: false }, [], 0]);
     const quiet = await serve({});
     assert.deepEqual([(await plate(quiet.id)).story, (await plate(quiet.id)).setting], [null, []]);
     const told = await serve({ ...spoken, postId: null }, { story: sound() }), { recording } = (await plate(told.id)).story;

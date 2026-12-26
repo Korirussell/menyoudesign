@@ -1,17 +1,17 @@
 {
   "ask": "week",
   "body": {
-    "group": "7NTHE2N2D32Y"
+    "group": "G64ZZMXHJ9BN"
   },
-  "at": "2026-12-25T18:19:14Z",
+  "at": "2026-12-26T00:24:54Z",
   "status": 200,
   "answer": {
     "gold": null,
-    "group": "7NTHE2N2D32Y",
+    "group": "G64ZZMXHJ9BN",
     "monday": "2026-12-21",
     "comeback": null,
     "firstBite": {
-      "who": "db48eb47-53c4-447c-96eb-4ce0687077d9",
+      "who": "27570d99-8d5f-410e-bf87-d0d52a8f8a63",
       "count": 1
     },
     "mostDevoured": null,

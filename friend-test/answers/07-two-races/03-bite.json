@@ -1,15 +1,15 @@
 {
   "ask": "bite",
   "body": {
-    "dish": "2afef5f9-6910-4237-bc8b-46d5da0cd2bd",
+    "dish": "581c4571-6c34-4ef5-b9a7-8c8524ca522c",
     "size": "chomp"
   },
-  "at": "2026-12-25T18:19:13Z",
+  "at": "2026-12-26T00:24:54Z",
   "status": 200,
   "answer": {
     "won": [
       {
-        "group": "KB2NYUJMM9VV",
+        "group": "4QFGB55FESKF",
         "cleanIn": 1
       }
     ],

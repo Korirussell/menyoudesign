@@ -3,7 +3,7 @@
   "body": {
     "group": "NOTAGROUP123"
   },
-  "at": "2026-12-25T18:19:16Z",
+  "at": "2026-12-26T00:24:55Z",
   "status": 400,
   "answer": {
     "error": "unknown_group"

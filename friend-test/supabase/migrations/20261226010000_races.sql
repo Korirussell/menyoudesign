@@ -10,6 +10,22 @@ alter table races enable row level security;
 revoke all on races from anon, authenticated;
 grant all on races to service_role;
 
+create table eaten_lines (
+  dish_id uuid not null references dishes on delete cascade,
+  review_by uuid,
+  comeback_id uuid references comebacks on delete cascade,
+  member_id uuid not null references members on delete cascade,
+  created_at timestamptz not null default now(),
+  check (num_nonnulls(review_by, comeback_id) <= 1),
+  unique nulls not distinct (dish_id, review_by, comeback_id, member_id),
+  foreign key (dish_id, review_by) references reviews on delete cascade
+);
+create index on eaten_lines (comeback_id);
+create index on eaten_lines (member_id);
+alter table eaten_lines enable row level security;
+revoke all on eaten_lines from anon, authenticated;
+grant all on eaten_lines to service_role;
+
 insert into races (dish_id, group_code, table_for, cleaned_at)
   select d.id, m.group_code, d.table_for, d.cleaned_at from dishes d join members m on m.id = d.member_id where d.table_for is not null;
 
@@ -124,6 +140,60 @@ language sql stable as $$
   from races r join seats s on s.group_code = r.group_code and s.member_id = viewer and s.joined_at is not null where r.dish_id = dish
 $$;
 
+create function eaten_by(viewer uuid, dish uuid, review_by uuid default null, comeback uuid default null) returns jsonb
+language sql stable as $$
+  select jsonb_build_object('eaten', count(*), 'iAte', coalesce(bool_or(l.member_id = viewer), false)) from eaten_lines l
+  where l.dish_id = eaten_by.dish and l.review_by is not distinct from eaten_by.review_by and l.comeback_id is not distinct from eaten_by.comeback
+    and not are_blocked(viewer, l.member_id) and not is_hidden(viewer, 'chef', l.member_id::text)
+$$;
+
+create function line_author(me members, about text, dish uuid, who uuid, comeback uuid) returns uuid
+language plpgsql stable as $$
+declare
+  plate dishes := dish_in_reach(me, dish);
+  known uuid[] := circle(me.id);
+  thread uuid := who;
+  author uuid;
+begin
+  if about = 'story' then
+    author := case when plate.story_kind is not null then plate.member_id end;
+  elsif about = 'comeback' then
+    select c.member_id, c.review_by into author, thread from comebacks c where c.id = comeback and c.dish_id = plate.id;
+  else
+    select r.member_id into author from reviews r where r.dish_id = plate.id and r.member_id = who;
+  end if;
+  if author is null or not author = any(known) or is_hidden(me.id, 'dish', plate.id::text) or is_hidden(me.id, 'chef', plate.member_id::text) or is_hidden(me.id, 'chef', author::text)
+    or (about <> 'story' and (not thread = any(known) or is_hidden(me.id, 'chef', thread::text) or is_hidden(me.id, 'review', plate.id || ':' || thread)))
+    or (about = 'comeback' and is_hidden(me.id, 'comeback', comeback::text))
+  then raise exception 'unknown_thing'; end if;
+  return author;
+end $$;
+
+create function eat_line(key text, about text, dish uuid, who uuid, comeback uuid, eaten boolean) returns jsonb
+language plpgsql volatile as $$
+declare
+  me members := who_is(key);
+  author uuid := line_author(me, about, dish, who, comeback);
+  review_of uuid := case when about = 'review' then author end;
+  reply uuid := case when about = 'comeback' then comeback end;
+begin
+  if author = me.id then raise exception 'own_line'; end if;
+  if eaten then
+    insert into eaten_lines (dish_id, review_by, comeback_id, member_id) values (dish, review_of, reply, me.id) on conflict do nothing;
+  else
+    delete from eaten_lines l where l.dish_id = dish and l.review_by is not distinct from review_of and l.comeback_id is not distinct from reply and l.member_id = me.id;
+  end if;
+  return eaten_by(me.id, dish, review_of, reply);
+exception when foreign_key_violation then raise exception 'unknown_thing';
+end $$;
+
+create or replace function clear_thread(dish uuid, review_by uuid) returns text[]
+language sql volatile as $$
+  delete from eaten_lines l where l.dish_id = clear_thread.dish and l.review_by = clear_thread.review_by;
+  with gone as (delete from comebacks c where c.dish_id = clear_thread.dish and c.review_by = clear_thread.review_by returning c.recording)
+  select coalesce(array_agg(recording) filter (where recording is not null), '{}') from gone
+$$;
+
 create function plate_for(viewer uuid, d dishes, today date, zone text, known uuid[]) returns jsonb
 language sql stable as $$
   select jsonb_build_object(
@@ -132,14 +202,14 @@ language sql stable as $$
     'races', x.races, 'clean', x.races #> '{0,clean}', 'cleanIn', x.races #> '{0,cleanIn}', 'tableFor', x.races #> '{0,tableFor}',
     'setting', coalesce((select jsonb_agg(t order by place) from jsonb_array_elements(d.setting) with ordinality as s(t, place)
       where t ->> 'kind' <> 'photo' or ((d.member_id = viewer or share_group(viewer, d.member_id)) and not is_hidden(viewer, 'photo', d.id::text))), '[]'),
-    'story', case when d.story_kind is not null then jsonb_build_object('kind', d.story_kind, 'words', d.story_words, 'recording', d.story_recording, 'levels', d.story_levels) end,
+    'story', case when d.story_kind is not null then jsonb_build_object('kind', d.story_kind, 'words', d.story_words, 'recording', d.story_recording, 'levels', d.story_levels) || eaten_by(viewer, d.id) end,
     'daysAgo', today - food_day(d.created_at, zone),
     'bites', coalesce((select jsonb_agg(b.member_id order by b.created_at) from bites b where b.dish_id = d.id and b.member_id = any(known)), '[]'),
     'othersAte', (select count(*) from bites b where b.dish_id = d.id and not b.member_id = any(known)),
     'biteSizes', coalesce((select jsonb_object_agg(b.member_id, b.size) from bites b where b.dish_id = d.id and b.member_id = any(known)), '{}'),
     'swatted', coalesce((select jsonb_agg(b.member_id order by b.swatted_at) from bites b where b.dish_id = d.id and b.swatted_at is not null and b.member_id = any(known)), '[]'),
-    'reviews', coalesce((select jsonb_agg(jsonb_build_object('who', r.member_id, 'kind', r.kind, 'words', r.words, 'recording', r.recording, 'levels', r.levels, 'at', r.created_at,
-        'comebacks', coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'who', c.member_id, 'kind', c.kind, 'words', c.words, 'recording', c.recording, 'levels', c.levels, 'at', c.created_at) order by c.created_at)
+    'reviews', coalesce((select jsonb_agg(jsonb_build_object('who', r.member_id, 'kind', r.kind, 'words', r.words, 'recording', r.recording, 'levels', r.levels, 'at', r.created_at) || eaten_by(viewer, d.id, r.member_id) || jsonb_build_object(
+        'comebacks', coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'who', c.member_id, 'kind', c.kind, 'words', c.words, 'recording', c.recording, 'levels', c.levels, 'at', c.created_at) || eaten_by(viewer, d.id, null, c.id) order by c.created_at)
           from comebacks c where c.dish_id = r.dish_id and c.review_by = r.member_id and c.member_id = any(known) and not is_hidden(viewer, 'comeback', c.id::text) and not is_hidden(viewer, 'chef', c.member_id::text)), '[]')) order by r.created_at)
       from reviews r where r.dish_id = d.id and r.member_id = any(known) and not is_hidden(viewer, 'review', d.id || ':' || r.member_id) and not is_hidden(viewer, 'chef', r.member_id::text)), '[]')
   ) from (select races_for(viewer, d.id, known) as races) x
@@ -183,7 +253,7 @@ begin
     'groups', groups_for(me.id, known),
     'friends', to_jsonb(array(select unnest(friends_of(me.id)) order by 1)),
     'asksWaiting', (select count(*) from friendships f where me.id in (f.low, f.high) and f.asked_by <> me.id and f.accepted_at is null and f.refused_by is null) + (select count(*) from seats s where s.member_id = me.id and s.joined_at is null),
-    'members', (select jsonb_agg(jsonb_build_object('id', m.id, 'name', m.name, 'username', m.username, 'hat', m.hat, 'closed', m.face_closed, 'open', m.face_open, 'sounds', m.sounds) order by m.agreed_at, m.id) from members m where m.id = any(known)),
+    'members', (select jsonb_agg(jsonb_build_object('id', m.id, 'name', m.name, 'username', m.username, 'hat', m.hat, 'closed', m.face_closed, 'open', m.face_open, 'sounds', m.sounds, 'squeak', m.squeak) order by m.agreed_at, m.id) from members m where m.id = any(known)),
     'more', coalesce(cardinality(plates), 0) > most,
     'dishes', coalesce((select jsonb_agg(plate_for(me.id, d, today, me.time_zone, known) order by d.created_at desc) from dishes d where d.id = any(plates[1:most])), '[]')
   );

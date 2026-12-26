@@ -1,7 +1,7 @@
 {
   "ask": "friends",
   "body": {},
-  "at": "2026-12-25T18:19:14Z",
+  "at": "2026-12-26T00:24:54Z",
   "status": 200,
   "answer": {
     "asks": [],
@@ -9,7 +9,7 @@
     "blocked": [],
     "friends": [
       {
-        "id": "c7532481-2130-4fd1-919a-4ac61593a4ed",
+        "id": "4e3f467f-725f-45b4-910b-54bb13f0f3d7",
         "hat": "classic",
         "name": "Ben",
         "common": 2,
@@ -17,7 +17,7 @@
         "username": "made_ben_20"
       },
       {
-        "id": "f59547b9-b0b3-4492-b816-6d06e88caaaa",
+        "id": "93c517ef-8006-45ad-af54-b50d1ec6b77a",
         "hat": "classic",
         "name": "Cal",
         "common": 2,
@@ -25,7 +25,7 @@
         "username": "made_cal_21"
       },
       {
-        "id": "ca774cb6-bce0-4278-9a43-b785865f00ef",
+        "id": "2ca2aea8-4ac1-4105-baf6-6814c783bc0c",
         "hat": "classic",
         "name": "Cook",
         "common": 4,
@@ -33,7 +33,7 @@
         "username": "made_cook_18"
       },
       {
-        "id": "db48eb47-53c4-447c-96eb-4ce0687077d9",
+        "id": "27570d99-8d5f-410e-bf87-d0d52a8f8a63",
         "hat": "classic",
         "name": "Dee",
         "common": 2,
@@ -41,7 +41,7 @@
         "username": "made_dee_22"
       },
       {
-        "id": "ec456495-eab7-4c3b-a2c6-e8601347db40",
+        "id": "5d898a91-9d08-4072-aefd-65e1c51449f0",
         "hat": "classic",
         "name": "Eli",
         "common": 2,
@@ -49,7 +49,7 @@
         "username": "made_eli_23"
       },
       {
-        "id": "3fcb3588-7128-4384-b28c-ebd10d8c18f3",
+        "id": "be00cccb-af86-42d5-a34f-24d2a1c0126e",
         "hat": "classic",
         "name": "Faraway",
         "common": 0,

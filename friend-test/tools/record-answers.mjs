@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { API, query, zoneAt } from "./checking.mjs";
 
-const SHELF = new URL("../answers/", import.meta.url), CHANGES = ["username", "befriend", "letGo", "block", "unblock", "findable", "useCode", "makeGroup", "invite", "answerInvite", "leaveGroup", "post", "garnish", "bite", "review", "comeback", "unpost", "unreview", "untape", "uncomeback", "report", "hide", "unhide", "face", "sounds", "pushOn", "pushOff"];
+const SHELF = new URL("../answers/", import.meta.url), CHANGES = ["username", "befriend", "letGo", "block", "unblock", "findable", "useCode", "makeGroup", "invite", "answerInvite", "leaveGroup", "post", "garnish", "bite", "review", "comeback", "unpost", "unreview", "untape", "uncomeback", "report", "hide", "unhide", "face", "sounds", "squeak", "eat", "pushOn", "pushOff"];
 const uuid = () => crypto.randomUUID().toUpperCase();
 const file = (name, type) => new File([new Uint8Array([1, 2, 3])], name, { type });
 const faces = () => ({ closed: file("closed", "image/png"), open: file("open", "image/png") });
@@ -179,7 +179,8 @@ const stories = {
   async "10-talking-and-tables"({ play }) {
     const [me, ben] = await people("Me", "Ben"), taped = () => file("taped", "image/jpeg"), voice = (name) => ({ [name]: file(name, "audio/mp4") });
     await table(me, "Made Talkers", [ben]);
-    await quietly(ben, "sounds", {}, sounds());
+    await quietly(ben, "sounds", {}, { ...sounds(), ...voice("wee"), ...voice("boo") });
+    await quietly(ben, "squeak", { squeak: 80 });
     const setting = [{ kind: "place", x: 0.41, y: 0.38, turn: 6, name: "Kizuna" }, { kind: "receipt", x: -0.44, y: 0.35, turn: -7, total: "$18.50", from: "Kizuna" }, { kind: "photo", x: -0.4, y: -0.4, turn: -5, caption: "we ordered two" }];
     const post = { name: "Garlic ramen", source: "takeout", plate: "porcelain", serving: "food", setting }, spoken = { storyKind: "voice", storyWords: "I waited 40 minutes", storyLevels: [0.12, 0.55, 0.8] };
     const { id } = await play(me, "post", { ...post, ...spoken, postId: uuid() }, { ...plate(), taped: taped(), ...voice("story") });
@@ -222,7 +223,13 @@ const stories = {
     await refuse("slow_down", cal, "find", { words: "ben" });
     await refuse("unknown_chef", { key: "TYPEDKEY0001" }, "feed");
     await refuse("unknown_dish", me, "bite", { dish: crypto.randomUUID(), size: "chomp" });
-    await refuse("bad_file", me, "sounds", {}, { ba: sounds().ba });
+    await refuse("first_three", me, "sounds", {}, { ba: sounds().ba });
+    await refuse("bad_file", me, "sounds");
+    await refuse("bad_sound", me, "sounds", { drop: ["zap"] });
+    await refuse("bad_squeak", me, "squeak", { squeak: 101 });
+    const told = await dish(me, "Told pie", { storyKind: "typed", storyWords: "made it myself" });
+    await refuse("own_line", me, "eat", { about: "story", dish: told, on: true });
+    await refuse("unknown_thing", ben, "eat", { about: "review", dish: told, who: ben.id, on: true });
     await refuse("bad_time", me, "feed", { before: "soon" });
   },
   async "12-the-rest"({ play }) {
@@ -255,6 +262,24 @@ const stories = {
     await play(me, "unpost", { dish: mine });
     await play(me, "leave");
   }
+};
+
+stories["13-eating-comments-and-more-sounds"] = async ({ play }) => {
+  const [me, ben, cal] = await people("Me", "Ben", "Cal");
+  await table(ben, "Made Eaters", [me, cal]);
+  const id = await dish(ben, "Ben's ramen", { storyKind: "typed", storyWords: "made it myself" });
+  await quietly(cal, "review", { dish: id, kind: "typed", words: "so good" });
+  await quietly(ben, "comeback", { dish: id, review: cal.id, kind: "typed", words: "you asked for it" });
+  await quietly(cal, "eat", { about: "story", dish: id, on: true });
+  await quietly(ben, "eat", { about: "review", dish: id, who: cal.id, on: true });
+  const { dishes } = await play(me, "feed"), comeback = dishes[0].reviews[0].comebacks[0].id;
+  for (const line of [{ about: "story", dish: id }, { about: "review", dish: id, who: cal.id }, { about: "comeback", dish: id, comeback }]) for (const on of [true, false]) await play(me, "eat", { ...line, on });
+  const one = (name) => ({ [name]: file(name, "audio/mp4") });
+  await play(me, "sounds", {}, sounds());
+  for (const name of ["wee", "nom", "yah", "boo", "pip", "ki"]) await play(me, "sounds", {}, one(name));
+  await play(me, "sounds", { drop: ["nom"] });
+  await play(me, "squeak", { squeak: 72 });
+  await play(me, "sounds", { none: true });
 };
 
 assert.ok(new URL(API).hostname === "127.0.0.1", "This only runs on a local copy.");

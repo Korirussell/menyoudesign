@@ -330,7 +330,8 @@ const checks = {
     await tie(ben, out);
     const heard = async (who) => (await feed(who)).members.find((m) => m.id === ava.id)?.sounds, wrong = new File(["hi"], "p.txt", { type: "text/plain" }), long = new File([new Uint8Array(100001)], "l.m4a", { type: "audio/mp4" });
     assert.equal(await heard(ava), null);
-    for (const bad of [{ ba: sound(), ki: sound() }, { ...three(), mo: wrong }, { ...three(), mo: long }, {}]) assert.equal((await ask("sounds", { key: ava.key }, bad)).error, "bad_file");
+    await refused("first_three", "sounds", { key: ava.key }, { ba: sound(), ki: sound() });
+    for (const bad of [{ ...three(), mo: wrong }, { ...three(), mo: long }, {}]) assert.equal((await ask("sounds", { key: ava.key }, bad)).error, "bad_file");
     await refused("unknown_chef", "sounds", { key: "NOPE" }, three());
     assert.ok((await ask("sounds", { key: ava.key }, three())).ok);
     const first = saved(), { links } = await feed(cal);
@@ -366,6 +367,82 @@ const checks = {
     const last = saved();
     await ask("leave", { key: ava.key });
     assert.equal(stored(last), 0);
+  },
+  async "up to 8 sounds, changed one at a time, and a squeak friends hear"() {
+    const [ava, ben] = await people("Ava", "Ben"), first = () => ({ ba: sound(), ki: sound(), mo: sound() }), say = (body, files) => ask("sounds", { key: ava.key, ...body }, files);
+    await tie(ava, ben);
+    const heard = async () => (await feed(ben)).members.find((m) => m.id === ava.id), names = async () => Object.keys((await heard()).sounds || {}).sort().join(" ");
+    assert.equal((await heard()).squeak, 45);
+    for (const early of [{ wee: sound() }, { ba: sound() }]) assert.equal((await say({}, early)).error, "first_three");
+    assert.ok((await say({}, first())).ok);
+    const core = (await heard()).sounds;
+    await Promise.all(["wee", "nom", "yah", "boo", "pip"].map((name) => say({}, { [name]: sound() })));
+    assert.equal(await names(), "ba boo ki mo nom pip wee yah");
+    const full = (await heard()).sounds;
+    assert.deepEqual([full.ba, full.ki, full.mo], [core.ba, core.ki, core.mo]);
+    assert.ok((await say({}, { wee: sound() })).ok);
+    assert.ok((await say({ drop: ["nom"] })).ok);
+    assert.ok((await say({ drop: ["nom", "pip"] }, { ki: sound() })).ok);
+    assert.equal(await names(), "ba boo ki mo wee yah");
+    const now = (await heard()).sounds;
+    assert.deepEqual([stored([full.wee, full.nom, full.pip, full.ki]), stored(Object.values(now)), now.ba === core.ba], [0, 6, true]);
+    assert.equal((await say({ drop: ["mo"] })).error, "first_three");
+    for (const [body, more] of [[{ drop: ["zap"] }], [{ drop: "wee" }], [{}, { zap: sound() }]]) assert.equal((await say(body, more)).error, "bad_sound");
+    assert.deepEqual((await heard()).sounds, now);
+    for (const bad of [-1, 101, 4.5, "60", null]) await refused("bad_squeak", "squeak", { key: ava.key, squeak: bad });
+    for (const good of [0, 100, 72]) assert.ok((await ask("squeak", { key: ava.key, squeak: good })).ok);
+    assert.ok((await say({ none: true })).ok);
+    assert.deepEqual([(await heard()).squeak, (await heard()).sounds], [72, null]);
+    assert.equal(stored(Object.values(now)), 0);
+  },
+  async "a comment can be eaten once, spat out, and only by people who can see it"() {
+    const [ava, ben, cal, dan, out] = await people("Ava", "Ben", "Cal", "Dan", "Out");
+    await group(ava, [ben, cal, dan], "Pals eaten");
+    await tie(ben, out);
+    const { id: dish } = await ask("post", { key: ava.key, name: "Pie", source: "cooked", storyKind: "typed", storyWords: "made it myself" }, { photo: picture() });
+    const talk = async () => {
+      await ask("review", { key: ben.key, dish, kind: "typed", words: "so good" });
+      await ask("comeback", { key: ava.key, dish, review: ben.id, kind: "typed", words: "you asked" });
+    };
+    await talk();
+    const lines = async (who) => { const { story, reviews: [r] } = await plateOf(who.key, dish); return [story, r, r?.comebacks[0]].map((l) => l && [l.eaten, l.iAte]); };
+    const reply = async () => (await plateOf(ava.key, dish)).reviews[0].comebacks[0].id;
+    const review = { about: "review", dish, who: ben.id }, story = { about: "story", dish }, comeback = { about: "comeback", dish, comeback: await reply() }, eat = (who, line, on = true) => ask("eat", { key: who.key, ...line, on });
+    assert.deepEqual(await lines(cal), [[0, false], [0, false], [0, false]]);
+    await Promise.all([1, 2, 3].map(() => eat(cal, review)));
+    assert.deepEqual(await eat(cal, story), { ok: true, eaten: 1, iAte: true });
+    await eat(cal, comeback);
+    await eat(ben, comeback);
+    await eat(ava, review);
+    assert.deepEqual([await lines(cal), await lines(ava), await lines(dan)], [[[1, true], [2, true], [2, true]], [[1, false], [2, true], [2, false]], [[1, false], [2, false], [2, false]]]);
+    for (const [who, line] of [[ava, story], [ava, comeback], [ben, review]]) assert.equal((await eat(who, line)).error, "own_line");
+    for (const line of [review, story, comeback]) assert.equal((await eat(out, line)).error, "unknown_dish");
+    const other = await cook(ava.key);
+    for (const line of [{ about: "story", dish: other }, { ...comeback, dish: other }, { ...review, who: cal.id }, { about: "dish", dish }, { about: "comeback", dish }]) assert.equal((await eat(dan, line)).error, "unknown_thing");
+    const { version } = await feed(dan);
+    assert.deepEqual(await eat(cal, story, false), { ok: true, eaten: 0, iAte: false });
+    assert.ok((await eat(cal, story, false)).ok);
+    assert.ok(!(await ask("feed", { key: dan.key, have: version })).same);
+    await ask("hide", { key: dan.key, about: "chef", who: cal.id });
+    assert.deepEqual(await lines(dan), [[0, false], [1, false], [1, false]]);
+    await ask("hide", { key: dan.key, about: "comeback", dish, comeback: comeback.comeback });
+    assert.equal((await eat(dan, comeback)).error, "unknown_thing");
+    await ask("hide", { key: dan.key, about: "review", dish, who: ben.id });
+    assert.equal((await eat(dan, review)).error, "unknown_thing");
+    await ask("block", { key: ben.key, who: cal.id });
+    assert.deepEqual([(await lines(ben))[1], (await lines(ava))[1], (await eat(cal, review)).error], [[1, false], [2, true], "unknown_thing"]);
+    assert.equal((await eat(cal, comeback)).error, "unknown_thing");
+    await talk();
+    assert.deepEqual((await lines(ava)).slice(1), [[0, false], [0, false]]);
+    assert.equal((await eat(ava, comeback)).error, "unknown_thing");
+    const fresh = { about: "comeback", dish, comeback: await reply() };
+    await eat(ben, fresh);
+    await eat(ben, story);
+    assert.deepEqual([(await ask("past", { key: ava.key })).dishes.find((d) => d.id === dish).story.eaten], [1]);
+    await ask("leave", { key: ben.key });
+    assert.equal((await lines(ava))[0][0], 0);
+    await ask("unpost", { key: ava.key, dish });
+    assert.equal(query(`select count(*) from eaten_lines where dish_id = '${dish}'`), "0");
   },
   async "strangers on a friend's dish are only a number, in reviews, comebacks and reports too"() {
     const [ava, ben, cal] = await people("Ava", "Ben", "Cal");

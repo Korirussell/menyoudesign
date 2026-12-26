@@ -1,12 +1,12 @@
 {
   "ask": "invite",
   "body": {
-    "group": "GJJFNM2XZFD7",
+    "group": "RMNMMTVPF4E2",
     "who": [
-      "f900cdbb-5ac5-486f-95e5-a408d5be7c08"
+      "2217a3d5-8bd9-49c7-a59d-15170e7d3ed2"
     ]
   },
-  "at": "2026-12-25T18:19:16Z",
+  "at": "2026-12-26T00:24:55Z",
   "status": 400,
   "answer": {
     "error": "group_full"

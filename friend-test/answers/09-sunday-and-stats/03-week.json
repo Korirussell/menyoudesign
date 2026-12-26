@@ -1,22 +1,22 @@
 {
   "ask": "week",
   "body": {
-    "group": "CFWA6NP8JYTA"
+    "group": "5CURS5HQCRUR"
   },
-  "at": "2026-12-25T18:19:15Z",
+  "at": "2026-12-26T00:24:54Z",
   "status": 200,
   "answer": {
     "gold": null,
-    "group": "CFWA6NP8JYTA",
+    "group": "5CURS5HQCRUR",
     "monday": "2026-12-21",
     "comeback": null,
     "firstBite": {
-      "who": "0c13aab8-f0c6-4011-95f8-86951ebd7e8b",
+      "who": "0da05efc-7b29-4240-855c-bc6180c5899e",
       "count": 2
     },
     "mostDevoured": {
-      "who": "c4d902d2-be82-4195-9d7d-c8f27155a0ec",
-      "dish": "88f1f287-fa0c-4c2f-9a87-afcebd975156",
+      "who": "a9d2caa9-1401-49e7-89bb-d3d0036148db",
+      "dish": "ef6ec8ce-d369-4952-bf61-eff15f17975c",
       "name": "Fast soup",
       "count": 1
     },
