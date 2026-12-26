@@ -27,7 +27,7 @@ struct ChompMark: View {
                     .frame(width: Self.side, height: Self.side).scaleEffect(1 + grown)
                     .rotationEffect(.degrees(growing && !still ? sin(held * 48) * Self.shakes * grown / Self.most : 0))
                     .frame(width: Self.tap, height: Self.tap)
-                    .overlay(alignment: .top) {
+                    .overlay(alignment: .topLeading) {
                         if growing, size == .devour {
                             Text(dish.fare.name(of: size)).font(.archivo(15, 700)).foregroundStyle(Color.pen).fixedSize()
                                 .padding(.horizontal, 11).padding(.vertical, 3).background(Color.tomato, in: .rect(cornerRadius: 12)).offset(y: -22 - Self.side * grown / 2)

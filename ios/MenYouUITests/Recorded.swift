@@ -98,22 +98,28 @@ final class Recorded: Diner {
         snap("04 end")
     }
 
-    func test05Codes() {
+    private func code(_ page: String) throws -> String {
+        let all = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: URL(filePath: Self.answers + "/05-codes/" + page + ".json"))) as? [String: Any])
+        let code = try XCTUnwrap([all["answer"], all["body"]].compactMap { ($0 as? [String: Any])?["code"] as? String }.first)
+        return code.prefix(4) + "-" + code.suffix(4)
+    }
+
+    func test05Codes() throws {
         play("05-codes")
         findFriends()
         press("My code")
         XCTAssertTrue(app.images["Your QR code"].firstMatch.waitForExistence(timeout: 20))
-        see("C4MW-GRFP")
+        see(try code("02-link"))
         snap("05 my code")
         press("Make the one I sent stop working")
-        see("2FEJ-DX36")
+        see(try code("03-link"))
         press("Scan a friend's code")
         see("You're friends now")
         see("Ben")
         play("05-codes", with: ["-nocamera"])
         findFriends()
         press("Scan a code")
-        type("gwrd xkar", into: "Friend's code")
+        type(try code("05-whoseCode").lowercased(), into: "Friend's code")
         snap("05 typed")
         press("Add")
         see("Asked. You'll be friends when Cal says yes.")
@@ -347,11 +353,11 @@ final class Recorded: Diner {
         press("You")
         skipNudge()
         teachAll(from: "Record your own sounds")
-        refused("22", "That didn't save right. Try again")
+        refused("22", "Record ba, ki and mo first")
         play("07-two-races", refusing: "21-bite")
         press("Chomp")
         refused("21", "That dish is gone")
-        play("08-long-feed", refusing: "23-feed")
+        play("08-long-feed", refusing: "28-feed")
         press("See the whole table")
         for _ in 0..<8 { app.swipeUp(velocity: .fast) }
         see("Made dish 30")

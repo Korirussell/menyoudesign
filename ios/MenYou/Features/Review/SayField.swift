@@ -48,7 +48,7 @@ struct SayField: View {
         @Bindable var app = app
         return HStack(spacing: 8) {
             TextField("Type it", text: $app.saying.words, prompt: Text(prompt).foregroundStyle(Color.quiet)).font(.archivo(16)).submitLabel(.send).focused(writing).frame(minHeight: 44)
-                .onChange(of: app.saying.words) { _, now in app.saying.words = now.fitting(longest) }
+                .onChange(of: app.saying.words) { _, now in if now != now.fitting(longest) { Task { app.saying.words = app.saying.words.fitting(longest) } } }
                 .onSubmit { if !tooShort { send() } }
                 .accessibilityLabel(to == nil ? "Your review" : "Your reply")
             Button(action: send) { Icon.play.frame(width: 18, height: 18).foregroundStyle(.paper).frame(width: 38, height: 38).background(Color.ink, in: .circle).frame(width: 44, height: 44).contentShape(.circle) }
@@ -58,7 +58,7 @@ struct SayField: View {
     }
 
     private func send() {
-        let words = app.saying.words
+        let words = app.saying.words.fitting(longest)
         if let to {
             app.sendComeback(words, to: to, on: dish)
             app.saying = Saying()
