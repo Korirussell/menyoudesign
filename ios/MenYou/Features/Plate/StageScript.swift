@@ -186,7 +186,7 @@ extension PlateStage {
     private func finish() {
         if phase == .feast {
             eaten.formUnion(dish.bites)
-            for who in dish.bites { food.eat(who, true) }
+            for who in dish.bites { food.eat(who, isClean) }
             eating = []
             phase = .look
         }
@@ -232,6 +232,7 @@ extension PlateStage {
         (eaten, eating, flying, phase) = ([], [], [], .wait)
         wipeClean(now: true)
         crumbs.sweep()
+        givenBack.sweep()
         for who in dish.bites { food.eat(who, false, now: true) }
         for (who, head) in heads where who != dish.who {
             settle(who)
@@ -252,7 +253,7 @@ extension PlateStage {
 
     func takeBite(_ who: String) {
         guard let head = heads[who], dish.bites.contains(who) else {
-            food.eat(who, true)
+            food.eat(who, isClean)
             eaten.insert(who)
             eating.remove(who)
             return
@@ -340,7 +341,7 @@ extension PlateStage {
         }
     }
 
-    private func biteAgain(_ head: Head) async {
+    func biteAgain(_ head: Head) async {
         let who = head.who
         head.mouth(dish.isDrink ? 0 : 1)
         head.go(to: atBite(who))
@@ -362,6 +363,7 @@ extension PlateStage {
     }
 
     func tick(_ dt: Double, _ now: Double) {
+        givenBack.tick(dt, lips: { heads[$0]?.lips }, landed: putBack)
         food.tick(dt, still: still)
         cloth.tick(dt, still: still)
         if let (speech, head, began) = saying, let began {

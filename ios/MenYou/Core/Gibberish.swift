@@ -27,9 +27,10 @@ enum Gibberish {
     private static let sounds: [(noisy: Bool, vowel: Character)] = [(false, "a"), (true, "i"), (false, "o"), (true, "e"), (false, "u"), (true, "a"), (true, "i"), (true, "o")]
     private static let formants: [Character: (Double, Double)] = ["a": (800, 1250), "i": (300, 2250), "o": (480, 880), "e": (470, 1900), "u": (340, 820)]
     private static let rise = [1.42, 1.24, 1.1]
-    private static let ownSpeed = 1.45, ownSpread = 0.05, houseSpread = 0.022
+    private static let ownSpread = 0.05, houseSpread = 0.022
     nonisolated(unsafe) private static var kits: [String: [[Float]]] = [:]
     nonisolated(unsafe) private static var own: [String: [[Float]]] = [:]
+    nonisolated(unsafe) private static var squeaks: [String: Double] = [:]
     private static let shelf = NSLock()
 
     private struct Note {
@@ -41,14 +42,15 @@ enum Gibberish {
     static func hash(_ text: String) -> UInt32 { text.utf16.reduce(2166136261) { ($0 ^ UInt32($1)) &* 16777619 } }
 
     static func speak(_ words: String, as voice: GibberishVoice) -> (sound: Data, beats: [Beat], ms: Double) {
-        let (notes, ms) = score(words, step: voice.stepMs), own = own(of: voice.who), kit = own ?? kit(for: voice)
+        let squeak = speed(of: voice.who) / Squeak.usualSpeed, step = voice.stepMs / squeak.squareRoot(), tail = min(1, pow(squeak, 0.12))
+        let (notes, ms) = score(words, step: step), own = own(of: voice.who), kit = own ?? kit(for: voice)
         var mix = [Float](repeating: 0, count: Int((ms + 400) / 1000 * rate))
         for note in notes {
-            let h = hash(note.chunk), sound = kit[Int(h % UInt32(kit.count))], speed = (1 + (Double((h >> 4) % 9) - 4) * (own == nil ? houseSpread : ownSpread)) * note.pitch
+            let h = hash(note.chunk), sound = kit[Int(h % UInt32(kit.count))], speed = (1 + (Double((h >> 4) % 9) - 4) * (own == nil ? houseSpread : ownSpread)) * note.pitch * squeak
             if own == nil {
-                add(sound, to: &mix, at: note.at / 1000, speed: note.length > voice.stepMs ? speed * 0.6 : speed, longest: note.length * 1.15 / 1000, gain: 0.6 * note.gain, bend: note.bend)
+                add(sound, to: &mix, at: note.at / 1000, speed: note.length > step ? speed * 0.6 : speed, longest: note.length * 1.15 * tail / 1000, gain: 0.6 * note.gain, bend: note.bend)
             } else {
-                add(sound, to: &mix, at: note.at / 1000, speed: speed * ownSpeed, longest: note.length * 1.3 / 1000, gain: 0.6 * note.gain, bend: note.bend)
+                add(sound, to: &mix, at: note.at / 1000, speed: speed * Squeak.usualSpeed, longest: note.length * 1.3 * tail / 1000, gain: 0.6 * note.gain, bend: note.bend)
             }
         }
         return (Wave.file(mix, rate: rate), notes.map { Beat(at: $0.at, length: $0.length, loud: $0.loud, shout: $0.shout, hop: $0.hop) }, ms)
@@ -56,19 +58,21 @@ enum Gibberish {
 
     static func poke(_ voice: GibberishVoice) -> Data {
         var mix = [Float](repeating: 0, count: Int(0.3 * rate))
-        let own = own(of: voice.who)
-        add((own ?? kit(for: voice)).randomElement()!, to: &mix, at: 0, speed: 1.15 * (own == nil ? 1 : ownSpeed), longest: own == nil ? 0.2 : 0.28, gain: 0.7, bend: 1.3)
+        let own = own(of: voice.who), speed = speed(of: voice.who)
+        add((own ?? kit(for: voice)).randomElement()!, to: &mix, at: 0, speed: 1.15 * (own == nil ? speed / Squeak.usualSpeed : speed), longest: own == nil ? 0.2 : 0.28, gain: 0.7, bend: 1.3)
         return Wave.file(mix, rate: rate)
     }
 
-    static func alone(_ sound: [Float]) -> (sound: Data, beats: [Beat], ms: Double) {
-        let ms = Double(sound.count) / rate / ownSpeed * 1000
+    static func alone(_ sound: [Float], as who: String) -> (sound: Data, beats: [Beat], ms: Double) {
+        let speed = speed(of: who), ms = Double(sound.count) / rate / speed * 1000
         var mix = [Float](repeating: 0, count: Int((ms + 100) / 1000 * rate))
-        add(sound, to: &mix, at: 0, speed: ownSpeed, longest: ms / 1000, gain: 0.7, bend: 1)
+        add(sound, to: &mix, at: 0, speed: speed, longest: ms / 1000, gain: 0.7, bend: 1)
         return (Wave.file(mix, rate: rate), [Beat(at: 0, length: ms, loud: 0.8)], ms)
     }
 
     static func learn(_ sounds: [[Float]]?, of who: String) { shelf.withLock { own[who] = sounds } }
+    static func tune(_ squeak: Double?, of who: String) { shelf.withLock { squeaks[who] = squeak } }
+    private static func speed(of who: String) -> Double { Squeak.speed(shelf.withLock { squeaks[who] } ?? Squeak.usual) }
     private static func own(of who: String) -> [[Float]]? { shelf.withLock { own[who] } }
 
     static func crunch() -> Data {

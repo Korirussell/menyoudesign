@@ -14,6 +14,7 @@ struct TeachScreen: View {
                 HStack(spacing: 12) { ForEach(Syllable.names, id: \.self) { SoundButton(name: $0, teaching: teaching) } }.padding(.top, 6)
                 Spacer(minLength: 8)
                 if teaching.isDone {
+                    SqueakSlider().padding(.bottom, 4)
                     HStack {
                         Button("Hear it again") { app.tryVoice() }.buttonStyle(.clear)
                         if teaching.isNew { Button("Skip") { app.leaveTeaching() }.buttonStyle(.clear) }

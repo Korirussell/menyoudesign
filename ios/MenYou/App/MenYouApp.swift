@@ -10,6 +10,9 @@ struct MenYouApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                #if DEBUG
+                .overlay { ThrowTallyText() }
+                #endif
                 .id(ObjectIdentifier(app))
                 .environment(app)
                 .preferredColorScheme(lightsOn ? .light : .dark)
@@ -68,6 +71,7 @@ struct MenYouApp: App {
             if !wishes.contains("-kept") {
                 ChefKey.forgetJoin()
                 Nudges.forget()
+                Squeak.mine = nil
                 Door.forget()
                 UserDefaults.standard.removeObject(forKey: "heard-lines")
                 if !wishes.contains("-newhere") { Nudges.mark(Nudges.offeredWidget) }

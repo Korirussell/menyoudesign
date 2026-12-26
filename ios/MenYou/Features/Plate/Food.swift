@@ -6,7 +6,7 @@ final class Food {
     struct Glass: Equatable { let brim, floor: Double; let sharers: Int }
     nonisolated static let cutSize = CGSize(width: 236, height: 236), photoSize = CGSize(width: 312, height: 254)
     nonisolated private static let ghost = 0.3, dregs = 0.94, foam = 0.95
-    private static let bitten = 26.0, shared = 11.0, returns = 13.0
+    private static let bitten = 26.0, shared = 11.0, returns = 13.0, chunks = 5
     let layer = StillLayer()
     var table = 0
     var glass: Glass? { didSet { if glass != oldValue { drawn = nil } } }
@@ -50,8 +50,11 @@ final class Food {
         if now { bites[who]?.gone = eaten ? 1 : 0 }
     }
 
-    func fade(_ eaters: [String]) {
-        for who in eaters { eat(who, true, now: true) }
+    func isMissing(_ who: String) -> Bool { bites[who]?.goal == 1 }
+    var left: [String] { bites.filter { $0.value.goal == 0 }.map(\.key) }
+
+    func fade(_ eaters: [String], _ eaten: Bool = true) {
+        for who in eaters { eat(who, eaten, now: true) }
         let fade = CATransition()
         fade.type = .fade
         fade.duration = 0.6
@@ -90,6 +93,29 @@ final class Food {
         }
         guard let left = baked?.food else { return }
         layer.contents = chewing.isEmpty ? left : Self.picture(sheet(left), nibbles: chewing, size: size, sharpness: sharpness).cgImage
+    }
+
+    func pieces(of who: String, within food: CGRect) async -> [GivenBack.Piece] {
+        guard let picture, let bite = bites[who]?.bite else { return [] }
+        let nibbles = bite.nibbles.filter(food.intersects).sorted { $0.midY < $1.midY }, many = max(1, Int((Double(nibbles.count) / Double(Self.chunks)).rounded(.up)))
+        let chunks = stride(from: 0, to: nibbles.count, by: many).map { Array(nibbles[$0..<min(nibbles.count, $0 + many)]) }, whole = sheet(picture), sharpness = sharpness, corner = CGPoint(x: layer.position.x - size.width / 2, y: layer.position.y - size.height / 2)
+        return await Task.detached(priority: .userInitiated) {
+            chunks.compactMap { chunk in
+                let place = chunk.reduce(CGRect.null) { $0.union($1) }.intersection(food)
+                return Self.cut(chunk, from: whole, place: place, sharpness: sharpness).map { GivenBack.Piece(picture: $0, place: place.offsetBy(dx: corner.x, dy: corner.y)) }
+            }
+        }.value
+    }
+
+    nonisolated private static func cut(_ nibbles: [CGRect], from food: UIImage, place: CGRect, sharpness: Double) -> CGImage? {
+        let paper = UIGraphicsImageRendererFormat()
+        paper.scale = sharpness
+        return UIGraphicsImageRenderer(size: place.size, format: paper).image { page in
+            page.cgContext.translateBy(x: -place.minX, y: -place.minY)
+            for nibble in nibbles { page.cgContext.addEllipse(in: nibble) }
+            page.cgContext.clip()
+            food.draw(at: .zero)
+        }.cgImage
     }
 
     private func sheet(_ picture: CGImage) -> UIImage { UIImage(cgImage: picture, scale: sharpness, orientation: .up) }

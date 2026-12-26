@@ -47,6 +47,7 @@ final class Pantry {
                 images[path] = image
             }
         }
+        for member in feed.members { Gibberish.tune(member.id == feed.me ? Squeak.mine ?? member.squeak : member.squeak, of: member.id) }
         tune(feed.members, from: kitchen)
     }
 

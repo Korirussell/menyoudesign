@@ -12,6 +12,7 @@ final class SampleKitchen: Kitchen {
     ]
     var faces: [String: Data] = [:]
     var mySounds: [String: String]?
+    var mySqueak = 45.0
     var voices: ((String) -> [String: String]?)?
     var tapes: ((String) -> Data?)?
     private var takesSounds: Bool { voices != nil && !isOld }
@@ -108,7 +109,7 @@ final class SampleKitchen: Kitchen {
             people[0].2 = Hat(rawValue: body["hat"] as? String ?? "") ?? .classic
         case "feed":
             run()
-            let members = people.prefix(alone ? 1 : people.count).map { Member(id: $0.0, name: $0.1, closed: "faces/\($0.0)-closed" + ($0.0 == "me" ? newFace : ""), open: "faces/\($0.0)-open" + ($0.0 == "me" ? newFace : ""), hat: $0.2, sounds: !takesSounds ? nil : $0.0 == "me" ? mySounds : voices?($0.0), takesSounds: takesSounds) }
+            let members = people.prefix(alone ? 1 : people.count).enumerated().map { i, person in Member(id: person.0, name: person.1, closed: "faces/\(person.0)-closed" + (person.0 == "me" ? newFace : ""), open: "faces/\(person.0)-open" + (person.0 == "me" ? newFace : ""), hat: person.2, sounds: !takesSounds ? nil : person.0 == "me" ? mySounds : voices?(person.0), takesSounds: takesSounds, squeak: !takesSounds ? nil : i == 0 ? mySqueak : Double(i * 37 % 101)) }
             let taught: [String] = members.flatMap { Array(($0.sounds ?? [:]).values) }, dishes = seen, files = taught + members.flatMap { [$0.closed, $0.open] } + dishes.map(\.photo) + dishes.flatMap { $0.setting.compactMap(\.photo) } + dishes.flatMap { $0.reviews.flatMap(\.thread).compactMap(\.recording) + [$0.story?.recording].compactMap { $0 } }
             var feed = Feed(me: "me", group: group, code: "SAMPLE", anyFoodFrom: nil, cookingOnly: false, pushOn: false, members: members, dishes: dishes, links: Dictionary(files.map { ($0, $0) }) { one, _ in one }, hidden: hidden.filter { $0.hasPrefix("chef:") }.map { String($0.dropFirst(5)) })
             feed.devourLeft = devourLeft
@@ -121,6 +122,10 @@ final class SampleKitchen: Kitchen {
             if let version = feed.version, body["have"] as? String == version { return Data(#"{"same":true,"version":"\#(version)"}"#.utf8) }
             return try packer.encode(feed)
         case "leave": left = true
+        case "squeak":
+            guard takesSounds else { throw Refused(reason: "unknown_ask") }
+            guard let squeak = body["squeak"] as? Int, (0...100).contains(squeak) else { throw Refused(reason: "bad_squeak") }
+            mySqueak = Double(squeak)
         case "sounds":
             if !takesSounds { throw Refused(reason: "unknown_ask") }
             guard body["none"] as? Bool != true else { mySounds = nil; break }

@@ -23,6 +23,11 @@ final class Voices: Diner {
         ["ba", "ki", "mo"].forEach(teach)
         see("welcome in!")
         shoot("voice-2-taught")
+        let slider = app.sliders["How squeaky"].firstMatch
+        XCTAssertEqual(slider.value as? String, "45 out of 100")
+        slider.adjust(toNormalizedSliderPosition: 0.95)
+        shoot("voice-2b-squeaky")
+        XCTAssertGreaterThan(squeak(), 80)
         press("Hold and say ba")
         press("That's my voice")
         press("Say something")
@@ -38,6 +43,7 @@ final class Voices: Diner {
         skipNudge()
         see("Your own three sounds")
         scroll(to: app.buttons["Record your sounds again"].firstMatch)
+        XCTAssertGreaterThan(squeak(), 80)
         shoot("voice-6-you")
         press("Record your sounds again")
         sleep(2)
@@ -79,5 +85,11 @@ final class Voices: Diner {
         see("The house voice, tuned just for you")
         press("Hear your chef")
         XCTAssertFalse(app.buttons["Record your own sounds"].exists)
+        scroll(to: app.sliders["How squeaky"].firstMatch)
+        app.sliders["How squeaky"].firstMatch.adjust(toNormalizedSliderPosition: 0.05)
+        XCTAssertLessThan(squeak(), 20)
+        shoot("voice-12-deep house voice")
     }
+
+    private func squeak() -> Int { Int((app.sliders["How squeaky"].firstMatch.value as? String ?? "").prefix { $0.isNumber }) ?? -1 }
 }

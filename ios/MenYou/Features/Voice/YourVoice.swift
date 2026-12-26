@@ -10,6 +10,7 @@ struct YourVoice: View {
             SheetTitle(words: "Your chef's voice", size: 28)
             Text(hasSounds ? "Your own three sounds. They say everything you type." : "The house voice, tuned just for you. It says everything you type.").font(.archivo(15)).lineSpacing(3).padding(.top, 8).padding(.bottom, 14)
             row("Hear your chef") { app.hearMyChef() }
+            SqueakSlider(showsHead: true).padding(.horizontal, 18).padding(.vertical, 12).background(Color.paper.opacity(0.6), in: .rect(cornerRadius: 20)).padding(.bottom, 6)
             if app.me?.takesSounds == true {
                 row(hasSounds ? "Record your sounds again" : "Record your own sounds") { app.teach(isNew: false) }
                 if hasSounds { row("Delete your sounds") { app.sheet = .forgetSounds } }

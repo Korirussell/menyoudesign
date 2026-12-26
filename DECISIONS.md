@@ -7,7 +7,10 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 | 2026-12-25 | The bite button is a heart, not your own face: that was too many pictures of yourself. A chomp takes one bite out of it and a Devour three. On a drink it's filled like a glass and drains, with no straw. This replaces the chef and teeth buttons, on the widget too. The app icon keeps its teeth. |
 | 2026-12-25 | The count is a small copy of that heart and a number, not "3 chomps". It's black before you eat, red and bitten or drained after. |
 | 2026-12-25 | People mostly type. Their head reads it out in their own gibberish, made from three sounds recorded in onboarding. Real voice stays as a small extra mic. |
-| 2026-12-25 | A dish always scrolls in whole. The poster says their piece, the full plate stays for 2 to 3 seconds, then the friends who ate come and devour it in front of you. They throw up a little before they sit back down, and what they ate stays eaten. This replaces munching and coughing up on arrival. |
+| 2026-12-25 | No suggested comments. The review sheet is only typing and the small mic. This removes the three starter lines. |
+| 2026-12-25 | A "How squeaky" slider, from deep to squeaky, sets the effect on your chef's voice. It's in the teach screen and in You. It starts at today's sound. |
+| 2026-12-25 | The only throw-up in the app puts food back. A friend's own bite flies out of their mouth into the hole it came from, or their sip goes back into the glass, so the dish is whole again. Nothing thrown up lands outside the plate. Nobody throws up on a clean plate. This changes the earlier call from the same day that they throw up beside the plate and what they ate stays eaten. |
+| 2026-12-25 | A dish always scrolls in whole. The poster says their piece, the full plate stays for 2 to 3 seconds, then the friends who ate come and devour it in front of you. This replaces munching and coughing up on arrival. |
 | 2026-12-25 | Friends who haven't eaten a dish are away, so they aren't shown at the plate. No sleeping faces. |
 | 2026-12-24 | Every screen wears the feed's look: cloth, giant tight lowercase names, tomato buttons and real things on the table. This covers onboarding, posting, the widget and the rest, and replaces the 2026-12-11 HEYTEA-like style. |
 | 2026-12-24 | A drink posted as the dish is sipped, not chomped. |

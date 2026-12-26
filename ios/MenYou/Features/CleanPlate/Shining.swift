@@ -19,6 +19,7 @@ extension PlateStage {
 
     func shine() {
         guard !shined, phase == .look, abs(offCentre ?? 1) < Self.inSight, !isTalking, eating.isEmpty, app.feed?.isClean(dish) == true, let picture = Self.finished(for: dish, app: app, gold: hasTurnedGold) else { return }
+        guard food.left.isEmpty else { return finishTogether() }
         shined = true
         clean.contents = picture
         clean.bounds.size = CGSize(width: Double(picture.width) * Self.polishGrown, height: Double(picture.height) * Self.polishGrown)

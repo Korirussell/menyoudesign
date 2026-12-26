@@ -8,9 +8,7 @@
     <span style="position:absolute;left:170px;top:66px;transform:scale({{ typeScale }});transition:transform .3s cubic-bezier(.3,1.6,.5,1)"><chef-head of="{{ typeHead }}" size="70" badge></chef-head></span>
     <span class="bub" style="position:absolute;left:130px;right:12px;top:10px;white-space:normal">{{ typeBubble }}</span>
   </div>
-  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;font-size:12px;color:#8A8A8A"><span>Need a line? Tap one and change it</span><button onClick="{{ typeMore }}" class="mlink" style="padding:0;color:#1A1A1A">More lines</button></div>
-  <sc-for list="{{ typeStarters }}" as="ts"><button onClick="{{ ts.pick }}" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin-top:7px;padding:9px 12px;border:1.2px solid {{ ts.on }};border-radius:12px;text-align:left"><span style="width:72px;flex-shrink:0;font-size:11px;color:#8A8A8A">{{ ts.label }}</span><span style="font-size:13.5px">{{ ts.text }}</span></button></sc-for>
-  <input value="{{ typeVal }}" onInput="{{ onTyped }}" maxlength="{{ typeMax }}" class="field" placeholder="hype it, roast it, or just say it" aria-label="Your review" style="margin-top:14px">
+  <input value="{{ typeVal }}" onInput="{{ onTyped }}" maxlength="{{ typeMax }}" class="field" placeholder="type your review" aria-label="Your review" style="margin-top:14px">
   <div style="display:flex;justify-content:space-between;font-size:11px;color:#9A9A9A;margin-top:6px"><span>Same rules as voice · one review per dish</span><span>{{ typeCount }}</span></div>
   <div style="display:flex;gap:8px;margin-top:14px"><button onClick="{{ hearTyped }}" class="btn ghost" style="flex:1;height:50px">{{ hearLabel }}</button><button onClick="{{ postTyped }}" class="btn" style="flex:2">Post review</button></div>
 </div>

@@ -18,6 +18,7 @@ extension AppState {
         nudged = false
         UserDefaults.pocket.set(UserDefaults.pocket.integer(forKey: Nudges.visits) + 1, forKey: Nudges.visits)
         lookBackAtTheWeek()
+        Task { await shareSqueak() }
         nudge()
     }
 

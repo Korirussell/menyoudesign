@@ -91,7 +91,7 @@ extension AppState {
 
     func hear(_ name: String) {
         guard let sound = teaching?.sounds[name] else { return say("Hold it and say “\(name)”") }
-        speak(name + "!") { Gibberish.alone(sound.clip) }
+        speak(name + "!") { [who = feed?.me ?? ""] in Gibberish.alone(sound.clip, as: who) }
     }
 
     func tryVoice() {
@@ -99,6 +99,7 @@ extension AppState {
         var voice = GibberishVoice(of: me)
         voice.who = Self.trying
         Gibberish.learn(teaching.isDone ? Syllable.names.compactMap { teaching.sounds[$0]?.clip } : nil, of: voice.who)
+        Gibberish.tune(Squeak.mine ?? self.me?.squeak, of: voice.who)
         speak(Teaching.hello) { [voice] in Gibberish.speak(Teaching.hello, as: voice) }
     }
 

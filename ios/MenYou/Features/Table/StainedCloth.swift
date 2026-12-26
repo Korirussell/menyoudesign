@@ -36,14 +36,6 @@ final class StainedCloth {
         marks[who]?.wanted = min(1, mark.wanted + Self.more)
     }
 
-    func splash(_ who: String) {
-        eat(who)
-        marks[who]?.wanted = 1
-        marks[who]?.seen = 1
-    }
-
-    func place(of who: String) -> CGPoint? { marks[who].flatMap { $0.stain == nil ? nil : $0.layer.position } }
-
     func clear(_ who: String) { marks[who]?.isEating = false }
 
     func tick(_ dt: Double, still: Bool) {

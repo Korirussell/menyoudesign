@@ -1,6 +1,6 @@
 # Review
 
-**Status:** draft · **Owner:** Kori · **Files:** `shared/starter-lines.js`, `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
+**Status:** draft · **Owner:** Kori · **Files:** `recording.html`, `type-sheet.html`, `review-bar.html`, `review.js`
 
 Leaving a review (voice note or typed), and playing reviews back.
 
@@ -24,15 +24,6 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 - **Hear it** plays it on the dish and holds the bar until 3 seconds after it ends.
 - **Undo** puts back what was there before, your older review included, and takes the week's credit back. "Taken back · nobody heard it".
 - A typed review has **Hear it** before posting, so it has no undo. Comebacks have **Remove**.
-
-## Starter lines
-
-For anyone who can't think of a joke. A review can hype, roast or just say something.
-
-- Under the buttons on every friend's dish you haven't reviewed: three lines in a row that scrolls sideways, one of each kind. Tap one and the type sheet opens with it filled in, ready to change or post.
-- The type sheet lists the three with **Hype it**, **Roast it** and **Just say it**, and **More lines** brings new ones.
-- While you hold to record, the three are on the screen to read out loud.
-- The lines come from what the food is (`data/starter-lines.json`), with a set that fits anything. They tease the food only, never the cook, a body or how much someone eats.
 
 ## Typed review (Aa)
 
@@ -74,7 +65,7 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - **Tap a face** to hear what they said, comebacks included. **Play** at the bottom plays the cook's story first if you haven't heard it, then everyone in order. It turns into **Stop**.
 - **The bubble** is black with white words, cream with dark words when the lights are off. Words that haven't been said yet are faint. It looks for open space so it doesn't cover a face, a thing on the table or the dish's name.
 - **Hold the plate** to read everything said, with **Comeback**, report and hide next to each line.
-- **The talk bubble** opens one sheet with the keyboard already up: your own head on top, three starter lines, a text box and a small mic. Typing comes first, and your chef says it in your own gibberish. Tapping a starter line sends it. The bubble glows after a chomp, while your mouth is full.
+- **The talk bubble** opens one sheet with the keyboard already up: your own head on top, a text box and a small mic. Typing comes first, and your chef says it in your own gibberish. The bubble glows after a chomp, while your mouth is full.
 - **The small mic** is for your real voice: hold it to talk. Tapping it says "Hold the mic to use your real voice".
 - **Hold your own face** for Hear it, Say it again and Take it back.
 - After sending, your head says it on the plate.

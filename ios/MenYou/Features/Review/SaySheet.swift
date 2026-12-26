@@ -41,14 +41,7 @@ struct SaySheet: View {
     }
 
     @ViewBuilder private var choices: some View {
-        if to == nil {
-            VStack(spacing: 0) {
-                ForEach(StarterLines.lines(for: dish), id: \.mood) { line in
-                    Button { app.sendTyped(line.text, about: dish) } label: { Text(line.text).font(.archivo(16)).multilineTextAlignment(.center).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect) }
-                        .accessibilityHint("Sends it as your review").accessibilityIdentifier("starter")
-                }
-            }
-        } else if let mine = review?.mine(me) {
+        if let mine = review?.mine(me) {
             Button { app.takeBack(mine) } label: { Text("Take back “\(mine.said)”").font(.archivo(16)).lineLimit(1).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect) }.accessibilityLabel("Take back your comeback")
         } else { Color.clear.frame(height: 20) }
     }

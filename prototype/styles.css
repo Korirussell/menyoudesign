@@ -84,9 +84,6 @@ input{font:inherit}
 .chompbtn{flex:1.1;font-size:16px;box-sizing:border-box;white-space:nowrap}
 .chompbtn.done{background:#FFF;color:#9A9A9A;border:1.2px solid #E4E4E4}
 .saybtn{flex:1;font-size:14.5px;height:50px;box-sizing:border-box;white-space:nowrap;background:#FFF;color:#1A1A1A;border:1.2px solid #1A1A1A;touch-action:none;user-select:none;-webkit-user-select:none}
-.starters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
-.starters::-webkit-scrollbar{display:none}
-.starter{flex-shrink:0;font-size:12.5px;color:#444;background:#F5F5F3;border-radius:15px;padding:7px 12px;white-space:nowrap}
 .chomper{position:absolute;z-index:5;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
 .crumb{position:absolute;z-index:5;border-radius:50%;background:#D9A05B;border:1px solid #1A1A1A;box-sizing:border-box;animation:crumb .7s ease-out both}
 @keyframes crumb{0%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(calc(var(--dx)*1.5),calc(var(--dy)*1.2 + 44px));opacity:0}}

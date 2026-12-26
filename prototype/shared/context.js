@@ -3,7 +3,6 @@ import { dishView } from "./dish-view.js";
 import { crowdView } from "./crowd.js";
 import { chompView } from "../features/chomp/chomp-view.js";
 import { crumbPile } from "../features/chomp/munch-view.js";
-import { startersFor } from "./starter-lines.js";
 import { stickerImg } from "./assets.js";
 import { LEVELS } from "./flags.js";
 import { wantsRecipe } from "./recipe.js";
@@ -71,7 +70,6 @@ export function context(self) {
       demo: !!p.demo, head2: p.demo ? headOf("adil") : null, canReview: !mine, mine, reviewed, holdText: reviewed ? "Hold to redo" : "Hold to review",
       chompText: bitten ? "Chomped" : "Chomp", chompCls: "btn chompbtn" + (bitten ? " done" : ""), chomp: () => self.chomp(p.id),
       waiting: mine && reviews.length === 0 && bites.length === 0, waitText: s.friends.length ? "Your dish is on friends' home screens · waiting for the first chomp" : "On your menu · invite friends so they can take a chomp",
-      starting: !mine && !reviewed && !p.demo, starters: startersFor(p).map(({ text }) => ({ text, pick: () => self.openType(p.id, text) })),
       tapDish: () => self.tapDish(p.id, mine),
       open: () => { self.go({ s: "dish", id: p.id }); self.setState({ seen: { ...self.state.seen, [p.id]: true } }); },
       openRest: () => (mine ? self.root("you") : self.go({ s: "rest", who: p.who })),

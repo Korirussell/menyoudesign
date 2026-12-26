@@ -17,6 +17,7 @@ final class PlateStage: UIView {
     var script: Task<Void, Never>?, hostAway: Task<Void, Never>?
     var saying: (speech: Speech, head: Head, began: Double?)?
     let bubble = SpeechBubble()
+    let givenBack = GivenBack(middle: PlateStage.middle)
     let world = StillLayer(), people = StillLayer(), cast = Cast()
     let food: Food
     let crumbs = Crumbs(middle: PlateStage.middle), cloth = StainedCloth(), straws = Straws()
@@ -67,6 +68,8 @@ final class PlateStage: UIView {
         people.addSublayer(crumbs.air)
         straws.layer.zPosition = 13
         people.addSublayer(straws.layer)
+        givenBack.layer.zPosition = 14
+        people.addSublayer(givenBack.layer)
         cast.addSubview(bubble)
         listen()
     }

@@ -4,7 +4,7 @@ import SwiftUI
 final class Crumbs {
     private struct Lying { let layer: CALayer; var x, y, vx, vy, turn: Double; let slip: Double, number: Int }
     private struct Flying { let layer: CALayer; var x, y, vx, vy, life: Double; let lands: Bool }
-    private struct Coughed { let layer: CALayer; let from, to: CGPoint; let bow, time: Double; var age: Double }
+    private struct Drop { let layer: CALayer; let from, to: CGPoint; let bow, time: Double; var age: Double }
     private static let most = 54, room = 141.0, stays = 3, thins = 0.7
     private var shown = 1.0, laid = 0
     private static let dry = [UIColor(red: 0.85, green: 0.63, blue: 0.36, alpha: 1), UIColor(red: 0.79, green: 0.55, blue: 0.27, alpha: 1), UIColor(red: 0.9, green: 0.74, blue: 0.49, alpha: 1), UIColor(red: 0.73, green: 0.48, blue: 0.24, alpha: 1)].map(speck)
@@ -33,8 +33,8 @@ final class Crumbs {
     private var pictures = Crumbs.dry
     let plate = StillLayer(), air = StillLayer()
     private let middle: CGPoint
-    private var lying: [Lying] = [], flying: [Flying] = [], coughed: [Coughed] = []
-    var busy: Bool { !flying.isEmpty || !coughed.isEmpty }
+    private var lying: [Lying] = [], flying: [Flying] = [], drops: [Drop] = []
+    var busy: Bool { !flying.isEmpty || !drops.isEmpty }
 
     init(middle: CGPoint) { self.middle = middle }
 
@@ -53,8 +53,8 @@ final class Crumbs {
     }
 
     func sweep() {
-        for layer in lying.map(\.layer) + flying.map(\.layer) + coughed.map(\.layer) { layer.removeFromSuperlayer() }
-        (lying, flying, coughed) = ([], [], [])
+        for layer in lying.map(\.layer) + flying.map(\.layer) + drops.map(\.layer) { layer.removeFromSuperlayer() }
+        (lying, flying, drops) = ([], [], [])
     }
 
     private func lie(_ x: Double, _ y: Double, _ r: Double) {
@@ -88,11 +88,11 @@ final class Crumbs {
         pictures = usual
     }
 
-    func spray(from: CGPoint, to: CGPoint, _ count: Int, wide: Double) {
+    func pourBack(from: CGPoint, into glass: CGRect, _ count: Int) {
         for i in 0..<count {
-            let one = crumb(.random(in: 3...8.5), on: air, from.x, from.y)
+            let one = crumb(.random(in: 3...7.5), on: air, from.x, from.y)
             one.isHidden = true
-            coughed.append(Coughed(layer: one, from: from, to: CGPoint(x: to.x + .random(in: -wide...wide), y: to.y + .random(in: -wide...wide)), bow: .random(in: 0...34), time: .random(in: 0.22...0.36), age: -Double(i) * 0.014))
+            drops.append(Drop(layer: one, from: from, to: CGPoint(x: .random(in: glass.minX...glass.maxX), y: .random(in: glass.minY...glass.maxY)), bow: .random(in: 14...34), time: .random(in: 0.24...0.34), age: -Double(i) * 0.014))
         }
     }
 
@@ -103,13 +103,17 @@ final class Crumbs {
             for one in lying where one.number % Self.stays != 0 { one.layer.opacity = Float(shown) }
         }
         slide(dt, push: tilt * 1500)
-        coughed = coughed.compactMap { crumb in
+        drops = drops.compactMap { crumb in
             var crumb = crumb
             crumb.age += dt
             let t = max(0, crumb.age / crumb.time)
             guard t < 1 else { crumb.layer.removeFromSuperlayer(); return nil }
             crumb.layer.isHidden = t == 0
-            crumb.layer.position = CGPoint(x: crumb.from.x + (crumb.to.x - crumb.from.x) * t, y: crumb.from.y + (crumb.to.y - crumb.from.y) * t - sin(t * .pi) * crumb.bow)
+            let spot = CGPoint(x: crumb.from.x + (crumb.to.x - crumb.from.x) * t, y: crumb.from.y + (crumb.to.y - crumb.from.y) * t * t - sin(t * .pi) * crumb.bow)
+            crumb.layer.position = GivenBack.inside(spot, reach: GivenBack.reach(of: crumb.layer.bounds.size), landing: crumb.to, middle: middle)
+            #if DEBUG
+            ThrowTally.shared.saw(crumb.layer.position, size: crumb.layer.bounds.size, landing: crumb.to, middle: middle)
+            #endif
             return crumb
         }
         flying = flying.compactMap { crumb in
