@@ -10,7 +10,7 @@ enum Nudges {
 
 extension AppState {
     private var calm: Bool {
-        screen == .home && sheet == nil && visit == nil && tab != .friends && !cameraOpen && recording == nil && playing == nil && chomping == nil && mouthFull == nil && outgoing == nil && !busy && toast.isEmpty && card == nil && !seesRace && !room.isServing && !watchingTheWeek
+        screen == .home && sheet == nil && visit == nil && tab != .friends && !cameraOpen && taping == nil && playing == nil && chomping == nil && mouthFull == nil && outgoing == nil && !busy && toast.isEmpty && card == nil && !seesRace && !room.isServing && !watchingTheWeek
     }
 
     func startVisit() {

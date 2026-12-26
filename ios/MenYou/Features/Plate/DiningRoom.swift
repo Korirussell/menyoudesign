@@ -102,5 +102,5 @@ final class DiningRoom: NSObject {
 }
 
 extension AppState {
-    var watchingTheFeed: Bool { screen == .home && tab == .feed && sheet == nil && !cameraOpen && !wholeTable && recording == nil && leftAt == nil && !lookingClose && !watchingTheWeek }
+    var watchingTheFeed: Bool { screen == .home && tab == .feed && sheet == nil && !cameraOpen && !wholeTable && taping == nil && leftAt == nil && !lookingClose && !watchingTheWeek }
 }

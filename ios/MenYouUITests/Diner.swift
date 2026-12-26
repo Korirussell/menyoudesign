@@ -81,6 +81,22 @@ class Diner: XCTestCase {
         see("everything said")
     }
 
+    func openRecorder() {
+        press("Use your real voice")
+        XCTAssertTrue(app.buttons["Record"].firstMatch.waitForExistence(timeout: 10), "no recorder")
+    }
+
+    func talk(for seconds: Double, shooting name: String? = nil) {
+        openRecorder()
+        press("Record")
+        if !app.buttons["Stop recording"].firstMatch.waitForExistence(timeout: 2) { allowIfAsked() }
+        XCTAssertTrue(app.buttons["Stop recording"].firstMatch.waitForExistence(timeout: 10), "never started recording")
+        usleep(UInt32(seconds * 1_000_000))
+        if let name { shoot(name) }
+        app.buttons["Stop recording"].firstMatch.tap()
+        see("Drag the wave")
+    }
+
     func close() {
         app.buttons["Close"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         XCTAssertTrue(app.buttons["Close"].firstMatch.waitForNonExistence(timeout: 5), "the sheet stayed")

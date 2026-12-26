@@ -53,9 +53,8 @@ final class Moderation: Diner {
     func testDeletingYourVoiceReview() {
         open(joined: true, with: ["-pair"])
         press("comments")
-        hold("Hold to talk", for: 1)
-        allowIfAsked()
-        hold("Hold to talk", for: 3)
+        talk(for: 3)
+        press("Send")
         see("you said something")
         press("Not now")
         quiet()

@@ -31,6 +31,7 @@ final class AppState {
     let mouth = Mouth()
     let speaker = Speaker()
     let recorder = Recorder()
+    let notes = NotePlayer()
     let pantry = Pantry()
     @ObservationIgnored var notifications: Notifications?
 
@@ -59,7 +60,7 @@ final class AppState {
     var adding: String?
     var playing: Playing?
     var chomping: String?
-    var recording: Recording?
+    var taping: Taping?
     var mouthFull: String?
     var outgoing: Outgoing?
     var drafts: [ReviewDraft] = []
@@ -138,6 +139,7 @@ final class AppState {
         room.quiet()
         playTask?.cancel()
         speaker.stop()
+        notes.pause()
         mouth.shut()
         playing = nil
     }

@@ -11,7 +11,8 @@ struct SaidLine: View {
 
     private var mine: Bool { line.who == app.feed?.me }
     private var ate: Bool { line.iAte == true }
-    private var talking: Bool { app.playing?.words == thing.key }
+    private var talking: Bool { app.playing?.words == thing.key || app.notes.isOn(thing.key) }
+    private var isAloud: Bool { line.kind == .voice && line.recording != nil }
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -21,13 +22,12 @@ struct SaidLine: View {
                     Text(app.name(of: line.who)).font(.archivo(14, 700))
                     if let at = line.at, let ago = Clock.ago(at) { Text(ago).font(.archivo(13)).foregroundStyle(Color.soft) }
                 }
-                Text(line.said).font(.archivo(16)).fixedSize(horizontal: false, vertical: true)
+                words
                     .padding(.leading, 14).padding(.trailing, BittenBubble.bite + 6).padding(.vertical, 11)
                     .background(BittenBubble(eaten: ate ? 1 : 0).fill(Color.paper))
                     .animation(still ? nil : .spring(duration: 0.3, bounce: 0.45), value: ate)
-                    .accessibilityIdentifier("said \(thing.key)")
                 HStack(spacing: 18) {
-                    act(talking ? "Stop" : "Hear it") { app.hear(line, as: thing) }.accessibilityLabel(talking ? "Stop" : "Hear \(mine ? "yours" : app.name(of: line.who) + "'s \(thing.name)")")
+                    if !isAloud { act(talking ? "Stop" : "Hear it") { app.hear(line, as: thing) }.accessibilityLabel(talking ? "Stop" : "Hear \(mine ? "yours" : app.name(of: line.who) + "'s \(thing.name)")") }
                     if let reply { act(changes ? "Change reply" : "Reply", reply).accessibilityIdentifier("reply \(line.who)") }
                     if case .story = thing {} else { MoreButton(thing: thing, size: 34) }
                 }
@@ -35,6 +35,10 @@ struct SaidLine: View {
             Spacer(minLength: 0)
             if let eaten = line.eaten { EatWords(thing: thing, eaten: eaten, ate: ate, mine: mine).padding(.top, 20) }
         }
+    }
+
+    @ViewBuilder private var words: some View {
+        if isAloud { SaidAloud(line: line, clip: thing.key) } else { Text(line.said).font(.archivo(16)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("said \(thing.key)") }
     }
 
     private func act(_ name: String, _ tap: @escaping () -> Void) -> some View {

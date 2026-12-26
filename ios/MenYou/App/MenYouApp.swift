@@ -34,10 +34,15 @@ struct MenYouApp: App {
                             try? await Task.sleep(for: .seconds(2))
                         }
                     }
+                    if ProcessInfo.processInfo.arguments.contains("-squeezecheck") {
+                        let result = await SqueezeCheck.result(for: app)
+                        print(result)
+                        app.say(result)
+                    }
                     Tilt.pretend = UserDefaults.standard.double(forKey: "lean")
                     if ProcessInfo.processInfo.arguments.contains("-meter") { FrameMeter.shared.start() }
                     if ProcessInfo.processInfo.arguments.contains("-ringing") {
-                        while (app.recording?.ms ?? 0) < 1500 { try? await Task.sleep(for: .milliseconds(100)) }
+                        while (app.taping?.levels.count ?? 0) < 15 { try? await Task.sleep(for: .milliseconds(100)) }
                         NotificationCenter.default.post(name: AVAudioSession.interruptionNotification, object: nil, userInfo: [AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue])
                     }
                     if app.kitchen is SampleKitchen, let hello = UserDefaults.standard.string(forKey: "hello")?.split(separator: ",").map(String.init) {

@@ -5,6 +5,7 @@ Things HTML can't settle. Don't block a design on them. Write them here and deci
 | Area | Question |
 |---|---|
 | Review | How hold-to-record feels: haptic on start, at 2 seconds, and on cancel. Is slide-left the right cancel gesture with a thumb? |
+| Review | Whether a squeezed voice note is still easy to understand at 2 times, how the light taps of the recorder feel, and whether the mic picks them up. |
 | Review | How loud a real voice must be for the widest mouth and biggest tilt, in a quiet room and a noisy kitchen. |
 | Review | Playback volume and whether reviews auto-play when a widget is tapped. |
 | Camera | Cut-out quality on real food photos, and what happens when it fails. |

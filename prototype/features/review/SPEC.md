@@ -73,14 +73,20 @@ Haptics, the cancel gesture, how loud a voice must be for the widest mouth. See 
 - **The bubble** is black with white words, cream with dark words when the lights are off. Words that haven't been said yet are faint. It looks for open space so it doesn't cover a face, a thing on the table or the dish's name.
 - **Hold the plate** to read everything said, with **Comeback**, report and hide next to each line.
 - **The talk bubble** opens one sheet with the keyboard already up: your own head on top, a text box and a small mic. Typing comes first, and your chef says it in your own gibberish. The bubble glows after a chomp, while your mouth is full.
-- **The small mic** is for your real voice: hold it to talk. Tapping it says "Hold the mic to use your real voice".
+- **The small mic** is for your real voice. Tapping it opens "say it out loud": tap the big button to start, tap again to stop.
+- **Short notes, squeezed to fit.** A review or comeback plays back in at most 5 seconds and the cook's story in at most 8. You can talk for double that, 10 and 16. If you go over, the whole note is sped up just enough to fit, never more than 2 times, and your voice gets higher with it. At or under the limit it's left alone.
+- **The timer** is a ring around your head in two halves: ink on the right for your normal voice, red on the left for squeaky. A big number counts 5 to 1, then turns dark red and counts 5 to 1 again (8 and 8 for a story). The line under it says "your normal voice", "about to get squeaky", "squeaky now, 1.4x", then "wrap it up, it stops by itself". Your head shrinks and talks faster in the red half. The phone taps lightly at the switch and in the last 3 seconds. With Reduce Motion the number and the head don't move.
+- It stops by itself at the end and keeps everything you said. Under 0.6 seconds says "too quick, try again".
+- It plays back straight away, squeezed, with **Redo** and **Send** (**Add to dish** for a story). Nothing goes out before you press it.
+- **The wave** is drawn from how loud you really were. Tap or drag it to jump, and you hear tiny bits as you drag. Letting go carries on if it was playing. Voice comments have the same wave, with play, the time and the words under it. With VoiceOver, swipe up or down on it to move a quarter of a second. Only one thing plays at a time.
+- Older voice notes that are longer than the limit still play whole.
 - **Hold your own face** for Hear it, Say it again and Take it back.
 - After sending, your head says it on the plate.
 - A voice review waits 5 seconds on the phone before it's sent, with **Hear it** and **Undo**. Leaving the app sends it right away. Reviewing the same dish again in those seconds replaces the one that's waiting.
-- **Written-down words:** the phone turns a voice review into words for the bubble. Only Apple's on-device version is used, so the recording is never sent to Apple. It asks once, right after the mic question. If you say no, or the phone can't do your language on its own, the bubble shows no words.
+- **Written-down words:** the phone turns a voice review into words for the bubble. Only Apple's on-device version is used, so the recording is never sent to Apple. It listens to what you recorded, not the squeezed version. It asks once, after you send your first voice note. If you say no, or the phone can't do your language on its own, the bubble shows no words.
 - If the written-down words aren't kind enough for the server, you can send your voice without the words or record it again.
 - **A review that didn't send stays with its dish**: "Your review didn't send", with **Throw away** and **Try again**. Comebacks do the same. Force quitting the app loses it.
-- **A call stops a recording** and says "A call stopped it · hold to try again". Leaving the app says "Stopped when you left · hold to try again". Nothing half-recorded is sent.
+- **A call stops a recording** and says "A call stopped it. Tap to try again". Leaving the app says "Stopped when you left. Tap to try again". Nothing half-recorded is sent.
 - **Silent mode:** the cook speaking on their own, crunches and pokes follow the ring switch. Anything you tap to hear always plays.
 - Typed words in any alphabet get your gibberish, and each emoji gets one short sound and mouth movement.
 - Tapping or holding while something else is sending says "Still sending, one second", so no tap is ignored.

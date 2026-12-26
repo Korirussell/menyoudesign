@@ -1,7 +1,7 @@
 import Speech
 
 enum Transcript {
-    private static let longest = 300, patience = 4.0
+    private static let longest = 300, patience = 8.0
 
     private static var ear: SFSpeechRecognizer? { SFSpeechRecognizer().flatMap { $0.supportsOnDeviceRecognition ? $0 : nil } }
     static var shouldAsk: Bool { SFSpeechRecognizer.authorizationStatus() == .notDetermined && ear != nil }

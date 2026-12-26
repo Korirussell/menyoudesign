@@ -39,9 +39,10 @@ struct EverythingSaid: View {
         }
         .onCloth(app.feed?.cloth(of: dish.who) ?? Cloth.plain)
         .presentationDetents([.large]).presentationDragIndicator(.visible).presentationCornerRadius(38)
-        .interactiveDismissDisabled(app.recording != nil)
+        .overlay { if let taping = app.taping { RecordNote(taping: taping) } }
+        .interactiveDismissDisabled(app.taping != nil)
         .onAppear { if app.saying.isStarted || isEmpty && now.who != me { writing = true } }
-        .onDisappear { if app.room.talking == nil { app.hush() }; app.isWriting = false }
+        .onDisappear { app.closeTaping(); if app.room.talking == nil { app.hush() }; app.isWriting = false }
         .onChange(of: writing || !app.saying.words.isEmpty) { _, busy in app.isWriting = busy }
     }
 

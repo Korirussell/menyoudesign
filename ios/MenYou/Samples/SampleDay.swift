@@ -23,6 +23,7 @@ enum SampleDay: String, CaseIterable {
         let book = try! JSONDecoder().decode(Book.self, from: Data(contentsOf: Bundle.main.url(forResource: "sample-days", withExtension: "json")!)), day = self == .slow ? book.slow : book.full
         let people = book.people.filter { day.people?.contains($0.id) ?? true }
         kitchen.group = day.group
+        kitchen.spoken = SampleSpeech.file
         kitchen.people = people.map { (Self.id($0.id), $0.id == "you" ? "Kori" : $0.name, Self.hats[$0.id] ?? .classic) }
         for person in book.people {
             for mouth in ["open", "closed"] { kitchen.faces["faces/\(Self.id(person.id))-\(mouth)"] = Self.file("face-\(person.face ?? person.id)-\(mouth)") }
@@ -60,7 +61,7 @@ enum SampleDay: String, CaseIterable {
             return set
         }
         let reviews = post.table.map { said in
-            Review(who: Self.id(said[0].who), kind: .typed, words: said[0].says, recording: nil, levels: nil, comebacks: said.dropFirst().enumerated().map { Comeback(id: "\(post.id)-\(said[0].who)-\($0.offset)", who: Self.id($0.element.who), kind: .typed, words: $0.element.says, recording: nil, levels: nil) })
+            Review(who: Self.id(said[0].who), kind: SampleSpeech.path(post: post.id, who: said[0].who) == nil ? .typed : .voice, words: said[0].says, recording: SampleSpeech.path(post: post.id, who: said[0].who), levels: nil, comebacks: said.dropFirst().enumerated().map { Comeback(id: "\(post.id)-\(said[0].who)-\($0.offset)", who: Self.id($0.element.who), kind: .typed, words: $0.element.says, recording: nil, levels: nil) })
         }
         return Dish(id: post.id, who: Self.id(post.who), name: post.name, photo: photo, at: Self.today(post.at), source: post.homemade == true ? .cooked : .takeout, daysAgo: 0, bites: post.chomps.map(Self.id), biteSizes: [:], plate: "porcelain", stickers: [], reviews: reviews, story: post.says.map { Story(kind: .typed, words: $0, recording: nil, levels: nil) }, serving: post.serving, setting: things)
     }

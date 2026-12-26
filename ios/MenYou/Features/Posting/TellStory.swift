@@ -14,7 +14,6 @@ struct TellStory: View {
     private var tidy: String { words.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var hint: String {
-        if let recording = app.recording { return recording.cancelling ? "let go to cancel" : "0:" + String(format: "%02d", Int(recording.ms / 1000)) }
         guard let story = serving.story else { return "what's the story?" }
         return story.words.map { "“\($0)”" } ?? "said it out loud · 0:" + String(format: "%02d", max(1, Int(story.ms / 1000)))
     }
@@ -27,18 +26,17 @@ struct TellStory: View {
             Spacer(minLength: 0)
             if !told { telling }
             Spacer(minLength: 0)
-            if app.recording == nil {
-                if told { link("Say it again") { app.forgetStory(); writing = true } }
-                Button { post() } label: {
-                    Text(app.busy ? "Posting…" : ready ? "Post it" : "Skip the story and post").font(.archivo(18, 800)).tracking(-0.4).foregroundStyle(ready ? .white : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
-                        .background(ready ? Color.tomato : .ink.opacity(0.09), in: .capsule).contentShape(.capsule)
-                }
-            } else { Text(app.recording?.hint ?? "").font(.archivo(15)).foregroundStyle(Color.soft).frame(minHeight: 56) }
+            if told { link("Say it again") { app.forgetStory(); writing = true } }
+            Button { post() } label: {
+                Text(app.busy ? "Posting…" : ready ? "Post it" : "Skip the story and post").font(.archivo(18, 800)).tracking(-0.4).foregroundStyle(ready ? .white : Color.ink).frame(maxWidth: .infinity, minHeight: 56)
+                    .background(ready ? Color.tomato : .ink.opacity(0.09), in: .capsule).contentShape(.capsule)
+            }
         }
         .buttonStyle(.plain).padding(.horizontal, 18).padding(.top, 4).padding(.bottom, 12)
         .background(Cloth(color: app.feed?.cloth(of: app.feed?.me ?? "") ?? Cloth.plain).ignoresSafeArea())
         .onAppear { writing = !told }
-        .onDisappear { app.dropHold(); app.hush() }
+        .overlay { if let taping = app.taping { RecordNote(taping: taping) } }
+        .onDisappear { app.closeTaping(); app.hush() }
         .confirmationDialog("Some of the written words can't go up", isPresented: $serving.unkind, titleVisibility: .visible) {
             Button("Send my voice without the words") { serving.story?.words = nil; app.post(serving) }
             Button("Say it again") { app.forgetStory(); writing = true }
@@ -68,7 +66,7 @@ struct TellStory: View {
                     .disabled(!written).opacity(written ? 1 : 0.35).accessibilityLabel("Hear it")
             }
             .padding(.leading, 18).padding([.trailing, .vertical], 4).background(Color.paper.opacity(0.6), in: .rect(cornerRadius: 26))
-            TalkButton(dish: nil, purpose: .story)
+            TalkButton { writing = false; app.openTaping(nil, for: .story) }
         }
     }
 

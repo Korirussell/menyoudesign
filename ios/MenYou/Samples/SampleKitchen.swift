@@ -16,6 +16,7 @@ final class SampleKitchen: Kitchen {
     var eaters: [String: Set<String>] = [:]
     var voices: ((String) -> [String: String]?)?
     var tapes: ((String) -> Data?)?
+    var spoken: ((String) async -> Data?)?
     private var takesSounds: Bool { voices != nil && !isOld }
     var hasCamera = true
     var newFace = ""
@@ -292,6 +293,7 @@ final class SampleKitchen: Kitchen {
     @MainActor func file(_ link: String) async throws -> Data {
         if let face = faces[link] { return face }
         if link.hasPrefix("faces/"), let face = Bundle.main.url(forResource: "sample-" + link.dropFirst(6), withExtension: "png").flatMap({ try? Data(contentsOf: $0) }) { return face }
+        if let spoken = await spoken?(link) { return spoken }
         if let picture = pictures?(link) ?? tapes?(link) { return picture }
         if link.contains("faces/") { return UIImage(resource: link.hasSuffix("open") ? .chefOpen : .chefClosed).pngData()! }
         return (link.hasSuffix(".png") ? Self.cutout : Self.photo).pngData()!

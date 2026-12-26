@@ -4,6 +4,7 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | Real voice notes are short: 5 seconds for a comment, 8 for the cook's story. You can talk for double, and the whole note is sped up with a higher voice to fit. You tap to record, hear it, then send. This replaces hold to record, 2 to 20 second reviews and 15 second stories. |
 | 2026-12-25 | One small row under the dish name: the heart with its number, a speech bubble with the number of comments, and play. This removes the separate small heart count, and the small mic moves to the comments page. |
 | 2026-12-25 | Everything said about a dish is one page you can read like a text chat: the cook's story first, replies under what they answer, "Hear it", "Reply" and a field to type in. The dish shows the newest line and "see all". |
 | 2026-12-25 | You like a comment by eating it. Its heart is bitten and a bite comes out of the bubble's corner, never over the words. Tap again to put it back. You can't eat your own. |

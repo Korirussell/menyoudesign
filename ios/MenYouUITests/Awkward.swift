@@ -114,12 +114,16 @@ final class Awkward: Diner {
     }
 
     func testTheMicIsRefused() {
+        app.resetAuthorizationStatus(for: .microphone)
+        addTeardownBlock { [app] in await app.resetAuthorizationStatus(for: .microphone) }
         open(joined: true)
         press("comments")
-        hold("Hold to talk", for: 2)
+        openRecorder()
+        press("Record")
         refuseIfAsked()
-        hold("Hold to talk", for: 2)
+        see("The mic is off")
         shoot("1-refused")
+        press("Close the recorder")
         type("typed instead", into: "Your review")
         press("Send")
         see("you said something")

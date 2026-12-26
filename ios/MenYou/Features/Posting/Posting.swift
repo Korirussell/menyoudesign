@@ -14,16 +14,16 @@ extension AppState {
         serving = nil
     }
 
-    func tell(_ story: Serving.Told) {
+    func tell(_ story: Serving.Told, words: Task<String?, Never>? = nil) {
         guard let serving else { return }
         serving.story = story
-        serving.listening = story.sound.map { sound in
+        serving.listening = words.map { words in
             Task {
-                let words = await Transcript.words(in: sound)
-                if serving.story?.sound == sound { serving.story?.words = words }
+                let words = await words.value
+                if serving.story?.sound == story.sound { serving.story?.words = words }
             }
         }
-        hearStory()
+        if story.sound == nil { hearStory() }
     }
 
     func forgetStory() {

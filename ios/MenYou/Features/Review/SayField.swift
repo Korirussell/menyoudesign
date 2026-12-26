@@ -23,19 +23,12 @@ struct SayField: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            if let recording = app.recording {
-                HStack(spacing: 8) {
-                    Text("0:" + String(format: "%02d", Int(recording.ms / 1000))).font(.archivo(16, 800)).monospacedDigit()
-                    Text(recording.hint).font(.archivo(14)).foregroundStyle(Color.soft)
-                    Spacer(minLength: 0)
-                }
-                .frame(minHeight: 32)
-            } else if let review { answering(review) }
+            if let review { answering(review) }
             if to != nil || !isMine {
                 HStack(spacing: 8) {
-                    ChefHead(face: app.face(me), size: 38, mouth: app.recording == nil ? nil : app.mouth).padding(.top, 8)
+                    ChefHead(face: app.face(me), size: 38).padding(.top, 8)
                     typing
-                    TalkButton(dish: dish, purpose: to.map { .comeback(to: $0) } ?? .review)
+                    TalkButton { writing.wrappedValue = false; app.openTaping(dish, for: to.map { .comeback(to: $0) } ?? .review) }
                 }
             } else if !dish.reviews.isEmpty { Text("Tap Reply to answer a friend").font(.archivo(14)).foregroundStyle(Color.soft).frame(minHeight: 32) }
         }

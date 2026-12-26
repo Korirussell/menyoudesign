@@ -39,7 +39,7 @@ enum Syllable {
         } catch { return nil }
     }
 
-    private static func read(_ file: URL, at rate: Double) -> [Float]? {
+    static func read(_ file: URL, at rate: Double) -> [Float]? {
         guard let tape = try? AVAudioFile(forReading: file), tape.length > 0, let shape = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1), let whole = AVAudioPCMBuffer(pcmFormat: tape.processingFormat, frameCapacity: AVAudioFrameCount(tape.length)), (try? tape.read(into: whole)) != nil else { return nil }
         let room = AVAudioFrameCount(Double(whole.frameLength) * rate / tape.processingFormat.sampleRate) + 1024
         guard let change = AVAudioConverter(from: tape.processingFormat, to: shape), let out = AVAudioPCMBuffer(pcmFormat: shape, frameCapacity: room) else { return nil }

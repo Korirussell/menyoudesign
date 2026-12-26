@@ -116,7 +116,7 @@ extension AppState {
     func refreshQuietly() async { try? await refresh() }
 
     func phaseChanged(to phase: ScenePhase) {
-        if phase != .active { dropHold(); dropSound() }
+        if phase != .active { dropTaping(); dropSound() }
         if phase == .background {
             leftAt = .now
             room.tilt.sense(false)
@@ -144,7 +144,7 @@ extension AppState {
     }
 
     var handsFull: Bool {
-        if screen != .home || cameraOpen || recording != nil { return true }
+        if screen != .home || cameraOpen || taping != nil { return true }
         switch sheet {
         case .stickers: return true
         case .words: return isWriting

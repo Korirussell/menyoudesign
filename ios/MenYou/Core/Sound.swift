@@ -19,6 +19,7 @@ enum Ears {
     static func recording() throws {
         try line.sync {
             try AVAudioSession.sharedInstance().setCategory(.playAndRecord, options: [.defaultToSpeaker])
+            try AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(true)
             try AVAudioSession.sharedInstance().setActive(true)
             mode = .taping
         }
