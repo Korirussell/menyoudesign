@@ -36,7 +36,7 @@ final class Race: Diner {
     }
 
     func testYouFinishAFriendsPlate() {
-        race(mine: false)
+        race("-best", "1", mine: false)
         see("5 of 6 ate")
         XCTAssertFalse(app.buttons["You chomped this"].exists)
         sleep(2)

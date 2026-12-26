@@ -65,6 +65,7 @@ struct ChompMark: View {
     private func beat() async {
         guard chomped else { return }
         try? await Task.sleep(for: .seconds(HeartBeat.lasts))
+        while app.chomping == dish.id, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(50)) }
         began = nil
     }
 }
