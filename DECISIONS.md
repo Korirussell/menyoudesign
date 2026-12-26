@@ -4,6 +4,11 @@ One line per settled call, newest first. Add a line in the same PR that makes th
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | One small row under the dish name: the heart with its number, a speech bubble with the number of comments, and play. This removes the separate small heart count, and the small mic moves to the comments page. |
+| 2026-12-25 | Everything said about a dish is one page you can read like a text chat: the cook's story first, replies under what they answer, "Hear it", "Reply" and a field to type in. The dish shows the newest line and "see all". |
+| 2026-12-25 | You like a comment by eating it. Its heart is bitten and a bite comes out of the bubble's corner, never over the words. Tap again to put it back. You can't eat your own. |
+| 2026-12-25 | Up to 8 of your own sounds: ba, ki and mo at sign-up, then wee, nom, yah, boo and pip in You, one at a time. This changes the 2026-12-22 call to stop at 3. |
+| 2026-12-25 | Moods, each with its own photo of your face, wait until after the friends test. |
 | 2026-12-25 | The bite button is a heart, not your own face: that was too many pictures of yourself. A chomp takes one bite out of it and a Devour three. On a drink it's filled like a glass and drains, with no straw. This replaces the chef and teeth buttons, on the widget too. The app icon keeps its teeth. |
 | 2026-12-25 | The count is a small copy of that heart and a number, not "3 chomps". It's black before you eat, red and bitten or drained after. |
 | 2026-12-25 | People mostly type. Their head reads it out in their own gibberish, made from three sounds recorded in onboarding. Real voice stays as a small extra mic. |

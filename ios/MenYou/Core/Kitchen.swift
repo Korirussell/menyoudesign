@@ -14,7 +14,8 @@ struct Refused: LocalizedError {
         "bad_words": "Let's keep it kind. Try other words", "unknown_thing": "That's already gone", "bad_story": "That story didn't save right. Say it again", "bad_setting": "Something on the table didn't save right. Take it off and add it again", "bad_levels": "That didn't record right. Try again", "unknown_ask": "That doesn't work yet. Text Kori instead",
         "bad_username": "Usernames are 3 to 20 letters, numbers or _", "username_taken": "Somebody has that username. Try another", "unknown_person": "Couldn't find that person", "not_friends": "You have to be friends first",
         "unknown_code": "That code doesn't work anymore. Ask for a new one", "own_code": "That's your own code", "empty_group": "Pick at least one friend", "too_many_groups": "20 groups is the most. Leave one first", "gone_group": "That group's gone",
-        "slow_down": "That's a lot at once. Try again later", "busy_kitchen": "Lots of people are joining right now. Try again in an hour", "must_agree": "Tick both boxes first", "bad_id": "That didn't save right. Try again", "bad_time": "The rest didn't load. Try again"
+        "slow_down": "That's a lot at once. Try again later", "busy_kitchen": "Lots of people are joining right now. Try again in an hour", "must_agree": "Tick both boxes first", "bad_id": "That didn't save right. Try again", "bad_time": "The rest didn't load. Try again",
+        "own_line": "That's your own. Let a friend eat it", "bad_sound": "That sound didn't save right. Try again", "first_three": "Record ba, ki and mo first", "bad_squeak": "That didn't save. Move the slider again"
     ]
     var errorDescription: String? { Self.words[reason] }
 }

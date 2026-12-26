@@ -57,8 +57,8 @@ final class Pantry {
             Gibberish.learn(nil, of: gone)
         }
         for member in members {
-            let who = member.id, paths = Syllable.names.compactMap { member.sounds?[$0] }
-            guard paths.count == Syllable.names.count, voices[who] != paths, tuning.insert(who).inserted else { continue }
+            let who = member.id, paths = Syllable.all.compactMap { member.sounds?[$0] }
+            guard Syllable.names.allSatisfy({ member.sounds?[$0] != nil }), voices[who] != paths, tuning.insert(who).inserted else { continue }
             Task {
                 defer { tuning.remove(who) }
                 var files: [URL] = []

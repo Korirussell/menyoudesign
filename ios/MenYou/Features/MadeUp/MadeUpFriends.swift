@@ -2,13 +2,13 @@
 import Foundation
 
 struct MadeUpPlan: Codable {
-    enum What: Codable, Equatable { case bite(BiteSize), review(String), answer(on: String, String), befriend, serve }
+    enum What: Codable, Equatable { case bite(BiteSize), review(String), answer(on: String, String), nibble(String), befriend, serve }
     var id = UUID().uuidString
     let at: Date, dish: String, who: String, what: What
 }
 
 extension MadeUpKitchen {
-    private static let firstBite = 6.0, gaps = 1.4...3.6, slowGaps = 7.0...14.0, asksAt = 40.0, servesAt = 65.0, answersIn = 5.0...8.0, mostEaters = 6, longestThread = 4
+    private static let firstBite = 6.0, gaps = 1.4...3.6, slowGaps = 7.0...14.0, asksAt = 40.0, servesAt = 65.0, answersIn = 5.0...8.0, nibblesIn = 3.0...14.0, nibblers = 2, mostEaters = 6, longestThread = 4
     private static let praise = ["ok wait, who taught you this??", "save me a plate next time", "this looks UNREAL", "i can smell it from here...", "10/10 no notes", "you made this?! in OUR kitchen?", "hmm... needs hot sauce", "i licked the screen"]
     private static let cheers = ["ok i need the recipe", "one sip and it's GONE", "that's so refreshing...", "what is IN this?!", "make me one next time"]
     private static let thanks = ["haha thank you chef!", "come over next time, there's more", "WAIT you really think so?", "ok but it was my first try...", "says the one who burns toast"]
@@ -27,9 +27,11 @@ extension MadeUpKitchen {
             if friends.memory.friends.allSatisfy({ $0 != "mika" }), !friends.memory.asks.contains("mika"), !plans.contains(where: { $0.what == .befriend }) { plan("", "mika", .befriend, in: Self.asksAt) }
             serveNext()
         case "review":
+            nibble(at: "review:\(dish):me", on: dish)
             guard let cook = kitchen.dishes.first(where: { $0.id == dish })?.who, isShown(cook) else { return }
             plan(dish, cook, .answer(on: "me", Self.thanks.randomElement()!), in: .random(in: Self.answersIn))
         case "comeback":
+            if let mine = kitchen.dishes.first(where: { $0.id == dish })?.lines.last(where: { $0 is Comeback && $0.who == "me" }) as? Comeback { nibble(at: "comeback:" + mine.id, on: dish) }
             guard let who = body["review"] as? String, let served = kitchen.dishes.first(where: { $0.id == dish }), served.reviews.first(where: { $0.who == who })?.comebacks?.count ?? 0 < Self.longestThread else { return }
             let other = who == "me" ? served.who : who
             plan(dish, other, .answer(on: who, Self.replies.randomElement()!), in: .random(in: Self.answersIn))
@@ -37,6 +39,7 @@ extension MadeUpKitchen {
         }
     }
 
+    private func nibble(at mark: String, on dish: String) { for who in eaters(besides: "me").prefix(Self.nibblers) { plan(dish, who, .nibble(mark), in: .random(in: Self.nibblesIn)) } }
     private func isShown(_ who: String) -> Bool { !kitchen.hidden.contains("chef:" + who) }
     private func eaters(besides cook: String) -> [String] { Array(friends.memory.friends.filter { $0 != cook && isShown($0) }.shuffled().prefix(Self.mostEaters)) }
 
@@ -61,6 +64,7 @@ extension MadeUpKitchen {
     private func plan(_ dish: String, _ who: String, _ what: MadeUpPlan.What, in seconds: Double) {
         let new = MadeUpPlan(at: .now + seconds, dish: dish, who: who, what: what)
         plans.append(new)
+        if case .nibble = what { return }
         if pushOn { note(new) }
     }
 
@@ -84,10 +88,11 @@ extension MadeUpKitchen {
         case .bite(let size):
             if let i, let called = kitchen.dishes[i].called { kitchen.eat(plan.dish, plan.who, size, after: plan.at.timeIntervalSince(called)) }
         case .review(let words):
-            if let i, !kitchen.dishes[i].reviews.contains(where: { $0.who == plan.who }) { kitchen.dishes[i].reviews.append(Review(who: plan.who, kind: .typed, words: words, recording: nil, levels: nil, comebacks: [])) }
+            if let i, !kitchen.dishes[i].reviews.contains(where: { $0.who == plan.who }) { kitchen.dishes[i].reviews.append(Review(who: plan.who, kind: .typed, words: words, recording: nil, levels: nil, comebacks: [], at: plan.at.ISO8601Format())) }
         case .answer(let author, let words):
             guard let i, let r = kitchen.dishes[i].reviews.firstIndex(where: { $0.who == author }) else { return }
-            kitchen.dishes[i].reviews[r].comebacks = (kitchen.dishes[i].reviews[r].comebacks ?? []) + [Comeback(id: plan.id, who: plan.who, kind: .typed, words: words, recording: nil, levels: nil)]
+            kitchen.dishes[i].reviews[r].comebacks = (kitchen.dishes[i].reviews[r].comebacks ?? []) + [Comeback(id: plan.id, who: plan.who, kind: .typed, words: words, recording: nil, levels: nil, at: plan.at.ISO8601Format())]
+        case .nibble(let mark): kitchen.eaters[mark, default: []].insert(plan.who)
         case .befriend:
             if !friends.memory.friends.contains(plan.who), !friends.memory.asks.contains(plan.who) { friends.memory.asks.append(plan.who) }
         case .serve:

@@ -10,6 +10,7 @@ struct Heart: View {
 
     var isDrink = false
     var isEaten = false
+    var isOutlined = false
     var cut = Cut.none
     var level = full
     var slosh = 0.0
@@ -24,6 +25,8 @@ struct Heart: View {
                     Liquid(level: level, slosh: slosh, time: time).fill(color).clipShape(Self.whole)
                     Self.whole.stroke(color, style: StrokeStyle(lineWidth: Self.line * u, lineJoin: .round))
                 }
+            } else if isOutlined {
+                Self.whole.stroke(color, style: StrokeStyle(lineWidth: Self.line * u, lineJoin: .round))
             } else {
                 Self.shapes[cut.rawValue].applying(CGAffineTransform(scaleX: u, y: u)).fill(color)
             }

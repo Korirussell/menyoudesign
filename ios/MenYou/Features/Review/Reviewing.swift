@@ -48,11 +48,18 @@ extension AppState {
     func openReview(_ dish: Dish, with words: String = "") {
         hush()
         mouthFull = nil
-        sheet = .say(dish, to: nil, words: words)
+        saySomething(on: dish, words: words)
+    }
+
+    func saySomething(on dish: Dish, to who: String? = nil, words: String = "") {
+        saying = Saying(to: who, words: words, isStarted: true)
+        sheet = .words(dish)
     }
 
     func readWords(of dish: Dish) {
         hush()
+        saying = Saying(isStarted: mouthFull == dish.id)
+        mouthFull = nil
         sheet = .words(dish)
     }
 
@@ -123,8 +130,9 @@ extension AppState {
         if held.ms < held.shortest { return say(held.tooShort) }
         guard let sound, !sound.isEmpty else { return say("That didn't record. Try again") }
         guard let dish = held.dish else { return tell(Serving.Told(kind: .voice, sound: sound, levels: held.levels, ms: held.ms)) }
-        sheet = nil
         mouthFull = nil
+        saying = Saying()
+        if case .review = held.purpose { sheet = nil }
         let files = [Upload(name: "recording", type: "audio/mp4", data: sound)]
         switch held.purpose {
         case .review:
@@ -148,6 +156,7 @@ extension AppState {
         let words = words.trimmingCharacters(in: .whitespacesAndNewlines)
         guard words.count >= Self.typedShortest else { return say("Type a little more · at least 3 letters") }
         hush()
+        saying = Saying()
         sheet = nil
         if outgoing?.dish.id == dish.id { dropOutgoing() }
         send(ReviewDraft(body: ["dish": dish.id, "kind": "typed", "words": words], files: []))
@@ -197,8 +206,8 @@ extension AppState {
     }
 
     private func reword(_ draft: ReviewDraft) async {
-        guard screen == .home, sheet == nil, !cameraOpen, recording == nil, let words = draft.body["words"] as? String, let dish = feed?.dishes.first(where: { $0.id == draft.dish }) else { return }
-        sheet = .say(dish, to: draft.body["review"] as? String, words: words)
+        guard screen == .home, !handsFull, let words = draft.body["words"] as? String, let dish = feed?.dishes.first(where: { $0.id == draft.dish }) else { return }
+        saySomething(on: dish, to: draft.body["review"] as? String, words: words)
         try? await Task.sleep(for: .milliseconds(500))
     }
 

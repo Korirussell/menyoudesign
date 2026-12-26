@@ -1,7 +1,7 @@
 import AVFoundation
 
 enum Syllable {
-    static let names = ["ba", "ki", "mo"], longest = 1.4, shortest = 0.2
+    static let names = ["ba", "ki", "mo"], extras = ["wee", "nom", "yah", "boo", "pip"], all = names + extras, longest = 1.4, shortest = 0.2
     private static let tapeRate = 44100.0, gate: Float = 0.12, faintest: Float = 0.02, loudness: Float = 0.17, peakest: Float = 0.95
 
     static func clean(_ tape: Data) -> (clip: [Float], file: Data)? {

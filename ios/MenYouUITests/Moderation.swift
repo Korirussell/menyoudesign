@@ -11,7 +11,7 @@ final class Moderation: Diner {
     func testReportingEachKindHidesIt() {
         open(joined: true)
         readWords()
-        choose("Report this comeback", from: "Report or hide Ben's comeback")
+        choose("Report this reply", from: "Report or hide Ben's reply")
         see("Reported and hidden")
         gone("you asked for it")
         choose("Report this review", from: "Report or hide Cam's review")
@@ -52,17 +52,17 @@ final class Moderation: Diner {
 
     func testDeletingYourVoiceReview() {
         open(joined: true, with: ["-pair"])
-        press("Say something")
+        press("comments")
         hold("Hold to talk", for: 1)
         allowIfAsked()
         hold("Hold to talk", for: 3)
-        see("Say it again")
+        see("you said something")
         press("Not now")
         quiet()
         app.buttons["Hear yourself"].firstMatch.press(forDuration: 0.8)
         press("Take it back")
         see("Taken back")
-        gone("Say it again")
+        gone("you said something")
     }
 
     func testAnOlderServerNeverPretends() {

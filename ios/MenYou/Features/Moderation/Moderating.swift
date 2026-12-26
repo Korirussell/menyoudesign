@@ -1,7 +1,7 @@
 import Foundation
 
 enum Thing {
-    case dish(Dish), review(Dish, by: String), comeback(Dish, Comeback), photo(Dish)
+    case dish(Dish), review(Dish, by: String), comeback(Dish, Comeback), photo(Dish), story(Dish)
 
     var kind: String {
         switch self {
@@ -9,12 +9,29 @@ enum Thing {
         case .review: "review"
         case .comeback: "comeback"
         case .photo: "photo"
+        case .story: "story"
+        }
+    }
+
+    var name: String { kind == "comeback" ? "reply" : kind }
+
+    var dish: Dish {
+        switch self {
+        case .dish(let dish), .review(let dish, _), .comeback(let dish, _), .photo(let dish), .story(let dish): dish
+        }
+    }
+
+    var key: String {
+        switch self {
+        case .dish, .photo, .story: "\(kind):\(dish.id)"
+        case .review(let dish, let who): "review:\(dish.id):\(who)"
+        case .comeback(_, let comeback): "comeback:\(comeback.id)"
         }
     }
 
     var maker: String {
         switch self {
-        case .dish(let dish), .photo(let dish): dish.who
+        case .dish(let dish), .photo(let dish), .story(let dish): dish.who
         case .review(_, let who): who
         case .comeback(_, let comeback): comeback.who
         }
@@ -22,7 +39,7 @@ enum Thing {
 
     var ask: [String: Any] {
         switch self {
-        case .dish(let dish), .photo(let dish): ["about": kind, "dish": dish.id]
+        case .dish(let dish), .photo(let dish), .story(let dish): ["about": kind, "dish": dish.id]
         case .review(let dish, let who): ["about": kind, "dish": dish.id, "who": who]
         case .comeback(let dish, let comeback): ["about": kind, "dish": dish.id, "comeback": comeback.id]
         }
@@ -81,12 +98,13 @@ extension AppState {
             case .review(let dish, _): try await self.kitchen.ask("unreview", ["dish": dish.id])
             case .comeback(_, let comeback): try await self.kitchen.ask("uncomeback", ["comeback": comeback.id])
             case .photo(let dish): try await self.kitchen.ask("untape", ["dish": dish.id])
+            case .story: return
             }
             await self.refreshQuietly()
             switch thing {
             case .review: self.say("Taken back")
             case .photo: self.say("It's off the table")
-            default: self.say("\(thing.kind.capitalized) deleted")
+            default: self.say("\(thing.name.capitalized) deleted")
             }
         }
     }

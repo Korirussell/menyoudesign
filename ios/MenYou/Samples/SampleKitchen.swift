@@ -13,6 +13,7 @@ final class SampleKitchen: Kitchen {
     var faces: [String: Data] = [:]
     var mySounds: [String: String]?
     var mySqueak = 45.0
+    var eaters: [String: Set<String>] = [:]
     var voices: ((String) -> [String: String]?)?
     var tapes: ((String) -> Data?)?
     private var takesSounds: Bool { voices != nil && !isOld }
@@ -129,12 +130,22 @@ final class SampleKitchen: Kitchen {
         case "sounds":
             if !takesSounds { throw Refused(reason: "unknown_ask") }
             guard body["none"] as? Bool != true else { mySounds = nil; break }
-            guard files.map(\.name) == ["ba", "ki", "mo"], files.allSatisfy({ $0.data.count <= 100_000 }) else { throw Refused(reason: "bad_file") }
-            mySounds = Dictionary(uniqueKeysWithValues: files.map { file in
+            if let drop = body["drop"] as? [String] { drop.forEach { mySounds?[$0] = nil }; break }
+            guard !files.isEmpty, files.allSatisfy({ Self.sounds.contains($0.name) && $0.data.count <= 100_000 }) else { throw Refused(reason: "bad_sound") }
+            guard mySounds != nil || Self.sounds.prefix(3).allSatisfy(files.map(\.name).contains) else { throw Refused(reason: "first_three") }
+            mySounds = (mySounds ?? [:]).merging(files.map { file in
                 let path = "sounds/\(UUID().uuidString)-\(file.name).m4a"
                 faces[path] = file.data
                 return (file.name, path)
-            })
+            }) { $1 }
+        case "eat":
+            guard takesSounds else { throw Refused(reason: "unknown_ask") }
+            let mark = spot(body), on = body["on"] as? Bool == true
+            guard let line = said[mark] else { throw Refused(reason: "unknown_thing") }
+            guard line != "me" else { throw Refused(reason: "own_line") }
+            eaters[mark, default: []].remove("me")
+            if on { eaters[mark, default: []].insert("me") }
+            return try JSONSerialization.data(withJSONObject: ["eaten": eaten(mark, by: line), "iAte": on])
         case "report", "hide":
             let mark = spot(body)
             if what == "hide" || body["about"] as? String != "chef" { hidden.insert(mark) }
@@ -164,12 +175,12 @@ final class SampleKitchen: Kitchen {
             if let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let stickers = body["stickers"] { dishes[i].stickers = try JSONDecoder().decode([Sticker].self, from: JSONSerialization.data(withJSONObject: stickers)) }
         case "review":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }) else { break }
-            let review = Review(who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double], comebacks: [])
+            let review = Review(who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double], comebacks: [], at: Date.now.ISO8601Format())
             dishes[i].reviews = dishes[i].reviews.filter { $0.who != "me" } + [review]
         case "comeback":
             guard let i = dishes.firstIndex(where: { $0.id == body["dish"] as? String }), let r = dishes[i].reviews.firstIndex(where: { $0.who == body["review"] as? String }) else { break }
             let old = dishes[i].reviews[r].comebacks ?? []
-            dishes[i].reviews[r].comebacks = (old.last?.who == "me" ? old.dropLast() : old) + [Comeback(id: UUID().uuidString, who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double])]
+            dishes[i].reviews[r].comebacks = (old.last?.who == "me" ? old.dropLast() : old) + [Comeback(id: UUID().uuidString, who: "me", kind: files.isEmpty ? .typed : .voice, words: body["words"] as? String, recording: keep(files), levels: body["levels"] as? [Double], at: Date.now.ISO8601Format())]
         case "uncomeback":
             for i in dishes.indices { for r in dishes[i].reviews.indices { dishes[i].reviews[r].comebacks?.removeAll { $0.id == body["comeback"] as? String } } }
         case "bite":
@@ -182,11 +193,44 @@ final class SampleKitchen: Kitchen {
     private func spot(_ body: [String: Any]) -> String {
         switch body["about"] as? String {
         case "photo": "photo:\(body["dish"] ?? "")"
+        case "story": "story:\(body["dish"] ?? "")"
         case "dish": "dish:\(body["dish"] ?? "")"
         case "review": "review:\(body["dish"] ?? ""):\(body["who"] ?? "")"
         case "comeback": "comeback:\(body["comeback"] ?? "")"
         default: "chef:\(body["who"] ?? "")"
         }
+    }
+
+    private static let mostEaten = 5, sounds = ["ba", "ki", "mo", "wee", "nom", "yah", "boo", "pip"]
+
+    private func eaten(_ mark: String, by who: String) -> Int { (who == "me" ? 0 : ("ate" + mark).utf8.reduce(7) { ($0 * 31 + Int($1)) % 9973 } % Self.mostEaten) + (eaters[mark]?.count ?? 0) }
+
+    private var said: [String: String] {
+        dishes.reduce(into: [:]) { said, dish in
+            if dish.story != nil { said["story:" + dish.id] = dish.who }
+            for review in dish.reviews {
+                said["review:\(dish.id):\(review.who)"] = review.who
+                review.comebacks?.forEach { said["comeback:" + $0.id] = $0.who }
+            }
+        }
+    }
+
+    private func counted(_ dish: Dish) -> Dish {
+        var dish = dish, minutes = 0.0
+        let start = (try? Date(dish.at, strategy: .iso8601)) ?? .now, gap = min(4, max(0, Date.now.timeIntervalSince(start)) / 60 / Double(dish.reviews.flatMap(\.thread).count + 1))
+        func stamp() -> String { minutes += gap; return (start + minutes * 60).ISO8601Format() }
+        func marks(_ mark: String, _ who: String) -> (Int, Bool) { (eaten(mark, by: who), eaters[mark]?.contains("me") == true) }
+        if dish.story != nil { (dish.story!.eaten, dish.story!.iAte) = marks("story:" + dish.id, dish.who) }
+        for r in dish.reviews.indices {
+            (dish.reviews[r].eaten, dish.reviews[r].iAte) = marks("review:\(dish.id):\(dish.reviews[r].who)", dish.reviews[r].who)
+            dish.reviews[r].at = dish.reviews[r].at ?? stamp()
+            for c in (dish.reviews[r].comebacks ?? []).indices {
+                let line = dish.reviews[r].comebacks![c]
+                (dish.reviews[r].comebacks![c].eaten, dish.reviews[r].comebacks![c].iAte) = marks("comeback:" + line.id, line.who)
+                dish.reviews[r].comebacks![c].at = line.at ?? stamp()
+            }
+        }
+        return dish
     }
 
     private var seen: [Dish] {
@@ -199,7 +243,7 @@ final class SampleKitchen: Kitchen {
                 review.comebacks = review.comebacks?.filter { shown($0.who) && !hidden.contains("comeback:" + $0.id) }
                 return review
             }
-            return dish
+            return takesSounds ? counted(dish) : dish
         }
     }
 

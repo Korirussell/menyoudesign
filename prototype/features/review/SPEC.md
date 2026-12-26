@@ -35,6 +35,13 @@ A first review of a friend's dish also opens its recipe (see `menu-book/SPEC.md`
 - Under 3 characters: toast "Type a little more · at least 3 letters".
 - Same rules as a voice review: one review per person per dish, so a typed review replaces a voice one and the other way round.
 
+## Everything said (iPhone app)
+
+- Under a dish's name there's one row: the bite heart with its count, a speech bubble with the number of comments, and play at the far right. Under it is the newest thing said, the name in bold, and "see all 6". The story shows there while nobody has answered.
+- The bubble or that line opens **everything said**: the cook's story first, then every review with its replies indented under it. Each has a head, a name, how long ago, the words in a white bubble, **Hear it** and, on reviews you can answer, **Reply**.
+- The bottom has a text field and the small mic. It opens ready to type if nobody has said anything, or right after your bite. Reply turns the field into an answer to that person. A review closes the page so your head can say it on the plate. A reply stays on the page.
+- **Eat a comment:** a small outline heart on the right of each line, with a number. A tap turns it red and bitten, and takes a bite out of the bubble's top right corner, beside the words. Tap again to put it back. You can't eat your own lines, but you see how many friends did. Without the server's counts there are no hearts.
+
 ## Playback
 
 - Play all on a card or a single review in the dish screen.

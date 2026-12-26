@@ -22,8 +22,6 @@ struct RootView: View {
             }
             Group {
                 switch app.sheet {
-                case .say(let dish, let to, let words): TableSheet(headroom: SaySheet.headroom, close: closeSheet) { SaySheet(dish: dish, to: to, words: words) }
-                case .words(let dish): TableSheet(close: closeSheet) { EverythingSaid(dish: dish) }
                 case .mine(let dish): TableSheet(close: closeSheet) { MyReview(dish: dish) }
                 default: EmptyView()
                 }
@@ -37,7 +35,8 @@ struct RootView: View {
         .sheet(item: Binding { app.sheet.flatMap { $0.onTheTable ? nil : $0 } } set: { if $0 == nil, app.sheet?.onTheTable == false { app.sheet = nil } }) { sheet in
             Group {
                 switch sheet {
-                case .say, .words, .mine: EmptyView()
+                case .mine: EmptyView()
+                case .words(let dish): EverythingSaid(dish: dish).modifier(Unkind(onThePage: true)).madeUpTag().dynamicTypeSize(.readable)
                 case .stickers(let dish): StickerSheet(dish: dish).fittedSheet()
                 case .push: PushSheet().fittedSheet()
                 case .addWidget: AddWidgetSheet().fittedSheet()

@@ -7,7 +7,7 @@ final class MadeUpKitchen: Kitchen {
     private struct Somebody: Codable { let id, name: String, hat: Hat }
     private struct Memory: Codable {
         var day: String, people: [Somebody], dishes: [Dish], newFace: String, hidden: Set<String>, devourLeft: Bool, pushOn: Bool
-        var gold: Gold?, ateAfter: [String: [String: Double]], friends: SampleFriends.Memory, plans: [MadeUpPlan], unserved: [Dish], mySounds: [String: String]?, mySqueak: Double?
+        var gold: Gold?, ateAfter: [String: [String: Double]], friends: SampleFriends.Memory, plans: [MadeUpPlan], unserved: [Dish], mySounds: [String: String]?, mySqueak: Double?, eaters: [String: Set<String>]?
     }
     private static let home = URL.applicationSupportDirectory.appending(path: "made-up"), book = home.appending(path: "memory.json"), shelf = home.appending(path: "files")
     private static let quiet: Set<String> = ["feed", "note", "find", "week", "stats", "nameFree", "whoseCode", "link", "scanCode"], files: Set<String> = ["signUp", "face", "post", "review", "comeback", "sounds"]
@@ -115,6 +115,7 @@ final class MadeUpKitchen: Kitchen {
         (kitchen.dishes, kitchen.newFace, kitchen.hidden, kitchen.devourLeft, kitchen.gold, kitchen.ateAfter) = (memory.dishes, memory.newFace, memory.hidden, memory.devourLeft, memory.gold, memory.ateAfter)
         kitchen.mySounds = memory.mySounds
         kitchen.mySqueak = memory.mySqueak ?? Squeak.usual
+        kitchen.eaters = memory.eaters ?? [:]
         (friends.memory, plans, unserved, pushOn) = (memory.friends, memory.plans, memory.unserved, memory.pushOn)
         _ = carryOut()
     }
@@ -134,7 +135,7 @@ final class MadeUpKitchen: Kitchen {
     }
 
     private func remember() {
-        let memory = Memory(day: Self.today, people: kitchen.people.map { Somebody(id: $0.0, name: $0.1, hat: $0.2) }, dishes: kitchen.dishes, newFace: kitchen.newFace, hidden: kitchen.hidden, devourLeft: kitchen.devourLeft ?? true, pushOn: pushOn, gold: kitchen.gold, ateAfter: kitchen.ateAfter, friends: friends.memory, plans: plans, unserved: unserved, mySounds: kitchen.mySounds, mySqueak: kitchen.mySqueak)
+        let memory = Memory(day: Self.today, people: kitchen.people.map { Somebody(id: $0.0, name: $0.1, hat: $0.2) }, dishes: kitchen.dishes, newFace: kitchen.newFace, hidden: kitchen.hidden, devourLeft: kitchen.devourLeft ?? true, pushOn: pushOn, gold: kitchen.gold, ateAfter: kitchen.ateAfter, friends: friends.memory, plans: plans, unserved: unserved, mySounds: kitchen.mySounds, mySqueak: kitchen.mySqueak, eaters: kitchen.eaters)
         try? FileManager.default.createDirectory(at: Self.home, withIntermediateDirectories: true)
         try? JSONEncoder().encode(memory).write(to: Self.book, options: .atomic)
     }

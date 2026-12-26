@@ -7,7 +7,7 @@ struct Unsent: View {
     var body: some View {
         ForEach(app.drafts.filter { $0.dish == dish.id && $0.fate != .sending }) { draft in
             HStack(spacing: 14) {
-                Text(draft.fate == .retrying ? "Sending…" : "Your \(draft.ask) didn't send").foregroundStyle(Color.soft)
+                Text(draft.fate == .retrying ? "Sending…" : "Your \(draft.ask == "comeback" ? "reply" : draft.ask) didn't send").foregroundStyle(Color.soft)
                 Spacer(minLength: 0)
                 if draft.fate == .failed {
                     Button("Throw away") { app.throwAway(draft) }.foregroundStyle(Color.soft)

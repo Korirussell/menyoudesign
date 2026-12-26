@@ -8,7 +8,7 @@ struct HiddenPeople: View {
         if !hidden.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
                 SheetTitle(words: "Hidden people", size: 28).padding(.top, 34)
-                Text("You don't see their dishes, reviews or comebacks. They aren't told.").font(.archivo(15)).foregroundStyle(Color.soft).padding(.top, 6)
+                Text("You don't see their dishes, reviews or replies. They aren't told.").font(.archivo(15)).foregroundStyle(Color.soft).padding(.top, 6)
                 ForEach(hidden) { person in
                     HStack(spacing: 10) {
                         ChefHead(face: app.face(person.id), size: 30)

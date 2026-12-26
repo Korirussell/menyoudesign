@@ -8,7 +8,7 @@ final class Awkward: Diner {
         sleep(1)
         shoot("2-long bubble")
         press("Stop")
-        press("Say something")
+        press("comments")
         type(String(repeating: "WOW ", count: 25), into: "Your review")
         shoot("3-review")
         XCTAssertEqual((app.textFields["Your review"].value as? String)?.utf16.count, 80)
@@ -77,7 +77,7 @@ final class Awkward: Diner {
 
     func testLongEmojiFits() {
         open(joined: true)
-        press("Say something")
+        press("comments")
         type(String(repeating: "🍕", count: 45), into: "Your review")
         XCTAssertEqual((app.textFields["Your review"].value as? String)?.utf16.count, 80)
         shoot("1-pizza")
@@ -86,13 +86,13 @@ final class Awkward: Diner {
     func testBigTextAndNoMotion() {
         open(joined: true, with: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL", "-crowd"])
         shoot("1-feed")
-        press("Say something")
+        press("comments")
         sleep(1)
         shoot("2-review")
         close()
         readWords()
         shoot("3-words")
-        app.buttons["Comeback"].firstMatch.tap()
+        app.buttons["Reply"].firstMatch.tap()
         sleep(1)
         shoot("3-comeback")
         close()
@@ -115,14 +115,14 @@ final class Awkward: Diner {
 
     func testTheMicIsRefused() {
         open(joined: true)
-        press("Say something")
+        press("comments")
         hold("Hold to talk", for: 2)
         refuseIfAsked()
         hold("Hold to talk", for: 2)
         shoot("1-refused")
         type("typed instead", into: "Your review")
         press("Send")
-        see("Say it again")
+        see("you said something")
     }
 
     func testTheCameraIsRefused() {
@@ -158,7 +158,7 @@ final class Awkward: Diner {
 
     func testANotificationWaitsForYourReview() {
         open(joined: true, with: ["-tapped", "d2"])
-        press("Say something")
+        press("comments")
         type("half a thought", into: "Your review")
         see("that dish opens when you're done here")
         shoot("1-review kept")
@@ -200,7 +200,7 @@ final class Awkward: Diner {
         review("nice one")
         see("Your review didn't send")
         press("Try again")
-        see("Say it again")
+        see("you said something")
         gone("Your review didn't send")
     }
 

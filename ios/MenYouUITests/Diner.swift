@@ -82,12 +82,12 @@ class Diner: XCTestCase {
     }
 
     func close() {
-        app.buttons["Close"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap()
+        app.buttons["Close"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         XCTAssertTrue(app.buttons["Close"].firstMatch.waitForNonExistence(timeout: 5), "the sheet stayed")
     }
 
     func review(_ words: String) {
-        press("Say something")
+        press("comments")
         type(words, into: "Your review")
         press("Send")
     }

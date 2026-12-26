@@ -386,10 +386,13 @@ struct Spoken: Line {
     let kind: LineKind
     let words, recording: String?
     let levels: [Double]?
+    let at: String? = nil
+    let eaten: Int?
+    let iAte: Bool?
 
     init(who: String, story: Story) {
         self.who = who
-        (kind, words, recording, levels) = (story.kind, story.words, story.recording, story.levels)
+        (kind, words, recording, levels, eaten, iAte) = (story.kind, story.words, story.recording, story.levels, story.eaten, story.iAte)
     }
 }
 

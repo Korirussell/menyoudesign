@@ -34,7 +34,7 @@ final class Conversation: Diner {
         usleep(500_000)
         shoot("1-chomp")
         see("Chomped")
-        press("Say something")
+        press("comments")
         sleep(1)
         shoot("2-say")
         type("I need this recipe today", into: "Your review")

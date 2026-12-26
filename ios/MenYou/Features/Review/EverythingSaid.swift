@@ -3,42 +3,60 @@ import SwiftUI
 struct EverythingSaid: View {
     @Environment(AppState.self) private var app
     let dish: Dish
+    @FocusState private var writing: Bool
+    private static let bottom = "bottom"
 
-    private var now: Dish? { app.feed?.dishes.first { $0.id == dish.id } }
+    private var now: Dish { app.feed?.dishes.first { $0.id == dish.id } ?? dish }
+    private var me: String { app.feed?.me ?? "" }
+    private var isEmpty: Bool { now.story == nil && now.reviews.isEmpty }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            SheetTitle(words: "everything said", size: 38)
-            if let now {
-                if let story = now.story { row(Spoken(who: now.who, story: story)) }
-                ForEach(now.reviews, id: \.who) { review in
-                    VStack(alignment: .leading, spacing: 14) {
-                        ForEach(Array(review.thread.enumerated()), id: \.offset) { i, line in
-                            row(line, about: (line as? Comeback).map { .comeback(now, $0) } ?? .review(now, by: review.who)).padding(.leading, i == 0 ? 0 : 34)
-                        }
-                        if let me = app.feed?.me, review.canAnswer(me) {
-                            Button(review.mine(me) == nil ? "Comeback" : "Change comeback") { app.openComeback(now, to: review.who) }
-                                .font(.archivo(15, 700)).underline().frame(minHeight: 32).contentShape(.rect).padding(.leading, 52)
-                                .accessibilityIdentifier("comeback \(review.who)")
-                        }
-                    }
+        VStack(spacing: 0) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    SheetTitle(words: "everything said", size: 34)
+                    Text(dish.name.isEmpty ? "\(app.name(of: dish.who).capitalizedFirst)'s \(dish.isDrink ? "drink" : "dish")" : dish.name).font(.archivo(14, 600)).foregroundStyle(Color.soft).lineLimit(1)
                 }
-                if now.story == nil, now.reviews.isEmpty { Text("Nobody's said anything yet").font(.archivo(16)) }
+                Button { app.sheet = nil } label: { Icon.close.frame(width: 20, height: 20).frame(width: 44, height: 44).background(Color.paper.opacity(0.6), in: .circle).contentShape(.circle) }
+                    .buttonStyle(.plain).accessibilityLabel("Close")
             }
+            .padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 8)
+            ScrollViewReader { page in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        if let story = now.story { SaidLine(line: Spoken(who: now.who, story: story), thing: .story(now)) }
+                        ForEach(now.reviews, id: \.who) { talk(under: $0) }
+                        if isEmpty { Text("Nobody's said anything yet").font(.archivo(16)).foregroundStyle(Color.soft).padding(.top, 8) }
+                        Color.clear.frame(height: 1).id(Self.bottom)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 10)
+                }
+                .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+                .onChange(of: now.lines.count) { old, count in if count > old, now.lines.contains(where: { $0.who == me }) { withAnimation { page.scrollTo(spot(of: app.saying.to), anchor: .bottom) } } }
+                .onChange(of: app.saying.to) { _, to in if let to { withAnimation { page.scrollTo(spot(of: to), anchor: .bottom) } } }
+            }
+            SayField(dish: now, writing: $writing)
         }
-        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 6)
+        .onCloth(app.feed?.cloth(of: dish.who) ?? Cloth.plain)
+        .presentationDetents([.large]).presentationDragIndicator(.visible).presentationCornerRadius(38)
+        .interactiveDismissDisabled(app.recording != nil)
+        .onAppear { if app.saying.isStarted || isEmpty && now.who != me { writing = true } }
+        .onDisappear { if app.room.talking == nil { app.hush() }; app.isWriting = false }
+        .onChange(of: writing || !app.saying.words.isEmpty) { _, busy in app.isWriting = busy }
     }
 
-    private func row(_ line: any Line, about thing: Thing? = nil) -> some View {
-        HStack(alignment: .bottom, spacing: 12) {
-            ChefHead(face: app.face(line.who), size: 40).padding(.top, 12)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(app.name(of: line.who)).font(.archivo(13)).foregroundStyle(Color.quiet)
-                Text(line.said).font(.archivo(16)).fixedSize(horizontal: false, vertical: true)
-            }
-            .accessibilityElement(children: .combine)
-            Spacer(minLength: 0)
-            if let thing { MoreButton(thing: thing) }
+    private func spot(of who: String?) -> String { who.map { "talk" + $0 } ?? Self.bottom }
+
+    private func talk(under review: Review) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SaidLine(line: review, thing: .review(now, by: review.who), reply: review.canAnswer(me) ? { reply(to: review) } : nil, changes: review.mine(me) != nil)
+            ForEach(review.comebacks ?? []) { SaidLine(line: $0, thing: .comeback(now, $0)).padding(.leading, 34) }
         }
+        .id("talk" + review.who)
+    }
+
+    private func reply(to review: Review) {
+        app.saying = Saying(to: review.who)
+        writing = true
     }
 }

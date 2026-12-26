@@ -47,7 +47,7 @@ struct Award: Identifiable {
     var id: String { title }
 }
 
-private extension String {
+extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
 

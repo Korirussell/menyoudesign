@@ -47,34 +47,45 @@ extension AppState {
         guard let teaching, teaching.holding == nil, !busy else { return }
         hush()
         teaching.saying = ""
+        listen(for: name, isHeld: { teaching.holding == name }, hold: { teaching.holding = name }, letGo: letGoOfSound)
+    }
+
+    func listen(for name: String, isHeld: @escaping () -> Bool, hold: () -> Void, letGo: @escaping () -> Void) {
+        hush()
         guard recorder.allowed else {
             return busyWith { self.say(await self.recorder.askToListen() ? "Mic's on. Now hold and say “\(name)”" : "The mic is off. Allow it in Settings, or skip this") }
         }
         do { try recorder.start() } catch { return say("The mic didn't open. Try again, or skip this") }
-        teaching.holding = name
+        hold()
         let start = ContinuousClock.now
         recordTask = Task {
-            while !Task.isCancelled, teaching.holding == name {
+            while !Task.isCancelled, isHeld() {
                 mouth.follow(recorder.level)
                 try? await Task.sleep(for: .milliseconds(50))
-                if ContinuousClock.now - start > .seconds(Syllable.longest) { letGoOfSound() }
+                if ContinuousClock.now - start > .seconds(Syllable.longest) { letGo() }
             }
         }
     }
+
+    func catchSound(_ name: String) async -> Teaching.Sound? {
+        try? await Task.sleep(for: Self.tail)
+        mouth.shut()
+        let tape = recorder.stop()
+        var sound = await Task.detached { tape.flatMap(Syllable.clean) }.value.map { Teaching.Sound(clip: $0.clip, file: $0.file) }
+        #if DEBUG
+        if standsIn { sound = SampleVoices.sound(name) }
+        #endif
+        return sound.flatMap { Double($0.clip.count) / Gibberish.rate > Syllable.shortest / 2 ? $0 : nil }
+    }
+
+    func missed(_ name: String) { say("Didn't catch that. Hold it and say “\(name)” out loud") }
 
     func letGoOfSound() {
         guard let teaching, let name = teaching.holding else { return }
         teaching.holding = nil
         recordTask?.cancel()
         busyWith {
-            try? await Task.sleep(for: Self.tail)
-            self.mouth.shut()
-            let tape = self.recorder.stop()
-            var sound = await Task.detached { tape.flatMap(Syllable.clean) }.value.map { Teaching.Sound(clip: $0.clip, file: $0.file) }
-            #if DEBUG
-            if self.standsIn { sound = SampleVoices.sound(name) }
-            #endif
-            guard let sound, Double(sound.clip.count) / Gibberish.rate > Syllable.shortest / 2 else { return self.say("Didn't catch that. Hold it and say “\(name)” out loud") }
+            guard let sound = await self.catchSound(name) else { return self.missed(name) }
             teaching.sounds[name] = sound
             teaching.hasChanged = true
             teaching.isDone ? self.tryVoice() : self.hear(name)
@@ -82,8 +93,9 @@ extension AppState {
     }
 
     func dropSound() {
-        guard let teaching, teaching.holding != nil else { return }
-        teaching.holding = nil
+        guard teaching?.holding != nil || adding != nil else { return }
+        teaching?.holding = nil
+        adding = nil
         recordTask?.cancel()
         mouth.shut()
         _ = recorder.stop()
@@ -91,6 +103,10 @@ extension AppState {
 
     func hear(_ name: String) {
         guard let sound = teaching?.sounds[name] else { return say("Hold it and say “\(name)”") }
+        play(sound, called: name)
+    }
+
+    func play(_ sound: Teaching.Sound, called name: String) {
         speak(name + "!") { [who = feed?.me ?? ""] in Gibberish.alone(sound.clip, as: who) }
     }
 
@@ -128,7 +144,6 @@ extension AppState {
         guard teaching.hasChanged else { return leaveTeaching() }
         busyWith {
             try await self.kitchen.ask("sounds", files: Syllable.names.map { Upload(name: $0, type: "audio/mp4", data: teaching.sounds[$0]!.file) })
-            if let me = self.feed?.me { Gibberish.learn(Syllable.names.map { teaching.sounds[$0]!.clip }, of: me) }
             await self.refreshQuietly()
             self.leaveTeaching()
             self.say("Your chef talks like you now")

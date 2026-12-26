@@ -104,6 +104,7 @@ extension AppState {
         feed = served
         biting = biting.filter { bite in served.dishes.first { $0.id == bite.key }?.bites.contains(served.me) == false }
         for (dish, size) in biting { putBite(size, on: dish) }
+        putNibbles()
     }
 
     func serveLeftovers() {
@@ -145,7 +146,8 @@ extension AppState {
     var handsFull: Bool {
         if screen != .home || cameraOpen || recording != nil { return true }
         switch sheet {
-        case .say, .stickers: return true
+        case .stickers: return true
+        case .words: return isWriting
         default: return false
         }
     }

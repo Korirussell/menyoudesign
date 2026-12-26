@@ -75,6 +75,9 @@ protocol Line {
     var words: String? { get }
     var recording: String? { get }
     var levels: [Double]? { get }
+    var at: String? { get }
+    var eaten: Int? { get }
+    var iAte: Bool? { get }
 }
 
 extension Line {
@@ -86,6 +89,9 @@ struct Comeback: Codable, Identifiable, Line {
     let kind: LineKind
     let words, recording: String?
     let levels: [Double]?
+    var at: String?
+    var eaten: Int?
+    var iAte: Bool?
 }
 
 struct Review: Codable, Line {
@@ -94,6 +100,9 @@ struct Review: Codable, Line {
     let words, recording: String?
     let levels: [Double]?
     var comebacks: [Comeback]?
+    var at: String?
+    var eaten: Int?
+    var iAte: Bool?
 
     var thread: [any Line] { [self] + (comebacks ?? []) }
 }
@@ -138,6 +147,8 @@ struct Story: Codable {
     let kind: LineKind
     let words, recording: String?
     let levels: [Double]?
+    var eaten: Int?
+    var iAte: Bool?
 }
 
 struct Setting: Codable, Identifiable {
@@ -221,14 +232,7 @@ struct Dish: Codable, Identifiable {
         return 0..<60 ~= Date.now.timeIntervalSince(date) ? "just now" : date.formatted(date: .omitted, time: .shortened)
     }
 
-    var ago: String {
-        guard let date else { return "" }
-        let minutes = Int(Date.now.timeIntervalSince(date) / 60)
-        if minutes < 1 { return "now" }
-        if minutes < 60 { return "\(minutes) min" }
-        if minutes < 1440 { return "\(minutes / 60) hr" }
-        return minutes < 2880 ? "yesterday" : "\(minutes / 1440) days ago"
-    }
+    var ago: String { Clock.ago(at) ?? "" }
 }
 
 struct Gold: Codable, Equatable {
@@ -300,7 +304,7 @@ struct Feed: Codable {
     }
 }
 
-private enum Clock {
+enum Clock {
     private static let known = NSCache<NSString, NSDate>()
 
     static func read(_ at: String) -> Date? {
@@ -308,5 +312,14 @@ private enum Clock {
         guard let date = try? Date(at.replacing(/\.\d+/, with: ""), strategy: .iso8601) else { return nil }
         known.setObject(date as NSDate, forKey: at as NSString)
         return date
+    }
+
+    static func ago(_ at: String) -> String? {
+        guard let date = read(at) else { return nil }
+        let minutes = Int(Date.now.timeIntervalSince(date) / 60)
+        if minutes < 1 { return "now" }
+        if minutes < 60 { return "\(minutes) min" }
+        if minutes < 1440 { return "\(minutes / 60) hr" }
+        return minutes < 2880 ? "yesterday" : "\(minutes / 1440) days ago"
     }
 }

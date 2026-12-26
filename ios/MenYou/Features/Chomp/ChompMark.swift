@@ -6,7 +6,7 @@ struct ChompMark: View {
     let dish: Dish
     @State private var since: Date?
     @State private var began: Date?
-    private static let wakes = 0.15, opens = 0.48, most = 0.35, side = 52.0, shakes = 5.0
+    private static let wakes = 0.15, opens = 0.48, most = 0.6, side = 30.0, tap = 44.0, shakes = 5.0
 
     private var mine: Bool { dish.who == app.feed?.me }
     private var chomped: Bool { dish.bites.contains(app.feed?.me ?? "") }
@@ -26,7 +26,7 @@ struct ChompMark: View {
                     .transaction { $0.animation = nil }
                     .frame(width: Self.side, height: Self.side).scaleEffect(1 + grown)
                     .rotationEffect(.degrees(growing && !still ? sin(held * 48) * Self.shakes * grown / Self.most : 0))
-                    .frame(width: 78, height: 72)
+                    .frame(width: Self.tap, height: Self.tap)
                     .overlay(alignment: .top) {
                         if growing, size == .devour {
                             Text(dish.fare.name(of: size)).font(.archivo(15, 700)).foregroundStyle(Color.pen).fixedSize()

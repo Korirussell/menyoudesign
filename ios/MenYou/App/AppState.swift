@@ -7,16 +7,15 @@ final class AppState {
     enum Tab { case feed, friends, you }
     enum Visit: Equatable { case myCode, scan, newGroup, group(String) }
     enum Sheet: Identifiable {
-        case say(Dish, to: String?, words: String), words(Dish), mine(Dish), stickers(Dish), push, addWidget, forgetSounds, leave
+        case words(Dish), mine(Dish), stickers(Dish), push, addWidget, forgetSounds, leave
         var onTheTable: Bool {
             switch self {
-            case .say, .words, .mine: true
+            case .mine: true
             default: false
             }
         }
         var id: String {
             switch self {
-            case .say(let dish, let to, _): "say" + dish.id + (to ?? "")
             case .words(let dish): "words" + dish.id
             case .mine(let dish): "mine" + dish.id
             case .stickers(let dish): "stickers" + dish.id
@@ -57,6 +56,7 @@ final class AppState {
     }
     var joining = Joining()
     var teaching: Teaching?
+    var adding: String?
     var playing: Playing?
     var chomping: String?
     var recording: Recording?
@@ -64,6 +64,8 @@ final class AppState {
     var outgoing: Outgoing?
     var drafts: [ReviewDraft] = []
     var unkind: ReviewDraft?
+    var saying = Saying()
+    var isWriting = false
     var scrollTo: String?
     var linkedDish: String?
     var greeting: Hello?
@@ -87,6 +89,7 @@ final class AppState {
     @ObservationIgnored var pages: [Page] = []
     @ObservationIgnored var isTurning = false
     @ObservationIgnored var biting: [String: BiteSize] = [:]
+    @ObservationIgnored var nibbling: [String: Nibble] = [:]
     @ObservationIgnored var leftAt: Date?
     @ObservationIgnored var nudging: Task<Void, Never>?
     @ObservationIgnored var nudged = false

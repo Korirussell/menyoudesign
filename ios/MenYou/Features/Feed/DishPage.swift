@@ -38,7 +38,7 @@ struct DishPage: View {
             ChefHead(face: app.face(dish.who), size: 38).opacity(app.hostOut == dish.id ? 0 : 1)
             VStack(alignment: .leading, spacing: 1) {
                 Text(app.name(of: dish.who)).font(.archivo(15, 700)).lineLimit(1)
-                Text(dish.clock).font(.archivo(13)).opacity(0.8)
+                Text(dish.clock + (dish.homemade && dish.place == nil ? " · homemade" : "")).font(.archivo(13)).opacity(0.8)
             }
             .accessibilityElement(children: .combine)
             MoreButton(thing: .dish(dish))
@@ -47,16 +47,11 @@ struct DishPage: View {
     }
 
     private var foot: some View {
-        HStack(alignment: .center, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                if dish.homemade, dish.place == nil { Text("homemade").font(.archivo(15, 700)) }
-                HeartCount(dish: dish)
-            }
-            .lineLimit(3).minimumScaleFactor(0.8)
-            Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 0) {
             Acts(dish: dish)
+            NewestWords(dish: dish).padding(.leading, 7).frame(height: 36)
         }
-        .padding(.leading, 20).padding(.trailing, 14)
+        .padding(.leading, 13).padding(.trailing, 14)
     }
 }
 
@@ -92,38 +87,55 @@ struct Acts: View {
     @Environment(AppState.self) private var app
     let dish: Dish
 
-    private var mine: Bool { dish.who == app.feed?.me }
-    private var spoke: Bool { dish.reviews.contains { $0.who == app.feed?.me } }
+    private var spoke: Bool { dish.lines.contains { $0.who == app.feed?.me } }
     private var playing: Bool { app.room.talking == dish.id }
+    private var comments: String { (dish.lines.isEmpty ? "no comments yet" : "\(dish.lines.count) comment\(dish.lines.count == 1 ? "" : "s")") + (spoke ? ", you said something" : "") }
 
     var body: some View {
-        HStack(spacing: 2) {
-            if !mine {
-                button(.talk, spoke ? "Say it again" : "Say something") { app.openReview(dish) }
-                    .modifier(FullMouth(on: app.mouthFull == dish.id))
-            }
+        HStack(spacing: 0) {
             ChompMark(dish: dish)
-            if !dish.reviews.isEmpty || dish.story != nil { button(playing ? .stop : .play, playing ? "Stop" : "Hear everyone") { app.room.stage(dish.id)?.hearEveryone() } }
+            Text(tally(short: true)).font(.archivo(15, 600)).lineLimit(3).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(tally(short: false)).padding(.trailing, 6)
+            Button { app.readWords(of: dish) } label: {
+                HStack(spacing: 0) {
+                    Icon.talk.frame(width: 26, height: 26).frame(width: 38, height: 44)
+                    if !dish.lines.isEmpty { Text("\(dish.lines.count)").font(.archivo(15, 600)).monospacedDigit() }
+                }
+                .padding(.trailing, 10).contentShape(.rect)
+            }
+            .accessibilityLabel(comments).accessibilityIdentifier("comments")
+            .background(alignment: .leading) { MouthFull(on: app.mouthFull == dish.id).frame(width: 38, height: 38) }
+            Spacer(minLength: 0)
+            if !dish.reviews.isEmpty || dish.story != nil {
+                Button { app.room.stage(dish.id)?.hearEveryone() } label: { (playing ? Icon.stop : .play).frame(width: 26, height: 26).frame(width: 44, height: 44).contentShape(.circle) }.accessibilityLabel(playing ? "Stop" : "Hear everyone")
+            }
         }
-        .buttonStyle(.plain)
-        .padding(.horizontal, 8).padding(.vertical, 4)
-        .background(Color.paper.opacity(0.42), in: .capsule)
-        .overlay { Capsule().strokeBorder(.white.opacity(scheme == .dark ? 0.14 : 0.5), lineWidth: 1) }
+        .buttonStyle(Tapped()).frame(height: 44)
     }
 
-    @Environment(\.colorScheme) private var scheme
-
-    private func button(_ icon: Icon, _ name: String, _ tap: @escaping () -> Void) -> some View {
-        Button(action: tap) { icon.frame(width: 24, height: 24).frame(width: 50, height: 50).contentShape(.circle) }.accessibilityLabel(name)
-    }
+    private func tally(short: Bool) -> String { dish.tally(for: app.feed, short: short) { app.room.hasHeard(dish.cleanLine(of: $0)) } }
 }
 
-private struct FullMouth: ViewModifier {
+private struct MouthFull: View {
     @Environment(\.accessibilityReduceMotion) private var still
     let on: Bool
 
-    func body(content: Content) -> some View {
-        content.foregroundStyle(on ? Color.pen : .ink).background(on ? Color.mango : .clear, in: .circle)
-            .phaseAnimator(on && !still ? [false, true] : [false]) { bubble, up in bubble.scaleEffect(up ? 1.14 : 1).rotationEffect(.degrees(up ? -8 : 0)) } animation: { _ in .easeInOut(duration: 0.5) }
+    var body: some View {
+        if on {
+            Circle().fill(Color.mango)
+                .phaseAnimator(still ? [false] : [false, true]) { circle, up in circle.scaleEffect(up ? 1.18 : 1) } animation: { _ in .easeInOut(duration: 0.5) }
+        }
+    }
+}
+
+struct Tapped: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Label(label: configuration.label, isPressed: configuration.isPressed) }
+
+    private struct Label<Words: View>: View {
+        let label: Words
+        let isPressed: Bool
+        @State private var dimmed = false
+
+        var body: some View { label.opacity(dimmed ? 0.5 : 1).onChange(of: isPressed) { _, now in dimmed = now } }
     }
 }

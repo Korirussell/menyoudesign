@@ -6,7 +6,8 @@ struct Speech {
     let ms: Double
     let words: [String]
     let reactions: [(reaction: Reaction, at: Double)]
-    private let starts: [Double], beats: [Beat]
+    let beats: [Beat]
+    private let starts: [Double]
 
     enum Sound { case made(Data), taped(URL) }
 
@@ -18,7 +19,7 @@ struct Speech {
                 defer { counted += Self.beats(in: word) }
                 return made.beats.isEmpty ? 0 : made.beats[min(counted, made.beats.count - 1)].at
             }
-            return Speech(sound: .made(made.sound), ms: made.ms, words: spoken, reactions: Self.reactions(words, ms: made.ms), starts: starts, beats: made.beats)
+            return Speech(sound: .made(made.sound), ms: made.ms, words: spoken, reactions: Self.reactions(words, ms: made.ms), beats: made.beats, starts: starts)
         }.value
     }
 
@@ -32,7 +33,7 @@ struct Speech {
             defer { gone += Double(word.count) }
             return talk.isEmpty ? ms * gone / letters : talk[min(talk.count - 1, Int(gone / letters * Double(talk.count)))].at
         }
-        return Speech(sound: .taped(file), ms: ms, words: spoken, reactions: Self.reactions(words ?? "", ms: ms), starts: starts, beats: beats)
+        return Speech(sound: .taped(file), ms: ms, words: spoken, reactions: Self.reactions(words ?? "", ms: ms), beats: beats, starts: starts)
     }
 
     private static func reactions(_ words: String, ms: Double) -> [(reaction: Reaction, at: Double)] { Reaction.found(in: words).map { ($0.reaction, $0.at * ms) } }
