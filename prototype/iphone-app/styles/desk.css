@@ -1,0 +1,37 @@
+#desk { min-height: 100%; }
+#holder { position: relative; }
+#panel h1 { font-size: 34px; font-weight: 900; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+#panel h2 { margin: 26px 0 8px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+#panel p, #panel li { font-size: 15px; line-height: 1.45; color: var(--desk-soft); text-wrap: pretty; }
+#panel h1 + p { margin-top: 10px; font-size: 16px; }
+#panel ul { display: grid; gap: 7px; padding-left: 18px; }
+.jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+.jumps button { min-height: 44px; padding: 0 15px; border-radius: 22px; background: #FFF; box-shadow: inset 0 0 0 1px rgba(33, 26, 21, .16); font-size: 15px; font-weight: 600; }
+.jumps button:hover { box-shadow: inset 0 0 0 1.5px #211A15; }
+.jumps [aria-pressed=true] { background: #211A15; color: #FFF; }
+.leaning { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; min-height: 44px; font-size: 15px; font-weight: 600; }
+.leaning input { width: 100%; height: 44px; accent-color: #FF4526; }
+#panel details { margin-top: 24px; font-size: 13px; color: var(--desk-soft); }
+#panel summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+#panel summary::before { content: "+"; width: 18px; font-weight: 800; }
+#panel details[open] summary::before { content: "–"; }
+#panel details :is(p, a) { font-size: 13px; line-height: 1.5; color: inherit; }
+#ways { display: none; }
+
+@media (min-width: 821px) {
+  body { overflow: hidden; }
+  #desk { height: 100%; display: flex; justify-content: center; gap: clamp(32px, 5vw, 76px); padding: 0 32px; }
+  #holder { flex: none; align-self: center; border-radius: 58px; box-shadow: 0 0 0 11px #17120E, 0 0 0 13px #544A40, 0 34px 70px rgba(60, 35, 10, .3); }
+  #phone { border-radius: calc(47px); }
+  #panel { flex: 0 1 400px; align-self: center; max-height: 100%; overflow: hidden auto; padding: 36px 6px; scrollbar-width: thin; }
+  #panel .off { display: none; }
+}
+@media (max-width: 820px) {
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  #holder { position: absolute; left: 0; top: 0; }
+  #ways { position: fixed; z-index: 5; left: 0; top: 33%; display: grid; place-items: center; width: 32px; height: 118px; }
+  #ways span { writing-mode: vertical-rl; transform: rotate(180deg); padding: 12px 4px; border-radius: 8px 0 0 8px; background: #FFF; color: #1A1A1A; font-size: 11px; font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .2); }
+  #panel { position: fixed; inset: 0; z-index: 10; padding: 24px 22px 40px; background: var(--desk); overflow: hidden auto; transform: translateX(-102%); visibility: hidden; transition: transform .28s, visibility .28s; }
+  #panel.open { transform: none; visibility: visible; }
+  #panel .off { float: right; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px 0 8px; border-radius: 50%; background: #FFF; }
+}
