@@ -77,7 +77,7 @@ export class Recorder {
     this.el.classList.toggle("squeaky", squeaky);
     this.shrink(squeaky ? at / this.limit : 1);
     const every = squeaky ? 70 : 110, tick = Math.floor((at * 1000) / every);
-    if (tick !== this.tick) { this.tick = tick; setMouth(this.el.querySelector(".chef"), still() ? 0 : tick % 7 === 6 ? 0 : tick % 2 ? 0.75 : 0.35); }
+    if (tick !== this.beatNow) { this.beatNow = tick; setMouth(this.el.querySelector(".chef"), still() ? 0 : tick % 7 === 6 ? 0 : tick % 2 ? 0.75 : 0.35); }
   }
   stop() {
     const talked = (performance.now() - this.began) / 1000;

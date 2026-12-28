@@ -32,6 +32,7 @@ export class Feed {
     if (i < 0) return;
     this.scroller.scrollTo({ top: i * PHONE.h, behavior: "instant" });
     app.dishInFront = id;
+    this.near();
   }
   get front() { return this.pages[app.dishInFront]; }
 

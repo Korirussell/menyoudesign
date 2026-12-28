@@ -12,7 +12,7 @@ i, em { font-style: normal; }
 img, svg { display: block; }
 
 .giant { font-weight: 900; font-stretch: 88%; text-transform: lowercase; }
-#phone { --paper: #FFF; position: absolute; left: 0; top: 0; width: 390px; transform-origin: 0 0; overflow: hidden; background: var(--paper); color: var(--ink); user-select: none; -webkit-user-select: none; }
+#phone { --paper: #FFF; position: absolute; left: 0; top: 0; width: 390px; transform-origin: 0 0; overflow: clip; background: var(--paper); color: var(--ink); user-select: none; -webkit-user-select: none; }
 #phone.dark { --paper: #4A342A; --ink: #FBF1E4; --soft: #E3D2C1; --quiet: #CDB7A4; --tray: #E9E2D8; --tomato: #F47A5E; --deep: #FFB3A0; }
 #app, .screen { position: absolute; inset: 0; }
 .cloth { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .13) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .035) 0 1px, transparent 1px 4px), var(--cloth); }
@@ -34,7 +34,7 @@ img, svg { display: block; }
 .pill:disabled { opacity: .35; }
 #phone button:not(.seat, .thing, .tile, .shade, .chomp, .timecard):active { opacity: .8; }
 .link { min-height: 44px; font-size: 15px; font-weight: 600; color: var(--soft); }
-.sheettitle { font-weight: 900; line-height: .95; letter-spacing: -.048em; text-transform: lowercase; word-spacing: .12em; text-wrap: balance; }
+.sheettitle { font-weight: 900; line-height: .95; letter-spacing: -.048em; word-spacing: .12em; text-wrap: balance; }
 .topbar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 50px; padding: 0 12px; text-align: center; }
 .topbar b { font-size: 17px; font-weight: 700; }
 .topbar span { font-size: 14px; font-weight: 600; color: var(--soft); white-space: nowrap; justify-self: end; }

@@ -32,7 +32,7 @@ export function closeSheet(now = false) {
   setTimeout(() => el.remove(), now || still() ? 0 : 280);
   closed?.();
 }
-export const isSheetOpen = () => !!open;
+export const isSheetOpen = () => !!open || !!document.querySelector(".choices.up");
 
 export function choose(title, options) {
   const el = make(`<div class="choices"><button type="button" class="shade" aria-label="Cancel"></button><div role="dialog" aria-label="${esc(title)}"><div class="list"><p>${esc(title)}</p>${options.map((o, i) => `<button type="button" data-tap="pick" data-i="${i}" class="${o.bad ? "bad" : ""}">${esc(o.name)}</button>`).join("")}</div><button type="button" class="cancel" data-tap="off">Cancel</button></div></div>`);
@@ -44,5 +44,11 @@ export function choose(title, options) {
   el.classList.add("up");
 }
 
-export const title = (words, size = 34) => `<h2 class="sheettitle" style="font-size:${size}px">${esc(words.toLowerCase())}</h2>`;
+export const title = (words, size = 34) => `<h2 class="sheettitle" style="font-size:${size}px">${esc(words)}</h2>`;
 export const topBar = (name, note = "") => `<div class="topbar"><button type="button" class="round" data-tap="back" aria-label="Back">${'<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg>'}</button><b>${esc(name)}</b><span>${esc(note)}</span></div>`;
+
+addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const choices = document.querySelector(".choices.up .shade");
+  if (choices) choices.click(); else if (open) closeSheet();
+});

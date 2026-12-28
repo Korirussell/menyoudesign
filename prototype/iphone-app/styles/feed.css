@@ -1,8 +1,8 @@
 .feed .pages { position: absolute; inset: 0; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
 .pages::-webkit-scrollbar, .whole::-webkit-scrollbar { display: none; }
-.page { position: relative; height: var(--tall); overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.page { position: relative; height: var(--tall); overflow: clip; scroll-snap-align: start; scroll-snap-stop: always; }
 .feed .top { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
-.wordmark { display: block; padding-left: 18px; font-size: 30px; line-height: 36px; font-weight: 900; font-style: italic; letter-spacing: -.07em; }
+.wordmark { display: block; padding-left: 18px; font-size: 30px; line-height: 36px; font-weight: 900; letter-spacing: -.07em; }
 .door { position: absolute; z-index: 7; right: 78px; min-width: 60px; height: 44px; padding: 0 13px; display: flex; align-items: center; gap: 9px; border-radius: 22px; background: color-mix(in srgb, var(--paper) 60%, transparent); }
 .door b { font-size: 14px; font-weight: 700; }
 .door i { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #FF4526; color: #FFF; font-size: 13px; font-weight: 800; }

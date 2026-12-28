@@ -2,6 +2,8 @@ import { hash, any, pick, wait } from "../core/dom.js";
 import { HATS, PLAIN } from "../core/hats.js";
 import { recorded } from "../voice/speaker.js";
 import { tune, USUAL } from "../voice/gibberish.js";
+import { learn } from "../voice/gibberish.js";
+import { FIRST, syllable } from "../voice/syllables.js";
 import { PEOPLE, FIRST_FRIENDS } from "./people.js";
 import { DISHES, LATER, SAYINGS } from "./dishes.js";
 
@@ -35,7 +37,7 @@ export const world = {
   devourLeft: true, findable: true, sounds: {}, squeak: USUAL, photosTaken: 0, pushOn: false, heard: new Set(), beaten: {}, tookPart: false,
 
   face: (who) => world.people[who] || PEOPLE[who] || PEOPLE.zoe,
-  name: (who) => (who === "me" ? world.people.me.name : world.face(who).name),
+  name: (who) => (who === "me" ? "you" : world.face(who).name),
   get seated() { return ["me", ...world.friends]; },
   chair: (who) => Math.max(0, world.seated.indexOf(who)),
   dish: (id) => world.dishes.find((d) => d.id === id),
@@ -48,6 +50,7 @@ export const world = {
   },
 
   heats(dish) {
+    if (dish.table) { const ate = dish.table.filter((who) => dish.bites.includes(who)).length; return [{ group: "replay", name: "", table: dish.table, size: dish.table.length, ate, clean: ate === dish.table.length, cleanIn: null }]; }
     return world.groups.filter((g) => g.members.includes(dish.who) && g.members.includes("me")).map((group) => {
       const table = group.members.filter((m) => m !== dish.who), ate = table.filter((m) => dish.bites.includes(m)).length, clean = table.length >= FEWEST && ate === table.length;
       if (clean && !dish.times[group.id]) dish.times[group.id] = Math.max(1, Math.floor((Math.max(...table.map((m) => dish.ateAt[m] || dish.at)) - (dish.calledAt || dish.at)) / 1000));
@@ -117,6 +120,7 @@ export const friendsDo = {
       if (i < reviews) after(when + 2, () => isThere(dish) && !dish.reviews.some((r) => r.who === who) && world.review(dish, { who, words: said[i] }));
       when += any(...gaps);
     });
+    if (dish.who === "me") world.racingUntil = Date.now() + (when + 5) * 1000;
   },
   afterPost(dish) {
     friendsDo.race(dish);
@@ -151,7 +155,8 @@ export const friendsDo = {
 
 export function setTable({ isNew = false, me } = {}) {
   world.later.forEach(clearTimeout);
-  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: {}, devourLeft: true, asked: [], blocked: [], tookPart: false });
+  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: {}, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
+  learn("me", Object.values(world.sounds));
   if (me) Object.assign(world.people.me, me);
   world.friends = isNew ? [] : [...FIRST_FRIENDS];
   world.asks = isNew ? [] : ["jo"];

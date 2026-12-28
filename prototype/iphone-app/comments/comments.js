@@ -35,7 +35,7 @@ const answering = (review) => review.comebacks.findLast((c) => c.who !== "me") |
 class Comments {
   constructor(dish, { to = null, words = "", writes = false } = {}) {
     Object.assign(this, { dish, to });
-    this.sheet = showSheet("large cloth words", `<div class="top"><div>${title("everything said")}<p>${esc(dish.name || `${world.name(dish.who)}'s dish`)}</p></div><button type="button" class="round" data-tap="close" aria-label="Close">${icon("close", 20)}</button></div><div class="lines"></div><div class="field"></div>`, {
+    this.sheet = showSheet("large cloth comments", `<div class="top"><div>${title("everything said")}<p>${esc(dish.name || `${world.name(dish.who)}'s dish`)}</p></div><button type="button" class="round" data-tap="close" aria-label="Close">${icon("close", 20)}</button></div><div class="lines"></div><div class="field"></div>`, {
       name: "everything said",
       closed: () => { page = null; this.recorder?.close(); stopNotes(); app.isTyping = false; },
       taps: {
