@@ -3,7 +3,7 @@ import { world, onChange, setTable } from "./world/world.js";
 import { Feed } from "./feed/feed.js";
 import { dock } from "./feed/dock.js";
 import { stepTilt } from "./feed/tilt.js";
-import { forget } from "./feed/giant-name.js";
+import { forget, letters } from "./feed/giant-name.js";
 import "./feed/chomping.js";
 import "./feed/sticker-sheet.js";
 import { isSheetOpen, closeSheet } from "./core/sheets.js";
@@ -27,7 +27,7 @@ let feed, bar, friends, you, home;
 app.zoom = () => zoom;
 app.isHome = true;
 app.isBusy = () => app.isHome || isSheetOpen() || isPageOpen() || app.tab !== "feed";
-app.redraw = (id) => { feed.update(id); bar.draw(); };
+app.redraw = (id) => { feed.update(id); feed.el.classList.toggle("wide", app.isWhole); bar.draw(); };
 app.go = (tab) => {
   if (tab !== app.tab) app.hush();
   app.tab = tab;
@@ -40,6 +40,7 @@ app.go = (tab) => {
   if (tab === "feed" && app.dishInFront) feed.jumpTo(app.dishInFront);
 };
 app.setDark = (on) => { app.isDark = on; phone.classList.toggle("dark", on); app.redraw(); app.onDark?.(on); };
+app.setLetters = (isMenu) => { letters.isMenu = isMenu; phone.classList.toggle("menu", isMenu); build(); };
 app.goHome = () => { closeSheet(true); sendOutgoing(); home.show(); };
 app.clear = () => { closeSheet(true); document.getElementById("full").replaceChildren(); paint(); if (app.isHome) home.leave(); };
 
@@ -58,6 +59,7 @@ function build() {
   app.go(app.tab);
 }
 
+phone.classList.add("menu");
 setTable();
 fitPhone();
 home = new Home();
@@ -73,7 +75,7 @@ clockIn();
 panel();
 document.getElementById("homebar").addEventListener("click", () => app.goHome());
 document.addEventListener("pointerdown", wake, true);
-document.fonts?.ready.then(() => { forget(); feed.update(); app.go(app.tab); });
+Promise.all([document.fonts?.load("400 50px Caprasimo"), document.fonts?.ready]).catch(() => {}).then(() => { forget(); feed.update(); app.go(app.tab); });
 
 let size = `${innerWidth}x${innerHeight}`, resizing = 0;
 addEventListener("resize", () => {

@@ -1,5 +1,5 @@
 export const DISHES = [
-  { id: "f2", who: "dee", name: "Strawberry cake, day two", photo: "cake_strawberry", homemade: true, says: "it's better on day two. I said what I said. come get a slice before I finish it", bites: ["ben", "noor", "sam", "cam"],
+  { id: "f2", who: "dee", course: "Dessert", name: "Strawberry cake, day two", photo: "cake_strawberry", homemade: true, says: "it's better on day two. I said what I said. come get a slice before I finish it", bites: ["ben", "noor", "sam", "cam"],
     talk: [[["noor", "the strawberries are lined up like a class photo", "voice"], ["dee", "I used a RULER"]], [["sam", "how is there still any left?", "voice"], ["dee", "because I hid it from you, Sam"], ["sam", "fair. very fair"]]] },
   { id: "f3", who: "tre", name: "Garlic ramen", photo: "ramen_garlic", says: "forty minute line. forty! and I would do it again tomorrow", bites: ["cam", "sam", "ben", "dee", "noor"],
     things: [{ kind: "place", name: "Kizuna Ramen" }, { kind: "receipt", from: "Kizuna", total: "$18.50" }, { kind: "photo", faces: ["tre", "ben", "noor"], caption: "we ordered two" }],

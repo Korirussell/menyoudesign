@@ -7,12 +7,13 @@ import { WholeTable } from "./whole-table.js";
 import { BeadChain } from "./bead-chain.js";
 import { giantName } from "./giant-name.js";
 import { PHONE } from "./room.js";
+import { swipes } from "./swipes.js";
 
 const REACH = 1;
 
 export class Feed {
   constructor() {
-    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">menyou</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top}px"></button></section>`);
+    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">menyou</span><span class="tonight">Tonight's menu</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top}px"></button></section>`);
     this.scroller = this.el.querySelector(".pages");
     this.whole = new WholeTable(this);
     this.cord = new BeadChain(() => app.setDark(!app.isDark));
@@ -21,6 +22,7 @@ export class Feed {
     this.pages = {};
     this.moved = 0;
     this.scroller.addEventListener("scroll", () => { this.moved = performance.now(); }, { passive: true });
+    swipes(this);
     onTap(this.el, { friends: () => app.go("friends") });
     this.el.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); this.step(e.key === "ArrowDown" ? 1 : -1); } });
     app.stopTalking = () => { for (const page of Object.values(this.pages)) if (page.stage?.isTalking) page.stage.stop(); };
@@ -39,11 +41,11 @@ export class Feed {
   render() {
     const list = world.feed, held = app.dishInFront, before = this.scroller.scrollTop % PHONE.h;
     this.el.querySelector(".empty")?.remove();
-    for (const id in this.pages) if (!list.some((d) => d.id === id)) { this.pages[id].unmount(); this.pages[id].el.remove(); delete this.pages[id]; }
+    for (const id in this.pages) if (!list.some((d) => d.id === id)) { this.pages[id].unmount(); this.pages[id].slot.remove(); delete this.pages[id]; }
     list.forEach((dish, i) => {
-      if (this.pages[dish.id] && this.pages[dish.id].dish !== dish) { this.pages[dish.id].unmount(); this.pages[dish.id].el.remove(); delete this.pages[dish.id]; }
+      if (this.pages[dish.id] && this.pages[dish.id].dish !== dish) { this.pages[dish.id].unmount(); this.pages[dish.id].slot.remove(); delete this.pages[dish.id]; }
       const page = (this.pages[dish.id] ||= new DishPage(dish));
-      if (this.scroller.children[i] !== page.el) this.scroller.insertBefore(page.el, this.scroller.children[i] || null);
+      if (this.scroller.children[i] !== page.slot) this.scroller.insertBefore(page.slot, this.scroller.children[i] || null);
     });
     if (!list.length) {
       const alone = !world.friends.length;

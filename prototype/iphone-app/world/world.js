@@ -26,7 +26,7 @@ function serve(dish, at) {
     comebacks: rest.map(([who, words], k) => comment(who, words, `comeback:${dish.id}-${i}-${k}`, { at: at + (11 + i * 7 + k * 2) * 60000 }))
   }));
   return {
-    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], sizes: {}, ateAt: {}, reviews: talk, times: { ...dish.times },
+    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, course: dish.course, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], sizes: {}, ateAt: {}, reviews: talk, times: { ...dish.times },
     story: dish.says ? { ...comment(dish.who, dish.says, `story:${dish.id}`, { at }) } : null,
     things: (dish.things || []).map((thing) => { const [x, y, turn] = SPOTS[thing.kind]; return { ...thing, x: (x - 195) / 300, y: (y - 338) / 300, turn }; })
   };
@@ -163,7 +163,7 @@ export function setTable({ isNew = false, me } = {}) {
   world.asks = isNew ? [] : ["jo"];
   world.invites = isNew ? [] : [{ group: "soup", name: "Sunday Soup", from: "ben", people: ["ben", "ava", "max"] }];
   world.groups = isNew ? [] : [{ id: "maple", name: "Maple Street", members: ["me", "ben", "cam", "dee", "tre"], waiting: ["sam"] }, { id: "night", name: "3am Kitchen", members: ["me", "ben", "dee", "noor"], waiting: [] }];
-  let minutes = 14;
+  let minutes = 34;
   world.dishes = isNew ? [] : DISHES.map((dish, i) => { const at = Date.now() - minutes * 60000; minutes += 47 + ((i * 13) % 40); return serve(dish, at); });
   world.unserved = [...LATER];
   tune("me", world.squeak);

@@ -1,7 +1,7 @@
 export const PHONE = { w: 390, h: 844, top: 47 };
 export const MIDDLE = { x: 195, y: 198 }, STAGE = { w: 390, h: 400 };
 export const SIDE = 16, NAME_UP = 199;
-const HEADER = 99, NAME_ROOM = 94, WANTED = 405, MIDDLE_AT = 192, ALONE = 1.16, SHORT = 760, FOOT = { tall: 249, short: 204 }, WITH_THINGS = 0.94;
+const HEADER = 99, NAME_ROOM = 94, WANTED = 405, MIDDLE_AT = 192, ALONE = 1.16, SHORT = 760, FOOT = { tall: 275, short: 204 }, WITH_THINGS = 0.94;
 
 export const THING_SIZES = { receipt: [74, 60], place: [84, 84], photo: [92, 112] };
 

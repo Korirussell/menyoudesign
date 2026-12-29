@@ -1,0 +1,57 @@
+.page { overflow: visible; }
+.page.empty { overflow: clip; }
+.leaf { position: absolute; inset: 0; overflow: clip; box-shadow: 0 -10px 30px rgba(40, 15, 0, .2); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page { view-timeline: --leaf block; }
+    .leaf { animation: arrive linear both, wait linear forwards; animation-timeline: --leaf, --leaf; animation-range: entry 0% entry 100%, exit 0% exit 100%; }
+  }
+}
+@keyframes arrive { from, 80% { border-radius: 38px 38px 0 0; } to { border-radius: 0; } }
+@keyframes wait { to { transform: translateY(100%); } }
+
+.menu .giant { font-family: Caprasimo, serif; font-weight: 400; font-stretch: 100%; text-transform: none; letter-spacing: -.03em; }
+.menu .name.giant { line-height: .94; letter-spacing: -.03em; }
+.menu .sheettitle { word-spacing: 0; }
+.menu :is(.namebox textarea, .telling h2) { font-family: Caprasimo, serif; font-weight: 400; font-stretch: 100%; letter-spacing: -.03em; line-height: .94; }
+.menu :is(.sheettitle, .by .who .course, .when b.course, .tonight, .likes, .price b) { font-family: Caprasimo, serif; font-weight: 400; font-variant-numeric: lining-nums; letter-spacing: -.02em; }
+
+.leader { flex: 1; min-width: 14px; height: 2px; background: radial-gradient(circle, currentColor 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x; opacity: .7; }
+.by .who .course { font-size: 23px; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; }
+.by .who i { opacity: 1; }
+.by .who i b { display: inline; font-size: 13px; }
+
+.acts { gap: 8px; padding: 0 3px 0 5px; }
+.tally { flex: none; max-width: 228px; font-size: 13.5px; text-align: left; opacity: 1; }
+.chomp { margin: 0 -7px 0 0; }
+.likes { min-width: 0; margin: 0; font-size: 25px; }
+.likes:empty::before { content: "0"; }
+.order { display: flex; align-items: center; height: 65px; padding: 5px 0 0 5px; border-top: 4px double currentColor; }
+.newest { flex: 1; min-width: 0; height: 54px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; padding: 0; border-radius: 0; background: none; font-size: 15px; }
+.newest .line { display: flex; align-items: center; gap: 8px; min-width: 0; height: 27px; }
+.newest .words { flex: 0 1 auto; display: block; min-width: 0; height: auto; padding: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.newest .line > .chef { top: 4px; margin-left: 2px; }
+.newest .line > .chef .hat { top: -22%; }
+.newest .icon { display: inline-block; vertical-align: -2px; }
+.newest .line > b { flex: none; }
+.newest .leader { flex: 1; min-width: 18px; }
+.hear { flex: none; margin-right: -4px; }
+.foot .speakup { margin-top: 10px; }
+
+.short .order { height: 42px; }
+.short .newest { height: 40px; }
+.short .acts .leader { display: none; }
+.short .marked { margin-left: -4px; }
+
+.tonight { display: none; padding-left: 18px; font-size: 20px; white-space: nowrap; line-height: 36px; font-weight: 900; letter-spacing: -.03em; }
+.wide .wordmark { display: none; }
+.wide .tonight { display: block; }
+.tile { height: 312px; }
+.when b.course { font-size: 32px; opacity: 1; }
+.price { position: absolute; left: 9px; right: 11px; bottom: 9px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; }
+.price b { font-size: 16px; }
+
+.comments .top { margin: 0 20px; padding: 26px 0 12px; border-bottom: 4px double currentColor; }
+.said .who { align-items: center; }
+.said .who::after { content: ""; flex: 1; height: 2px; margin-right: -4px; background: radial-gradient(circle, currentColor 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x; opacity: .6; }
+.eat { height: 44px; margin-top: -10px; }
