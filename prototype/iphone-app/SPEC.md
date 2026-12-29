@@ -19,6 +19,14 @@ Open it with any static server from this folder. `main.js` puts it together.
 | `world/` | Made-up people and dishes, and what they do back |
 | `voice/` | Gibberish and stand-in recordings |
 
+## Ahead of the app
+
+Changed here from critique, not in `ios/` yet:
+
+- A dish plays in this order: you see the food, the cook talks, everybody eats all of it, the plate stays empty while they walk one lap around it, then each gives a little cough and their piece slides back onto the plate. No shaking, lurching or spraying. Drinks refill through the straws.
+- A bite taken live stays bitten for a few seconds before it goes back the same way.
+- A clean plate still stays clean.
+
 ## Not the same as the phone
 
 - The camera shows a sample dish and a sample face. A photo of your own can be picked, then cut out by hand.

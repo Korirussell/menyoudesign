@@ -29,11 +29,10 @@ export const swat = () => mix(0.2, (s) => { hiss(s, 0.12, 0.9, 1500); tone(s, 20
 export const thud = () => mix(0.34, (s) => { tone(s, 130, 38, 0.32, 0.7, "sine"); hiss(s, 0.09, 0.6, 700); });
 export const chime = () => mix(0.9, (s) => [784, 988, 1175, 1568].forEach((note, i) => tone(s, note, note, 0.5, 0.16, "triangle", i * 0.09)));
 export const click = () => mix(0.05, (s) => { hiss(s, 0.03, 0.5, 3200); tone(s, 1500, 900, 0.03, 0.1, "square"); });
-export const spit = () => mix(0.16, (s) => { hiss(s, 0.09, 0.4, 2300); tone(s, 700, 340, 0.1, 0.1, "sine"); });
 
-export function cough(who) {
-  const low = pitchOf(who) * 0.72;
-  return mix(0.3, (s) => { hiss(s, 0.2, 0.55, 900); tone(s, low * 1.5, low * 0.8, 0.2, 0.16, "saw"); tone(s, 420, 900, 0.09, 0.12, "sine", 0.16); });
+export function ahem(who) {
+  const low = pitchOf(who) * 0.9;
+  return mix(0.3, (s) => { hiss(s, 0.05, 0.07, 1200); tone(s, low, low * 0.9, 0.08, 0.09, "sine"); tone(s, low * 1.12, low * 0.92, 0.11, 0.1, "sine", 0.14); });
 }
 
 export function crunch() {

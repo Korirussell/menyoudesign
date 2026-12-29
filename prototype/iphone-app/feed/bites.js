@@ -16,8 +16,8 @@ export function foodBox(dish) {
   return dish.isCut ? { x: x * page.w, y: y * page.h, w: w * page.w, h: h * page.h } : { x: 0, y: 0, ...page };
 }
 
-export function shares(who, chairOf) {
-  if (who.length < FEWEST) return {};
+export function shares(who, chairOf, fewest = FEWEST) {
+  if (who.length < fewest) return {};
   const ring = who.map((id) => ({ id, chair: chairOf(id), angle: (CHAIRS[chairOf(id) % CHAIRS.length] + 360) % 360 })).sort((a, b) => a.angle - b.angle || a.chair - b.chair);
   const wide = 360 / ring.length, turn = ring.reduce((sum, r, i) => sum + r.angle - i * wide, 0) / ring.length;
   return Object.fromEntries(ring.map((r, i) => [r.id, { from: turn + (i - 0.5) * wide, to: turn + (i + 0.5) * wide }]));

@@ -22,7 +22,7 @@ export class Food {
     this.image = picture(dish.photo);
     this.image.addEventListener("load", () => this.draw(true));
     this.mouthfuls = {};
-    [this.bounce, this.speed, this.table, this.glassSharers] = [0, 0, 0, 0];
+    [this.bounce, this.speed, this.table, this.glassSharers, this.pace] = [0, 0, 0, 0, 0];
     this.draw(true);
   }
 
@@ -42,7 +42,7 @@ export class Food {
   tick(dt) {
     for (const m of Object.values(this.mouthfuls)) {
       if (m.gone === m.goal) continue;
-      const next = m.gone + (m.goal - m.gone) * Math.min(1, dt * (m.goal ? (m.bite.isShare ? 11 : 26) : 13));
+      const next = m.gone + (m.goal - m.gone) * Math.min(1, dt * (this.pace || (m.goal ? (m.bite.isShare ? 11 : 26) : 13)));
       m.gone = still() || Math.abs(next - m.goal) < 0.02 ? m.goal : next;
     }
     if (this.bounce || this.speed) {

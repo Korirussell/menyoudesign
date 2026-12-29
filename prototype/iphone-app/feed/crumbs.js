@@ -1,6 +1,5 @@
 import { any, pick } from "../core/dom.js";
 import { MIDDLE, STAGE } from "./room.js";
-import { insidePlate } from "./thrown.js";
 import { tilt } from "./tilt.js";
 
 const DRY = ["#D9A15C", "#C98C45", "#E6BD7D", "#BA7A3D"], GOLD = ["#F5C445"], MOST = 54, SPACE = 141, SCALE = 2, STAYS = 3, THINS = 0.7;
@@ -46,7 +45,7 @@ export class Crumbs {
     this.sweep();
   }
 
-  sweep() { [this.lying, this.flying, this.drops, this.shown, this.laid] = [[], [], [], 1, 0]; this.stale = this.drew = true; }
+  sweep() { [this.lying, this.flying, this.shown, this.laid] = [[], [], 1, 0]; this.stale = this.drew = true; }
   one(more) { return { colour: pick(this.colours), wet: this.wet, turn: any(0, 3), ...more }; }
 
   lie(x, y, r) {
@@ -62,9 +61,6 @@ export class Crumbs {
     }
   }
   gild() { this.burst(MIDDLE, 34, 1.6, { lands: false, colours: GOLD }); }
-  pourBack(from, glass, count) {
-    for (let i = 0; i < count; i++) this.drops.push(this.one({ from, to: { x: any(glass.x, glass.x + glass.w), y: any(glass.y, glass.y + glass.h) }, r: any(3, 7.5), bow: any(14, 34), time: any(0.24, 0.34), age: -i * 0.014 }));
-  }
 
   tick(dt, eating) {
     const goal = eating ? 1 : 0;
@@ -76,26 +72,9 @@ export class Crumbs {
       for (const c of this.lying) { pen.globalAlpha = c.number % STAYS ? this.shown : 1; if (pen.globalAlpha) speck(pen, c); }
       pen.globalAlpha = 1;
     }
-    if (!this.flying.length && !this.drops.length && !this.drew) return;
+    if (!this.flying.length && !this.drew) return;
     const pen = clear(this.air);
-    this.drops = this.drops.filter((c) => {
-      c.age += dt;
-      const t = Math.max(0, c.age / c.time);
-      if (t >= 1) return false;
-      if (t > 0) speck(pen, { ...c, ...insidePlate({ x: c.from.x + (c.to.x - c.from.x) * t, y: c.from.y + (c.to.y - c.from.y) * t * t - Math.sin(t * Math.PI) * c.bow }, c.r, c.to) });
-      return true;
-    });
-    this.flying = this.flying.filter((c) => {
-      c.life -= dt;
-      c.vx += tilt.push * 700 * dt;
-      c.vy += 620 * dt;
-      c.x += c.vx * dt;
-      c.y += c.vy * dt;
-      if (c.life > 0) { speck(pen, c); return true; }
-      if (c.lands && Math.hypot(c.x - MIDDLE.x, c.y - MIDDLE.y) < SPACE) this.lie(c.x, c.y, Math.min(c.r, 4.2));
-      return false;
-    });
-    this.drew = this.flying.length + this.drops.length > 0;
+    this.drew = this.flying.length > 0;
   }
 
   slide(dt, push) {

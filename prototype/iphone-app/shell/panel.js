@@ -8,6 +8,7 @@ import { setMuted } from "../voice/speaker.js";
 const JUMPS = { feed: "The feed", comments: "Comments", camera: "Post a dish", friends: "Friends", you: "You", signup: "Sign-up", sunday: "Sunday recap", last: "Take the last bite", race: "Friends race your plate", serve: "A friend posts", empty: "No friends yet", home: "Home screen", over: "Start over" };
 const CREDITS = `<details><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>`;
 const DIFFERENT = [
+  "Newer than the app: everybody finishes the dish, circles the empty plate, then politely puts it back.",
   "No camera or mic here. The camera shows a sample dish and selfie, and anything you record plays back as a stand-in voice with stand-in words.",
   "Your friends, their faces and what they say back are made up. Nothing you do is saved or sent.",
   "There's no buzz in your hand, and the tilt slider stands in for tilting your phone.",
@@ -17,7 +18,7 @@ const DIFFERENT = [
 
 export function panel() {
   const el = document.getElementById("panel");
-  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, as it is on your iPhone</h1><p>This is a copy of the newest app code, so you can poke at it from here. Everything in the phone works. Scroll the feed, tap a friend's head, hold the heart.</p>
+  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, as it is on your iPhone</h1><p>This is a copy of the newest app code, plus changes from your notes, so you can poke at it from here. Everything in the phone works. Scroll the feed, tap a friend's head, hold the heart.</p>
     <h2>Jump to</h2><div class="jumps">${Object.entries(JUMPS).map(([id, name]) => `<button type="button" data-tap="jump" data-id="${id}">${name}</button>`).join("")}</div>
     <h2>Settings</h2><div class="jumps"><button type="button" data-tap="dark" aria-pressed="false">Lights off</button><button type="button" data-tap="sound" aria-pressed="false">Mute</button></div>
     <label class="leaning">Tilt the phone<input type="range" min="-30" max="30" value="0"></label>

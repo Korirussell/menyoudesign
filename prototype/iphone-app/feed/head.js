@@ -4,7 +4,8 @@ import { hatSvg } from "../core/hats.js";
 import { world } from "../world/world.js";
 
 const STIFF = 210, DAMP = 19, STEP = 1 / 40, TALL = 62;
-export const WIDE = 64, TO_LIPS = (0.72 - 0.5) * TALL;
+export const WIDE = 64;
+const TO_LIPS = (0.72 - 0.5) * TALL;
 
 const PUFFS = ["M22 34q-8-1-7-8 1-6 8-5 3-7 9-3 6 4 1 10 0 7-11 6z", "M78 34q8-1 7-8-1-6-8-5-3-7-9-3-6 4-1 10 0 7 11 6z"];
 const WISPS = ["M34 50q-8-8 0-16t0-16", "M50 46q-8-8 0-16t0-16", "M66 50q-8-8 0-16t0-16"], HEARTS = [[20, 46], [50, 40], [80, 46]];
@@ -26,7 +27,6 @@ export class Head {
     this.home = { ...this.now };
     this.speed = { x: 0, y: 0, r: 0, s: 0 };
     this.beat = any(0, 6);
-    this.shake = 0;
     this.lips = { x: 0, y: 0 };
     this.wear();
     this.stack(6);
@@ -76,11 +76,11 @@ export class Head {
         this.now[k] += this.speed[k] * h;
       }
     }
-    this.draw(lean, sway, still() ? 0 : any(-0.5, 0.5) * this.shake);
+    this.draw(lean, sway);
   }
 
-  draw(lean = 0, sway = 0, jitter = 0) {
-    const { x, y, r, s } = this.now, size = Math.max(0.001, s), turn = ((r + lean) * Math.PI) / 180, px = x + sway + jitter, py = y + jitter;
+  draw(lean = 0, sway = 0) {
+    const { x, y, r, s } = this.now, size = Math.max(0.001, s), turn = ((r + lean) * Math.PI) / 180, px = x + sway, py = y;
     this.lips = { x: px - Math.sin(turn) * TO_LIPS * size, y: py + Math.cos(turn) * TO_LIPS * size };
     this.el.style.transform = `translate(${(px - WIDE / 2).toFixed(2)}px,${(py - TALL / 2).toFixed(2)}px) rotate(${(r + lean).toFixed(2)}deg) scale(${size.toFixed(3)})`;
   }

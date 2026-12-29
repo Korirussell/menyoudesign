@@ -1,9 +1,9 @@
 import { any } from "../core/dom.js";
 import { MIDDLE } from "./room.js";
 
-const FLIES = 0.34, APART = 0.05, SMALLEST = 0.3, RIM = 141;
+const FLIES = 0.5, APART = 0.06, SMALLEST = 0.4, RIM = 141;
 
-export function insidePlate(spot, reach, landing) {
+function insidePlate(spot, reach, landing) {
   const space = Math.max(RIM - reach, Math.hypot(landing.x - MIDDLE.x, landing.y - MIDDLE.y)), far = Math.hypot(spot.x - MIDDLE.x, spot.y - MIDDLE.y);
   return far <= space ? spot : { x: MIDDLE.x + ((spot.x - MIDDLE.x) / far) * space, y: MIDDLE.y + ((spot.y - MIDDLE.y) / far) * space };
 }
@@ -16,7 +16,7 @@ export class Thrown {
       piece.el.className = "chunk";
       piece.el.style.cssText = `width:${piece.w}px;height:${piece.h}px;visibility:hidden`;
       this.layer.append(piece.el);
-      return { ...piece, bow: any(26, 44), turn: any(-1.4, 1.4), age: -i * APART, from: null };
+      return { ...piece, bow: any(6, 14), turn: any(-0.18, 0.18), age: -i * APART, from: null };
     });
   }
 
