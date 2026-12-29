@@ -10,6 +10,7 @@ import { pop } from "../voice/effects.js";
 import { ago } from "../feed/tally.js";
 import { wave, tapPlay, playNote, stopNotes, isOn, scrubs } from "./notes.js";
 import { Recorder } from "./recorder.js";
+import { speakUp } from "./speak-up.js";
 import { moreMenu, remove } from "./more-menu.js";
 
 const REVIEW = [3, 80], REPLY = [2, 60];
@@ -33,7 +34,7 @@ const canAnswer = (review) => review.who !== "me" || review.comebacks.length > 0
 const answering = (review) => review.comebacks.findLast((c) => c.who !== "me") || review;
 
 class Comments {
-  constructor(dish, { to = null, words = "", writes = false } = {}) {
+  constructor(dish, { to = null, words = "", writes = false, speaks = false } = {}) {
     Object.assign(this, { dish, to });
     this.sheet = showSheet("large cloth comments", `<div class="top"><div>${title("everything said")}<p>${esc(dish.name || `${world.name(dish.who)}'s dish`)}</p></div><button type="button" class="round" data-tap="close" aria-label="Close">${icon("close", 20)}</button></div><div class="lines"></div><div class="field"></div>`, {
       name: "everything said",
@@ -41,20 +42,20 @@ class Comments {
       taps: {
         hear: ({ id }) => { const line = this.find(id); if (isOn(id)) return stopNotes(); playNote(id, speechFor(line), { done: () => line.who !== "me" && app.heardSomeone() }); },
         play: ({ clipOf }) => { const line = this.find(clipOf); tapPlay(clipOf, line.voice, () => app.heardSomeone()); },
-        reply: ({ id }) => { this.to = this.dish.reviews.find((r) => r.id === id).who; this.drawField(true); this.scrollTo(this.to); },
+        reply: ({ id }) => { this.to = this.dish.reviews.find((r) => r.id === id).who; this.drawField(false); this.scrollTo(this.to); },
         more: ({ id }) => { const review = this.dish.reviews.find((r) => r.id === id || r.comebacks.some((c) => c.id === id)), line = this.find(id); moreMenu({ kind: review === line ? "review" : "comeback", dish, line, review }); },
         eat: ({ id }) => { const line = this.find(id); line.iAte = !line.iAte; line.eaten = Math.max(0, line.eaten + (line.iAte ? 1 : -1)); if (line.iAte) { effect(pop()); navigator.vibrate?.(10); } this.bitten = line.iAte ? id : null; changed({ dish: dish.id }); },
-        stop: () => { this.to = null; this.drawField(true); },
+        stop: () => { this.to = null; this.drawField(this.types); },
         send: () => this.send(),
-        mic: () => this.record()
+        speak: () => this.record(), type: () => this.drawField(true)
       }
     });
     this.sheet.el.style.setProperty("--cloth", world.cloth(dish.who));
     scrubs(this.sheet.inside, (id) => this.find(id)?.voice, () => app.heardSomeone());
     this.draw();
-    this.words = words;
-    this.drawField(writes || (!dish.story && !dish.reviews.length && dish.who !== "me"), words);
+    this.drawField(writes, words);
     if (to) this.scrollTo(to);
+    if (speaks) this.record();
   }
 
   find(id) { return [this.dish.story, ...world.lines(this.dish)].find((l) => l?.id === id); }
@@ -72,18 +73,21 @@ class Comments {
     box.scrollTop = at;
   }
 
-  drawField(focus, words) {
+  drawField(types, words) {
+    this.types = types;
     const { dish, to } = this, box = this.sheet.inside.querySelector(".field"), review = dish.reviews.find((r) => r.who === to), typed = words ?? box.querySelector("input")?.value ?? "";
     if (!to && dish.who === "me") { box.innerHTML = dish.reviews.length ? "<p class=\"tip\">Tap Reply to answer a friend</p>" : ""; box.hidden = !dish.reviews.length; return; }
     const last = review && answering(review), prompt = to ? "type your reply" : dish.reviews.some((r) => r.who === "me") ? "say it again, it replaces yours" : "say something";
+    const above = last ? `<p class="answering"><span>replying to ${esc(world.name(last.who))} · “${esc(last.words)}”</span><button type="button" data-tap="stop" aria-label="Stop replying">${icon("close", 14)}</button></p>` : "";
     box.hidden = false;
-    box.innerHTML = `${last ? `<p class="answering"><span>replying to ${esc(world.name(last.who))} · “${esc(last.words)}”</span><button type="button" data-tap="stop" aria-label="Stop replying">${icon("close", 14)}</button></p>` : ""}<form>${chefHead("me", 38)}<label><input id="saying" type="text" autocomplete="off" maxlength="${(to ? REPLY : REVIEW)[1]}" placeholder="${prompt}" aria-label="${to ? "Your reply" : "Your review"}"><button type="submit" aria-label="Send">${icon("play", 18)}</button></label><button type="button" class="mic" data-tap="mic" aria-label="Use your real voice">${icon("mic", 22)}</button></form>`;
+    if (!types) { app.isTyping = false; box.innerHTML = above + speakUp(to ? "Reply out loud" : "Say something"); return; }
+    box.innerHTML = `${above}<form>${chefHead("me", 38)}<label><input id="saying" type="text" autocomplete="off" maxlength="${(to ? REPLY : REVIEW)[1]}" placeholder="${prompt}" aria-label="${to ? "Your reply" : "Your review"}"><button type="submit" aria-label="Send">${icon("play", 18)}</button></label><button type="button" class="mic" data-tap="speak" aria-label="Say it out loud instead">${icon("mic", 22)}</button></form>`;
     const input = box.querySelector("input"), send = box.querySelector("[type=submit]"), check = () => { send.disabled = input.value.trim().length < (to ? REPLY : REVIEW)[0]; app.isTyping = !!input.value || document.activeElement === input; };
     input.value = typed;
     input.addEventListener("input", check);
     box.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); this.send(); });
     check();
-    if (focus) input.focus({ preventScroll: true });
+    input.focus({ preventScroll: true });
   }
 
   scrollTo(who) { this.sheet.inside.querySelector(`[data-talk="${who}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
@@ -156,12 +160,12 @@ function offerUndo(dish, note) {
   run(5);
 }
 
-app.openComments = (dish, options = {}) => { app.hush(); const writes = app.mouthFull === dish.id; app.mouthFull = null; page = new Comments(dish, { writes, ...options }); app.redraw(dish.id); };
+app.openComments = (dish, options = {}) => { app.hush(); app.mouthFull = null; page = new Comments(dish, options); app.redraw(dish.id); };
 app.openMine = (dish) => {
   app.hush();
   const review = dish.reviews.find((r) => r.who === "me"), spoke = world.lines(dish).some((l) => l.who === "me");
   showSheet("table", `<div class="picks">${spoke ? '<button type="button" data-tap="hear">Hear it</button>' : ""}<button type="button" data-tap="say">${review ? "Say it again" : "Say something"}</button>${review ? '<button type="button" data-tap="back">Take it back</button>' : ""}</div>`, {
-    name: "Your head", taps: { hear: () => { closeSheet(); app.feed.pages[dish.id]?.stage?.poke("me"); }, say: () => { closeSheet(); app.openComments(dish, { writes: true }); }, back: () => { closeSheet(); remove({ kind: "review", dish, line: review }); } }
+    name: "Your head", taps: { hear: () => { closeSheet(); app.feed.pages[dish.id]?.stage?.poke("me"); }, say: () => { closeSheet(); app.openComments(dish, { speaks: true }); }, back: () => { closeSheet(); remove({ kind: "review", dish, line: review }); } }
   });
 };
 export const redrawComments = (id) => { if (page && page.dish.id === id) { page.draw(); if (!page.dish.reviews.some((r) => r.who === page.to)) page.to = null; } };

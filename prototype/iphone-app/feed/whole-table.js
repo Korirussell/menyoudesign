@@ -1,7 +1,7 @@
 import { make, esc, still, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { chefHead } from "../core/chef-head.js";
-import { plateSvg, cleanSvg } from "../core/plates.js";
+import { cleanSvg } from "../core/plates.js";
 import { world } from "../world/world.js";
 import { PHONE, MIDDLE, room } from "./room.js";
 import { seat } from "./seating.js";
@@ -9,12 +9,13 @@ import { giantName } from "./giant-name.js";
 import { thingHtml, thingBox } from "./things.js";
 import { clock } from "./tally.js";
 import { outline } from "./bites.js";
+import { underDish } from "./under-dish.js";
 
 const HALF = 0.5, TALL = 283, SKY = 50, PLATE = { x: 195, y: 338 };
 
 function tile(dish) {
   const guests = world.guests(dish).map((who) => ({ who, chair: world.chair(who) })), seats = seat(guests, dish), clean = world.isClean(dish), scale = dish.things.length ? 0.94 : 1.02, at = `left:${PLATE.x - MIDDLE.x}px;top:${PLATE.y - MIDDLE.y}px;transform:scale(${scale});transform-origin:${MIDDLE.x}px ${MIDDLE.y}px`;
-  const food = clean ? `<div class="clean">${cleanSvg({ gold: world.heats(dish).some((h) => h.clean && world.gold(h.group)?.dish === dish), dregs: dish.isDrink ? outline(dish).sauce : null })}</div>` : `${plateSvg(dish.isCut ? dish.plate : "photo")}<img class="${dish.isCut ? "cut" : "whole"}" src="${dish.photo}" alt="">`;
+  const food = clean ? `<div class="clean">${cleanSvg({ gold: world.heats(dish).some((h) => h.clean && world.gold(h.group)?.dish === dish), dregs: dish.isDrink ? outline(dish).sauce : null })}</div>` : `${underDish(dish)}<img class="${dish.isCut ? "cut" : "whole"}" src="${dish.photo}" alt="">`;
   return `<button type="button" class="tile cloth" data-tap="pick" data-dish="${dish.id}" style="--cloth:${world.cloth(dish.who)}" aria-label="${esc(dish.name)}, by ${esc(world.name(dish.who))}"><span class="mini"><span class="stage" style="${at}">${food}${guests.map(({ who }) => { const s = seats[who]; return `<span class="sat" style="left:${MIDDLE.x + s.x - 32}px;top:${MIDDLE.y + s.y - 31}px;transform:rotate(${(s.x / 167) * 9}deg) scale(${s.size})">${chefHead(who, 64)}</span>`; }).join("")}</span>
     ${dish.things.map((t) => { const [w, h] = thingBox(t); return `<span class="thing" style="left:${PLATE.x + t.x * 300 - w / 2}px;top:${PLATE.y + t.y * 300 - h / 2}px;transform:rotate(${t.turn}deg)">${thingHtml(t)}</span>`; }).join("")}
     <span class="when">${chefHead(dish.who, 58)}<b>${clock(dish)}</b></span><span class="named" style="top:548px">${giantName(dish.name, 360, "span")}</span></span></button>`;

@@ -1,6 +1,7 @@
 import { hash } from "../core/dom.js";
 import { RATE } from "./gibberish.js";
 
+export const OWN_SOUNDS = false;
 export const FIRST = ["ba", "ki", "mo"], MORE = ["wee", "nom", "yah", "boo", "pip"], ALL = [...FIRST, ...MORE];
 const VOWELS = { ba: [760, 1220], ki: [310, 2300], mo: [470, 860], wee: [300, 2350], nom: [520, 900], yah: [780, 1300], boo: [330, 780], pip: [380, 2050] };
 const LASTS = 0.34, TAU = 2 * Math.PI;

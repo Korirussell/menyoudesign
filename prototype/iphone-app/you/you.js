@@ -8,6 +8,7 @@ import { PHONE } from "../feed/room.js";
 import { world, changed } from "../world/world.js";
 import { effect } from "../voice/speaker.js";
 import { poke } from "../voice/gibberish.js";
+import { OWN_SOUNDS } from "../voice/syllables.js";
 import { slider, slides, kept, keepsSounds, soundTaps, hasSounds, hearChef, teach } from "./sounds.js";
 
 const STATS = [["Your fastest plate", "Pesto and way too much cheese", "11", "sec"], ["Your usual plate", "The middle one of your last 30 days", "42", "min"], ["First bites", "You got there before anyone", "4", ""], ["Devours you got", "You gave out 5", "3", ""]];
@@ -36,7 +37,7 @@ export class You {
     this.el.style.setProperty("--cloth", world.cloth("me"));
     box.innerHTML = `<div class="myplate"><div class="stage">${plateSvg("porcelain")}</div><button type="button" data-tap="poke" aria-label="Poke your chef">${chefHead("me", 132, { talks: "mychef" })}</button></div>${giantName(me.name, 354)}<p class="handle">@${esc(me.username)}</p>
       <div class="stack"><button type="button" class="pill main" data-tap="friends">Friends and groups</button><button type="button" class="pill clear" data-tap="face">Snap your face again</button></div>
-      <div class="part">${title("Your chef's voice", 28)}<p>${hasSounds() ? "Your own sounds. They say everything you type." : "The house voice, tuned just for you. It says everything you type."}</p>${row("Hear your chef", "", "hello")}<div class="panelbox">${slider(true)}</div>${hasSounds() ? kept() : ""}${row(hasSounds() ? "Record ba, ki and mo again" : "Record your own sounds", "", "teach")}${hasSounds() ? row("Delete your sounds", "", "forget") : ""}</div>
+      <div class="part">${title("Your chef's voice", 28)}<p>${hasSounds() ? "Your own sounds. They say everything you type." : "Voice notes play in your real voice. Anything you type is read out in the house gibberish, tuned just for you."}</p>${row("Hear your chef", "", "hello")}<div class="panelbox">${slider(true)}</div>${hasSounds() ? kept() : ""}${OWN_SOUNDS ? row(hasSounds() ? "Record ba, ki and mo again" : "Record your own sounds", "", "teach") : ""}${hasSounds() ? row("Delete your sounds", "", "forget") : ""}</div>
       <div class="part stats">${giantName("your stats", 354)}<p><b>Only you see this</b></p>${world.isNew ? '<p class="say near">Nothing to count yet. Post something and see how fast it goes.</p>' : `${STATS.map(([name, more, number, unit]) => `<div class="stat"><p><b>${name}</b><span>${more}</span></p><strong class="giant">${number}<small>${unit}</small></strong></div>`).join("")}<p class="advice">Your evening posts get eaten twice as fast as your morning ones.</p>`}</div>
       ${world.isSunday ? world.groups.slice(0, 2).map((g) => `<button type="button" class="plainrow" data-tap="week" data-id="${g.id}"><b>${esc(g.name)}'s week</b><span>Watch</span></button>`).join("") : ""}
       ${row("Username", `@${me.username}`, "username")}${row("Notifications", world.pushOn ? "On" : "Off", "push")}${row("Widget on your home screen", "Show me how", "widget")}${row("Chef key", "MOCK-UPKE-Y234", "key")}<p class="keynote">Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.</p>

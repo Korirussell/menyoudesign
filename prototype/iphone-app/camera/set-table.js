@@ -1,7 +1,7 @@
 import { make, esc, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { icon } from "../core/icons.js";
-import { PLATES, plateSvg } from "../core/plates.js";
+import { PLATES } from "../core/plates.js";
 import { showPage, dropPage } from "../core/pages.js";
 import { world } from "../world/world.js";
 import { PHONE, NAME_UP, room, MIDDLE } from "../feed/room.js";
@@ -10,6 +10,7 @@ import { thingHtml, thingBox, thingName } from "../feed/things.js";
 import { askSheet, checkReceipt, tapePhoto } from "./ask-sheets.js";
 import { finder, shutter, plain } from "./viewfinder.js";
 import { pickFile, ownPhoto } from "./shot.js";
+import { underDish } from "../feed/under-dish.js";
 import { fixCut } from "./fix-cut.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] }, REACH = { left: -161, right: 161, up: -210, down: 182 }, ALONE = 1.02, WITH = 0.94;
@@ -17,7 +18,7 @@ const clean = (total) => (/^\d/.test(total.trim()) ? `$${total.trim()}` : total.
 
 export const served = (serving, plate = serving.plate) => {
   const isPhoto = plate === "photo" || !serving.shot.cut;
-  return `${plateSvg(isPhoto ? "photo" : plate)}<img class="${isPhoto ? "asphoto" : "ascut"}" src="${isPhoto ? serving.shot.photo : serving.shot.cut}" alt="">`;
+  return `${underDish({ isDrink: serving.fare === "drink", isCut: !isPhoto, food: serving.shot.food, plate })}<img class="${isPhoto ? "asphoto" : "ascut"}" src="${isPhoto ? serving.shot.photo : serving.shot.cut}" alt="">`;
 };
 
 export class SetTable {
@@ -30,7 +31,7 @@ export class SetTable {
       back: () => { dropPage(el); back(); },
       fix: () => fixCut(serving.shot, (fixed) => { if (fixed) { serving.shot = fixed; if (serving.plate === "photo") serving.plate = "porcelain"; this.drawPlates(); this.drawTop(); } }),
       next: () => next(),
-      fare: ({ id }) => { serving.fare = id; this.drawFare(); },
+      fare: ({ id }) => { serving.fare = id; this.drawFare(); this.drawPlates(); this.drawTop(); },
       price: () => this.price(), place: () => this.place(), photo: () => this.photo(),
       off: ({ kind }) => this.take(kind)
     });
@@ -46,10 +47,11 @@ export class SetTable {
     this.drawPlates(); this.drawTop(); this.drawFare(); this.drawThings(); this.sizeName();
   }
 
-  get styles() { return this.serving.shot.cut ? Object.keys(PLATES) : ["photo"]; }
+  get isOnCoaster() { return this.serving.fare === "drink" && this.serving.plate !== "photo"; }
+  get styles() { return this.isOnCoaster ? [this.serving.plate] : this.serving.shot.cut ? Object.keys(PLATES) : ["photo"]; }
   drawTop() {
     const { cut } = this.serving.shot;
-    this.el.querySelector("header").innerHTML = `${plain("back", "back", "Back")}<span>${cut ? `${PLATES[this.serving.plate]} · swipe to change` : "Couldn't cut it out, so it's the photo"}</span><button type="button" class="fix" data-tap="fix">${cut ? "Fix cut-out" : "Cut it out"}</button>`;
+    this.el.querySelector("header").innerHTML = `${plain("back", "back", "Back")}<span>${cut ? (this.isOnCoaster ? "On a coaster" : `${PLATES[this.serving.plate]} · swipe to change`) : "Couldn't cut it out, so it's the photo"}</span><button type="button" class="fix" data-tap="fix">${cut ? "Fix cut-out" : "Cut it out"}</button>`;
   }
   drawPlates() {
     const box = this.el.querySelector(".plates");

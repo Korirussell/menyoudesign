@@ -10,9 +10,10 @@ import { world, setTable, changed } from "../world/world.js";
 import { PEOPLE } from "../world/people.js";
 import { shutter } from "../camera/viewfinder.js";
 import { teach } from "../you/sounds.js";
+import { OWN_SOUNDS } from "../voice/syllables.js";
 
 const PROMISES = [
-  "This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews, your chef's three sounds if you record them, and when you use the app.",
+  "This is a test version of MenYou. It saves your name, two face photos, your food photos, your reviews, any voice notes you record, and when you use the app.",
   "Your friends can see what you post. Kori can see everything, to fix bugs and learn from the test. Nothing gets posted anywhere else.",
   "Be kind. No hate, harassment or nudity. You can report or hide anything, and Kori can take it down.",
   "You can stop and delete it all at any time in You, or by asking Kori. Everything is deleted by April 1, 2027.",
@@ -55,7 +56,7 @@ function naming(me) {
 function start(me) {
   setTable({ isNew: true, me: { name: me.name, username: me.username, hat: me.hat } });
   app.go("feed");
-  teach({ isNew: true, done: () => { app.go("feed"); app.greet(); } });
+  if (OWN_SOUNDS) teach({ isNew: true, done: () => { app.go("feed"); app.greet(); } }); else app.greet();
 }
 
 function snapFace(me, { back, done, changing = false }) {

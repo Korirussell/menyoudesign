@@ -1,21 +1,21 @@
 export const DISHES = [
   { id: "f2", who: "dee", name: "Strawberry cake, day two", photo: "cake_strawberry", homemade: true, says: "it's better on day two. I said what I said. come get a slice before I finish it", bites: ["ben", "noor", "sam", "cam"],
-    talk: [[["noor", "the strawberries are lined up like a class photo"], ["dee", "I used a RULER"]], [["sam", "how is there still any left?", "voice"], ["dee", "because I hid it from you, Sam"], ["sam", "fair. very fair"]]] },
+    talk: [[["noor", "the strawberries are lined up like a class photo", "voice"], ["dee", "I used a RULER"]], [["sam", "how is there still any left?", "voice"], ["dee", "because I hid it from you, Sam"], ["sam", "fair. very fair"]]] },
   { id: "f3", who: "tre", name: "Garlic ramen", photo: "ramen_garlic", says: "forty minute line. forty! and I would do it again tomorrow", bites: ["cam", "sam", "ben", "dee", "noor"],
     things: [{ kind: "place", name: "Kizuna Ramen" }, { kind: "receipt", from: "Kizuna", total: "$18.50" }, { kind: "photo", faces: ["tre", "ben", "noor"], caption: "we ordered two" }],
-    talk: [[["ben", "two eggs? who do you know in there"], ["tre", "you just ask nicely..."]], [["noor", "you went WITHOUT me?", "voice"], ["tre", "you said you were studying!"], ["noor", "I was studying the menu"]]] },
+    talk: [[["ben", "two eggs? who do you know in there", "voice"], ["tre", "you just ask nicely..."]], [["noor", "you went WITHOUT me?", "voice"], ["tre", "you said you were studying!"], ["noor", "I was studying the menu"]]] },
   { id: "f5", who: "noor", name: "Tacos in the car", photo: "tacos_paper", says: "I'm parked. the windows are fogged. nobody talk to me for ten minutes", bites: ["tre", "ben", "sam"],
     things: [{ kind: "place", name: "the truck on 5th" }, { kind: "receipt", total: "$9" }],
-    talk: [[["tre", "the green salsa or the red one?"], ["noor", "BOTH. always both"]], [["sam", "your steering wheel is never going to be the same"]]] },
+    talk: [[["tre", "the green salsa or the red one?"], ["noor", "BOTH. always both"]], [["sam", "your steering wheel is never going to be the same", "voice"]]] },
   { id: "f12", who: "cam", name: "Iced tea, extra garden", photo: "drink_iced_tea", drink: true, homemade: true, says: "the mint plant is bald now. it was worth it", bites: ["noor", "tre", "dee"],
-    talk: [[["noor", "is that a drink or a houseplant?"], ["cam", "it's a drink with a view"]], [["tre", "I just bit a glass for you"]]] },
+    talk: [[["noor", "is that a drink or a houseplant?"], ["cam", "it's a drink with a view"]], [["tre", "I just bit a glass for you", "voice"]]] },
   { id: "f6", who: "cam", name: "Kimchi noodles", photo: "ramen_kimchi", homemade: true, says: "ok it's a packet. but I put an EGG in it, so it's cooking", bites: ["ben", "dee"],
-    talk: [[["ben", "that's cooking. I'll allow it"], ["dee", "the judge has spoken"], ["cam", "thank you, your honor"]]] },
+    talk: [[["ben", "that's cooking. I'll allow it", "voice"], ["dee", "the judge has spoken"], ["cam", "thank you, your honor"]]] },
   { id: "f8", who: "tre", name: "Fried dumplings", photo: "dumplings_fried", says: "auntie said take some home. I ate them in the driveway", bites: ["dee", "cam", "noor", "sam", "ben", "me"], times: { maple: 19 },
     things: [{ kind: "place", name: "my auntie's" }, { kind: "photo", faces: ["tre", "cam", "dee", "sam"], caption: "auntie took this" }],
-    talk: [[["dee", "does your auntie want another nephew?"], ["tre", "she already asks about you"]], [["cam", "ten out of ten and I only saw the photo"]]] },
+    talk: [[["dee", "does your auntie want another nephew?"], ["tre", "she already asks about you"]], [["cam", "ten out of ten and I only saw the photo", "voice"]]] },
   { id: "f10", who: "ben", name: "Pancakes, first try", photo: "pancakes_ugly", homemade: true, says: "one is a circle. one is... Ohio?", bites: ["cam", "tre", "noor"],
-    talk: [[["cam", "that is DEFINITELY Ohio"], ["tre", "I'd eat Ohio"], ["ben", "nobody has ever said that before"]]] },
+    talk: [[["cam", "that is DEFINITELY Ohio", "voice"], ["tre", "I'd eat Ohio"], ["ben", "nobody has ever said that before"]]] },
   { id: "f11", who: "noor", name: "Leftover butter noodles", photo: "pasta_butter", homemade: true, bites: ["sam"], talk: [] }
 ];
 

@@ -1,6 +1,6 @@
 import { make, wait, still } from "../core/dom.js";
 import { app } from "../core/app.js";
-import { plateSvg, cleanSvg } from "../core/plates.js";
+import { cleanSvg } from "../core/plates.js";
 import { HATS } from "../core/hats.js";
 import { world } from "../world/world.js";
 import { effect, say, hushSound, speechFor, loudAt, saidBy } from "../voice/speaker.js";
@@ -9,6 +9,7 @@ import * as sounds from "../voice/effects.js";
 import { MIDDLE, STAGE, room } from "./room.js";
 import { seat, LEAN, RIM, halfWide } from "./seating.js";
 import { biteFor, foodBox, outline, pageOf, shares, BIG } from "./bites.js";
+import { underDish } from "./under-dish.js";
 import { Food } from "./food.js";
 import { Head, WIDE } from "./head.js";
 import { Crumbs } from "./crumbs.js";
@@ -20,7 +21,7 @@ import { tilt } from "./tilt.js";
 
 const DOOR = { x: 36, y: -28, r: 0, s: 0.6 }, HOST_SEAT = { x: 195, y: 318, r: 0, s: 1.55 };
 const FLUNG = 330, TALKING = 1.7, SPIEL = 2.75, WINGS = 70, MUNCHING = 1.2, MOUTH_AT = 0.3;
-const ADMIRED = 1300, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
+const ADMIRED = 1300, TAUGHT = 2200, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
 const LAP = 5600, STRIDE = 150, JOINING = 0.16, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
 const LEFT = Symbol("left");
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -31,7 +32,7 @@ export class Stage {
     Object.assign(this, { dish, page, replayed, isReplay: !!replayed, phase: "wait", heads: {}, eaten: new Set(), eating: new Set(), flying: new Set(), run: 0, visit: 0, owed: 0, lap: null, seats: {}, shined: false, isTalking: false });
     this.scale = room.scale(dish);
     const at = `left:${room.middle.x - MIDDLE.x}px;top:${room.middle.y - MIDDLE.y}px;transform:scale(${this.scale});transform-origin:${MIDDLE.x}px ${MIDDLE.y}px`;
-    this.world = make(`<div class="stage world" style="${at}">${plateSvg(dish.isCut ? dish.plate : "photo")}<div class="garnish"></div><div class="clean" hidden></div></div>`);
+    this.world = make(`<div class="stage world${dish.isDrink ? " drink" : ""}" style="${at}">${underDish(dish)}<div class="garnish"></div><div class="clean" hidden></div></div>`);
     this.people = make(`<div class="stage people" style="${at}"></div>`);
     [this.garnish, this.clean] = [this.world.querySelector(".garnish"), this.world.querySelector(".clean")];
     this.food = new Food(dish);
@@ -132,7 +133,9 @@ export class Stage {
     this.begin(async (pause) => {
       const talks = this.dish.story && !this.mine && !world.heard.has(storyLine(this.dish));
       this.showUnheard();
-      await pause(talks ? ADMIRED : 260);
+      this.page.hint?.show();
+      await pause(!talks ? 260 : this.page.hint?.isNeeded ? TAUGHT : ADMIRED);
+      if (talks) this.page.hint?.hide();
       if (talks) await this.spiel(pause);
       await this.feastAfterALook(pause, talks ? AFTER_STORY : SAVOURS);
     });
@@ -280,7 +283,10 @@ export class Stage {
     head.go(head.home);
   }
 
-  leave() { if (this.phase === "full" || this.phase === "feast" || (this.phase === "look" && this.isTalking)) this.stop(); }
+  leave() {
+    this.page.hint?.hide();
+    if (this.phase === "full" || this.phase === "feast" || (this.phase === "look" && this.isTalking)) this.stop();
+  }
   clearAway() {
     if (this.phase === "wait" && !this.eaten.size) return;
     this.leave();
@@ -303,6 +309,7 @@ export class Stage {
     if (this.hungry.length) await pause(look);
     if (this.hungry.length) {
       this.phase = "feast";
+      this.page.hint?.hide();
       this.showUnheard();
       this.layFood();
       if (still()) await this.fadeAway(pause); else await this.feast(pause);
@@ -313,6 +320,7 @@ export class Stage {
     this.crashIn(this.hungry);
     this.shine();
     this.returnSoon();
+    this.page.hint?.show();
   }
   async fadeAway(pause) {
     for (const who of this.dish.bites) { this.food.eat(who, true, true); this.eaten.add(who); }

@@ -29,6 +29,11 @@ const DRAWN = {
   photo: ""
 };
 
+export function coasterSvg([x, y, w, h] = [0.1, 0.1, 0.8, 0.8], page = 236) {
+  const side = (344 - page) / 2, cx = side + (x + w / 2) * page, rx = (w * page) / 2 + 24, ry = rx * 0.3, cy = side + (y + h) * page - ry * 0.55, oval = (dy, r, more) => `<ellipse cx="${cx}" cy="${cy + dy}" rx="${rx * r}" ry="${ry * r}" ${more}/>`;
+  return `<svg class="plate" viewBox="0 0 344 344" aria-hidden="true">${oval(7, 1, `fill="#B98049" stroke="${INK}" stroke-width="1.4"`)}${oval(0, 1, `fill="#E3B27C" stroke="${INK}" stroke-width="1.4"`)}${oval(0, 0.84, 'fill="none" stroke="#B98049" stroke-width="1.6" stroke-dasharray="5 5"')}</svg>`;
+}
+
 export const plateSvg = (style) => `<svg class="plate" viewBox="0 0 344 344" aria-hidden="true">${DRAWN[style] ?? porcelain}</svg>`;
 
 const sparkle = (x, y, size, fill) => `<path d="${SPARKLE}" transform="translate(${172 + x - size / 2} ${172 + y - size / 2}) scale(${size / 40})" fill="${fill}" stroke="${INK}" stroke-width="${1.2 * 40 / size}"/>`;
@@ -39,6 +44,7 @@ export function cleanSvg({ gold = false, dregs = null } = {}) {
   const dish = gold
     ? `${disc(127.3, `fill="#F5C445" stroke="${INK}" stroke-width="1.4"`)}${disc(103.2, 'fill="#FFDF85" stroke="#C48A12" stroke-width="1.6"')}<path d="M${172 + 116 * Math.cos(3.456)} ${172 + 116 * Math.sin(3.456)}A116 116 0 0 1 ${172 + 116 * Math.cos(4.398)} ${172 + 116 * Math.sin(4.398)}" fill="none" stroke="#FFF3CC" stroke-width="7" stroke-linecap="round"/>`
     : porcelain + disc(126, 'fill="#EDF4F8" style="mix-blend-mode:multiply"');
+  const under = dregs && !gold ? '<ellipse cx="172" cy="222" rx="84" ry="25" fill="#B98049" stroke="#1A1A1A" stroke-width="1.4"/><ellipse cx="172" cy="215" rx="84" ry="25" fill="#E3B27C" stroke="#1A1A1A" stroke-width="1.4"/>' : dish;
   const words = gold ? "golden plate" : dregs ? "all gone" : "clean plate", shine = gold ? "#FFF" : "#F7DA92";
-  return `<svg class="plate" viewBox="0 0 344 344" aria-hidden="true">${dish}${dregs ? glass(dregs) : ""}<text x="172" y="${dregs ? 258 : 182}" text-anchor="middle" class="giant" font-size="29" letter-spacing="-1.7" fill="${INK}">${loose(words)}</text>${sparkle(78, -70, 34, shine)}${sparkle(102, -38, 20, shine)}${sparkle(-84, 66, 24, shine)}</svg>`;
+  return `<svg class="plate" viewBox="0 0 344 344" aria-hidden="true">${under}${dregs ? glass(dregs) : ""}<text x="172" y="${dregs ? (gold ? 258 : 276) : 182}" text-anchor="middle" class="giant" font-size="29" letter-spacing="-1.7" fill="${INK}">${loose(words)}</text>${sparkle(78, -70, 34, shine)}${sparkle(102, -38, 20, shine)}${sparkle(-84, 66, 24, shine)}</svg>`;
 }

@@ -1,6 +1,6 @@
 import { onTap, any } from "../core/dom.js";
 import { app } from "../core/app.js";
-import { plateSvg } from "../core/plates.js";
+import { underDish } from "./under-dish.js";
 import { showSheet, closeSheet, title } from "../core/sheets.js";
 import { world, changed } from "../world/world.js";
 
@@ -8,7 +8,7 @@ const ALL = ["star", "heart", "sparkle", "steam", "egg", "toast", "moon", "zzz",
 
 app.openStickers = (dish) => {
   let list = dish.stickers.map((s) => ({ ...s })), held = null;
-  const { inside } = showSheet("fitted", `<div class="stack wide stickers"><div class="count">${title("Stickers")}<span></span></div><div class="board cloth" style="--cloth:${world.cloth(dish.who)}">${plateSvg(dish.isCut ? dish.plate : "photo")}<img class="${dish.isCut ? "ascut" : "asphoto"}" src="${dish.photo}" alt=""><div class="stuck"></div></div><p class="tip soft">Drag to move · tap one to take it off</p><div class="six"></div><button type="button" class="pill main" data-tap="done">Done</button></div>`, { name: "Stickers" });
+  const { inside } = showSheet("fitted", `<div class="stack wide stickers"><div class="count">${title("Stickers")}<span></span></div><div class="board cloth" style="--cloth:${world.cloth(dish.who)}">${underDish(dish)}<img class="${dish.isCut ? "ascut" : "asphoto"}" src="${dish.photo}" alt=""><div class="stuck"></div></div><p class="tip soft">Drag to move · tap one to take it off</p><div class="six"></div><button type="button" class="pill main" data-tap="done">Done</button></div>`, { name: "Stickers" });
   const stuck = inside.querySelector(".stuck"), draw = () => {
     inside.querySelector(".count span").textContent = `${list.length} of ${MOST}`;
     stuck.innerHTML = list.map((s) => `<button type="button" data-id="${s.id}" aria-label="${s.id} sticker, tap to take it off" style="left:${s.x}px;top:${s.y}px;transform:rotate(${s.turn}deg)"><img src="assets/stickers/${s.id}.svg" alt="" draggable="false"></button>`).join("");

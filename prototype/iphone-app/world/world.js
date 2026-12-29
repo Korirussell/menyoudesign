@@ -3,7 +3,7 @@ import { HATS, PLAIN } from "../core/hats.js";
 import { recorded } from "../voice/speaker.js";
 import { tune, USUAL } from "../voice/gibberish.js";
 import { learn } from "../voice/gibberish.js";
-import { FIRST, syllable } from "../voice/syllables.js";
+import { FIRST, OWN_SOUNDS, syllable } from "../voice/syllables.js";
 import { PEOPLE, FIRST_FRIENDS } from "./people.js";
 import { DISHES, LATER, SAYINGS } from "./dishes.js";
 
@@ -109,6 +109,7 @@ export const world = {
 const after = (seconds, act) => world.later.push(setTimeout(act, seconds * 1000));
 const shuffled = (list) => [...list].sort(() => Math.random() - 0.5);
 const eatersBesides = (cook) => shuffled(world.friends.filter((who) => who !== cook && world.isShown(who))).slice(0, 6);
+const aloud = (who, words) => (Math.random() < 0.7 ? recorded(words, who, 1.9) : null);
 const isThere = (dish) => world.dishes.includes(dish);
 
 export const friendsDo = {
@@ -117,7 +118,7 @@ export const friendsDo = {
     let when = from;
     eaters.forEach((who, i) => {
       after(when, () => isThere(dish) && world.eat(dish, who, who === hungry ? "devour" : "chomp"));
-      if (i < reviews) after(when + 2, () => isThere(dish) && !dish.reviews.some((r) => r.who === who) && world.review(dish, { who, words: said[i] }));
+      if (i < reviews) after(when + 2, () => isThere(dish) && !dish.reviews.some((r) => r.who === who) && world.review(dish, { who, words: said[i], voice: aloud(who, said[i]) }));
       when += any(...gaps);
     });
     if (dish.who === "me") world.racingUntil = Date.now() + (when + 5) * 1000;
@@ -155,7 +156,7 @@ export const friendsDo = {
 
 export function setTable({ isNew = false, me } = {}) {
   world.later.forEach(clearTimeout);
-  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: {}, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
+  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: {}, hasDoubleTapped: false, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew || !OWN_SOUNDS ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
   learn("me", Object.values(world.sounds));
   if (me) Object.assign(world.people.me, me);
   world.friends = isNew ? [] : [...FIRST_FRIENDS];

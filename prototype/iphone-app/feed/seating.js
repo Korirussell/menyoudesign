@@ -1,4 +1,4 @@
-import { PHONE, THING_SIZES, NAME_UP, room } from "./room.js";
+import { PHONE, THING_SIZES, room } from "./room.js";
 
 export const CHAIRS = [-46, 134, 46, -134, 178, 2, -75, 90, 112, 68], RIM = 167, LEAN = 9;
 const RADII = [167, 156, 145, 134, 123, 112], SIZES = [1, 0.9, 0.8, 0.7];
@@ -13,7 +13,7 @@ export function obstacles(dish) {
     const spot = room.spot(thing), [w, h] = THING_SIZES[thing.kind];
     return { x: (spot.x - room.middle.x) / scale, y: (spot.y - room.middle.y) / scale, hw: (w / 2) * grown, hh: (h / 2) * grown, turn: thing.turn, round: thing.kind === "place" };
   });
-  const w = HEADER.w / scale, h = HEADER.h / scale, wide = halfWide(dish), nameTop = PHONE.h - NAME_UP - 100 * room.unit;
+  const w = HEADER.w / scale, h = HEADER.h / scale, wide = halfWide(dish), nameTop = PHONE.h - room.footUp - 100 * room.unit;
   things.push({ x: -room.middle.x / scale + w / 2, y: up + h / 2, hw: w / 2, hh: h / 2, turn: 0, round: false });
   return { things, bounds: { left: -wide, right: wide, top: up - 6, bottom: (nameTop - room.middle.y) / scale } };
 }

@@ -12,6 +12,7 @@ import { learn, tune, speak, alone, isTaught } from "../voice/gibberish.js";
 import { playNote } from "../comments/notes.js";
 
 const HELLO = "welcome in! table for one?", MOUTH = "mychef", LONGEST = 1200, SHORTEST = 90;
+
 export const hasSounds = () => FIRST.every((name) => world.sounds[name]);
 export function useSounds() { learn("me", hasSounds() ? ALL.filter((name) => world.sounds[name]).map((name) => world.sounds[name]) : null); tune("me", world.squeak); }
 export const hearChef = () => playNote(MOUTH, speak(HELLO, "me"));

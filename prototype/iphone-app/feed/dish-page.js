@@ -4,11 +4,13 @@ import { icon } from "../core/icons.js";
 import { chefHead } from "../core/chef-head.js";
 import { world } from "../world/world.js";
 import { Stage } from "./stage.js";
-import { PHONE, NAME_UP, room } from "./room.js";
+import { PHONE, room } from "./room.js";
 import { giantName, laid } from "./giant-name.js";
 import { thingHtml, thingName, thingBox, BIGGER } from "./things.js";
 import { tally, clock, newest, said, took, spoken } from "./tally.js";
 import { ChompMark } from "./chomp-mark.js";
+import { LikeHint } from "./like-hint.js";
+import { speakUp } from "../comments/speak-up.js";
 import { moreMenu } from "../comments/more-menu.js";
 
 export class DishPage {
@@ -17,7 +19,8 @@ export class DishPage {
     this.el = make(`<article class="page cloth" data-dish="${dish.id}" style="--cloth:${world.cloth(dish.who)}"></article>`);
   }
   isFront() { return app.dishInFront === this.dish.id && app.tab === "feed" && !app.isWhole; }
-  get nameTop() { return PHONE.h - NAME_UP - laid(this.dish.name, room.nameWide).height; }
+  get nameUp() { return this.dish.who === "me" ? 197 : room.footUp; }
+  get nameTop() { return PHONE.h - this.nameUp - laid(this.dish.name, room.nameWide).height; }
 
   mount() {
     if (this.stage) return;
@@ -29,12 +32,13 @@ export class DishPage {
       this.el.append(make(`<button type="button" class="thing" data-tap="closer" data-i="${i}" aria-label="See the ${esc(thingName(thing))} closer" style="left:${spot.x - w / 2}px;top:${spot.y - h / 2}px;transform:rotate(${thing.turn}deg) scale(${room.unit})">${thingHtml(thing)}</button>`));
     }
     this.el.append(
-      make(`<header class="by" style="top:${PHONE.top + 54}px"><span class="cook">${chefHead(dish.who, 38)}</span><span class="who"><b>${esc(world.name(dish.who))}</b><i>${clock(dish)}${dish.homemade && !dish.things.some((t) => t.kind === "place" && t.name !== "homemade") ? " · homemade" : ""}</i></span><button type="button" class="more" data-tap="more" aria-label="${dish.who === "me" ? "Your dish" : "Report or hide this dish"}">${icon("more")}</button></header>`),
-      make(`<div class="named" style="bottom:${NAME_UP}px">${giantName(dish.name, room.nameWide)}</div>`),
+      make(`<header class="by" style="top:${PHONE.top + 54}px"><span class="cook">${chefHead(dish.who, 38)}</span><span class="who"><b>${esc(world.name(dish.who))}</b><i>${clock(dish)}${dish.homemade && !dish.things.some((t) => t.kind === "place" && t.name !== "homemade") ? " · homemade" : ""}</i><i class="race"></i></span><button type="button" class="more" data-tap="more" aria-label="${dish.who === "me" ? "Your dish" : "Report or hide this dish"}">${icon("more")}</button></header>`),
+      make(`<div class="named" style="bottom:${this.nameUp}px">${giantName(dish.name, room.nameWide)}</div>`),
       this.stage.people, make('<div class="timecard" hidden data-tap="away"></div>'),
-      make('<footer class="foot"><div class="acts"><span class="marked"></span><span class="tally"></span><button type="button" class="words" data-tap="words"></button><i class="gap"></i><button type="button" class="hear" data-tap="hear"></button></div><button type="button" class="newest" data-tap="words"></button></footer>')
+      make(`<footer class="foot"><div class="acts"><span class="marked"></span><b class="likes"></b><button type="button" class="words" data-tap="words"></button><span class="tally"></span><button type="button" class="hear" data-tap="hear"></button></div><button type="button" class="newest" data-tap="words"></button>${speakUp("Say something")}</footer>`)
     );
     this.mark = new ChompMark(dish);
+    this.hint = new LikeHint(this);
     this.el.querySelector(".marked").append(this.mark.el);
     this.wire();
     this.update();
@@ -44,6 +48,7 @@ export class DishPage {
     if (!this.stage) return;
     this.stage.clearAway();
     this.mark.stop();
+    this.hint.hide();
     this.stage = null;
     this.el.replaceChildren();
   }
@@ -51,17 +56,24 @@ export class DishPage {
   update() {
     if (!this.stage) return;
     const { dish } = this, $ = (q) => this.el.querySelector(q), lines = world.lines(dish), last = newest(dish);
+    this.el.classList.toggle("short", room.isShort);
     this.stage.serve();
     this.stage.mess.lay(this.nameTop, app.isDark);
     this.mark.update();
     this.el.style.setProperty("--cloth", world.cloth(dish.who));
     $(".tally").innerHTML = tally(dish).map((line) => `<span>${esc(line)}</span>`).join("");
     $(".tally").classList.toggle("many", tally(dish).length > 1);
-    $(".words").innerHTML = `<span class="glow${app.mouthFull === dish.id ? " on" : ""}"></span>${icon("talk", 26)}${lines.length ? `<b>${lines.length}</b>` : ""}`;
+    $(".words").innerHTML = `${icon("talk", 27)}<b>${lines.length || ""}</b>`;
     $(".words").setAttribute("aria-label", lines.length ? `${lines.length} comments` : "no comments yet");
+    $(".race").textContent = tally(dish).join(" · ");
+    $(".likes").textContent = dish.bites.length || "";
+    $(".likes").setAttribute("aria-label", `${dish.bites.length} likes`);
+    $(".speakup").hidden = dish.who === "me";
+    $(".speakup").classList.toggle("glow", app.mouthFull === dish.id);
+    this.hint.update();
     $(".hear").hidden = !dish.reviews.length && !dish.story;
     this.talking(this.stage.isTalking);
-    $(".newest").innerHTML = last ? `<span><b>${esc(world.name(last.who))}</b>&nbsp; ${esc(said(last))}</span>${lines.length > 1 ? `<i>see all ${lines.length}</i>` : ""}` : "";
+    $(".newest").innerHTML = last ? `${chefHead(last.who, 30)}<span><b>${esc(world.name(last.who))}</b>&nbsp; ${last.voice ? icon("mic", 15) : ""}${esc(said(last))}</span><i>${lines.length > 1 ? `See all ${lines.length}` : "Open"}</i>` : `<span>${dish.who === "me" ? "No comments yet" : "No comments yet. Yours could be first"}</span>`;
   }
   show() { this.update(); }
   talking(on) { const button = this.el.querySelector(".hear"); if (button) { button.innerHTML = icon(on ? "stop" : "play", 26); button.setAttribute("aria-label", on ? "Stop" : "Hear everyone"); } }
@@ -103,6 +115,8 @@ export class DishPage {
         closer: ({ i }) => this.closer(+i),
         more: () => moreMenu({ kind: "dish", dish }),
         words: () => app.openComments(dish),
+        speak: () => app.openComments(dish, { speaks: true }),
+        type: () => app.openComments(dish, { writes: true }),
         hear: () => this.stage.hearEveryone(),
         away: () => this.card(null)
       });
@@ -110,9 +124,9 @@ export class DishPage {
     let tapped = 0, held = 0, wasHeld = false;
     stage.world.addEventListener("pointerdown", () => { wasHeld = false; held = setTimeout(() => { wasHeld = true; app.openComments(dish); }, 520); });
     for (const kind of ["pointerup", "pointercancel", "pointerleave", "pointermove"]) stage.world.addEventListener(kind, (e) => { if (kind !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 5) clearTimeout(held); });
-    stage.world.addEventListener("click", () => {
+    stage.world.addEventListener("click", (e) => {
       if (wasHeld) return;
-      if (tapped) { clearTimeout(tapped); tapped = 0; return app.chomp(dish); }
+      if (tapped) { clearTimeout(tapped); tapped = 0; this.hint.liked(e); return app.chomp(dish); }
       tapped = setTimeout(() => { tapped = 0; this.stage?.replay(); }, 280);
     });
     stage.world.addEventListener("contextmenu", (e) => e.preventDefault());
