@@ -16,8 +16,8 @@ export function looksLike({ name, things }) {
   return openWishes().find((w) => (place && w.place?.toLowerCase() === place) || (w.dish && !(place && w.place) && said.some((word) => words(w.dish.name).includes(word))));
 }
 
-const ATE = 0, CAME = 1, IDEAS = 2;
-const gain = (who, kind, points = 1) => { (world.tally[who] ||= [0, 0, 0])[kind] += points; };
+const ATE = 0, CAME = 1, IDEAS = 2, COOKED = 3;
+const gain = (who, kind, points = 1) => { (world.tally[who] ||= [0, 0, 0, 0])[kind] += points; };
 export const scoreOf = (who) => (world.tally[who] || []).reduce((sum, points) => sum + points, 0);
 export const ranked = () => ["me", ...world.friends].map((who) => ({ who, score: scoreOf(who) })).sort((a, b) => b.score - a.score || (a.who === "me") - (b.who === "me"));
 export function chasing(who) {
@@ -38,5 +38,5 @@ export function finish(key, who = []) {
 }
 
 export function friendFinishes(dish, who, told) {
-  friendsDo.say(POSTS_AFTER, () => { if (!world.dishes.includes(dish) || !world.friends.includes(who)) return; gain("me", IDEAS); gain(who, ATE); changed({ wants: true }); told(); });
+  friendsDo.say(POSTS_AFTER, () => { if (!world.dishes.includes(dish) || !world.friends.includes(who)) return; gain("me", COOKED); gain(who, ATE); changed({ wants: true }); told(); });
 }

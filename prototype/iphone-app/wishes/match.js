@@ -3,6 +3,7 @@ import { app } from "../core/app.js";
 import { chefHead, setMouth } from "../core/chef-head.js";
 import { plateSvg } from "../core/plates.js";
 import { showPage, dropPage } from "../core/pages.js";
+import { room } from "../feed/room.js";
 import { giantName } from "../feed/giant-name.js";
 import { world } from "../world/world.js";
 import { effect } from "../voice/speaker.js";
@@ -18,7 +19,7 @@ export function showMatch(place) {
   const wish = wishFor(place), who = wantersOf(place).slice(0, 3);
   if (!wish || !who.length) return;
   app.hush();
-  const page = showPage("match cloth"), dish = world.dish(wish.dish), choices = days(), both = who.length > 1 ? "all" : "both", them = list(who);
+  const page = showPage(`match cloth${room.isShort ? " tight" : ""}`), dish = world.dish(wish.dish), choices = days(), both = who.length > 1 ? "all" : "both", them = list(who);
   const options = (tap, names, held) => names.map((name) => `<button type="button" data-tap="${tap}" data-name="${name}" aria-pressed="${name === held}">${name}</button>`).join(""), open = PLACES[place]?.until;
   let day = choices[0], time = times(day)[0];
   const when = () => `<p>When?${open ? `<i>Open until ${open}</i>` : ""}</p><div role="group" aria-label="What day">${options("day", choices, day)}</div><div role="group" aria-label="What time">${options("time", times(day), time)}</div>`, draw = () => { page.querySelector(".when").innerHTML = when(); };

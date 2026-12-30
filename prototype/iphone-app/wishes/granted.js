@@ -9,18 +9,19 @@ import { room } from "../feed/room.js";
 import { world, onChange } from "../world/world.js";
 import { list } from "../world/orders.js";
 import { icon } from "../core/icons.js";
+import { emptySeat } from "../together/empty-seat.js";
 import { shareCard } from "../together/share-card.js";
 import { chasing, ranked, scoreOf } from "../world/score.js";
 import { waiting, confirmed } from "../world/company.js";
 import { effect } from "../voice/speaker.js";
 import { crunch, pop } from "../voice/effects.js";
 
-const CHEWS = 6, BEAT = 170, COUNTS = 900, SEATS = 4;
+const CHEWS = 6, BEAT = 170, COUNTS = 900, SEATS = 4, ROW = 5;
 
 export function showGranted({ name, who, from, points }, dish, done) {
   const page = showPage(`match granted cloth${room.isShort ? " tight" : ""}`), table = [...new Set(["me", ...who, ...waiting(dish)])].slice(0, SEATS), asked = waiting(dish), before = scoreOf("me") - points;
   page.style.setProperty("--cloth", "#F4D888");
-  page.innerHTML = `<div class="meeting"><div class="stage">${plateSvg("porcelain")}<img class="${dish.isCut ? "ascut" : "asphoto"}" src="${dish.photo}" alt=""></div>${table.map((id, i) => `<span class="diner at${table.length === 1 ? 2 : i}" data-who="${id}">${chefHead(id, 104)}<em>+1</em></span>`).join("")}</div>${giantName("You ate it", 354)}<p class="lead">${esc(name)} is off your list${from && !who.includes(from) ? `. Good idea, ${esc(world.name(from))}` : ""}</p><div class="tallying"><i class="giant">${before}</i><b class="giant">${before}</b><p><strong>MenYou score</strong><span></span></p></div><div class="waits"></div><div class="posting"><button type="button" class="pill main" data-tap="off">See it on the menu</button><button type="button" class="pill clear" data-tap="share" >${icon("share", 22)}Share</button></div>`;
+  page.innerHTML = `<div class="meeting"><div class="stage">${plateSvg("porcelain")}<img class="${dish.isCut ? "ascut" : "asphoto"}" src="${dish.photo}" alt=""></div>${table.map((id, i) => `<span class="diner at${table.length === 1 ? 2 : i}" data-who="${id}">${asked.includes(id) ? `<u class="empty">${emptySeat(68, world.name(id))}</u>` : ""}${chefHead(id, 104)}<em>+1</em></span>`).join("")}</div>${giantName("You ate it", 354)}<p class="lead">${esc(name)} is off your list${from && !who.includes(from) ? `. Good idea, ${esc(world.name(from))}` : ""}</p><div class="tallying"><i class="giant">${before}</i><b class="giant">${before}</b><p><strong>MenYou score</strong><span></span></p></div><div class="waits"></div><div class="posting"><button type="button" class="pill main" data-tap="share">${icon("share", 22)}Share</button><button type="button" class="pill clear" data-tap="off">Done</button></div>`;
   const heads = [...page.querySelectorAll(".diner .chef")], number = page.querySelector(".tallying b"), note = page.querySelector(".tallying span");
   let chews = 0, shown = before, isCounting = false, isDrawn = false;
   const chewing = setInterval(() => { const isOver = !page.isConnected || chews++ >= CHEWS; if (isOver) clearInterval(chewing); heads.forEach((head, i) => setMouth(head, !isOver && (chews + i) % 2 ? 0.8 : isOver ? 0.7 : 0)); }, BEAT);
@@ -32,7 +33,7 @@ export function showGranted({ name, who, from, points }, dish, done) {
       if (was && !isWaiting && isDrawn) { effect(pop()); if (!still()) seat.querySelector(".chef").animate([{ transform: "scale(1.3)" }, { transform: "none" }], 300); }
     }
     isDrawn = true;
-    page.querySelector(".waits").innerHTML = open.length ? `${open.map((id) => chefHead(id, 38)).join("")}<span>+${open.length} more when ${esc(list(open))} ${open.length > 1 ? "say" : "says"} they were there</span>` : "";
+    page.querySelector(".waits").innerHTML = open.length ? `<span>+${open.length} more when ${esc(list(open))} ${open.length > 1 ? "say" : "says"} they were there</span>` : "";
     page.querySelector(".waits").hidden = !asked.length;
     note.textContent = chasing("me") || "+1 for eating a wish";
     if (isCounting) count();
@@ -48,11 +49,11 @@ export function showGranted({ name, who, from, points }, dish, done) {
 
 const nearby = (who) => {
   const table = ranked().map((row, at) => ({ ...row, at })), mine = table.findIndex((row) => row.who === who);
-  return mine < 0 ? [] : table.filter(({ at }) => at >= Math.min(Math.max(0, mine - 2), Math.max(0, table.length - 4))).slice(0, 4);
+  return mine < 0 ? [] : table.filter(({ at }) => at >= Math.min(Math.max(0, mine - 3), Math.max(0, table.length - ROW))).slice(0, ROW);
 };
 
 export function explainScore(who) {
-  const mine = who === "me", total = scoreOf(who), [ate, came, ideas] = world.tally[who] || [0, 0, 0], near = nearby(who), their = mine ? "your" : "their";
-  const sums = [[ate, `eaten off ${their} wish list`], [came, "for friends who came along"], [ideas, "friends ate something " + (mine ? "you" : "they") + " posted"]];
-  showSheet("fitted", `<div class="scoring"><b class="giant">${total}</b>${title(mine ? "Your MenYou score" : `${world.name(who)}'s MenYou score`, 28)}</div>${chasing(who) ? `<p class="chase">${chasing(who)}</p>` : ""}<ul class="sums">${sums.map(([points, why]) => `<li><b>${points}</b>${why}</li>`).join("")}</ul><p class="tip">Eat a wish with a friend for +2.</p>${near.length > 1 ? `<div class="mates"><div>${near.map((row) => `<span class="${row.who === who ? "self" : ""}">${chefHead(row.who, 62)}<b>${row.score}</b><i>${row.at + 1}. ${row.who === "me" ? "You" : esc(world.name(row.who))}</i></span>`).join("")}</div></div>` : ""}<div class="stack push"><button type="button" class="pill ${mine ? "main" : "clear"}" data-tap="${mine ? "wishes" : "close"}">${mine ? "Open my wish list" : "Got it"}</button></div>`, { name: "MenYou score", taps: { wishes: () => { closeSheet(); app.openWishes(); } } });
+  const mine = who === "me", total = scoreOf(who), [ate, came, ideas, made] = world.tally[who] || [0, 0, 0, 0], near = nearby(who), their = mine ? "your" : "their";
+  const sums = [[made, `for cooking what friends asked for`], [ate, `eaten off ${their} wish list`], [came, "for friends who came along"], [ideas, "for good ideas friends went and ate"]];
+  showSheet("fitted", `<div class="scoring"><b class="giant">${total}</b>${title(mine ? "Your MenYou score" : `${world.name(who)}'s MenYou score`, 28)}</div>${chasing(who) ? `<p class="chase">${chasing(who)}</p>` : ""}<ul class="sums">${sums.map(([points, why]) => `<li><b>${points}</b>${why}</li>`).join("")}</ul><p class="tip">Eat a wish with a friend for +2.</p>${near.length > 1 ? `<div class="mates"><div>${near.map((row) => `<span class="${row.who === who ? "self" : ""}">${chefHead(row.who, 52)}<b>${row.score}</b><i>${row.at + 1}. ${row.who === "me" ? "You" : esc(world.name(row.who))}</i></span>`).join("")}</div></div>` : ""}<div class="stack push"><button type="button" class="pill ${mine ? "main" : "clear"}" data-tap="${mine ? "wishes" : "close"}">${mine ? "Open my wish list" : "Got it"}</button></div>`, { name: "MenYou score", taps: { wishes: () => { closeSheet(); app.openWishes(); } } });
 }

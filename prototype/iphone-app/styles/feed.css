@@ -80,7 +80,7 @@
 .closer.up .note { opacity: 1; }
 
 .page .named { position: absolute; left: 16px; z-index: 3; pointer-events: none; }
-.name.giant { line-height: .94; letter-spacing: -.058em; text-align: left; }
+.name.giant { line-height: .94; letter-spacing: -.046em; text-align: left; }
 .name.giant span { display: block; white-space: nowrap; }
 .timecard { position: absolute; z-index: 5; left: 18px; right: 18px; bottom: 116px; cursor: pointer; animation: rideup .45s cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes rideup { from { transform: translateY(120px); opacity: 0; } }

@@ -4,6 +4,7 @@ export const HATS = {
   mango: { name: "Mango", colour: "#F7DA92", cloths: ["#F4D888", "#EFC27E"] },
   matcha: { name: "Matcha", colour: "#C6E0BE", cloths: ["#C5D5A8", "#DADB9E"] },
   blueberry: { name: "Blueberry", colour: "#86B3DE", cloths: ["#AFCFE8", "#A8D3CE"] },
+  plum: { name: "Plum", colour: "#C3A6DC", cloths: ["#D5C4E6", "#CBB6DC"] },
   pepper: { name: "Pepper", colour: "#8A8A8A", cloths: ["#CBC6C0", "#BCC4CE"] }
 };
 export const PLAIN = "#EFE3CF", GOLD = "#F4D888";

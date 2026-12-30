@@ -8,7 +8,7 @@ export const PEOPLE = {
   dee: { name: "Dee", username: "dee_cooks", hat: "tomato", ...face("jennah") },
   tre: { name: "Tre", username: "tre_cooks", hat: "matcha", ...face("tre") },
   noor: { name: "Noor", username: "noor_cooks", hat: "tomato", ...face("noor") },
-  sam: { name: "Sam", username: "sam_cooks", hat: "pepper", ...face("sam") },
+  sam: { name: "Sam", username: "sam_cooks", hat: "plum", ...face("sam") },
   mika: { name: "Mika", username: "mika_cooks", hat: "mango", common: 2, ...CHEF },
   jo: { name: "Jo", username: "jo_cooks", hat: "pepper", common: 1, ...CHEF },
   lee: { name: "Lee", username: "lee_cooks", hat: "matcha", common: 3, ...CHEF },

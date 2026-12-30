@@ -1,5 +1,6 @@
 import { make, esc, onTap, still } from "../core/dom.js";
 import { app } from "../core/app.js";
+import { icon } from "../core/icons.js";
 import { chefHead } from "../core/chef-head.js";
 import { world } from "../world/world.js";
 import { DishPage } from "./dish-page.js";
@@ -60,7 +61,7 @@ export class Feed {
 
   door() {
     const friends = world.friends.filter(world.isShown).slice(0, 2), waiting = world.asks.length;
-    this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${waiting} request${waiting > 1 ? "s" : ""}</i>` : "");
+    this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${icon("add", 15)}${waiting}</i>` : "");
     this.el.querySelector(".door").setAttribute("aria-label", waiting ? `Friends, ${waiting} waiting` : "Friends");
   }
 

@@ -24,7 +24,7 @@ export function openTicket(id) {
     stop: () => { closeSheet(); cooking(ticket, false); }
   });
 
-  const picks = [...days().slice(0, 3), SOON], dayPicks = `<div class="when" role="group" aria-label="When">${picks.map((name) => `<button type="button" data-tap="day" data-day="${name}" aria-pressed="${name === SOON}">${name}</button>`).join("")}</div>`;
+  const picks = [...days().slice(0, 2), SOON], dayPicks = `<div class="when" role="group" aria-label="When">${picks.map((name) => `<button type="button" data-tap="day" data-day="${name}" aria-pressed="${name === SOON}">${name}</button>`).join("")}</div>`;
   let day = null;
   show(`${sentence(they)} ${who.length > 1 ? "want" : "wants"} this again`, "No rush. They only hear from you if you say yes.", dayPicks + button("main", "cook", "I'll make it") + button("clear", "no", "Not this one"), {
     day: ({ day: name }, button) => { day = name === SOON ? null : name; for (const other of button.parentElement.children) other.setAttribute("aria-pressed", other === button); },

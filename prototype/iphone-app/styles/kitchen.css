@@ -375,10 +375,12 @@
 .hint, .tonight, .bezel .tonight { top: auto; bottom: 30px; }
 .hint { height: 56px; border-radius: 28px; padding: 0 8px 0 22px; animation-name: rise; }
 @keyframes rise { 0% { transform: translateY(90px); opacity: 0; } 8%, 93% { transform: none; opacity: 1; } 100% { opacity: 0; } }
-.tonight { transform: translateY(160px); }
+.tonight { transform: translateY(40px); opacity: 0; transition: transform .3s, opacity .2s; }
+.tonight.on { transform: none; opacity: 1; }
 .tonight .open, .tonight { min-height: 62px; border-radius: 31px; }
 .dock { transition: translate .3s, opacity .3s; }
-#phone:has(.hint, .tonight.on) .dock { translate: 0 90px; opacity: 0; pointer-events: none; }
+.hint, .tonight, .bezel .tonight { bottom: 98px; }
+#phone:has(.hint, .tonight.on) .leaf .foot { opacity: 0; pointer-events: none; }
 .want.hot[aria-label^="ate it"] > span { background: #1A1A1A; }
 .want b { font-size: 17px; }
 .when p i { margin-left: 9px; font-size: 15px; font-weight: 600; }
@@ -387,10 +389,33 @@
 #phone:has(.sheet) .plate-dots { visibility: hidden; }
 .fans { display: flex; align-items: center; gap: 5px; }
 .fans .icon { color: #FF4526; fill: #FF4526; }
-.tab-pill.hot { background: #E2330F; color: #FFF; }
+
 .too { align-items: center; }
 .poke { height: 40px; border-radius: 20px; padding: 0 15px; }
 .planpage .facts u { height: 42px; border-radius: 21px; padding: 0 13px; }
 .waits { line-height: 1.25; }
 .fans i { font-size: 14px; font-weight: 700; white-space: nowrap; }
 .tonight .open span > i { white-space: nowrap; }
+.want b { letter-spacing: -.025em; word-spacing: .06em; }
+.crew [aria-pressed=true] { background: #FFF; color: #1A1A1A; box-shadow: inset 0 0 0 2.5px #1A1A1A; }
+.dark .crew [aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.setting .pill.clear { background: var(--paper); }
+.door i { display: flex; align-items: center; gap: 1px; padding: 0 8px 0 5px; }
+.guest.maybe .emptyseat { opacity: .9; }
+.diner.waiting { display: block; }
+.diner.waiting > :is(.chef, em), .diner:not(.waiting) > .empty { display: none; }
+.waits { min-height: 0; padding: 0; margin: 0 0 22px; }
+.mates b { font-size: 21px; }
+.mates > div { gap: 6px; }
+.guest.maybe .chef { opacity: 1; filter: none; }
+.links { gap: 12px; margin-top: 16px; }
+.links .ticked { position: static; flex: none; width: 26px; height: 26px; }
+.links[aria-pressed=false] .ticked { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+.links[aria-pressed=false] .ticked .icon { visibility: hidden; }
+.saved { display: grid; place-items: end center; width: 82px; height: 82px; }
+.diner > .empty { display: grid; place-items: end center; width: 104px; height: 104px; text-decoration: none; }
+.diner.waiting.at2 { top: calc(50% - 150px); left: 200px; }
+.diner.waiting.at1 { top: calc(50% + 34px); }
+.match.tight .meeting { min-height: 130px; flex-basis: 130px; }
+.match.tight:not(.granted) .meeting .stage { transform: scale(.55); }
+.tonight { padding-right: 9px; }

@@ -21,7 +21,7 @@ import { chefHead } from "../core/chef-head.js";
 import { tilt } from "./tilt.js";
 
 const GRIN = 0.7, CREW = 1.18, SHOULDER = 68, WIDEST = 216, ON_RIM = 128;
-const UP_FRONT = { x: 195, y: 318, r: 0, s: 1.55 }, TALKING = 1.7, SPIEL = 2.05, STANDS = 62, UNDER = 160, ASIDE = [-46, 46, -58, 58], ROOMY = 118, WINGS = 70, MUNCHING = 1.2, MOUTH_AT = 0.3;
+const UP_FRONT = { x: 195, y: 318, r: 0, s: 1.55 }, TALKING = 1.7, SPIEL = 2.05, STANDS = 36, UNDER = 160, ASIDE = [-46, 46, -58, 58], ROOMY = 118, WINGS = 70, MUNCHING = 1.2, MOUTH_AT = 0.3;
 const ADMIRED = 2000, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
 const LAP = 5600, STRIDE = 150, JOINING = 0.16, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
 const LEFT = Symbol("left");

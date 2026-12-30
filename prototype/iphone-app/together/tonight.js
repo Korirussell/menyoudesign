@@ -17,7 +17,7 @@ export function tonight(place) {
   const wish = wishFor(place), who = wantersOf(place), day = soonest();
   if (!wish || wish.plan || who.length < ENOUGH) return;
   nudged.add(wish.id);
-  const { off } = card(`<button type="button" class="open" data-tap="open">${heads(who, 38)}<span><b>${esc(place)}?</b><i>You all want it. ${day} ${times(day)[0]}?</i></span></button><button type="button" class="tab-pill hot" data-tap="yes">Ask them</button>`, (away) => ({
+  const { off } = card(`<button type="button" class="open" data-tap="open">${heads(who, 38)}<span><b>${esc(place)}?</b><i>You ${who.length + 1}, ${day.toLowerCase()} ${times(day)[0]}</i></span></button><button type="button" class="tab-pill hot" data-tap="yes">Ask them</button>`, (away) => ({
     yes: () => { away(); if (!wishFor(place)) return; plan(place, day, times(day)[0]); setTimeout(() => showPlan(place), 320); },
     open: () => { away(); if (wishFor(place)) showMatch(place); }
   }));

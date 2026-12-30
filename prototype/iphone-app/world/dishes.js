@@ -32,7 +32,7 @@ export const TICKETS = [
   { dish: "f15", who: ["sam"] },
   { dish: "f12", who: ["me", "noor"] }
 ];
-export const TALLIES = { me: [7, 4, 1], ben: [5, 3, 1], cam: [4, 2, 0], dee: [9, 6, 6], tre: [9, 5, 3], noor: [8, 5, 1], sam: [3, 1, 0] };
+export const TALLIES = { me: [5, 4, 1, 2], ben: [5, 3, 1, 0], cam: [3, 2, 0, 1], dee: [6, 5, 3, 7], tre: [9, 5, 3, 0], noor: [7, 5, 1, 1], sam: [3, 1, 0, 0] };
 export const WISHES = [{ place: "Juniper Cafe", dish: "f9" }, { place: "The truck on 5th", dish: "f5" }];
 
 export const LATER = [

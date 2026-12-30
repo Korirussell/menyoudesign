@@ -7,12 +7,13 @@ import { topBar, choose } from "../core/sheets.js";
 import { room } from "../feed/room.js";
 import { giantName } from "../feed/giant-name.js";
 import { world, onChange } from "../world/world.js";
+import { emptySeat } from "./empty-seat.js";
 import { times } from "./times.js";
 import { wishFor, planTime, nudge, tellThem, callOff, short } from "../world/orders.js";
 import { wishBy } from "../world/score.js";
 
-const seat = (plan, who) => { const isIn = who === "me" || plan.came.includes(who); return `<span class="guest${isIn ? "" : " maybe"}">${chefHead(who, 82)}<b>${who === "me" ? "You" : esc(world.name(who))}</b>${isIn ? `<i class="ticked">${icon("check", 14)}</i>` : `<button type="button" class="poke" data-tap="nudge" data-who="${who}" ${plan.nudged.includes(who) ? "disabled" : ""}>${plan.nudged.includes(who) ? "Nudged" : "Nudge"}</button>`}</span>`; };
-const quickFor = (held) => ["On my way", "Running late", held.place ? "Booked it" : "Save me some"];
+const seat = (plan, who) => { const isIn = who === "me" || plan.came.includes(who); return `<span class="guest${isIn ? "" : " maybe"}">${isIn ? chefHead(who, 82) : `<span class="saved">${emptySeat(56, "?")}</span>`}<b>${who === "me" ? "You" : esc(world.name(who))}</b>${isIn ? `<i class="ticked">${icon("check", 14)}</i>` : `<button type="button" class="poke" data-tap="nudge" data-who="${who}" ${plan.nudged.includes(who) ? "disabled" : ""}>${plan.nudged.includes(who) ? "Nudged" : "Nudge"}</button>`}</span>`; };
+const quickFor = (held) => held.plan.day === "Tonight" ? ["On my way", "Running late", held.place ? "Booked it" : "Save me some"] : ["Can't wait", "Can we go later?", "Booked it"];
 const line = ({ who, words }) => `<p class="${who === "me" ? "mine" : ""}">${who === "me" ? "" : chefHead(who, 34)}<span>${esc(words)}</span></p>`;
 
 app.openPlan = (wish) => {
