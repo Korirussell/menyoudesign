@@ -18,8 +18,7 @@ import { tickSunday } from "./sunday/sunday.js";
 import { Home } from "./shell/home.js";
 import "./shell/nudges.js";
 import { panel } from "./shell/panel.js";
-import { isFrench, isBeside } from "./core/look.js";
-import { beside } from "./shell/beside.js";
+import "./menu/profile.js";
 import { fitPhone, clockIn, zoom, isPocket } from "./shell/frame.js";
 import { wake } from "./voice/speaker.js";
 
@@ -29,13 +28,11 @@ let feed, bar, friends, you, home;
 app.zoom = () => zoom;
 app.isHome = true;
 app.isBusy = () => app.isHome || isSheetOpen() || isPageOpen() || app.tab !== "feed";
-if (isFrench) app.onFront = (dish) => { phone.style.setProperty("--print", world.ink(dish?.who || "me")); phone.style.setProperty("--stock", world.cloth(dish?.who || "me")); bar?.draw(); };
-app.redraw = (id) => { feed.update(id); feed.el.classList.toggle("wide", !!app.isWhole); if (isFrench) app.onFront(app.isWhole ? null : world.dish(app.dishInFront)); bar.draw(); };
+app.redraw = (id) => { feed.update(id); feed.el.classList.toggle("wide", !!app.isWhole); bar.draw(); };
 app.go = (tab) => {
   if (tab !== app.tab) app.hush();
   app.tab = tab;
   phone.dataset.tab = tab;
-  app.onFront?.(tab === "feed" ? world.dish(app.dishInFront) : null);
   feed.el.hidden = tab !== "feed";
   friends.el.hidden = tab !== "friends";
   you.el.hidden = tab !== "you";
@@ -74,14 +71,13 @@ onChange((what) => {
   if (what.asks || what.feed || what.all || !Object.keys(what).length) { feed.render(); if (app.tab === "friends") friends.draw(); if (app.tab === "you") you.draw(); bar.draw(); }
   if (app.isHome) home.draw();
 });
+home.leave();
 clockIn();
 panel();
 document.getElementById("homebar").addEventListener("click", () => app.goHome());
 document.addEventListener("pointerdown", wake, true);
-Promise.all([isFrench ? document.fonts?.load('700 40px "Old Standard TT"') : null, document.fonts?.ready]).catch(() => {}).then(() => { forget(); feed.update(); app.go(app.tab); });
+Promise.all([document.fonts?.ready]).catch(() => {}).then(() => { forget(); feed.update(); app.go(app.tab); });
 
-if (document.documentElement.dataset.embed) { home.el.hidden = true; app.isHome = false; }
-if (isBeside) beside();
 
 let size = `${innerWidth}x${innerHeight}`, resizing = 0;
 addEventListener("resize", () => {

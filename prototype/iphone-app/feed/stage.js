@@ -4,10 +4,9 @@ import { cleanSvg } from "../core/plates.js";
 import { HATS } from "../core/hats.js";
 import { world } from "../world/world.js";
 import { effect, say, hushSound, speechFor, loudAt, saidBy } from "../voice/speaker.js";
-import { poke as pokeSound } from "../voice/gibberish.js";
 import * as sounds from "../voice/effects.js";
 import { MIDDLE, STAGE, room } from "./room.js";
-import { seat, LEAN, RIM, halfWide } from "./seating.js";
+import { rowOf, pillAt, headerAt, halfWide } from "./seating.js";
 import { biteFor, foodBox, outline, pageOf, shares, BIG } from "./bites.js";
 import { underDish } from "./under-dish.js";
 import { Food } from "./food.js";
@@ -16,21 +15,18 @@ import { Crumbs } from "./crumbs.js";
 import { Thrown } from "./thrown.js";
 import { Straws, sipAt, turnsFor } from "./straws.js";
 import { Mess } from "./mess.js";
-import { isFrench } from "../core/look.js";
 import { Bubble } from "./bubble.js";
 import { tilt } from "./tilt.js";
 
-const DOOR = { x: 36, y: -28, r: 0, s: 0.6 }, HOST_SEAT = { x: 195, y: 318, r: 0, s: 1.55 };
-const FLUNG = 330, TALKING = 1.7, SPIEL = 2.75, WINGS = 70, MUNCHING = 1.2, MOUTH_AT = 0.3;
-const ADMIRED = 1300, TAUGHT = 2200, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
-const LAP = 5600, STRIDE = 150, JOINING = 0.16, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
+const TALKING = 2, SPIEL = 2.75, STEPS_UP = 26, WINGS = 70, MUNCHING = 1, MOUTH_AT = 0.3;
+const ADMIRED = 2000, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
+const EMPTY = 2800, LEANS_BACK = 1.2, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
 const LEFT = Symbol("left");
-const smooth = (t) => t * t * (3 - 2 * t);
-const storyLine = (dish) => `${dish.id} story`, reviewLine = (dish, review) => `${dish.id} ${review.id}`, cleanLine = (dish) => `clean ${dish.id}`;
+const storyLine = (dish) => `${dish.id} story`, cleanLine = (dish) => `clean ${dish.id}`;
 
 export class Stage {
   constructor(dish, page, { replayed } = {}) {
-    Object.assign(this, { dish, page, replayed, isReplay: !!replayed, phase: "wait", heads: {}, eaten: new Set(), eating: new Set(), flying: new Set(), run: 0, visit: 0, owed: 0, lap: null, seats: {}, shined: false, isTalking: false });
+    Object.assign(this, { dish, page, replayed, isReplay: !!replayed, phase: "wait", heads: {}, eaten: new Set(), eating: new Set(), run: 0, visit: 0, owed: 0, shined: false, isTalking: false });
     this.scale = room.scale(dish);
     const at = `left:${room.middle.x - MIDDLE.x}px;top:${room.middle.y - MIDDLE.y}px;transform:scale(${this.scale});transform-origin:${MIDDLE.x}px ${MIDDLE.y}px`;
     this.world = make(`<div class="stage world${dish.isDrink ? " drink" : ""}" style="${at}">${underDish(dish)}<div class="garnish"></div><div class="clean" hidden></div></div>`);
@@ -59,8 +55,8 @@ export class Stage {
     this.food.keep(dish.bites);
     for (const who of this.eaten) if (!dish.bites.includes(who)) this.eaten.delete(who);
     if (this.shined && !this.isClean) this.wipeClean();
-    const guests = world.guests(dish);
-    for (const who in this.heads) if (who !== dish.who && !guests.includes(who)) { this.heads[who].el.remove(); delete this.heads[who]; }
+    const guests = world.eaters(dish);
+    for (const who in this.heads) if (who !== dish.who && this.saying?.head.who !== who && !guests.includes(who)) { this.heads[who].el.remove(); delete this.heads[who]; }
     for (const head of Object.values(this.heads)) head.wear();
     this.dressPlate();
     const hungry = dish.bites.filter((who) => !before.bites.includes(who)), clean = world.isClean(dish);
@@ -69,7 +65,6 @@ export class Stage {
       this.crashIn(this.phase === "look" ? hungry : hungry.filter((who) => who === "me"));
       if (clean && !before.clean) this.shined ? this.celebrate() : this.shine();
     }
-    this.showUnheard();
   }
 
   layFood() {
@@ -87,26 +82,26 @@ export class Stage {
   }
 
   reseat(isServed) {
-    const guests = world.guests(this.dish).map((who) => ({ who, chair: world.chair(who) })).sort((a, b) => a.chair - b.chair), plan = guests.map((g) => g.who + g.chair).join();
+    const eaters = world.eaters(this.dish), plan = eaters.join();
     if (plan === this.plan) return;
     this.plan = plan;
-    const found = seat(guests, this.dish, this.seats);
-    for (const who in found) {
-      const s = found[who], home = { x: MIDDLE.x + s.x, y: MIDDLE.y + s.y, r: (s.x / RIM) * LEAN, s: s.size }, head = this.heads[who];
+    rowOf(this.dish, eaters.length, this.page.rowUp).slice(0, eaters.length).forEach((home, i) => {
+      const who = eaters[i], head = this.heads[who];
       if (head) {
         const resting = head.goal.x === head.home.x && head.goal.y === head.home.y;
         head.home = home;
         if (resting) head.go(home);
-      } else {
-        const one = new Head(who, home);
-        this.heads[who] = one;
-        this.people.append(one.el);
-        this.wire(one);
-        if (isServed) { one.jump({ ...home, s: 0.3 }); one.go(home); }
+        return;
       }
-      this.heads[who].lookIn(s.x);
-    }
-    this.seats = found;
+      const one = this.bring(who, home);
+      if (isServed) { one.jump({ ...home, s: 0.1 }); one.go(home); }
+    });
+  }
+  bring(who, home) {
+    const head = this.heads[who] = new Head(who, home);
+    this.people.append(head.el);
+    head.el.addEventListener("click", (e) => { e.stopPropagation(); this.isTalking ? this.stop() : app.openProfile(who); });
+    return head;
   }
 
   slot(who) { return Math.max(0, this.dish.bites.indexOf(who)); }
@@ -133,9 +128,8 @@ export class Stage {
     this.phase = "full";
     this.begin(async (pause) => {
       const talks = this.dish.story && !this.mine && !world.heard.has(storyLine(this.dish));
-      this.showUnheard();
       this.page.hint?.show();
-      await pause(!talks ? 260 : this.page.hint?.isNeeded ? TAUGHT : ADMIRED);
+      await pause(talks ? ADMIRED : 260);
       if (talks) this.page.hint?.hide();
       if (talks) await this.spiel(pause);
       await this.feastAfterALook(pause, talks ? AFTER_STORY : SAVOURS);
@@ -152,8 +146,11 @@ export class Stage {
     this.food.kick(1.2);
     this.phase = "full";
     this.begin(async (pause) => {
-      await pause(this.dish.story ? ADMIRED : 320);
+      await pause(320);
       if (this.dish.story) await this.spiel(pause);
+      if (this.dish.reviews.length) this.setTalking(true);
+      for (const review of this.dish.reviews) { await this.exchange(review, pause); await pause(140); }
+      this.setTalking(false);
       await this.feastAfterALook(pause, this.dish.story ? AFTER_STORY : SAVOURS);
     });
   }
@@ -162,7 +159,7 @@ export class Stage {
     world.heard.add(storyLine(this.dish));
     this.setTalking(true);
     const head = this.bringHost();
-    head.go({ x: MIDDLE.x, y: MIDDLE.y - 14, r: -3, s: SPIEL });
+    head.go({ x: MIDDLE.x, y: MIDDLE.y - 14, r: -3, s: SPIEL / this.scale });
     effect(sounds.pop());
     await pause(330);
     await this.say(this.dish.story, head, { x: MIDDLE.x, y: 325 }, pause);
@@ -173,8 +170,7 @@ export class Stage {
 
   bringHost() {
     const { who } = this.dish;
-    if (!this.heads[who]) { this.heads[who] = new Head(who, DOOR); this.people.append(this.heads[who].el); this.wire(this.heads[who]); }
-    const host = this.heads[who];
+    const host = this.heads[who] || this.bring(who, headerAt(this.dish));
     clearTimeout(this.hostAway);
     host.stack(12);
     host.hide(false);
@@ -185,7 +181,7 @@ export class Stage {
     const host = this.heads[this.dish.who];
     if (!host || host.isAway) return;
     host.mouth(0);
-    host.go(DOOR);
+    host.go(headerAt(this.dish));
     clearTimeout(this.hostAway);
     this.hostAway = setTimeout(() => { host.hide(true); this.page.hostOut?.(false); }, still() ? 0 : 340);
   }
@@ -194,8 +190,7 @@ export class Stage {
     const speech = speechFor(line);
     this.bubble.fill(speech.words);
     const faces = Object.values(this.heads).filter((h) => h !== head && !h.isAway && h.who !== this.dish.who).map((h) => h.goal);
-    const printed = isFrench && line === this.dish.story && this.page.el.querySelector(".tale span");
-    if (printed) this.bubble.readFrom(printed); else this.bubble.place(this.dish, this.nameTop, faces, head.goal, near);
+    this.bubble.place(this.dish, this.nameTop, faces, head.goal, near);
     this.bubble.appear();
     this.saying = { speech, head, began: performance.now() };
     say(speech.mix, { rate: speech.rate });
@@ -212,35 +207,18 @@ export class Stage {
 
   async exchange(review, pause, only) {
     for (const line of only ? [only] : [review, ...review.comebacks]) {
-      const host = line.who === this.dish.who, head = host ? this.bringHost() : this.heads[line.who];
-      if (!head) continue;
-      const { home } = head, at = host ? HOST_SEAT : { x: home.x + (MIDDLE.x - home.x) * 0.24, y: home.y + (MIDDLE.y - home.y) * 0.24, r: home.r * 0.3, s: TALKING };
+      const host = line.who === this.dish.who, head = host ? this.bringHost() : this.heads[line.who] || this.bring(line.who, pillAt(this.dish)), side = host ? -1 : 1;
       head.stack(11);
-      head.go(at);
+      head.go({ x: MIDDLE.x + side * STEPS_UP, y: MIDDLE.y - 8, r: side * 4, s: TALKING / this.scale });
       effect(sounds.pop());
       await pause(200);
-      await this.say(line, head, { x: at.x, y: at.y > MIDDLE.y ? at.y - (host ? 112 : 118) : at.y + 86 }, pause);
+      await this.say(line, head, { x: MIDDLE.x, y: 312 }, pause);
       await pause(130);
       host ? this.sendHost() : this.settle(line.who);
     }
-    world.heard.add(reviewLine(this.dish, review));
   }
 
-  hearEveryone() {
-    if (this.isTalking) return this.stop();
-    this.play(this.dish.reviews, this.mine || !this.dish.reviews.length || !world.heard.has(storyLine(this.dish)));
-  }
   sayMine(line, review) { this.speak(async (pause) => { this.setTalking(true); await this.exchange(review, pause, line); this.setTalking(false); }); }
-  play(reviews, storyFirst = false) {
-    app.hush();
-    this.finish();
-    this.speak(async (pause) => {
-      this.setTalking(true);
-      if (storyFirst && this.dish.story) { await this.spiel(pause); await pause(160); this.setTalking(true); }
-      for (const review of reviews) { await this.exchange(review, pause); await pause(140); }
-      this.setTalking(false);
-    });
-  }
   speak(words) {
     if (this.phase === "wait") this.phase = "full";
     this.begin(async (pause) => { await words(pause); if (this.phase === "full") await this.feastAfterALook(pause); });
@@ -259,21 +237,15 @@ export class Stage {
       for (const who of this.dish.bites) { this.eaten.add(who); this.food.eat(who, this.isClean); }
       this.eating.clear();
       this.thrown.sweep();
-      this.lap = null;
       this.food.pace = 0;
       this.phase = "look";
       this.layFood();
     }
-    for (const who in this.heads) if (!this.eating.has(who) && !this.flying.has(who)) who === this.dish.who ? this.sendHost() : this.settle(who);
+    for (const who in this.heads) if (!this.eating.has(who)) who === this.dish.who ? this.sendHost() : this.settle(who);
   }
   setTalking(on) {
     this.isTalking = on;
-    this.page.talking?.(on);
-    this.showUnheard();
     if (!on) this.shine();
-  }
-  showUnheard() {
-    for (const [who, head] of Object.entries(this.heads)) head.unheard = this.phase !== "feast" && !this.isTalking && who !== this.dish.who && who !== "me" && this.dish.reviews.some((r) => r.who === who && !world.heard.has(reviewLine(this.dish, r)));
   }
   settle(who) {
     const head = this.heads[who];
@@ -283,6 +255,7 @@ export class Stage {
     this.straws.lift(who);
     head.stack(6);
     head.go(head.home);
+    if (who !== this.dish.who && !world.eaters(this.dish).includes(who)) setTimeout(() => { if (this.heads[who] !== head || this.saying?.head === head || world.eaters(this.dish).includes(who)) return; head.el.remove(); delete this.heads[who]; }, 380);
   }
 
   leave() {
@@ -294,8 +267,7 @@ export class Stage {
     this.leave();
     this.run++;
     this.visit++;
-    this.eaten.clear(); this.eating.clear(); this.flying.clear();
-    this.lap = null;
+    this.eaten.clear(); this.eating.clear();
     this.food.pace = 0;
     this.phase = "wait";
     this.wipeClean();
@@ -312,13 +284,13 @@ export class Stage {
     if (this.hungry.length) {
       this.phase = "feast";
       this.page.hint?.hide();
-      this.showUnheard();
       this.layFood();
+      this.page.eating?.(true);
       if (still()) await this.fadeAway(pause); else await this.feast(pause);
     }
     this.phase = "look";
+    this.page.eating?.(false);
     this.layFood();
-    this.showUnheard();
     this.crashIn(this.hungry);
     this.shine();
     this.returnSoon();
@@ -327,7 +299,7 @@ export class Stage {
   async fadeAway(pause) {
     for (const who of this.dish.bites) { this.food.eat(who, true, true); this.eaten.add(who); }
     if (this.isClean) return pause(900);
-    await pause(LAP * 0.6);
+    await pause(EMPTY);
     for (const who of this.dish.bites) this.food.eat(who, false, true);
     await pause(900);
   }
@@ -335,7 +307,7 @@ export class Stage {
     const gap = Math.min(SLOWEST, TOGETHER / Math.max(1, this.hungry.length - 1)), all = [];
     this.food.pace = UNHURRIED;
     while (this.hungry.length || this.eating.size) {
-      const who = this.hungry.find((id) => !this.flying.has(id));
+      const who = this.hungry[0];
       if (!who) { await pause(40); continue; }
       this.eating.add(who);
       this.eaten.add(who);
@@ -347,7 +319,7 @@ export class Stage {
     for (const who of this.dish.bites) this.food.eat(who, true);
     await pause(420);
     if (!this.isClean) {
-      await this.circle(pause);
+      await this.chew(pause);
       await this.returnPolitely(this.dish.bites, pause);
     }
     this.food.pace = 0;
@@ -364,29 +336,11 @@ export class Stage {
     this.settle(who);
   }
 
-  async circle(pause) {
-    const walkers = Object.values(this.heads).filter((h) => h.who !== this.dish.who && !this.flying.has(h.who)).map((head) => {
-      const x = head.home.x - MIDDLE.x, y = head.home.y - MIDDLE.y;
-      return { head, far: Math.hypot(x, y), from: (Math.atan2(y, x) * 180) / Math.PI };
-    }).sort((a, b) => a.from - b.from);
-    if (!walkers.length) return pause(LAP * 0.5);
-    const apart = 360 / walkers.length, turn = walkers.reduce((sum, w, i) => sum + w.from - i * apart, 0) / walkers.length;
-    walkers.forEach((w, i) => { w.even = turn + i * apart; w.head.stack(7); });
-    this.lap = { walkers, began: performance.now() };
-    for (let chewed = 0; chewed < LAP; chewed += 200) {
-      if (chewed < LAP * 0.45) walkers.forEach(({ head }, i) => head.mouth((chewed / 200 + i) % 2 ? 0.35 : 0));
+  async chew(pause) {
+    for (let chewed = 0; chewed < EMPTY; chewed += 200) {
+      this.dish.bites.forEach((who, i) => this.heads[who]?.mouth(chewed < EMPTY * 0.7 && (chewed / 200 + i) % 2 ? 0.35 : 0));
       await pause(200);
     }
-    this.lap = null;
-    for (const { head } of walkers) this.settle(head.who);
-    await pause(300);
-  }
-  walk() {
-    const t = Math.min(1, (performance.now() - this.lap.began) / LAP), joined = smooth(Math.min(1, t / JOINING, (1 - t) / JOINING)), wide = Math.min(STRIDE, halfWide(this.dish) - 36);
-    this.lap.walkers.forEach(({ head, far, from, even }, i) => {
-      const angle = ((from + (even - from) * joined + smooth(t) * 360) * Math.PI) / 180, step = t * 34 + i * 1.7;
-      head.go({ x: MIDDLE.x + Math.cos(angle) * (far + (wide - far) * joined), y: MIDDLE.y + Math.sin(angle) * (far + (STRIDE - far) * joined) - Math.abs(Math.sin(step)) * 7 * joined, r: Math.sin(step) * 7 * joined, s: 1 });
-    });
   }
 
   async biteShare(who, head, pause) {
@@ -447,10 +401,10 @@ export class Stage {
       this.food.eat(who, false);
       await pause(RETURNING);
     } else {
-      const { at, side } = this.spot(who), { home } = head;
+      const { side } = this.spot(who), near = this.atBite(who);
       head.stack(8);
-      head.go({ x: home.x + (at.x - home.x) * 0.32, y: home.y + (at.y - home.y) * 0.32, r: side * -8, s: 1 });
-      await pause(240);
+      head.go({ x: MIDDLE.x + (near.x - MIDDLE.x) * LEANS_BACK, y: MIDDLE.y + (near.y - MIDDLE.y) * LEANS_BACK, r: side * -8, s: MUNCHING });
+      await pause(330);
       effect(sounds.ahem(who));
       head.mouth(0.4);
       this.thrown.give(who, this.food.chunks(who, foodBox(this.dish)));
@@ -513,7 +467,6 @@ export class Stage {
       }
       this.eating.delete(who);
       this.settle(who);
-      this.showUnheard();
       this.shine();
       this.returnSoon();
     } catch (e) { if (e !== LEFT) throw e; }
@@ -548,9 +501,9 @@ export class Stage {
     const low = MIDDLE.y + 18;
     head.stack(30);
     head.mouth(1);
-    head.go({ x: MIDDLE.x, y: low - 74, r: -8, s: 2.9 });
+    head.go({ x: MIDDLE.x, y: low - 74, r: -8, s: 2.5 });
     await pause(quickly ? 260 : 400);
-    head.go({ x: MIDDLE.x, y: low, r: 5, s: 2.5 });
+    head.go({ x: MIDDLE.x, y: low, r: 5, s: 2.2 });
     await pause(110);
     head.mouth(0);
     this.food.eat(who, true);
@@ -575,25 +528,6 @@ export class Stage {
   }
   quake() { for (const part of [this.world, this.people]) part.animate([[0, 0], [-9, 6], [8, -5], [-6, -4], [4, 3], [0, 0]].map(([x, y]) => ({ translate: `${x}px ${y}px` })), { duration: 280 }); }
 
-  canSwat(who) { return this.phase !== "feast" && who !== this.dish.who && who !== "me" && !this.flying.has(who) && !this.eating.has(who) && this.saying?.head.who !== who; }
-  async swat(who, way) {
-    if (!this.canSwat(who)) return;
-    const head = this.heads[who], side = way ?? (head.now.x < MIDDLE.x ? -1 : 1), pause = this.visiting();
-    this.flying.add(who);
-    effect(sounds.swat());
-    this.food.kick(1.2);
-    head.stack(14);
-    head.go({ x: head.now.x + side * FLUNG, y: head.now.y - 90, r: side * 560, s: 1 });
-    if (!still()) this.crumbs.burst(head.now, 9);
-    try {
-      await pause(440);
-      head.jump({ x: MIDDLE.x - side * FLUNG, y: 330, r: 0, s: 1 });
-      effect(sounds.pop());
-      if (this.eaten.has(who) && !this.shined && this.phase === "look") await this.biteAgain(head, pause);
-      this.flying.delete(who);
-      this.settle(who);
-    } catch (e) { if (e !== LEFT) throw e; }
-  }
   async biteAgain(head, pause) {
     const drink = this.dish.isDrink;
     head.mouth(drink ? 0 : 1);
@@ -609,38 +543,6 @@ export class Stage {
     head.suck(false);
   }
 
-  poke(who) {
-    if (who === this.dish.who) return this.stop();
-    if (this.phase === "feast") return;
-    const own = this.dish.reviews.filter((r) => r.who === who), topics = own.length ? own : this.dish.reviews.filter((r) => r.comebacks.some((c) => c.who === who)).slice(0, 1);
-    if (topics.length) return this.play(topics);
-    if (this.canSwat(who)) return this.swat(who);
-    if (this.isTalking || this.flying.has(who) || this.eating.has(who)) return;
-    this.heads[who]?.kick({ r: 160, s: 9 });
-    effect(pokeSound(who));
-    app.toast(`${who === "me" ? "You" : world.name(who)} ${this.dish.isDrink ? "sipped" : "chomped"} this one`);
-  }
-
-  wire(head) {
-    const { el, who } = head;
-    let start = null, held = 0, done = false;
-    el.addEventListener("pointerdown", (e) => {
-      start = { x: e.clientX, y: e.clientY };
-      done = false;
-      clearTimeout(held);
-      held = setTimeout(() => { done = true; start = null; who === "me" ? app.openMine(this.dish) : app.openComments(this.dish); }, 520);
-    });
-    el.addEventListener("pointermove", (e) => {
-      if (!start) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (Math.hypot(dx, dy) > 8) clearTimeout(held);
-      if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) { start = null; done = true; this.swat(who, dx < 0 ? -1 : 1); }
-    });
-    for (const kind of ["pointerup", "pointercancel", "pointerleave"]) el.addEventListener(kind, () => { clearTimeout(held); start = null; });
-    el.addEventListener("contextmenu", (e) => e.preventDefault());
-    el.addEventListener("click", (e) => { e.stopPropagation(); if (!done) this.poke(who); });
-  }
-
   async finishTogether() {
     const { left } = this.food, pause = this.visiting();
     if (this.finishing) return;
@@ -652,12 +554,12 @@ export class Stage {
           await pause(i * 50);
           const head = this.heads[who];
           head?.stack(12);
-          if (head && !this.flying.has(who)) await this.biteAgain(head, pause);
+          if (head) await this.biteAgain(head, pause);
           this.food.eat(who, true);
         } catch (e) { if (e !== LEFT) throw e; }
       });
       await pause(700 + left.length * 50);
-      for (const who of left) { this.eating.delete(who); if (!this.flying.has(who)) this.settle(who); }
+      for (const who of left) { this.eating.delete(who); this.settle(who); }
       this.finishing = false;
       this.shine();
     } catch (e) { this.finishing = false; if (e !== LEFT) throw e; }
@@ -670,7 +572,7 @@ export class Stage {
     this.clean.innerHTML = cleanSvg({ gold: this.hasTurnedGold, dregs: this.dish.isDrink ? outline(this.dish).sauce : null }) + '<i class="glint"></i>';
     this.clean.hidden = false;
     this.world.classList.add("washed");
-    for (const who in this.heads) if (who !== this.dish.who && !this.flying.has(who)) this.settle(who);
+    for (const who in this.heads) if (who !== this.dish.who) this.settle(who);
     this.celebrate();
   }
   wipeClean() {
@@ -696,7 +598,7 @@ export class Stage {
       if (this.isGold) await this.gild(pause);
       if (!this.shined) return;
       world.heard.add(cleanLine(this.dish));
-      this.page.card?.(world.race(this.dish));
+      if (this.isGold) this.page.card?.(world.race(this.dish));
       this.page.show?.();
     } catch (e) { if (e !== LEFT) throw e; } finally { this.celebrating = false; }
   }
@@ -721,7 +623,6 @@ export class Stage {
 
   tick(dt, now) {
     this.thrown.tick(dt, (who) => this.heads[who]?.lips, (who) => this.food.eat(who, false, true));
-    if (this.lap) this.walk();
     this.food.tick(dt);
     this.mess.tick(dt);
     if (this.saying) {
@@ -734,7 +635,7 @@ export class Stage {
     for (const [who, head] of Object.entries(this.heads)) {
       if (head.isAway) continue;
       const lean = still() ? 0 : tilt.turn * 0.85 + Math.sin(now * 2.1 + head.beat) * 2.4;
-      head.tick(dt, lean, who === this.dish.who || this.flying.has(who) ? 0 : this.kept(head, lean, still() ? 0 : tilt.push * 26));
+      head.tick(dt, lean, who === this.dish.who ? 0 : this.kept(head, lean, still() ? 0 : tilt.push * 26));
     }
     this.straws.tick(dt, this.heads);
     this.crumbs.tick(dt, this.dish.isDrink || this.eating.size > 0);

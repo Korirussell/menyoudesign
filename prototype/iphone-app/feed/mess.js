@@ -1,4 +1,3 @@
-import { isFrench } from "../core/look.js";
 import { hash, dice, still } from "../core/dom.js";
 import { world } from "../world/world.js";
 import { CHAIRS } from "./seating.js";
@@ -56,8 +55,7 @@ export class Mess {
     this.marks = {};
   }
 
-  lay(...given) { if (!isFrench) this.stain(...given); }
-  stain(nameTop, dark) {
+  lay(nameTop, dark) {
     const free = PLACES.map((_, i) => i), eaters = this.dish.bites.filter(world.isShown);
     for (const who in this.marks) if (!eaters.includes(who)) this.clear(who);
     for (const who of eaters) {

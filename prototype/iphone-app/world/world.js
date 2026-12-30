@@ -6,8 +6,6 @@ import { learn } from "../voice/gibberish.js";
 import { FIRST, OWN_SOUNDS, syllable } from "../voice/syllables.js";
 import { PEOPLE, FIRST_FRIENDS } from "./people.js";
 import { DISHES, LATER, SAYINGS } from "./dishes.js";
-import { print } from "./papers.js";
-import { isFrench } from "../core/look.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] };
 export const FEWEST = 3, BITES = 5;
@@ -28,7 +26,7 @@ function serve(dish, at) {
     comebacks: rest.map(([who, words], k) => comment(who, words, `comeback:${dish.id}-${i}-${k}`, { at: at + (11 + i * 7 + k * 2) * 60000 }))
   }));
   return {
-    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, course: dish.course, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], sizes: {}, ateAt: {}, reviews: talk, cleanIn: dish.cleanIn || null,
+    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, course: dish.course, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], passes: [...(dish.passes || [])], sizes: {}, ateAt: {}, reviews: talk, cleanIn: dish.cleanIn || null,
     story: dish.says ? { ...comment(dish.who, dish.says, `story:${dish.id}`, { at }) } : null,
     things: (dish.things || []).map((thing) => { const [x, y, turn] = SPOTS[thing.kind]; return { ...thing, x: (x - 195) / 300, y: (y - 338) / 300, turn }; })
   };
@@ -44,11 +42,12 @@ export const world = {
   chair: (who) => Math.max(0, world.seated.indexOf(who)),
   dish: (id) => world.dishes.find((d) => d.id === id),
   isShown: (who) => !world.hidden.has(`chef:${who}`),
-  get feed() { return world.dishes.filter((d) => world.isShown(d.who) && !world.hidden.has(`dish:${d.id}`) && (d.who === "me" || world.friends.includes(d.who))); },
+  get menus() { return [...new Set(world.shown.map((d) => d.who))].map((who) => ({ who, dishes: world.shown.filter((d) => d.who === who) })); },
+  get feed() { return world.menus.flatMap((menu) => menu.dishes); },
+  menuOf: (who) => world.shown.filter((d) => d.who === who),
+  get shown() { return world.dishes.filter((d) => world.isShown(d.who) && !world.hidden.has(`dish:${d.id}`) && (d.who === "me" || world.friends.includes(d.who))); },
 
-  cloth: (who) => (isFrench ? print(world.dyed(who))[0] : world.dyed(who)),
-  ink: (who) => print(world.dyed(who))[1],
-  dyed(who) {
+  cloth(who) {
     const { hat } = world.face(who), same = world.seated.filter((id) => world.face(id).hat === hat), cloths = HATS[hat]?.cloths;
     return cloths ? cloths[Math.max(0, same.indexOf(who)) % cloths.length] : PLAIN;
   },
@@ -62,18 +61,26 @@ export const world = {
   },
   sharers: (dish) => world.race(dish)?.table || [],
   isClean: (dish) => !!world.race(dish)?.clean,
-  guests: (dish) => [...new Set([...dish.bites, ...dish.reviews.flatMap((r) => [r.who, ...r.comebacks.map((c) => c.who)])])].filter((who) => who !== dish.who && world.isShown(who)),
+  eaters: (dish) => dish.bites.filter(world.isShown),
+  passers: (dish) => dish.passes.filter(world.isShown),
   get gold() { return world.feed.filter(world.isClean).map((dish) => ({ dish, seconds: dish.cleanIn })).sort((a, b) => a.seconds - b.seconds)[0] || null; },
   lines: (dish) => dish.reviews.flatMap((r) => [r, ...r.comebacks]),
 
   eat(dish, who, size = "chomp") {
     if (dish.bites.includes(who)) return;
     const old = world.gold;
+    dish.passes = dish.passes.filter((id) => id !== who);
     dish.bites.push(who);
     dish.sizes[who] = size;
     dish.ateAt[who] = Date.now();
     if (who === "me" && size === "devour") world.devourLeft = false;
     if (old && world.gold.dish !== old.dish) world.beaten = old.seconds;
+    changed({ dish: dish.id });
+  },
+
+  pass(dish, who) {
+    if (dish.bites.includes(who)) return;
+    dish.passes = dish.passes.includes(who) ? dish.passes.filter((id) => id !== who) : [...dish.passes, who];
     changed({ dish: dish.id });
   },
 
@@ -113,8 +120,9 @@ export const friendsDo = {
   race(dish, { from = 6, gaps = [1.4, 3.6], reviews = 2, eaters = eatersBesides(dish.who) } = {}) {
     const hungry = pick(eaters), said = shuffled(dish.isDrink ? SAYINGS.cheers : SAYINGS.praise);
     let when = from;
+    const fussy = eaters.length > 4 ? eaters.at(-1) : null;
     eaters.forEach((who, i) => {
-      after(when, () => isThere(dish) && world.eat(dish, who, who === hungry ? "devour" : "chomp"));
+      after(when, () => isThere(dish) && (who === fussy ? world.pass(dish, who) : world.eat(dish, who, who === hungry ? "devour" : "chomp")));
       if (i < reviews) after(when + 2, () => isThere(dish) && !dish.reviews.some((r) => r.who === who) && world.review(dish, { who, words: said[i], voice: aloud(who, said[i]) }));
       when += any(...gaps);
     });

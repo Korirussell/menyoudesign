@@ -8,41 +8,42 @@ Open it with any static server from this folder. `main.js` puts it together.
 
 | Folder | What it copies |
 | --- | --- |
-| `feed/` | The table, plates, eating, the heart, clean and golden plates, whole table, stickers |
+| `feed/` | People and their dishes, plates, eating, the heart, clean and golden plates, stickers |
+| `menu/` | The printed menu: daily menu, profiles, sections |
 | `comments/` | Everything said, eating a comment, replies, the 5 and 8 second recorder |
 | `camera/` | Snap, cut-out and its fix, plates, price, place, photo, the story |
 | `friends/` | Friends, codes, scanning |
-| `you/` | Your plate, the deep to squeaky slider, the hidden eight sounds, stats, settings |
+| `you/` | Your plate, the deep to squeaky slider, the hidden eight sounds, settings |
 | `join/` | Sign-up, face, hat |
 | `sunday/` | Golden plate of the week and the awards |
 | `shell/` | Phone frame, home screen and widget, nudges, the mockup menu |
 | `world/` | Made-up people and dishes, and what they do back |
 | `voice/` | Gibberish and stand-in recordings |
 
-## French menu beside the cloth (this branch only)
+## A menu for each person (this branch only)
 
-Asked for by Kori on Dec 29: the earlier menu styling felt "tacky", so one more try leaning into French menus, compared with the cloth design. Nothing picked yet.
+Asked for by Kori on Dec 29, after comparing a French menu with the cloth design: keep the cloth, make each person a menu. None of it is in `ios/`. The French version is in git history at `21a28be`.
 
-- `compare.html` shows `french.html` and `cloth.html` side by side, turning to the same dish. `index.html` is still the plain mockup. `core/look.js` says which look is on.
-- One dark ink on coloured paper per cook (`world/papers.js`), a thin notched frame, everything centred. Lights off swaps ink and paper.
-- "Chez Dee" is in French school handwriting (Playwrite FR). Dish names are Old Standard. No textures, flourishes or French words beyond "Chez".
-- The cook's story is the description under the dish name and lights up word by word while they talk.
-- Place and price are printed as text, not stickers. The photo of people stays taped on.
-- Full pages slide up over each other. A short flick, drag or wheel turns one page in both looks (`feed/swipes.js`).
-- The whole table becomes the menu itself, by section (`feed/french-carte.js`). Sections come from the time (`feed/course.js`); Dessert is set by hand on the sample cake.
-- "Say something", "Aa" and the camera sit in the bottom bar. The lamp cord is left out.
+- Up and down goes between people, newest dish first. Left and right goes through one person's dishes. Bars under the name show how many there are.
+- `menu/menu-card.js` prints a paper menu by section. It is the daily menu (bottom left button), every profile, and the top of your own page. Sections come from the time (`menu/course.js`); Dessert and one Breakfast are set by hand.
+- Nobody stands around the plate. People who ate sit in a row under the name. Five seats, because the first five finish a dish. The empty ones are dashed, and yours shows your face until you take it.
+- A dish plays like this: two seconds of food, the cook talks, everybody in the row runs in and eats, they go back, the plate stays empty for about three seconds, then each coughs their piece back onto the plate.
+- Tapping the plate plays it again, and this time everybody's comments are spoken on the plate too.
+- "Not for me" sits beside the heart. Those faces sit on the right of the row and shake their head while the others eat. You can take it back, and eating replaces it. It asks what's wrong but never makes you say.
+- One pill opens the conversation. "Aa" and the big "Say something" are gone. In the conversation, one field types and one button records.
+- Tapping a face opens their profile. Swatting is gone.
+- Your stats are gone, and so is the card saying how long an ordinary plate took. Only the golden plate shows its time.
 
 ## Ahead of the app
 
 Changed here from critique, not in `ios/` yet:
 
 - No groups (Kori, Dec 29). One feed with all your friends' food. The first five people to eat a dish finish it, and that is a clean plate; people who come later can still eat it. With fewer than three friends there is no race. The gold plate and the Sunday recap are for all your friends together. The five is Claude's choice.
-- A dish plays in this order: you see the food, the cook talks, everybody eats all of it, the plate stays empty while they walk one lap around it, then each gives a little cough and their piece slides back onto the plate. No shaking, lurching or spraying. Drinks refill through the straws.
+- A dish plays in this order: you see the food, the cook talks, everybody eats all of it, the plate stays empty for a moment, then each gives a little cough and their piece slides back onto the plate. No shaking, lurching or spraying. Drinks refill through the straws.
 - A bite taken live stays bitten for a few seconds before it goes back the same way.
 - A clean plate still stays clean.
 - Drinks stand on a coaster, not a plate. Picking Drink while posting swaps the plate for the coaster.
 - Until you double tap a dish once, each dish says "Double tap to like" when it arrives and again after the meal. A double tap pops a big heart that gets bitten.
-- Under the name: the heart with its like count, the comment count, the newest comment with its face, then "Say something" (records right away) and "Aa" (types). On short screens the buttons share the heart's row and the bites left move under the cook's name.
 - Voice notes come first in comments, replies and the story. Typing is one tap away and is read in the house gibberish.
 - Recording your own sounds is hidden, in You and in sign-up. `OWN_SOUNDS` in `voice/syllables.js` brings it back.
 

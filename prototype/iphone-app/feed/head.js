@@ -20,7 +20,7 @@ const CLOUDS = {
 export class Head {
   constructor(who, pose) {
     this.who = who;
-    this.el = make(`<button type="button" class="seat" data-who="${who}" aria-label="${world.name(who)}"><span class="mug"></span><span class="hatbox"></span><span class="dots">•••</span></button>`);
+    this.el = make(`<button type="button" class="seat" data-who="${who}" aria-label="${world.name(who)}"><span class="mug"></span><span class="hatbox"></span></button>`);
     [this.mug, this.hat] = [this.el.children[0], this.el.children[1]];
     this.now = { x: 0, y: 0, r: 0, s: 1, ...pose };
     this.goal = { ...this.now };
@@ -47,8 +47,6 @@ export class Head {
   stack(z) { this.el.style.zIndex = z; }
   get isAway() { return this.el.hidden; }
   hide(on) { this.el.hidden = on; }
-  set unheard(on) { this.el.classList.toggle("unheard", on); }
-  lookIn(x) { this.el.classList.toggle("right", x > 0); }
 
   mouth(loud) {
     this.mug.classList.remove("suck");

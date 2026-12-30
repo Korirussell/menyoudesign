@@ -1,4 +1,3 @@
-import { isFrench } from "../core/look.js";
 import { make, esc, wait, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { icon } from "../core/icons.js";
@@ -11,7 +10,6 @@ import { pop } from "../voice/effects.js";
 import { ago } from "../feed/tally.js";
 import { wave, tapPlay, playNote, stopNotes, isOn, scrubs } from "./notes.js";
 import { Recorder } from "./recorder.js";
-import { speakUp } from "./speak-up.js";
 import { moreMenu, remove } from "./more-menu.js";
 
 const REVIEW = [3, 80], REPLY = [2, 60];
@@ -20,12 +18,12 @@ let page = null;
 function bubbleShape(w, h, eaten) {
   const id = `b${Math.random().toString(36).slice(2, 8)}`, x = w - 1, y = 1, size = 17, teeth = [[-150, 0.62], [165, 0.66], [120, 0.62]];
   const holes = eaten ? `<circle cx="${x}" cy="${y}" r="${size * 0.8}"/>${teeth.map(([turn, r]) => `<circle cx="${x + Math.cos((turn * Math.PI) / 180) * size * 0.5}" cy="${y + Math.sin((turn * Math.PI) / 180) * size * 0.5}" r="${size * r}"/>`).join("")}` : "";
-  return `<svg class="shape${eaten ? " bitten" : ""}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><mask id="${id}"><rect width="${w}" height="${h}" fill="#FFF"/><g class="hole" fill="#000" style="transform-origin:${x}px ${y}px">${holes}</g></mask><rect width="${w}" height="${h}" rx="${isFrench ? 3 : Math.min(18, h / 2)}" fill="var(--paper)" mask="url(#${id})"/></svg>`;
+  return `<svg class="shape${eaten ? " bitten" : ""}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><mask id="${id}"><rect width="${w}" height="${h}" fill="#FFF"/><g class="hole" fill="#000" style="transform-origin:${x}px ${y}px">${holes}</g></mask><rect width="${w}" height="${h}" rx="${Math.min(18, h / 2)}" fill="var(--paper)" mask="url(#${id})"/></svg>`;
 }
 
 function saidLine(line, kind, { reply = false, changes = false } = {}) {
   const mine = line.who === "me", name = esc(world.name(line.who)), talks = line.id;
-  return `<article class="said" data-line="${line.id}">${`<span class="mug">${chefHead(line.who, 38, { talks })}</span>`}<div class="body"><p class="who"><b>${name}</b>${kind === "story" ? "" : `<i>${ago(line.at)}</i>`}</p>
+  return `<article class="said" data-line="${line.id}"><button type="button" class="mug" data-tap="face" data-who="${line.who}" aria-label="See ${name}'s menu">${chefHead(line.who, 38, { talks })}</button><div class="body"><p class="who"><b>${name}</b>${kind === "story" ? "" : `<i>${ago(line.at)}</i>`}</p>
     <div class="speech">${line.voice ? wave(line.id, line.voice) : ""}${line.words ? `<p>${esc(line.words)}</p>` : ""}</div>
     <div class="does">${line.voice ? "" : `<button type="button" data-tap="hear" data-id="${line.id}" data-hears="${line.id}">${isOn(line.id) ? "Stop" : "Hear it"}</button>`}${reply ? `<button type="button" data-tap="reply" data-id="${line.id}">${changes ? "Change reply" : "Reply"}</button>` : ""}${kind === "story" ? "" : `<button type="button" class="dots" data-tap="more" data-id="${line.id}" aria-label="${mine ? "Delete yours" : `Report or hide ${name}'s ${kind === "review" ? "review" : "reply"}`}">${icon("more", 22)}</button>`}</div></div>
     <button type="button" class="eat${line.iAte ? " ate" : ""}" data-tap="eat" data-id="${line.id}" ${mine ? "disabled" : ""} ${mine && !line.eaten ? "hidden" : ""} aria-label="${mine ? `${line.eaten} ate this` : `${line.iAte ? "Put back" : "Eat"} ${name}'s words, ${line.eaten} ate it`}">${heart({ eaten: line.iAte, outlined: !line.iAte, cut: line.iAte ? "chomped" : "none" }, 20)}<b class="${line.eaten ? "" : "none"}">${line.eaten}</b></button></article>`;
@@ -48,7 +46,8 @@ class Comments {
         eat: ({ id }) => { const line = this.find(id); line.iAte = !line.iAte; line.eaten = Math.max(0, line.eaten + (line.iAte ? 1 : -1)); if (line.iAte) { effect(pop()); navigator.vibrate?.(10); } this.bitten = line.iAte ? id : null; changed({ dish: dish.id }); },
         stop: () => { this.to = null; this.drawField(this.types); },
         send: () => this.send(),
-        speak: () => this.record(), type: () => this.drawField(true)
+        speak: () => this.record(),
+        face: ({ who }) => { closeSheet(true); app.openProfile(who); }
       }
     });
     this.sheet.el.style.setProperty("--cloth", world.cloth(dish.who));
@@ -81,14 +80,13 @@ class Comments {
     const last = review && answering(review), prompt = to ? "type your reply" : dish.reviews.some((r) => r.who === "me") ? "say it again, it replaces yours" : "say something";
     const above = last ? `<p class="answering"><span>replying to ${esc(world.name(last.who))} · “${esc(last.words)}”</span><button type="button" data-tap="stop" aria-label="Stop replying">${icon("close", 14)}</button></p>` : "";
     box.hidden = false;
-    if (!types) { app.isTyping = false; box.innerHTML = above + speakUp(to ? "Reply out loud" : "Say something"); return; }
     box.innerHTML = `${above}<form>${chefHead("me", 38)}<label><input id="saying" type="text" autocomplete="off" maxlength="${(to ? REPLY : REVIEW)[1]}" placeholder="${prompt}" aria-label="${to ? "Your reply" : "Your review"}"><button type="submit" aria-label="Send">${icon("play", 18)}</button></label><button type="button" class="mic" data-tap="speak" aria-label="Say it out loud instead">${icon("mic", 22)}</button></form>`;
     const input = box.querySelector("input"), send = box.querySelector("[type=submit]"), check = () => { send.disabled = input.value.trim().length < (to ? REPLY : REVIEW)[0]; app.isTyping = !!input.value || document.activeElement === input; };
     input.value = typed;
     input.addEventListener("input", check);
     box.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); this.send(); });
     check();
-    input.focus({ preventScroll: true });
+    if (types) input.focus({ preventScroll: true });
   }
 
   scrollTo(who) { this.sheet.inside.querySelector(`[data-talk="${who}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
@@ -117,7 +115,7 @@ export async function sendReview(dish, line) {
   await wait(500);
   if (!world.dishes.includes(dish)) return;
   world.review(dish, { who: "me", ...line });
-  app.toast("Your head's on their plate");
+  app.toast("Said it");
   friendsDo.afterReview(dish);
   app.tookPart();
   sayIt(dish, "me");
@@ -162,13 +160,6 @@ function offerUndo(dish, note) {
 }
 
 app.openComments = (dish, options = {}) => { app.hush(); app.mouthFull = null; page = new Comments(dish, options); app.redraw(dish.id); };
-app.openMine = (dish) => {
-  app.hush();
-  const review = dish.reviews.find((r) => r.who === "me"), spoke = world.lines(dish).some((l) => l.who === "me");
-  showSheet("table", `<div class="picks">${spoke ? '<button type="button" data-tap="hear">Hear it</button>' : ""}<button type="button" data-tap="say">${review ? "Say it again" : "Say something"}</button>${review ? '<button type="button" data-tap="back">Take it back</button>' : ""}</div>`, {
-    name: "Your head", taps: { hear: () => { closeSheet(); app.feed.pages[dish.id]?.stage?.poke("me"); }, say: () => { closeSheet(); app.openComments(dish, { speaks: true }); }, back: () => { closeSheet(); remove({ kind: "review", dish, line: review }); } }
-  });
-};
 export const redrawComments = (id) => { if (page && page.dish.id === id) { page.draw(); if (!page.dish.reviews.some((r) => r.who === page.to)) page.to = null; } };
 export const tickComments = () => page?.tick();
 export { choose };

@@ -6,12 +6,12 @@ import { title, showSheet, closeSheet } from "../core/sheets.js";
 import { giantName } from "../feed/giant-name.js";
 import { PHONE } from "../feed/room.js";
 import { world, changed } from "../world/world.js";
+import { menuCard, trim } from "../menu/menu-card.js";
 import { effect } from "../voice/speaker.js";
 import { poke } from "../voice/gibberish.js";
 import { OWN_SOUNDS } from "../voice/syllables.js";
 import { slider, slides, kept, keepsSounds, soundTaps, hasSounds, hearChef, teach } from "./sounds.js";
 
-const STATS = [["Your fastest plate", "Pesto and way too much cheese", "11", "sec"], ["Your usual plate", "The middle one of your last 30 days", "42", "min"], ["First bites", "You got there before anyone", "4", ""], ["Devours you got", "You gave out 5", "3", ""]];
 const row = (name, value, tap) => `<button type="button" class="plainrow" data-tap="${tap}"><b>${name}</b><span>${esc(value)}</span></button>`;
 
 export class You {
@@ -23,6 +23,7 @@ export class You {
     onTap(this.el, {
       ...soundTaps(redraw),
       poke: (_, head) => { effect(poke("me")); head.animate([{ transform: "none" }, { transform: "translateY(-12%)" }, { transform: "none" }], 160); },
+      pick: ({ dish }) => app.showDish(dish),
       friends: () => app.go("friends"), face: () => app.changeFace(), username: () => app.changeUsername(), teach: () => teach({ done: redraw }),
       push: () => { world.pushOn = !world.pushOn; redraw(); app.toast(world.pushOn ? "Notifications are on" : "Notifications are off"); },
       widget: () => app.offerWidget(), week: () => app.openTheWeek(),
@@ -37,12 +38,13 @@ export class You {
     this.el.style.setProperty("--cloth", world.cloth("me"));
     box.innerHTML = `<div class="myplate"><div class="stage">${plateSvg("porcelain")}</div><button type="button" data-tap="poke" aria-label="Poke your chef">${chefHead("me", 132, { talks: "mychef" })}</button></div>${giantName(me.name, 354)}<p class="handle">@${esc(me.username)}</p>
       <div class="stack"><button type="button" class="pill main" data-tap="friends">Friends</button><button type="button" class="pill clear" data-tap="face">Snap your face again</button></div>
+      ${menuCard({ title: "Your MenYou", under: "This week", dishes: world.menuOf("me"), empty: "Nothing on your menu yet. Post something and it lands here." })}
       <div class="part">${title("Your chef's voice", 28)}<p>${hasSounds() ? "Your own sounds. They say everything you type." : "Voice notes play in your real voice. Anything you type is read out in the house gibberish, tuned just for you."}</p>${row("Hear your chef", "", "hello")}<div class="panelbox">${slider(true)}</div>${hasSounds() ? kept() : ""}${OWN_SOUNDS ? row(hasSounds() ? "Record ba, ki and mo again" : "Record your own sounds", "", "teach") : ""}${hasSounds() ? row("Delete your sounds", "", "forget") : ""}</div>
-      <div class="part stats">${giantName("your stats", 354)}<p><b>Only you see this</b></p>${world.isNew ? '<p class="say near">Nothing to count yet. Post something and see how fast it goes.</p>' : `${STATS.map(([name, more, number, unit]) => `<div class="stat"><p><b>${name}</b><span>${more}</span></p><strong class="giant">${number}<small>${unit}</small></strong></div>`).join("")}<p class="advice">Your evening posts get eaten twice as fast as your morning ones.</p>`}</div>
       ${world.isSunday ? row("Golden plate of the week", "Watch", "week") : ""}
       ${row("Username", `@${me.username}`, "username")}${row("Notifications", world.pushOn ? "On" : "Off", "push")}${row("Widget on your home screen", "Show me how", "widget")}${row("Chef key", "MOCK-UPKE-Y234", "key")}<p class="keynote">Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.</p>
       ${hidden.length ? `<div class="part">${title("Hidden people", 28)}<p>You don't see their dishes, reviews or replies. They aren't told.</p>${hidden.map((who) => `<div class="hiddenone">${chefHead(who, 30)}<b>${esc(world.face(who).name)}</b><button type="button" data-tap="back" data-who="${who}"><u>Bring back</u></button></div>`).join("")}</div>` : ""}
       <div class="last">${row("Leave and delete everything", "", "leave")}</div><p class="keynote">Something broken, or something not okay? Write to Kori.<br><u>Your contact email shows here</u><br><u>Privacy and your data</u></p>`;
+    trim(box);
     box.scrollTop = at;
   }
 }

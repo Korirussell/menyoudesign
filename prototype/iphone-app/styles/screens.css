@@ -44,7 +44,8 @@
 .pair .pill { flex: 1; }
 .person { display: flex; align-items: center; gap: 6px; min-height: 70px; }
 .person .chef { top: 7px; }
-.person > p { flex: 1; min-width: 0; padding-left: 6px; }
+.person .whom { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 60px; text-align: left; }
+.person p { flex: 1; min-width: 0; padding-left: 6px; }
 .person p b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
 .person p span { display: block; font-size: 14px; white-space: pre-line; }
 .tab-pill { flex: none; min-height: 44px; padding: 0 17px; border-radius: 22px; background: color-mix(in srgb, var(--paper) 72%, transparent); font-size: 16px; font-weight: 700; }
@@ -82,11 +83,6 @@
 .scanning form { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .scanning form input { flex: 1; min-width: 0; height: 60px; padding: 0 16px; border: 0; background: var(--paper); font-size: 22px; font-weight: 800; text-transform: uppercase; }
 .meetme { margin: auto; }
-.stat { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 2px; border: solid var(--ink); border-width: 1.6px 0 0; }
-.stat p b { display: block; font-size: 17px; font-weight: 700; }
-.stat p span { font-size: 14.5px; }
-.stat strong { flex: none; font-size: 46px; line-height: 1; letter-spacing: -.06em; }
-.stat small { margin-left: 6px; font-size: 26px; letter-spacing: -.045em; }
 .paperslip { position: relative; display: flex; align-items: center; margin: 22px 16px 0; padding: 0 14px; min-height: 68px; background: var(--paper); box-shadow: 0 5px 12px rgba(40, 15, 0, .16); transform: rotate(var(--turn)); }
 .paperslip .tape { width: 74px; height: 22px; top: -12px; }
 .paperslip input { flex: 1; width: 100%; min-width: 0; height: 68px; border: 0; outline: 0; background: none; text-align: center; font-size: 28px; font-weight: 900; letter-spacing: -.04em; }
@@ -119,8 +115,6 @@
 .drop { position: absolute; right: -16px; top: -16px; display: grid; place-items: center; width: 40px; height: 40px; }
 .drop::before { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); }
 .drop .icon { position: relative; }
-.stats .name { margin: 0; }
-.advice { margin-top: 10px !important; padding: 14px 16px; border-radius: 22px; background: var(--paper); font-size: 17px !important; font-weight: 700; }
 .keynote { padding: 10px 0; font-size: 15px; line-height: 1.6; color: var(--soft); }
 .keynote u { color: var(--ink); font-weight: 600; }
 .hiddenone { display: flex; align-items: center; gap: 10px; margin-top: 8px; }

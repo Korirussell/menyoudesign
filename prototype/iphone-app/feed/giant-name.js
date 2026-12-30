@@ -1,13 +1,11 @@
-import { isFrench } from "../core/look.js";
 import { esc } from "../core/dom.js";
 
-const LETTERS = isFrench ? { big: 45, smaller: 38, tight: -0.012, leading: 0.98, gap: " ", font: "700", family: "Old Standard TT", squeeze: 1 } : { big: 56, smaller: 45, tight: -0.058, leading: 0.84, gap: " \u2009", font: "900", family: "Archivo", squeeze: 0.9 };
-const { big: BIG, smaller: SMALLER, tight: TIGHT, leading: LEADING, gap: GAP, font: WEIGHT, family: FAMILY, squeeze: SQUEEZE } = LETTERS, MANY = 24;
+const BIG = 56, SMALLER = 45, TIGHT = -0.058, LEADING = 0.84, GAP = " \u2009", WEIGHT = "900", FAMILY = "Archivo", SQUEEZE = 0.9, MANY = 24;
 const pen = document.createElement("canvas").getContext("2d");
 const worked = {};
 
 function lay(name, width) {
-  const words = (isFrench ? name : name.toLowerCase()).split(/\s+/);
+  const words = name.toLowerCase().split(/\s+/);
   let size = (name.length > MANY ? SMALLER : BIG) * Math.min(1.12, width / 360);
   const wide = (text) => { pen.font = `${WEIGHT} ${size}px ${FAMILY}`; return (pen.measureText(text).width * SQUEEZE) + text.length * size * TIGHT; };
   const filled = (space) => words.reduce((lines, word) => {
