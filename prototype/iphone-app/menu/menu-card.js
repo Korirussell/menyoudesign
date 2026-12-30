@@ -3,6 +3,7 @@ import { chefHead } from "../core/chef-head.js";
 import { world } from "../world/world.js";
 import { spoken } from "../feed/tally.js";
 import { course, COURSES } from "./course.js";
+import { wantSlip } from "../kitchen/want.js";
 
 const NOTCH = 13, INSET = 5, WIDE = 354;
 export const owned = (who) => (who === "me" ? "Your" : `${world.name(who)}'s`);
@@ -18,12 +19,13 @@ function origin(dish) {
   return [place ? `from ${place}` : dish.homemade || dish.things.some((t) => t.kind === "place") ? "homemade" : "", price].filter(Boolean).join(", ");
 }
 
-function entry(dish, names) {
+function entry(dish, names, wants) {
   const eaters = world.eaters(dish), about = [names ? world.face(dish.who).name : "", origin(dish), world.gold?.dish === dish ? `gold, eaten in ${spoken(dish.cleanIn)}` : ""].filter(Boolean).join(", ");
+  if (wants) return `<div class="entry"><button type="button" class="open" data-tap="pick" data-dish="${dish.id}"><img src="${dish.photo}" alt=""><span class="what"><b>${esc(dish.name)}</b>${about ? `<i>${esc(about)}</i>` : ""}</span></button>${wantSlip(dish)}</div>`;
   return `<button type="button" class="entry" data-tap="pick" data-dish="${dish.id}"><img src="${dish.photo}" alt=""><span class="what"><b>${esc(dish.name)}</b>${about ? `<i>${esc(about)}</i>` : ""}</span>${eaters.length ? `<span class="ate" aria-label="${eaters.length} ate it">${eaters.slice(0, 3).map((who) => chefHead(who, 24)).join("")}${eaters.length > 3 ? `<em>+${eaters.length - 3}</em>` : ""}</span>` : ""}</button>`;
 }
 
-export function menuCard({ title, under, dishes, names = false, empty = "" }) {
+export function menuCard({ title, under, dishes, names = false, wants = false, empty = "" }) {
   const sections = COURSES.map((name) => [name, dishes.filter((d) => course(d) === name)]).filter(([, list]) => list.length).sort(([, a], [, b]) => b[0].at - a[0].at);
-  return `<article class="menucard"><header><b>${esc(title)}</b><i>${esc(under)}</i></header>${sections.map(([name, list]) => `<h2><span>${name}</span></h2>${list.map((dish) => entry(dish, names)).join("")}`).join("") || `<p class="nothing">${esc(empty)}</p>`}</article>`;
+  return `<article class="menucard"><header><b>${esc(title)}</b><i>${esc(under)}</i></header>${sections.map(([name, list]) => `<h2><span>${name}</span></h2>${list.map((dish) => entry(dish, names, wants)).join("")}`).join("") || `<p class="nothing">${esc(empty)}</p>`}</article>`;
 }

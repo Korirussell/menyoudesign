@@ -11,6 +11,10 @@ import { clock, newest, said, took, spoken } from "./tally.js";
 import { owned } from "../menu/menu-card.js";
 import { ChompMark } from "./chomp-mark.js";
 import { popHeart } from "./like-pop.js";
+import { want, wantSlip } from "../kitchen/want.js";
+import { heads } from "../kitchen/ticket.js";
+import { ticketFor, list } from "../world/orders.js";
+import { confirmed } from "../world/company.js";
 
 export class DishPage {
   constructor(dish) {
@@ -19,6 +23,10 @@ export class DishPage {
     this.el = this.slot.firstElementChild;
   }
   isFront() { return app.dishInFront === this.dish.id && app.tab === "feed" && !app.isWhole; }
+  get about() {
+    const { dish } = this, crew = confirmed(dish);
+    return crew.length ? `with ${list(crew)}` : dish.madeFor ? `made for ${list(dish.madeFor)}` : dish.wishFrom ? `wish from ${world.name(dish.wishFrom)}` : "";
+  }
   get nameUp() { return room.footUp; }
   get nameTop() { return PHONE.h - this.nameUp - laid(this.dish.name, room.nameWide).height; }
 
@@ -27,21 +35,25 @@ export class DishPage {
     const { dish } = this;
     this.stage = new Stage(dish, this);
     this.el.append(this.stage.mess.el, this.stage.world);
-    for (const thing of laidOut(dish)) {
-      const i = dish.things.indexOf(thing);
-      const spot = room.spot(thing), [w, h] = thingBox(thing);
-      this.el.append(make(`<button type="button" class="thing" data-tap="closer" data-i="${i}" aria-label="See the ${esc(thingName(thing))} closer" style="left:${spot.x - w / 2}px;top:${spot.y - h / 2}px;transform:rotate(${thing.turn}deg) scale(${room.unit})">${thingHtml(thing)}</button>`));
-    }
+    this.lay();
     this.el.append(
-      make(`<header class="by" style="top:${PHONE.top + 54}px"><button type="button" class="whose" data-tap="profile" aria-label="See ${esc(owned(dish.who))} menu"><span class="cook">${chefHead(dish.who, 38)}</span><span class="who"><b>${esc(world.name(dish.who))}</b><i>${clock(dish)}</i></span></button></header>`),
+      make(`<header class="by" style="top:${PHONE.top + 54}px"><button type="button" class="whose" data-tap="profile" aria-label="See ${esc(owned(dish.who))} kitchen"><span class="cook">${chefHead(dish.who, 38)}</span><span class="who"><b>${esc(world.name(dish.who))}</b><i></i></span></button></header>`),
       make(`<div class="named" style="bottom:${this.nameUp}px">${giantName(dish.name, room.nameWide)}</div>`),
       this.stage.people, make('<div class="timecard" hidden data-tap="away"></div>'),
-      make('<footer class="foot"><button type="button" class="newest" data-tap="words"></button><button type="button" class="nah" data-tap="nah"></button><span class="marked"></span></footer>')
+      make('<footer class="foot"><button type="button" class="newest" data-tap="words"></button><span class="wants"></span><span class="marked"></span></footer>')
     );
     this.mark = new ChompMark(dish);
     this.el.querySelector(".marked").append(this.mark.el);
     this.wire();
     this.update();
+  }
+
+  lay() {
+    laidOut(this.dish).forEach((thing, i) => {
+      if (this.el.querySelector(`.thing[data-i="${i}"]`)) return;
+      const spot = room.spot(thing), [w, h] = thingBox(thing);
+      this.stage.world.after(make(`<button type="button" class="thing" data-tap="closer" data-i="${i}" aria-label="See the ${esc(thingName(thing))} closer" style="left:${spot.x - w / 2}px;top:${spot.y - h / 2}px;transform:rotate(${thing.turn}deg) scale(${room.unit})">${thingHtml(thing)}</button>`));
+    });
   }
 
   unmount() {
@@ -56,16 +68,16 @@ export class DishPage {
     if (!this.stage) return;
     const { dish } = this, $ = (q) => this.el.querySelector(q), lines = world.lines(dish), last = newest(dish);
     this.el.classList.toggle("short", room.isShort);
+    this.lay();
     this.stage.serve();
     this.stage.mess.lay(this.nameTop, app.isDark);
     this.mark.update();
     this.el.style.setProperty("--cloth", world.cloth(dish.who));
     const mine = dish.who === "me", passed = dish.passes.includes("me"), asks = app.mouthFull === dish.id;
-    $(".nah").hidden = $(".marked").hidden = mine;
-    $(".nah").innerHTML = icon("bleh", 30);
-    $(".nah").classList.toggle("on", passed);
-    $(".nah").setAttribute("aria-label", passed ? "Take back that it's not for you" : "Not for me");
-    $(".nah").setAttribute("aria-pressed", passed);
+    const ticket = mine && ticketFor(dish);
+    $(".marked").hidden = mine;
+    $(".whose .who i").innerHTML = `${clock(dish)}${this.about ? ` · <span class="madefor">${esc(this.about)}</span>` : ""}`;
+    $(".wants").innerHTML = !mine ? wantSlip(dish) : ticket ? `<button type="button" class="wantedby" data-tap="kitchen" aria-label="${ticket.who.length} want this, see your kitchen">${heads(ticket.who, 26)}want it</button>` : "";
     $(".newest").classList.toggle("glow", asks);
     $(".newest").setAttribute("aria-label", lines.length ? `Open the conversation, ${lines.length} comments` : "Start the conversation");
     $(".newest").innerHTML = asks ? `${chefHead("me", 30)}<span><b>${passed ? "What's wrong with it?" : "How was it?"}</b></span>${icon("mic", 20)}` : last ? `${chefHead(last.who, 30)}<span><b>${esc(world.name(last.who))}</b>&nbsp; ${esc(said(last))}</span><i>${icon("talk", 19)}${lines.length || 1}</i>` : `<span>${mine ? "No comments yet" : "Say something"}</span>${mine ? "" : icon("mic", 20)}`;
@@ -106,7 +118,8 @@ export class DishPage {
       onTap(this.el, {
         closer: ({ i }) => this.closer(+i),
         words: () => { const asks = app.mouthFull === dish.id; app.openComments(dish, { speaks: asks }); },
-        nah: () => app.pass(dish),
+        want: (_, button) => want(dish, button, this.el.querySelector(".cook")),
+        kitchen: () => app.go("you"),
         profile: () => app.openProfile(dish.who),
         away: () => this.card(null)
       });

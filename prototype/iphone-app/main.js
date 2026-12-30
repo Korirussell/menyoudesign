@@ -19,9 +19,13 @@ import { Home } from "./shell/home.js";
 import "./shell/nudges.js";
 import { panel } from "./shell/panel.js";
 import "./menu/profile.js";
+import "./wishes/wish-list.js";
+import "./you/settings.js";
+import { watchTonight } from "./together/tonight.js";
 import { fitPhone, clockIn, zoom, isPocket } from "./shell/frame.js";
 import { wake } from "./voice/speaker.js";
 
+watchTonight();
 const phone = document.getElementById("phone"), box = document.getElementById("app");
 let feed, bar, friends, you, home;
 
@@ -37,7 +41,7 @@ app.go = (tab) => {
   friends.el.hidden = tab !== "friends";
   you.el.hidden = tab !== "you";
   if (tab === "friends") friends.draw();
-  if (tab === "you") you.draw();
+  if (tab === "you") { world.unseen = 0; you.draw(); }
   bar.draw();
   if (tab === "feed" && app.dishInFront) feed.jumpTo(app.dishInFront);
 };
@@ -67,6 +71,7 @@ build();
 onChange((what) => {
   if (what.all || what.feed || what.served) feed.render();
   if (what.all) app.redraw();
+  if (what.wants) { feed.update(); if (app.tab === "you") you.draw(); bar.draw(); }
   if (what.dish) { feed.update(what.dish); redrawComments(what.dish); }
   if (what.asks || what.feed || what.all || !Object.keys(what).length) { feed.render(); if (app.tab === "friends") friends.draw(); if (app.tab === "you") you.draw(); bar.draw(); }
   if (app.isHome) home.draw();

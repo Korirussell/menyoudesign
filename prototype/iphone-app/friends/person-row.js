@@ -11,7 +11,7 @@ export const pill = (words, tap, who, { hot = false, label = words } = {}) => `<
 
 export function personRow(who, buttons, words) {
   const face = world.face(who), about = words ?? handle(who) + (world.standing(who) !== "friends" && face.common ? `\n${face.common} in common` : "");
-  return `<div class="person${app.pointedAt === who ? " pointed" : ""}" data-person="${who}"><button type="button" class="whom" data-tap="profile" data-who="${who}" aria-label="See ${esc(face.name)}'s menu">${chefHead(who, 48)}<p><b>${esc(face.name)}</b><span>${esc(about)}</span></p></button>${buttons}</div>`;
+  return `<div class="person${app.pointedAt === who ? " pointed" : ""}" data-person="${who}"><button type="button" class="whom" data-tap="profile" data-who="${who}" aria-label="See ${esc(face.name)}'s kitchen">${chefHead(who, 48)}<p><b>${esc(face.name)}</b><span>${esc(about)}</span></p></button>${buttons}</div>`;
 }
 export const standing = (who) => ({
   friends: '<b class="already">Friends</b>',

@@ -28,6 +28,15 @@ export async function samplePhoto() {
   return { photo: PHOTO, image, things: masks, mask: copyOf(masks[0]), found: copyOf(masks[0]), cut: cutAlong(image, masks[0]), food: "croffle" };
 }
 
+export async function dishShot(dish) {
+  const image = await loaded(dish.photo), { el, pen } = board(SIDE, SIDE), mask = board(SIDE, SIDE);
+  pen.fillStyle = "#8A5B3A";
+  pen.fillRect(0, 0, SIDE, SIDE);
+  for (const each of [pen, mask.pen]) each.drawImage(image, 0, 0, SIDE, SIDE);
+  const photo = el.toDataURL("image/jpeg", 0.85);
+  return { photo, image: await loaded(photo), things: [mask.el], mask: copyOf(mask.el), found: copyOf(mask.el), cut: dish.photo, food: dish.food };
+}
+
 export async function ownPhoto(file) {
   const raw = await new Promise((done, fail) => { const reader = new FileReader(); reader.onload = () => done(reader.result); reader.onerror = fail; reader.readAsDataURL(file); });
   const picture = await loaded(raw), scale = Math.min(1, LONGEST / Math.max(picture.width, picture.height)), { el, pen } = board(Math.round(picture.width * scale), Math.round(picture.height * scale));

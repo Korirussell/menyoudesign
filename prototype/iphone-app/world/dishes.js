@@ -1,3 +1,5 @@
+export const MINE = { id: "f4", who: "me", course: "Dinner", name: "Pesto and way too much cheese", photo: "pasta_pesto", homemade: true, says: "the cheese lid fell off and I decided it was a choice", bites: [], talk: [], things: [{ kind: "place", name: "homemade" }] };
+
 export const DISHES = [
   { id: "f2", who: "dee", course: "Dessert", name: "Strawberry cake, day two", photo: "cake_strawberry", homemade: true, says: "it's better on day two. I said what I said. come get a slice before I finish it", bites: ["ben", "noor", "sam", "cam"],
     talk: [[["noor", "the strawberries are lined up like a class photo", "voice"], ["dee", "I used a RULER"]], [["sam", "how is there still any left?", "voice"], ["dee", "because I hid it from you, Sam"], ["sam", "fair. very fair"]]] },
@@ -18,18 +20,26 @@ export const DISHES = [
     talk: [[["cam", "that is DEFINITELY Ohio", "voice"], ["tre", "I'd eat Ohio"], ["ben", "nobody has ever said that before"]]] },
   { id: "f9", who: "dee", name: "Carrot cake for breakfast", photo: "cake_carrot", course: "Breakfast", says: "carrots are a vegetable. this is a balanced breakfast", passes: ["tre"], bites: ["sam", "ben"], things: [{ kind: "place", name: "Juniper Cafe" }, { kind: "receipt", from: "Juniper", total: "$13" }],
     talk: [[["sam", "so by that logic I'm a salad guy", "voice"], ["dee", "you've always been a salad guy"]]] },
-  { id: "f14", who: "ben", name: "Burger, then fries, then regret", photo: "burger_fries", says: "I ordered the small. this was the small", bites: ["dee", "sam", "tre"], things: [{ kind: "receipt", total: "$14" }],
+  { id: "f14", who: "ben", name: "Burger, then fries, then regret", photo: "burger_fries", says: "I ordered the small. this was the small", bites: ["dee", "sam", "tre"], things: [{ kind: "place", name: "Big Al's" }, { kind: "receipt", total: "$14" }],
     talk: [[["dee", "what does the large come with, a doctor?"], ["ben", "a nap"]]] },
-  { id: "f11", who: "noor", name: "Leftover butter noodles", photo: "pasta_butter", homemade: true, passes: ["cam"], bites: ["sam"], talk: [] }
+  { id: "f11", who: "noor", name: "Leftover butter noodles", photo: "pasta_butter", homemade: true, passes: ["cam"], bites: ["sam"], talk: [] },
+  { ...MINE, bites: ["cam", "ben", "noor", "dee"], talk: [[["ben", "way too much cheese isn't a thing", "voice"]], [["dee", "make this again and call me"]]] },
+  { id: "f15", who: "me", course: "Lunch", name: "Pan quesadilla", photo: "quesadilla_pan", homemade: true, says: "I flipped it with my hand like a chef. I am not a chef. ow", bites: ["sam", "tre"], talk: [[["sam", "is there one for me", "voice"]]] }
 ];
+
+export const TICKETS = [
+  { dish: "f4", who: ["dee", "ben", "noor"] },
+  { dish: "f15", who: ["sam"] },
+  { dish: "f12", who: ["me", "noor"] }
+];
+export const SCORES = { me: 12, ben: 9, cam: 6, dee: 21, tre: 17, noor: 14, sam: 4 };
+export const WISHES = [{ place: "the truck on 5th", dish: "f5" }];
 
 export const LATER = [
   { id: "f1", who: "ben", name: "Midnight smash burger", photo: "burger_box", homemade: true, says: "I was going to bed. then I remembered we had cheese. so here we are!", bites: [], talk: [] },
   { id: "f13", who: "noor", name: "Banana pancakes, round two", photo: "pancakes_banana", homemade: true, says: "round one is in the trash. we don't talk about round one", bites: [], talk: [] },
   { id: "f7", who: "sam", name: "Taco salad", photo: "taco_salad", says: "I said I'd eat a salad this week. there's a taco on it. it counts!", bites: [], things: [{ kind: "place", name: "campus food court" }], talk: [] }
 ];
-
-export const MINE = { id: "f4", who: "me", name: "Pesto and way too much cheese", photo: "pasta_pesto", homemade: true, says: "the cheese lid fell off and I decided it was a choice", bites: [], talk: [], things: [{ kind: "place", name: "homemade" }] };
 
 export const SAYINGS = {
   praise: ["ok wait, who taught you this??", "save me a plate next time", "this looks UNREAL", "i can smell it from here...", "10/10 no notes", "you made this?! in OUR kitchen?", "hmm... needs hot sauce", "i licked the screen"],

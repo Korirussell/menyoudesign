@@ -45,6 +45,7 @@ class Comments {
         reply: ({ id }) => { this.to = this.dish.reviews.find((r) => r.id === id).who; this.drawField(false); this.scrollTo(this.to); },
         more: ({ id }) => { const review = this.dish.reviews.find((r) => r.id === id || r.comebacks.some((c) => c.id === id)), line = this.find(id); moreMenu({ kind: review === line ? "review" : "comeback", dish, line, review }); },
         eat: ({ id }) => { const line = this.find(id); line.iAte = !line.iAte; line.eaten = Math.max(0, line.eaten + (line.iAte ? 1 : -1)); if (line.iAte) { effect(pop()); navigator.vibrate?.(10); } this.bitten = line.iAte ? id : null; changed({ dish: dish.id }); },
+        nah: () => app.pass(dish),
         stop: () => { this.to = null; this.drawField(this.types); },
         send: () => this.send(),
         speak: () => this.record(),
@@ -64,8 +65,8 @@ class Comments {
   draw() {
     const { dish } = this, box = this.sheet.inside.querySelector(".lines"), at = box.scrollTop;
     const talks = dish.reviews.map((r) => `<div class="talk" data-talk="${r.who}">${saidLine(r, "review", { reply: canAnswer(r), changes: r.comebacks.at(-1)?.who === "me" })}${r.comebacks.map((c) => `<div class="under">${saidLine(c, "comeback")}</div>`).join("")}</div>`).join("");
-    const passers = world.passers(dish).map(world.name);
-    box.innerHTML = (passers.length ? `<p class="notfor">${icon("bleh", 20)}Not for ${esc(new Intl.ListFormat("en").format(passers))}</p>` : "") + (dish.story ? saidLine(dish.story, "story") : "") + talks + (!dish.story && !dish.reviews.length ? "<p class=\"none\">Nobody's said anything yet</p>" : "") + "<i></i>";
+    const passers = world.passers(dish).filter((who) => who !== "me").map(world.name), passed = dish.passes.includes("me"), others = esc(new Intl.ListFormat("en").format(passers));
+    box.innerHTML = (dish.who === "me" ? (others ? `<p class="notfor">${icon("bleh", 20)}Not for ${others}</p>` : "") : `<div class="notfor"><button type="button" class="tab-pill" data-tap="nah" aria-pressed="${passed}">${icon("bleh", 20)}Not for me</button>${others ? `<span>${others} passed too</span>`.replace(passed ? "" : " too", "") : ""}</div>`) + (dish.story ? saidLine(dish.story, "story") : "") + talks + (!dish.story && !dish.reviews.length ? "<p class=\"none\">Nobody's said anything yet</p>" : "") + "<i></i>";
     for (const speech of box.querySelectorAll(".speech")) {
       const id = speech.closest(".said").dataset.line, line = this.find(id);
       speech.prepend(make(bubbleShape(speech.offsetWidth, speech.offsetHeight, line.iAte)));

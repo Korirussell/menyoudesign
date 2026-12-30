@@ -8,7 +8,7 @@ import { widgetFace } from "./home.js";
 const STEPS = ["Hold an empty spot until the apps wiggle", "Tap Edit, then Add Widget", "Search MenYou and tap Add"], did = {};
 let nudged = false, visits = 0, run = 0;
 
-const calm = () => !(world.racingUntil > Date.now()) && !app.isHome && !isSheetOpen() && !isPageOpen() && app.tab !== "friends" && !app.chomping && !app.mouthFull && !app.isWhole && !document.querySelector("#toast.on, .undo, .wave[data-on=true], .page.timed") && !Object.values(app.feed.pages).some((p) => p.stage?.isTalking || p.stage?.phase === "feast" || p.stage?.celebrating);
+const calm = () => !(world.racingUntil > Date.now()) && !app.isHome && !isSheetOpen() && !isPageOpen() && app.tab !== "friends" && !app.chomping && !app.mouthFull && !app.isWhole && !document.querySelector("#toast.on, .tonight, .undo, .wave[data-on=true], .page.timed") && !Object.values(app.feed.pages).some((p) => p.stage?.isTalking || p.stage?.phase === "feast" || p.stage?.celebrating);
 
 async function nudge() {
   const mine = ++run;

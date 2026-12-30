@@ -17,7 +17,8 @@ export function dock(feed) {
     home.innerHTML = icon(isFeed && !app.isWhole ? "menu" : "feed", 24);
     home.setAttribute("aria-label", !isFeed ? "Feed" : app.isWhole ? "Back to one dish" : "See today's menu");
     home.classList.toggle("on", isFeed && app.isWhole);
-    you.innerHTML = chefHead("me", 36);
+    you.innerHTML = chefHead("me", 36) + (world.unseen ? `<b class="new">${world.unseen}</b>` : "");
+    you.setAttribute("aria-label", world.unseen ? `Your kitchen, ${world.unseen} new` : "Your kitchen");
     you.classList.toggle("on", app.tab === "you");
   };
   return el;

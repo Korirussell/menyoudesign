@@ -8,6 +8,10 @@ import { PHONE, NAME_UP, room, MIDDLE } from "../feed/room.js";
 import { giantName } from "../feed/giant-name.js";
 import { thingHtml, thingBox, thingName } from "../feed/things.js";
 import { askSheet, checkReceipt, tapePhoto } from "./ask-sheets.js";
+import { placeSheet } from "../wishes/place-sheet.js";
+import { withSheet } from "../together/with-sheet.js";
+import { linkWish } from "../wishes/link-wish.js";
+import { looksLike, openWishes } from "../world/score.js";
 import { finder, shutter, plain } from "./viewfinder.js";
 import { pickFile, ownPhoto } from "./shot.js";
 import { underDish } from "../feed/under-dish.js";
@@ -33,11 +37,13 @@ export class SetTable {
       next: () => next(),
       fare: ({ id }) => { serving.fare = id; this.drawFare(); this.drawPlates(); this.drawTop(); },
       price: () => this.price(), place: () => this.place(), photo: () => this.photo(),
+      with: () => withSheet({ picked: serving.crew, done: (crew) => { serving.crew = crew; this.drawAdds(); } }),
+      wish: () => linkWish({ linked: serving.link, guess: looksLike(serving), done: (link) => { serving.link = link; this.drawAdds(); } }),
       off: ({ kind }) => this.take(kind)
     });
     this.words = el.querySelector("textarea");
     this.words.value = serving.name;
-    this.words.addEventListener("input", () => { if (this.words.value.includes("\n")) { this.words.value = this.words.value.replaceAll("\n", ""); this.words.blur(); } serving.name = this.words.value; this.sizeName(); });
+    this.words.addEventListener("input", () => { if (this.words.value.includes("\n")) { this.words.value = this.words.value.replaceAll("\n", ""); this.words.blur(); } serving.name = this.words.value; this.sizeName(); this.drawAdds(); });
     this.words.addEventListener("focus", () => { el.classList.add("typing"); this.sizeName(); });
     this.words.addEventListener("blur", () => { el.classList.remove("typing"); this.sizeName(); });
     this.words.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); this.words.blur(); } });
@@ -61,7 +67,11 @@ export class SetTable {
   }
   scale() { for (const s of this.el.querySelectorAll(".one .stage")) s.style.transform = `scale(${room.unit * (this.serving.things.length ? WITH : ALONE)})`; }
   drawFare() { this.el.querySelector(".fare").innerHTML = ["food", "drink"].map((id) => `<button type="button" data-tap="fare" data-id="${id}" aria-pressed="${this.serving.fare === id}">${id[0].toUpperCase() + id.slice(1)}</button>`).join(""); }
-  drawAdds() { this.el.querySelector(".adds").innerHTML = [["price", "receipt", "Price", "bill"], ["place", "place", "Place", "pin"], ["photo", "photo", "Photo", "picture"]].map(([tap, kind, name, sign]) => `<button type="button" data-tap="${tap}" aria-pressed="${this.serving.things.some((t) => t.kind === kind)}">${icon(sign, 25)}<b>${name}</b></button>`).join(""); }
+  drawAdds() {
+    const { link, crew } = this.serving, along = `<button type="button" data-tap="with" aria-pressed="${!!crew.length}">${icon("people", 25)}<b>${crew.length ? `With ${crew.length}` : "With"}</b></button>`, hints = !link && looksLike(this.serving), wishes = openWishes().length ? `<button type="button" class="${hints ? "hints" : ""}" data-tap="wish" aria-pressed="${!!link}">${icon("star", 25)}<b>${link ? "Linked" : hints ? "Your wish?" : "Wish"}</b></button>` : "";
+    this.el.querySelector(".adds").classList.toggle("five", !!wishes);
+    this.el.querySelector(".adds").innerHTML = [["price", "receipt", "Price", "bill"], ["place", "place", "Place", "pin"], ["photo", "photo", "Photo", "picture"]].map(([tap, kind, name, sign]) => `<button type="button" data-tap="${tap}" aria-pressed="${this.serving.things.some((t) => t.kind === kind)}">${icon(sign, 25)}<b>${name}</b></button>`).join("") + along + wishes;
+  }
   sizeName() {
     const { words, serving } = this, isTyping = document.activeElement === words, shown = this.el.querySelector(".shown");
     shown.innerHTML = !isTyping && serving.name.trim() ? giantName(serving.name, room.nameWide, "span") : "";
@@ -85,7 +95,7 @@ export class SetTable {
   take(kind) { this.picked = null; this.serving.things = this.serving.things.filter((t) => t.kind !== kind); this.drawThings(); }
 
   price() { askSheet({ words: "how much was it?", hint: "$14", longest: 12, other: "Snap the receipt instead", done: (total) => this.put("receipt", { total: clean(total) }), instead: () => this.snap("receipt", () => checkReceipt({ from: "Juniper Cafe", total: "$13.77" }, ({ total, from }) => this.put("receipt", { total: clean(total), from }))) }); }
-  place() { askSheet({ words: "where's it from?", hint: "type the place", longest: 24, other: "It's homemade", done: (name) => this.put("place", { name }), instead: () => this.put("place", { name: "homemade" }) }); }
+  place() { placeSheet({ words: "where's it from?", done: (name) => this.put("place", { name }), homemade: () => this.put("place", { name: "homemade" }) }); }
   photo() {
     tapePhoto({
       snap: (caption) => this.snap("photo", () => this.put("photo", { caption, src: "assets/faces/sample-selfie-open.jpg" })),

@@ -1,50 +1,40 @@
 import { make, esc, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
-import { chefHead } from "../core/chef-head.js";
-import { plateSvg } from "../core/plates.js";
-import { title, showSheet, closeSheet } from "../core/sheets.js";
-import { giantName } from "../feed/giant-name.js";
+import { icon } from "../core/icons.js";
 import { PHONE } from "../feed/room.js";
-import { world, changed } from "../world/world.js";
+import { world } from "../world/world.js";
+import { ticketsOn, wantersOf } from "../world/orders.js";
+import { openWishes } from "../world/score.js";
 import { menuCard, trim } from "../menu/menu-card.js";
+import { kitchenTop } from "../kitchen/kitchen-top.js";
+import { rail } from "../kitchen/ticket.js";
+import { openTicket } from "../kitchen/ticket-sheet.js";
+import { explainScore } from "../wishes/granted.js";
 import { effect } from "../voice/speaker.js";
 import { poke } from "../voice/gibberish.js";
-import { OWN_SOUNDS } from "../voice/syllables.js";
-import { slider, slides, kept, keepsSounds, soundTaps, hasSounds, hearChef, teach } from "./sounds.js";
-
-const row = (name, value, tap) => `<button type="button" class="plainrow" data-tap="${tap}"><b>${name}</b><span>${esc(value)}</span></button>`;
+import { row } from "./settings.js";
 
 export class You {
   constructor() {
-    this.el = make(`<section class="screen tab cloth" hidden><div class="scroll" style="padding-top:${PHONE.top + 24}px"></div></section>`);
-    const redraw = () => this.draw();
-    keepsSounds(this.el, redraw);
-    slides(this.el, hearChef);
+    this.el = make(`<section class="screen tab cloth kitchen" hidden><div class="scroll" style="padding-top:${PHONE.top + 16}px"></div><button type="button" class="round gear" data-tap="settings" aria-label="Settings" style="top:${PHONE.top + 8}px">${icon("sliders")}</button></section>`);
     onTap(this.el, {
-      ...soundTaps(redraw),
+      score: () => explainScore("me"),
       poke: (_, head) => { effect(poke("me")); head.animate([{ transform: "none" }, { transform: "translateY(-12%)" }, { transform: "none" }], 160); },
-      pick: ({ dish }) => app.showDish(dish),
-      friends: () => app.go("friends"), face: () => app.changeFace(), username: () => app.changeUsername(), teach: () => teach({ done: redraw }),
-      push: () => { world.pushOn = !world.pushOn; redraw(); app.toast(world.pushOn ? "Notifications are on" : "Notifications are off"); },
-      widget: () => app.offerWidget(), week: () => app.openTheWeek(),
-      key: () => app.toast("Chef key copied"),
-      back: ({ who }) => { world.hidden.delete(`chef:${who}`); changed({ feed: true }); app.toast(`${world.face(who).name} is back`); },
-      leave: () => showSheet("fitted", `${title("Leave the test?")}<p class="soft">This deletes your face, dishes, reviews and history right away. It can't be undone.</p><div class="stack push"><button type="button" class="pill main" data-tap="yes">Delete everything</button><button type="button" class="pill clear" data-tap="close">Stay</button></div>`, { name: "Leave the test?", taps: { yes: () => { closeSheet(); app.signUp(); } } })
+      pick: ({ dish }) => app.showDish(dish), ticket: ({ id }) => openTicket(id),
+      wishes: () => app.openWishes(), settings: () => app.openSettings(), week: () => app.openTheWeek()
     });
   }
 
   draw() {
-    const me = world.people.me, box = this.el.querySelector(".scroll"), at = box.scrollTop, hidden = [...world.hidden].filter((k) => k.startsWith("chef:")).map((k) => k.slice(5));
+    const box = this.el.querySelector(".scroll"), at = box.scrollTop, along = box.querySelector(".hung")?.scrollLeft || 0, wishes = openWishes().map((w) => w.name), match = world.wishes.filter((w) => !w.plan && wantersOf(w.place).length).length;
     this.el.style.setProperty("--cloth", world.cloth("me"));
-    box.innerHTML = `<div class="myplate"><div class="stage">${plateSvg("porcelain")}</div><button type="button" data-tap="poke" aria-label="Poke your chef">${chefHead("me", 132, { talks: "mychef" })}</button></div>${giantName(me.name, 354)}<p class="handle">@${esc(me.username)}</p>
-      <div class="stack"><button type="button" class="pill main" data-tap="friends">Friends</button><button type="button" class="pill clear" data-tap="face">Snap your face again</button></div>
-      ${menuCard({ title: "Your MenYou", under: "This week", dishes: world.menuOf("me"), empty: "Nothing on your menu yet. Post something and it lands here." })}
-      <div class="part">${title("Your chef's voice", 28)}<p>${hasSounds() ? "Your own sounds. They say everything you type." : "Voice notes play in your real voice. Anything you type is read out in the house gibberish, tuned just for you."}</p>${row("Hear your chef", "", "hello")}<div class="panelbox">${slider(true)}</div>${hasSounds() ? kept() : ""}${OWN_SOUNDS ? row(hasSounds() ? "Record ba, ki and mo again" : "Record your own sounds", "", "teach") : ""}${hasSounds() ? row("Delete your sounds", "", "forget") : ""}</div>
+    box.innerHTML = `${kitchenTop("me", `@${esc(world.people.me.username)}`)}
+      ${rail(ticketsOn("me"), { empty: "When a friend wants your cooking, their ticket hangs here." })}
+      <button type="button" class="wishrow" data-tap="wishes">${icon("star", 24)}<b>Wish list</b><span>${esc(wishes.slice(0, 2).join(", ") || "Places and food you want")}</span>${match ? `<i>${match}</i>` : icon("next", 18)}</button>
       ${world.isSunday ? row("Golden plate of the week", "Watch", "week") : ""}
-      ${row("Username", `@${me.username}`, "username")}${row("Notifications", world.pushOn ? "On" : "Off", "push")}${row("Widget on your home screen", "Show me how", "widget")}${row("Chef key", "MOCK-UPKE-Y234", "key")}<p class="keynote">Save your chef key somewhere. It gets you back in if you lose the app. Anyone who has it can post as you.</p>
-      ${hidden.length ? `<div class="part">${title("Hidden people", 28)}<p>You don't see their dishes, reviews or replies. They aren't told.</p>${hidden.map((who) => `<div class="hiddenone">${chefHead(who, 30)}<b>${esc(world.face(who).name)}</b><button type="button" data-tap="back" data-who="${who}"><u>Bring back</u></button></div>`).join("")}</div>` : ""}
-      <div class="last">${row("Leave and delete everything", "", "leave")}</div><p class="keynote">Something broken, or something not okay? Write to Kori.<br><u>Your contact email shows here</u><br><u>Privacy and your data</u></p>`;
+      ${menuCard({ title: "Your MenYou", under: "This week", dishes: world.menuOf("me"), empty: "Nothing on your menu yet. Post something and it lands here." })}`;
     trim(box);
     box.scrollTop = at;
+    box.querySelector(".hung").scrollLeft = along;
   }
 }
