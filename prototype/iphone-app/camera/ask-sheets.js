@@ -21,6 +21,6 @@ export function checkReceipt({ from, total }, done) {
 
 export function tapePhoto({ snap, pick }) {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }).toLowerCase();
-  const { inside } = showSheet("table", `<div class="stack">${title("tape a photo down")}${field("caption", "Caption", "write on it (you can skip this)", day, 24)}<button type="button" class="pill main" data-tap="snap">Take one now</button><button type="button" class="quietly" data-tap="pick">Pick from your photos</button><p class="fineprint mid">Only people in your groups can see this photo</p></div>`, { name: "Tape a photo down", taps: { snap: () => leave(snap), pick: () => leave(pick) } });
+  const { inside } = showSheet("table", `<div class="stack">${title("tape a photo down")}${field("caption", "Caption", "write on it (you can skip this)", day, 24)}<button type="button" class="pill main" data-tap="snap">Take one now</button><button type="button" class="quietly" data-tap="pick">Pick from your photos</button><p class="fineprint mid">Only your friends can see this photo</p></div>`, { name: "Tape a photo down", taps: { snap: () => leave(snap), pick: () => leave(pick) } });
   const leave = (next) => { const caption = inside.querySelector("input").value.trim(); closeSheet(); next(caption); };
 }

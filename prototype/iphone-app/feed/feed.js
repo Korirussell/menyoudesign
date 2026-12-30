@@ -52,7 +52,7 @@ export class Feed {
     });
     if (!list.length) {
       const alone = !world.friends.length;
-      this.scroller.append(make(`<article class="page cloth empty" style="--cloth:${world.cloth("me")}"><div>${giantName(alone ? "Nobody's eating yet" : "Nothing on the table yet", 330)}<p>${alone ? "Add a friend and their food shows up here. No code, no group needed." : "Yours could be the first."}</p>${alone ? '<button type="button" class="pill main" data-tap="friends">Find friends</button>' : ""}</div></article>`));
+      this.scroller.append(make(`<article class="page cloth empty" style="--cloth:${world.cloth("me")}"><div>${giantName(alone ? "Nobody's eating yet" : "Nothing on the table yet", 330)}<p>${alone ? "Add a friend and their food shows up here." : "Yours could be the first."}</p>${alone ? '<button type="button" class="pill main" data-tap="friends">Find friends</button>' : ""}</div></article>`));
     }
     const at = list.findIndex((d) => d.id === held);
     if (at >= 0) this.scroller.scrollTo({ top: at * PHONE.h + before, behavior: "instant" });
@@ -62,7 +62,7 @@ export class Feed {
   }
 
   door() {
-    const friends = world.friends.filter(world.isShown).slice(0, 3), waiting = world.asks.length + world.invites.length;
+    const friends = world.friends.filter(world.isShown).slice(0, 3), waiting = world.asks.length;
     this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${waiting}</i>` : "");
     this.el.querySelector(".door").setAttribute("aria-label", waiting ? `Friends, ${waiting} waiting` : "Friends");
   }

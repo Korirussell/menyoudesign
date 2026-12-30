@@ -37,7 +37,7 @@ export function drawFrench(page) {
   $(".tale").hidden = !dish.story && !lines.length;
   $(".tale").innerHTML = `<span>${esc(dish.story ? said(dish.story) : "Hear everyone")}</span>`;
   $(".tale").setAttribute("aria-label", "Hear everyone");
-  $(".from").innerHTML = [origin(dish), ...tally(dish)].filter(Boolean).slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("");
+  $(".from").innerHTML = [origin(dish), tally(dish)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("");
   $(".likes").textContent = dish.bites.length;
   $(".likes").setAttribute("aria-label", `${dish.bites.length} likes`);
   $(".remarks").innerHTML = recent.length && lines.length ? recent.map((line, i) => `<span class="remark"><b>${esc(world.name(line.who))}</b><q>${esc(said(line))}</q>${i === recent.length - 1 && lines.length > 1 ? `<i class="leader"></i><em>All ${lines.length}</em>` : ""}</span>`).join("") : `<span class="remark none">${dish.who === "me" ? "No comments yet" : "No comments yet. Yours could be first"}</span>`;

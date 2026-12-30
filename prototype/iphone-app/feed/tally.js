@@ -5,17 +5,12 @@ export function took(seconds) {
   return minutes ? { number: minutes, unit: minutes === 1 ? "minute" : "minutes" } : { number: whole, unit: whole === 1 ? "second" : "seconds" };
 }
 export const spoken = (seconds) => { const { number, unit } = took(seconds); return `${number} ${unit}`; };
-const listed = (names) => (names.length < 2 ? names.join("") : names.length === 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`);
 
 export function tally(dish) {
-  const heats = world.heats(dish), many = world.groups.length > 1, n = dish.bites.length, bite = dish.isDrink ? "sip" : "chomp";
-  if (heats.length) return heats.slice(0, 3).map((h) => {
-    const told = world.heard.has(`clean ${dish.id} ${h.group}`), score = !h.clean || !told ? `${h.ate} of ${h.size}` : (many ? "" : dish.isDrink ? "finished in " : "eaten in ") + spoken(h.cleanIn);
-    return many ? `${h.name}: ${score}` : score;
-  });
-  const known = dish.bites.filter((who) => who === "me" || world.friends.includes(who)).map((who) => (who === "me" ? "you" : world.name(who))), others = 2;
-  if (dish.who !== "me") return [`${listed([...known, `${others} of ${world.name(dish.who)}'s friends`])}${dish.isDrink ? " sipped" : " ate"}`];
-  return [n ? String(n) : `no ${bite}s yet`];
+  const race = world.race(dish), bite = dish.isDrink ? "sip" : "bite";
+  if (!race) return "";
+  if (!race.clean) return `${race.left} ${bite}${race.left === 1 ? "" : "s"} left`;
+  return world.heard.has(`clean ${dish.id}`) ? `${dish.isDrink ? "finished" : "eaten"} in ${spoken(race.cleanIn)}` : "";
 }
 
 export const clock = (dish) => {

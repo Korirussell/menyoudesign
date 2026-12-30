@@ -24,7 +24,7 @@ app.greet = () => {};
 
 function askPush() {
   did.push = true;
-  showSheet("fitted", `${title("Want to know when friends answer?")}<p class="soft">You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most. Friend requests and group invites too.</p><div class="stack push"><button type="button" class="pill main" data-tap="on">Turn on notifications</button><button type="button" class="pill clear" data-tap="close">Not now</button></div>`, { name: "Notifications", taps: { on: () => { closeSheet(); world.pushOn = true; app.toast("Notifications are on"); if (app.tab === "you") app.you.draw(); } } });
+  showSheet("fitted", `${title("Want to know when friends answer?")}<p class="soft">You'll hear when someone reviews your dish or answers you, and when a friend posts, two a day at most. Friend requests too.</p><div class="stack push"><button type="button" class="pill main" data-tap="on">Turn on notifications</button><button type="button" class="pill clear" data-tap="close">Not now</button></div>`, { name: "Notifications", taps: { on: () => { closeSheet(); world.pushOn = true; app.toast("Notifications are on"); if (app.tab === "you") app.you.draw(); } } });
 }
 
 app.offerWidget = () => {

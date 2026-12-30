@@ -112,7 +112,6 @@
 .size { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 16px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 800; }
 .likes { min-width: 12px; margin: 0 12px 0 3px; font-size: 17px; font-weight: 800; }
 .tally { flex: 1; min-width: 0; display: grid; font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: right; white-space: nowrap; opacity: .8; }
-.tally span { overflow: hidden; text-overflow: ellipsis; }
 .words { display: flex; align-items: center; gap: 5px; min-width: 44px; height: 44px; padding: 0 4px; font-size: 17px; }
 .words b { font-weight: 800; }
 .gap { flex: 1; }

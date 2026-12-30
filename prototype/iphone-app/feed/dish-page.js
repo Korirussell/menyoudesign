@@ -67,11 +67,10 @@ export class DishPage {
     this.mark.update();
     this.el.style.setProperty("--cloth", world.cloth(dish.who));
     if (isFrench) return drawFrench(this);
-    $(".tally").innerHTML = tally(dish).map((line) => `<span>${esc(line)}</span>`).join("");
-    $(".tally").classList.toggle("many", tally(dish).length > 1);
+    $(".tally").textContent = tally(dish);
     $(".words").innerHTML = `${icon("talk", 27)}<b>${lines.length || ""}</b>`;
     $(".words").setAttribute("aria-label", lines.length ? `${lines.length} comments` : "no comments yet");
-    $(".race").textContent = tally(dish).join(" · ");
+    $(".race").textContent = tally(dish);
     $(".likes").textContent = dish.bites.length || "";
     $(".likes").setAttribute("aria-label", `${dish.bites.length} likes`);
     $(".speakup").hidden = dish.who === "me";
@@ -85,16 +84,16 @@ export class DishPage {
   talking(on) { if (isFrench) return void this.el.classList.toggle("talks", on); const button = this.el.querySelector(".hear"); if (button) { button.innerHTML = icon(on ? "stop" : "play", 26); button.setAttribute("aria-label", on ? "Stop" : "Hear everyone"); } }
   hostOut(on) { this.el.querySelector(".cook")?.classList.toggle("out", on); }
 
-  card(heat) {
+  card(race) {
     const box = this.el.querySelector(".timecard");
     if (!box) return;
     clearTimeout(this.carding);
-    this.el.classList.toggle("timed", !!heat);
-    box.hidden = !heat;
-    if (!heat) return;
-    const { dish } = this, gold = world.gold(heat.group), isGold = gold?.dish === dish, many = world.groups.length > 1, done = dish.isDrink ? "finished" : "ate", first = dish.bites[0], { number, unit } = took(heat.cleanIn);
-    const small = isGold ? (many ? `${heat.name}'s fastest this week` : "fastest plate this week") : many ? `${heat.name} ${done} it in` : dish.isDrink ? "finished in" : "eaten in";
-    const more = isGold ? (world.beaten[heat.group] ? `The old best was ${spoken(world.beaten[heat.group])}. ` : "") + "It stays gold until somebody beats it." : `${gold ? `This week's gold is ${spoken(gold.seconds)}. ` : ""}${first === "me" ? "You" : world.name(first)} got the first ${dish.isDrink ? "sip" : "chomp"}.`;
+    this.el.classList.toggle("timed", !!race);
+    box.hidden = !race;
+    if (!race) return;
+    const { dish } = this, { gold } = world, isGold = gold?.dish === dish, first = dish.bites[0], { number, unit } = took(race.cleanIn);
+    const small = isGold ? "fastest plate this week" : dish.isDrink ? "finished in" : "eaten in";
+    const more = isGold ? (world.beaten ? `The old best was ${spoken(world.beaten)}. ` : "") + "It stays gold until somebody beats it." : `${gold ? `This week's gold is ${spoken(gold.seconds)}. ` : ""}${first === "me" ? "You" : world.name(first)} got the first ${dish.isDrink ? "sip" : "chomp"}.`;
     box.innerHTML = `<b>${esc(loose(small))}</b><p class="giant"><span>${number}</span><em>${unit}</em></p><i>${esc(more)}</i>`;
     this.carding = setTimeout(() => this.card(null), 5200);
   }
@@ -102,7 +101,7 @@ export class DishPage {
   closer(i) {
     const { dish } = this, thing = dish.things[i], spot = room.spot(thing), [w, h] = thingBox(thing), photo = thing.kind === "photo", mid = PHONE.h * (photo ? 0.385 : 0.45), mine = dish.who === "me";
     app.hush();
-    const box = make(`<div class="closer${photo ? " photo" : ""}" role="dialog" aria-label="${esc(thingName(thing))}"><button type="button" class="shade" data-tap="down" aria-label="Put it back"></button><span class="lifted" style="left:${195 - w / 2}px;top:${mid - h / 2}px;transform:translate(${spot.x - 195}px,${spot.y - mid}px) rotate(${thing.turn}deg)">${thingHtml(thing)}</span>${photo ? `<div class="note" style="top:${mid + (h / 2) * BIGGER.photo + 24}px"><p>Only people in your groups can see this photo</p><button type="button" data-tap="off">${mine ? "Take it off the table" : "Ask to take this photo down"}</button></div>` : ""}</div>`);
+    const box = make(`<div class="closer${photo ? " photo" : ""}" role="dialog" aria-label="${esc(thingName(thing))}"><button type="button" class="shade" data-tap="down" aria-label="Put it back"></button><span class="lifted" style="left:${195 - w / 2}px;top:${mid - h / 2}px;transform:translate(${spot.x - 195}px,${spot.y - mid}px) rotate(${thing.turn}deg)">${thingHtml(thing)}</span>${photo ? `<div class="note" style="top:${mid + (h / 2) * BIGGER.photo + 24}px"><p>Only your friends can see this photo</p><button type="button" data-tap="off">${mine ? "Take it off the table" : "Ask to take this photo down"}</button></div>` : ""}</div>`);
     const lifted = box.querySelector(".lifted"), away = lifted.style.transform;
     const down = () => { box.classList.remove("up"); lifted.style.transform = away; setTimeout(() => box.remove(), 200); };
     onTap(box, {

@@ -26,7 +26,7 @@ const ADMIRED = 1300, TAUGHT = 2200, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST 
 const LAP = 5600, STRIDE = 150, JOINING = 0.16, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
 const LEFT = Symbol("left");
 const smooth = (t) => t * t * (3 - 2 * t);
-const storyLine = (dish) => `${dish.id} story`, reviewLine = (dish, review) => `${dish.id} ${review.id}`, cleanLine = (dish, heat) => `clean ${dish.id} ${heat.group}`;
+const storyLine = (dish) => `${dish.id} story`, reviewLine = (dish, review) => `${dish.id} ${review.id}`, cleanLine = (dish) => `clean ${dish.id}`;
 
 export class Stage {
   constructor(dish, page, { replayed } = {}) {
@@ -53,7 +53,7 @@ export class Stage {
   begin(work) { this.run++; const pause = this.pauser(); return work(pause).catch((e) => { if (e !== LEFT) throw e; }); }
 
   serve() {
-    const { dish } = this, before = this.known || { bites: [], cleans: 0 }, isServed = !!this.known;
+    const { dish } = this, before = this.known || { bites: [], clean: false }, isServed = !!this.known;
     this.layFood();
     this.reseat(isServed);
     this.food.keep(dish.bites);
@@ -63,11 +63,11 @@ export class Stage {
     for (const who in this.heads) if (who !== dish.who && !guests.includes(who)) { this.heads[who].el.remove(); delete this.heads[who]; }
     for (const head of Object.values(this.heads)) head.wear();
     this.dressPlate();
-    const hungry = dish.bites.filter((who) => !before.bites.includes(who)), cleans = world.heats(dish).filter((h) => h.clean).length;
-    this.known = { bites: [...dish.bites], cleans };
+    const hungry = dish.bites.filter((who) => !before.bites.includes(who)), clean = world.isClean(dish);
+    this.known = { bites: [...dish.bites], clean };
     if (isServed) {
       this.crashIn(this.phase === "look" ? hungry : hungry.filter((who) => who === "me"));
-      if (cleans > before.cleans) this.shined ? this.celebrate() : this.shine();
+      if (clean && !before.clean) this.shined ? this.celebrate() : this.shine();
     }
     this.showUnheard();
   }
@@ -681,9 +681,9 @@ export class Stage {
     this.clean.hidden = true;
   }
 
-  isGold(heat) { return world.gold(heat.group)?.dish === this.dish; }
-  get hasTurnedGold() { return !this.isReplay && world.heats(this.dish).some((h) => h.clean && this.isGold(h) && world.heard.has(cleanLine(this.dish, h))); }
-  get justFinished() { return world.heats(this.dish).find((h) => h.clean && !world.heard.has(cleanLine(this.dish, h))); }
+  get isGold() { return world.gold?.dish === this.dish; }
+  get hasTurnedGold() { return !this.isReplay && this.isClean && this.isGold && world.heard.has(cleanLine(this.dish)); }
+  get justFinished() { return this.isClean && !world.heard.has(cleanLine(this.dish)); }
 
   async celebrate() {
     if (this.celebrating || (!this.isReplay && !this.justFinished)) return;
@@ -692,15 +692,12 @@ export class Stage {
     try {
       await pause(850);
       if (this.isReplay) { if (this.shined) { await this.gild(pause); this.replayed(); } return; }
-      while (this.shined && this.justFinished) {
-        const heat = this.justFinished;
-        if (this.isGold(heat) && !this.hasTurnedGold) await this.gild(pause);
-        if (!this.shined) return;
-        world.heard.add(cleanLine(this.dish, heat));
-        this.page.card?.(heat);
-        this.page.show?.();
-        if (this.justFinished) await pause(5500);
-      }
+      if (!this.shined || !this.justFinished) return;
+      if (this.isGold) await this.gild(pause);
+      if (!this.shined) return;
+      world.heard.add(cleanLine(this.dish));
+      this.page.card?.(world.race(this.dish));
+      this.page.show?.();
     } catch (e) { if (e !== LEFT) throw e; } finally { this.celebrating = false; }
   }
   async gild(pause) {

@@ -38,7 +38,7 @@ b, strong { font-weight: 700; }
 .tale { display: grid; place-items: center; width: 100%; height: 48px; padding: 0 6px; font-size: 16.5px; font-style: italic; line-height: 1.18; text-align: center; }
 .tale > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; }
 .leader { flex: 1; min-width: 14px; height: 2px; align-self: center; background: radial-gradient(circle, currentColor .9px, transparent 1.1px) 0 0 / 6px 2px repeat-x; }
-.bill { display: flex; align-items: center; gap: 8px; height: 46px; border-bottom: .8px solid; }
+.bill { display: flex; align-items: center; gap: 8px; height: 46px; border-bottom: .8px solid var(--ink); }
 .bill .from { flex: none; max-width: 230px; display: grid; font-size: 15px; line-height: 1.15; }
 .bill .from span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bill .from span + span { font-style: italic; }
@@ -120,7 +120,7 @@ b, strong { font-weight: 700; }
 .leaf:has(.name.giant > span:only-child) > :is(.stage, .thing) { translate: 0 20px; }
 .screen.tab, .dark .screen.tab { background: var(--stock); }
 .dark .screen.tab { background: var(--print); }
-.tab .cloth, .tab .card, .tab .invite { border: 1.4px solid var(--ink); border-radius: 2px; background: none !important; box-shadow: none; }
+.tab .cloth { border: 1.4px solid var(--ink); border-radius: 2px; background: none !important; box-shadow: none; }
 .name.giant > span:first-child::first-letter { text-transform: uppercase; }
 .recorder .tape { background: var(--ink); color: var(--stock); }
 .recorder .hint { font-weight: 400; font-style: italic; }

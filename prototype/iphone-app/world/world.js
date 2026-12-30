@@ -10,7 +10,7 @@ import { print } from "./papers.js";
 import { isFrench } from "../core/look.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] };
-export const FEWEST = 3, MOST_IN_GROUP = 8;
+export const FEWEST = 3, BITES = 5;
 let made = 0;
 export const newId = () => `made${++made}`;
 
@@ -28,15 +28,15 @@ function serve(dish, at) {
     comebacks: rest.map(([who, words], k) => comment(who, words, `comeback:${dish.id}-${i}-${k}`, { at: at + (11 + i * 7 + k * 2) * 60000 }))
   }));
   return {
-    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, course: dish.course, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], sizes: {}, ateAt: {}, reviews: talk, times: { ...dish.times },
+    id: dish.id, who: dish.who, name: dish.name, photo: `assets/food/${dish.photo}.webp`, food: dish.photo, isCut: true, isDrink: !!dish.drink, course: dish.course, homemade: !!dish.homemade, plate: "porcelain", stickers: [], at, bites: [...dish.bites], sizes: {}, ateAt: {}, reviews: talk, cleanIn: dish.cleanIn || null,
     story: dish.says ? { ...comment(dish.who, dish.says, `story:${dish.id}`, { at }) } : null,
     things: (dish.things || []).map((thing) => { const [x, y, turn] = SPOTS[thing.kind]; return { ...thing, x: (x - 195) / 300, y: (y - 338) / 300, turn }; })
   };
 }
 
 export const world = {
-  people: {}, friends: [], groups: [], asks: [], asked: [], invites: [], blocked: [], hidden: new Set(), dishes: [], unserved: [], later: [],
-  devourLeft: true, findable: true, sounds: {}, squeak: USUAL, photosTaken: 0, pushOn: false, heard: new Set(), beaten: {}, tookPart: false,
+  people: {}, friends: [], asks: [], asked: [], blocked: [], hidden: new Set(), dishes: [], unserved: [], later: [],
+  devourLeft: true, findable: true, sounds: {}, squeak: USUAL, photosTaken: 0, pushOn: false, heard: new Set(), beaten: null, tookPart: false,
 
   face: (who) => world.people[who] || PEOPLE[who] || PEOPLE.zoe,
   name: (who) => (who === "me" ? "you" : world.face(who).name),
@@ -53,34 +53,27 @@ export const world = {
     return cloths ? cloths[Math.max(0, same.indexOf(who)) % cloths.length] : PLAIN;
   },
 
-  heats(dish) {
-    if (dish.table) { const ate = dish.table.filter((who) => dish.bites.includes(who)).length; return [{ group: "replay", name: "", table: dish.table, size: dish.table.length, ate, clean: ate === dish.table.length, cleanIn: null }]; }
-    return world.groups.filter((g) => g.members.includes(dish.who) && g.members.includes("me")).map((group) => {
-      const table = group.members.filter((m) => m !== dish.who), ate = table.filter((m) => dish.bites.includes(m)).length, clean = table.length >= FEWEST && ate === table.length;
-      if (clean && !dish.times[group.id]) dish.times[group.id] = Math.max(1, Math.floor((Math.max(...table.map((m) => dish.ateAt[m] || dish.at)) - (dish.calledAt || dish.at)) / 1000));
-      return { group: group.id, name: group.name, table, size: table.length, ate, clean, cleanIn: clean ? dish.times[group.id] : null };
-    });
+  race(dish) {
+    if (dish.table) { const ate = dish.table.filter((who) => dish.bites.includes(who)).length; return { table: dish.table, left: dish.table.length - ate, clean: ate === dish.table.length, cleanIn: null }; }
+    const guests = world.seated.filter((who) => who !== dish.who), table = [...new Set([...dish.bites, ...guests])].slice(0, BITES), left = table.filter((who) => !dish.bites.includes(who)).length;
+    if (guests.length < FEWEST) return null;
+    if (!left) dish.cleanIn ||= Math.max(1, Math.floor((Math.max(...table.map((who) => dish.ateAt[who] || dish.at)) - (dish.calledAt || dish.at)) / 1000));
+    return { table, left, clean: !left, cleanIn: left ? null : dish.cleanIn };
   },
-  sharers: (dish) => [...new Set(world.heats(dish).flatMap((h) => h.table))].filter((who) => who !== dish.who && world.seated.includes(who)),
-  isClean: (dish) => world.heats(dish).some((h) => h.clean),
+  sharers: (dish) => world.race(dish)?.table || [],
+  isClean: (dish) => !!world.race(dish)?.clean,
   guests: (dish) => [...new Set([...dish.bites, ...dish.reviews.flatMap((r) => [r.who, ...r.comebacks.map((c) => c.who)])])].filter((who) => who !== dish.who && world.isShown(who)),
-  gold(group) {
-    const done = world.dishes.flatMap((dish) => { const heat = world.heats(dish).find((h) => h.group === group); return heat?.clean ? [{ dish, seconds: heat.cleanIn }] : []; });
-    return done.sort((a, b) => a.seconds - b.seconds)[0] || null;
-  },
+  get gold() { return world.feed.filter(world.isClean).map((dish) => ({ dish, seconds: dish.cleanIn })).sort((a, b) => a.seconds - b.seconds)[0] || null; },
   lines: (dish) => dish.reviews.flatMap((r) => [r, ...r.comebacks]),
 
   eat(dish, who, size = "chomp") {
     if (dish.bites.includes(who)) return;
-    const before = Object.fromEntries(world.groups.map((g) => [g.id, world.gold(g.id)]));
+    const old = world.gold;
     dish.bites.push(who);
     dish.sizes[who] = size;
     dish.ateAt[who] = Date.now();
     if (who === "me" && size === "devour") world.devourLeft = false;
-    for (const heat of world.heats(dish)) {
-      const old = before[heat.group], now = world.gold(heat.group);
-      if (old && now && now.dish !== old.dish) world.beaten[heat.group] = old.seconds;
-    }
+    if (old && world.gold.dish !== old.dish) world.beaten = old.seconds;
     changed({ dish: dish.id });
   },
 
@@ -160,13 +153,11 @@ export const friendsDo = {
 
 export function setTable({ isNew = false, me } = {}) {
   world.later.forEach(clearTimeout);
-  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: {}, hasDoubleTapped: false, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew || !OWN_SOUNDS ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
+  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: null, hasDoubleTapped: false, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew || !OWN_SOUNDS ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
   learn("me", Object.values(world.sounds));
   if (me) Object.assign(world.people.me, me);
   world.friends = isNew ? [] : [...FIRST_FRIENDS];
   world.asks = isNew ? [] : ["jo"];
-  world.invites = isNew ? [] : [{ group: "soup", name: "Sunday Soup", from: "ben", people: ["ben", "ava", "max"] }];
-  world.groups = isNew ? [] : [{ id: "maple", name: "Maple Street", members: ["me", "ben", "cam", "dee", "tre"], waiting: ["sam"] }, { id: "night", name: "3am Kitchen", members: ["me", "ben", "dee", "noor"], waiting: [] }];
   let minutes = 34;
   world.dishes = isNew ? [] : DISHES.map((dish, i) => { const at = Date.now() - minutes * 60000; minutes += 47 + ((i * 13) % 40); return serve(dish, at); });
   world.unserved = [...LATER];
