@@ -42,10 +42,8 @@ export const world = {
   chair: (who) => Math.max(0, world.seated.indexOf(who)),
   dish: (id) => world.dishes.find((d) => d.id === id),
   isShown: (who) => !world.hidden.has(`chef:${who}`),
-  get menus() { return [...new Set(world.shown.map((d) => d.who))].map((who) => ({ who, dishes: world.shown.filter((d) => d.who === who) })); },
-  get feed() { return world.menus.flatMap((menu) => menu.dishes); },
-  menuOf: (who) => world.shown.filter((d) => d.who === who),
-  get shown() { return world.dishes.filter((d) => world.isShown(d.who) && !world.hidden.has(`dish:${d.id}`) && (d.who === "me" || world.friends.includes(d.who))); },
+  menuOf: (who) => world.feed.filter((d) => d.who === who),
+  get feed() { return world.dishes.filter((d) => world.isShown(d.who) && !world.hidden.has(`dish:${d.id}`) && (d.who === "me" || world.friends.includes(d.who))); },
 
   cloth(who) {
     const { hat } = world.face(who), same = world.seated.filter((id) => world.face(id).hat === hat), cloths = HATS[hat]?.cloths;

@@ -18,7 +18,7 @@ const DIFFERENT = [
 
 export function panel() {
   const el = document.getElementById("panel");
-  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, a menu for each person</h1><p>Swipe up and down for the next person, left and right for their other dishes. On a computer, drag, scroll or use the arrow keys. Tap a face for their menu, tap the plate to hear everyone.</p>
+  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, one plate at a time</h1><p>Swipe up and down for the next dish. On a computer, drag, scroll or use the arrow keys. Tap a face for their menu, tap the plate to hear everyone.</p>
     <h2>Jump to</h2><div class="jumps">${Object.entries(JUMPS).map(([id, name]) => `<button type="button" data-tap="jump" data-id="${id}">${name}</button>`).join("")}</div>
     <h2>Settings</h2><div class="jumps"><button type="button" data-tap="dark" aria-pressed="false">Lights off</button><button type="button" data-tap="sound" aria-pressed="false">Mute</button></div>
     <label class="leaning">Tilt the phone<input type="range" min="-30" max="30" value="0"></label>

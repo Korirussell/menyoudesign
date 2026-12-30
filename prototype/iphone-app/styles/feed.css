@@ -1,7 +1,6 @@
 .feed .pages { position: absolute; inset: 0; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
-:is(.pages, .row, .whole)::-webkit-scrollbar { display: none; }
-.row { display: flex; height: var(--tall); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-snap-align: start; scroll-snap-stop: always; scrollbar-width: none; overscroll-behavior-x: contain; }
-.page { position: relative; flex: none; width: 390px; height: var(--tall); overflow: clip; scroll-snap-align: start; scroll-snap-stop: always; }
+:is(.pages, .whole)::-webkit-scrollbar { display: none; }
+.page { position: relative; height: var(--tall); overflow: clip; scroll-snap-align: start; scroll-snap-stop: always; }
 .feed .top { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
 .wordmark { display: block; padding-left: 18px; font-size: 30px; line-height: 36px; font-weight: 900; letter-spacing: -.07em; }
 .door { position: absolute; z-index: 7; right: 78px; min-width: 60px; height: 44px; padding: 0 13px; display: flex; align-items: center; gap: 9px; border-radius: 22px; background: color-mix(in srgb, var(--paper) 60%, transparent); }
@@ -90,8 +89,8 @@
 .timecard p span { font-size: 128px; letter-spacing: -9px; }
 .timecard p em { font-size: 50px; letter-spacing: -2.8px; padding-left: 9px; }
 .timecard > i { display: block; max-width: 330px; font-size: 16px; font-weight: 600; }
-.timed > :is(.named, .foot, .eaters, .people) { opacity: 0; pointer-events: none; }
-.leaf > :is(.named, .foot, .eaters, .people) { transition: opacity .25s; }
+.timed > :is(.named, .foot, .people) { opacity: 0; pointer-events: none; }
+.leaf > :is(.named, .foot, .people) { transition: opacity .25s; }
 .chomp { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 2px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .chomp.mine { opacity: .4; }
 .beat { display: grid; }
@@ -123,37 +122,15 @@
 .whose .who > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .whose .who b { font-size: 18px; font-weight: 800; letter-spacing: -.035em; }
 .whose .who i { font-size: 13px; opacity: .8; }
-.by .more { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
-.pips { position: absolute; z-index: 3; left: 20px; right: 20px; display: flex; gap: 5px; }
-.pips button { flex: 1; height: 20px; }
-.pips button::after { content: ""; display: block; height: 4px; border-radius: 2px; background: var(--ink); opacity: .2; transition: opacity .2s; }
-.pips .on::after { opacity: 1; }
-.aside { position: absolute; z-index: 5; top: 38%; display: none; place-items: center; width: 40px; height: 64px; opacity: .55; }
-.aside.back { left: 0; }
-.aside.next { right: 0; }
-@media (hover: hover) and (pointer: fine) { .aside { display: grid; } .aside:hover { opacity: 1; } }
 
-.eaters { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.chair { position: absolute; width: 38px; height: 38px; margin: 0 0 -20px -19px; border: 1.6px dashed color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 50%; }
-.chair.yours { display: grid; place-items: center; pointer-events: auto; }
-.chair.yours::before { content: ""; position: absolute; inset: -6px; }
-.yours .chef { top: 2px; opacity: .38; filter: grayscale(1); }
-.passers { position: absolute; right: 15px; display: flex; align-items: center; height: 38px; margin-bottom: -20px; pointer-events: auto; }
-.passers button { min-height: 44px; display: grid; place-items: center; }
-.passers button + button { margin-left: -8px; }
-.passers .chef { transform: rotate(10deg); }
-.passers .icon { flex: none; margin-left: 3px; opacity: .7; }
-.feasting .passers .chef { animation: nope .5s 5 ease-in-out; }
-@keyframes nope { 0%, 100% { transform: rotate(10deg); } 25% { transform: translateX(-3px) rotate(4deg); } 75% { transform: translateX(3px) rotate(16deg); } }
-
-.foot { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 108px; display: flex; align-items: center; gap: 8px; }
+.foot { position: absolute; z-index: 3; left: 14px; right: 10px; bottom: 110px; display: flex; align-items: center; gap: 2px; }
 .newest { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px 0 9px; border-radius: 24px; background: color-mix(in srgb, var(--paper) 62%, transparent); font-size: 15px; text-align: left; }
 .newest .chef { flex: none; top: 4px; }
 .newest span:not([class]) { flex: 1; min-width: 0; padding-left: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .newest b { font-weight: 800; }
 .newest i { flex: none; display: flex; align-items: center; gap: 4px; font-weight: 700; }
 .newest.glow { background: #FF4526; color: #FFF; animation: nudge .5s 5; }
-:is(.nah, .marked) { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--paper) 62%, transparent); }
+:is(.nah, .marked) { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
 .nah.on { background: var(--ink); color: var(--paper); }
 .foot .chomp { margin: 0; }
 .short .foot { bottom: 100px; }

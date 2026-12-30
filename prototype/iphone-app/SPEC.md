@@ -8,7 +8,7 @@ Open it with any static server from this folder. `main.js` puts it together.
 
 | Folder | What it copies |
 | --- | --- |
-| `feed/` | People and their dishes, plates, eating, the heart, clean and golden plates, stickers |
+| `feed/` | The table, plates, eating, the heart, clean and golden plates, stickers |
 | `menu/` | The printed menu: daily menu, profiles, sections |
 | `comments/` | Everything said, eating a comment, replies, the 5 and 8 second recorder |
 | `camera/` | Snap, cut-out and its fix, plates, price, place, photo, the story |
@@ -20,18 +20,16 @@ Open it with any static server from this folder. `main.js` puts it together.
 | `world/` | Made-up people and dishes, and what they do back |
 | `voice/` | Gibberish and stand-in recordings |
 
-## A menu for each person (this branch only)
+## One plate at a time (this branch only)
 
-Asked for by Kori on Dec 29, after comparing a French menu with the cloth design: keep the cloth, make each person a menu. None of it is in `ios/`. The French version is in git history at `21a28be`.
+None of this is in `ios/`. On Dec 29 Kori chose the cloth over a French menu look (in git at `21a28be`), tried a version with a menu for each person and a row of eaters (`71616c3`), and found it "way too cluttered". So:
 
-- Up and down goes between people, newest dish first. Left and right goes through one person's dishes. Bars under the name show how many there are.
-- `menu/menu-card.js` prints a paper menu by section. It is the daily menu (bottom left button), every profile, and the top of your own page. Sections come from the time (`menu/course.js`); Dessert and one Breakfast are set by hand.
-- Nobody stands around the plate. People who ate sit in a row under the name. Five seats, because the first five finish a dish. The empty ones are dashed, and yours shows your face until you take it.
-- A dish plays like this: two seconds of food, the cook talks, everybody in the row runs in and eats, they go back, the plate stays empty for about three seconds, then each coughs their piece back onto the plate.
-- Tapping the plate plays it again, and this time everybody's comments are spoken on the plate too.
-- "Not for me" sits beside the heart. Those faces sit on the right of the row and shake their head while the others eat. You can take it back, and eating replaces it. It asks what's wrong but never makes you say.
-- One pill opens the conversation. "Aa" and the big "Say something" are gone. In the conversation, one field types and one button records.
-- Tapping a face opens their profile. Swatting is gone.
+- Each swipe is one post, newest first. Friends who ate it sit around the plate. Their faces are the likes, so there is no number.
+- A dish shows the cook, the plate, the name and one row: the newest comment, "not for me" and the heart. The comment opens the conversation. "Aa" and the big "Say something" are gone.
+- Report, hide, stickers and delete are behind the three dots in the conversation.
+- "Not for me" can be taken back, and eating replaces it. It asks what's wrong but never makes you say. Who passed is only written in the conversation.
+- Tapping the plate plays the dish again with everybody's comments. Someone who commented without eating comes up from the comment row.
+- Tapping a face opens their profile, a printed menu of their food (`menu/menu-card.js`). The bottom left button opens the same kind of menu for everybody, by section. Sections come from the time (`menu/course.js`); Dessert and one Breakfast are set by hand. Swatting is gone.
 - Your stats are gone, and so is the card saying how long an ordinary plate took. Only the golden plate shows its time.
 
 ## Ahead of the app
@@ -39,7 +37,7 @@ Asked for by Kori on Dec 29, after comparing a French menu with the cloth design
 Changed here from critique, not in `ios/` yet:
 
 - No groups (Kori, Dec 29). One feed with all your friends' food. The first five people to eat a dish finish it, and that is a clean plate; people who come later can still eat it. With fewer than three friends there is no race. The gold plate and the Sunday recap are for all your friends together. The five is Claude's choice.
-- A dish plays in this order: you see the food, the cook talks, everybody eats all of it, the plate stays empty for a moment, then each gives a little cough and their piece slides back onto the plate. No shaking, lurching or spraying. Drinks refill through the straws.
+- A dish plays in this order: you see the food, the cook talks, everybody eats all of it, the plate stays empty while they walk one lap around it, then each gives a little cough and their piece slides back onto the plate. No shaking, lurching or spraying. Drinks refill through the straws.
 - A bite taken live stays bitten for a few seconds before it goes back the same way.
 - A clean plate still stays clean.
 - Drinks stand on a coaster, not a plate. Picking Drink while posting swaps the plate for the coaster.

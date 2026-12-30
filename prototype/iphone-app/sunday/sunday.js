@@ -10,7 +10,7 @@ import { world } from "../world/world.js";
 import { effect } from "../voice/speaker.js";
 import { pop } from "../voice/effects.js";
 
-const GOLD = { who: "me", name: "Pesto and way too much cheese", photo: "pasta_pesto", seconds: 11.2, bites: [["ben", 1.6], ["cam", 3], ["dee", 4.8], ["noor", 7.4], ["tre", 9.5], ["sam", 11.2]] }, QUICKER = 1.6, ROW_UP = 268, LOWER = 30;
+const GOLD = { who: "me", name: "Pesto and way too much cheese", photo: "pasta_pesto", seconds: 11.2, bites: [["ben", 1.6], ["cam", 3], ["dee", 4.8], ["noor", 7.4], ["tre", 9.5], ["sam", 11.2]] }, QUICKER = 1.6, LOWER = 30;
 const AWARDS = { first: ["ben", "first bite", () => "Ben got there first 6 times"], devoured: ["dee", "most devoured", () => "3 people spent their Devour on Dee's strawberry cake"], comeback: ["cam", "comeback plate", () => `Cam's usual plate got ${spoken(1240)} faster`] };
 let playing = null;
 export const tickSunday = (dt, now) => playing?.tick(dt, now);
@@ -22,7 +22,7 @@ function replay(go) {
   let isGone = false;
   el.style.setProperty("--cloth", world.cloth(GOLD.who));
   el.innerHTML = `<div class="week" style="top:${PHONE.top + 10}px">${giantName("golden plate of the week", 300)}</div><div class="theatre" style="transform:translateY(${LOWER}px)"></div><div class="ending">${giantName(GOLD.name, room.nameWide)}<button type="button" class="pill clear" data-tap="go">Skip</button></div>`;
-  const page = { rowUp: ROW_UP, nameTop: PHONE.h - NAME_UP - laid(GOLD.name, room.nameWide).height, isFront: () => !isGone, talking() {}, hostOut() {}, card() {}, show() {} }, leave = () => { isGone = true; playing = null; stage.leave?.(); dropPage(el); go(); };
+  const page = { nameTop: PHONE.h - NAME_UP - laid(GOLD.name, room.nameWide).height, isFront: () => !isGone, talking() {}, hostOut() {}, card() {}, show() {} }, leave = () => { isGone = true; playing = null; stage.leave?.(); dropPage(el); go(); };
   const stage = new Stage(dish, page, { replayed: () => { if (isGone) return; const time = took(GOLD.seconds); el.querySelector(".ending").innerHTML = `<div class="timecard still"><b>${esc(GOLD.name)}, eaten in</b><p class="giant"><span>${time.number}</span><em>${time.unit}</em></p><i>You cooked it. Nobody has beaten it all week.</i></div><button type="button" class="pill main" data-tap="go">More awards</button>`; } });
   stage.phase = "look";
   el.querySelector(".theatre").append(stage.mess.el, stage.world, stage.people);
