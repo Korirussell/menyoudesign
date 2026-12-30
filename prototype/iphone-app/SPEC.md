@@ -41,7 +41,7 @@ Changed here from critique, not in `ios/` yet:
 - A bite taken live stays bitten for a few seconds before it goes back the same way.
 - A clean plate still stays clean.
 - Drinks stand on a coaster, not a plate. Picking Drink while posting swaps the plate for the coaster.
-- Until you double tap a dish once, each dish says "Double tap to like" when it arrives and again after the meal. A double tap pops a big heart that gets bitten.
+- "Double tap to like" is taught once, as the last step of sign-up (`join/first-like.js`): you double tap a practice croffle, your own chef bites it, and you go to the feed. You can skip it. The feed never shows the hint (Kori, Dec 30). A double tap anywhere pops a big heart that gets bitten.
 - Voice notes come first in comments, replies and the story. Typing is one tap away and is read in the house gibberish.
 - Recording your own sounds is hidden, in You and in sign-up. `OWN_SOUNDS` in `voice/syllables.js` brings it back.
 

@@ -159,7 +159,7 @@ export const friendsDo = {
 
 export function setTable({ isNew = false, me } = {}) {
   world.later.forEach(clearTimeout);
-  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: null, hasDoubleTapped: false, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew || !OWN_SOUNDS ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
+  Object.assign(world, { later: [], people: Object.fromEntries(["me", ...FIRST_FRIENDS].map((id) => [id, { ...PEOPLE[id] }])), hidden: new Set(), heard: new Set(), beaten: null, devourLeft: true, racingUntil: 0, asked: [], blocked: [], tookPart: false, isNew, pushOn: false, findable: true, sounds: isNew || !OWN_SOUNDS ? {} : Object.fromEntries(FIRST.map((name) => [name, syllable(name, "me")])) });
   learn("me", Object.values(world.sounds));
   if (me) Object.assign(world.people.me, me);
   world.friends = isNew ? [] : [...FIRST_FRIENDS];

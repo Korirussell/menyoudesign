@@ -10,7 +10,7 @@ import { thingHtml, thingName, thingBox, BIGGER } from "./things.js";
 import { clock, newest, said, took, spoken } from "./tally.js";
 import { owned } from "../menu/menu-card.js";
 import { ChompMark } from "./chomp-mark.js";
-import { LikeHint } from "./like-hint.js";
+import { popHeart } from "./like-pop.js";
 
 export class DishPage {
   constructor(dish) {
@@ -39,7 +39,6 @@ export class DishPage {
       make('<footer class="foot"><button type="button" class="newest" data-tap="words"></button><button type="button" class="nah" data-tap="nah"></button><span class="marked"></span></footer>')
     );
     this.mark = new ChompMark(dish);
-    this.hint = new LikeHint(this);
     this.el.querySelector(".marked").append(this.mark.el);
     this.wire();
     this.update();
@@ -49,7 +48,6 @@ export class DishPage {
     if (!this.stage) return;
     this.stage.clearAway();
     this.mark.stop();
-    this.hint.hide();
     this.stage = null;
     this.el.replaceChildren();
   }
@@ -71,7 +69,6 @@ export class DishPage {
     $(".newest").classList.toggle("glow", asks);
     $(".newest").setAttribute("aria-label", lines.length ? `Open the conversation, ${lines.length} comments` : "Start the conversation");
     $(".newest").innerHTML = asks ? `${chefHead("me", 30)}<span><b>${passed ? "What's wrong with it?" : "How was it?"}</b></span>${icon("mic", 20)}` : last ? `${chefHead(last.who, 30)}<span><b>${esc(world.name(last.who))}</b>&nbsp; ${esc(said(last))}</span><i>${icon("talk", 19)}${lines.length || 1}</i>` : `<span>${mine ? "No comments yet" : "Say something"}</span>${mine ? "" : icon("mic", 20)}`;
-    this.hint.update();
   }
   show() { this.update(); }
   hostOut(on) { this.el.querySelector(".cook")?.classList.toggle("out", on); }
@@ -119,7 +116,7 @@ export class DishPage {
     for (const kind of ["pointerup", "pointercancel", "pointerleave", "pointermove"]) stage.world.addEventListener(kind, (e) => { if (kind !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 5) clearTimeout(held); });
     stage.world.addEventListener("click", (e) => {
       if (wasHeld) return;
-      if (tapped) { clearTimeout(tapped); tapped = 0; this.hint.liked(e); return app.chomp(dish); }
+      if (tapped) { clearTimeout(tapped); tapped = 0; if (dish.who !== "me") popHeart(this.el, e); return app.chomp(dish); }
       tapped = setTimeout(() => { tapped = 0; this.stage?.replay(); }, 280);
     });
     stage.world.addEventListener("contextmenu", (e) => e.preventDefault());

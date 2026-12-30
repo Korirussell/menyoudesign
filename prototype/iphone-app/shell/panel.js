@@ -5,7 +5,7 @@ import { world, setTable, put, changed, friendsDo } from "../world/world.js";
 import { MINE } from "../world/dishes.js";
 import { setMuted } from "../voice/speaker.js";
 
-const JUMPS = { feed: "The feed", comments: "Comments", camera: "Post a dish", friends: "Friends", you: "You", signup: "Sign-up", sunday: "Sunday recap", last: "Take the last bite", race: "Friends race your plate", serve: "A friend posts", empty: "No friends yet", home: "Home screen", over: "Start over" };
+const JUMPS = { feed: "The feed", comments: "Comments", camera: "Post a dish", friends: "Friends", you: "You", signup: "Sign-up", liking: "Double tap lesson", sunday: "Sunday recap", last: "Take the last bite", race: "Friends race your plate", serve: "A friend posts", empty: "No friends yet", home: "Home screen", over: "Start over" };
 const CREDITS = `<details><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>`;
 const DIFFERENT = [
   "None of this new design is in the iPhone app yet.",
@@ -30,7 +30,7 @@ export function panel() {
   const jumps = {
     feed: () => app.go("feed"),
     comments: () => { app.go("feed"); const dish = world.feed.find((d) => d.reviews.length); if (dish) { front(dish.id); app.openComments(dish); } },
-    camera: () => app.openCamera(), friends: () => app.go("friends"), you: () => app.go("you"), signup: () => app.signUp(),
+    camera: () => app.openCamera(), friends: () => app.go("friends"), you: () => app.go("you"), signup: () => app.signUp(), liking: () => { app.go("feed"); app.teachLiking(); },
     sunday: () => { if (world.isNew) setTable(); world.isSunday = true; app.go("feed"); app.openTheWeek(); },
     last: () => { setTable(); const dish = world.dish("f2"); front(dish.id); app.toast("One bite left. Tap the heart"); },
     race: () => { if (world.isNew) setTable(); const dish = put(MINE); changed({ feed: true }); front(dish.id); friendsDo.race(dish, { from: 5, gaps: [1.2, 2.4] }); },

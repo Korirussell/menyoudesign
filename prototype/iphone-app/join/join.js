@@ -9,6 +9,7 @@ import { giantName } from "../feed/giant-name.js";
 import { world, setTable, changed } from "../world/world.js";
 import { PEOPLE } from "../world/people.js";
 import { shutter } from "../camera/viewfinder.js";
+import { firstLike } from "./first-like.js";
 import { teach } from "../you/sounds.js";
 import { OWN_SOUNDS } from "../voice/syllables.js";
 
@@ -56,7 +57,8 @@ function naming(me) {
 function start(me) {
   setTable({ isNew: true, me: { name: me.name, username: me.username, hat: me.hat } });
   app.go("feed");
-  if (OWN_SOUNDS) teach({ isNew: true, done: () => { app.go("feed"); app.greet(); } }); else app.greet();
+  const eat = () => firstLike(() => { app.go("feed"); app.greet(); });
+  if (OWN_SOUNDS) teach({ isNew: true, done: eat }); else eat();
 }
 
 function snapFace(me, { back, done, changing = false }) {
@@ -90,6 +92,7 @@ function snapFace(me, { back, done, changing = false }) {
   live();
 }
 
+app.teachLiking = () => firstLike(() => app.go("feed"));
 app.changeFace = () => { const me = { hat: world.people.me.hat }; snapFace(me, { changing: true, back: () => {}, done: () => { world.people.me.hat = me.hat; changed({ feed: true, asks: true }); app.redraw(); } }); };
 app.changeUsername = () => {
   const el = page("#F0B4CB");

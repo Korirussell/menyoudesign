@@ -132,9 +132,7 @@ export class Stage {
     this.phase = "full";
     this.begin(async (pause) => {
       const talks = this.dish.story && !this.mine && !world.heard.has(storyLine(this.dish));
-      this.page.hint?.show();
       await pause(talks ? ADMIRED : 260);
-      if (talks) this.page.hint?.hide();
       if (talks) await this.spiel(pause);
       await this.feastAfterALook(pause, talks ? AFTER_STORY : SAVOURS);
     });
@@ -264,7 +262,6 @@ export class Stage {
   }
 
   leave() {
-    this.page.hint?.hide();
     if (this.phase === "full" || this.phase === "feast" || (this.phase === "look" && this.isTalking)) this.stop();
   }
   clearAway() {
@@ -289,7 +286,6 @@ export class Stage {
     if (this.hungry.length) await pause(look);
     if (this.hungry.length) {
       this.phase = "feast";
-      this.page.hint?.hide();
       this.layFood();
       if (still()) await this.fadeAway(pause); else await this.feast(pause);
     }
@@ -298,7 +294,6 @@ export class Stage {
     this.crashIn(this.hungry);
     this.shine();
     this.returnSoon();
-    this.page.hint?.show();
   }
   async fadeAway(pause) {
     for (const who of this.dish.bites) { this.food.eat(who, true, true); this.eaten.add(who); }
