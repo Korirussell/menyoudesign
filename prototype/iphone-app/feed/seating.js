@@ -3,7 +3,7 @@ import { confirmed } from "../world/company.js";
 
 export const CHAIRS = [-46, 134, 46, -134, 178, 2, -75, 90, 112, 68], RIM = 167, LEAN = 9;
 const RADII = [167, 156, 145, 134, 123, 112], SIZES = [1, 0.9, 0.8, 0.7];
-const FACE = 29, HAT = 17, HAT_UP = 37, ELBOW = 60, WIDE = 36, SLIVER = 3, HEADER = { w: 215, h: 44, at: 54 }, AIR = 4;
+const FACE = 29, HAT = 17, HAT_UP = 37, ELBOW = 60, WIDE = 36, SLIVER = -4, HEADER = { w: 215, h: 44, at: 54 }, AIR = 4;
 const rad = (deg) => (deg * Math.PI) / 180;
 
 const COOK = { x: 39, y: 77, size: 0.6 }, PILL = { x: 40, up: 130, size: 0.4 };

@@ -76,9 +76,9 @@ export class SetTable {
   drawAdds() {
     const { link, crew, things } = this.serving, wish = link && wishBy(link), guess = !link && looksLike(this.serving), has = (kind) => things.some((t) => t.kind === kind);
     const adds = [
-      ["with", crew.length ? heads(crew.slice(0, 2), 26) : icon("people", 25), crew.length ? `${world.name(crew[0])}${crew.length > 1 ? ` +${crew.length - 1}` : ""}` : "With", crew.length],
+      ["with", crew.length ? heads(crew.slice(0, 2), 26) : icon("people", 25), crew.length ? `With ${world.name(crew[0])}${crew.length > 1 ? ` + ${crew.length - 1}` : ""}` : "With", crew.length],
       ...(openWishes().length ? [["wish", wish?.dish ? `<img src="${wish.dish.photo}" alt="">` : icon("star", 25), wish ? "On my list" : guess ? "Your wish?" : "Wish", wish, guess]] : []),
-      ...(has("place") ? [] : [["place", icon("pin", 25), "Place", false]]), ["more", icon("more", 25), "Add more", has("receipt") || has("photo")]
+      ...(has("place") ? [] : [["place", icon("pin", 25), "Place", false]]), ["more", icon("more", 25), "Extras", has("receipt") || has("photo")]
     ];
     this.el.querySelector(".adds").classList.toggle("three", adds.length < 4);
     this.el.querySelector(".adds").innerHTML = adds.map(([tap, sign, name, isOn, hints]) => `<button type="button" class="${hints ? "hints" : ""}" data-tap="${tap}" aria-pressed="${!!isOn}"><span class="sign">${sign}</span><b>${esc(name)}</b>${isOn ? `<i class="ticked">${icon("check", 13)}</i>` : ""}</button>`).join("");

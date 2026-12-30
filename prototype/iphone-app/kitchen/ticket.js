@@ -4,7 +4,7 @@ import { world } from "../world/world.js";
 import { list, short, sentence } from "../world/orders.js";
 
 const MOST = 3;
-export const heads = (who, size) => `<span class="heads">${who.slice(0, MOST).map((id) => chefHead(id, size)).join("")}${who.length > MOST ? `<em>+${who.length - MOST}</em>` : ""}</span>`;
+export const heads = (who, size) => `<span class="heads">${who.slice(0, MOST).map((id) => chefHead(id, size)).join("")}${who.length > MOST ? `<em>${who.length - MOST} more</em>` : ""}</span>`;
 
 export function ticketHtml(ticket, { fresh = false } = {}) {
   const dish = world.dish(ticket.dish), { who } = ticket, mine = dish.who !== "me", told = `${who.length > 1 ? `${who.length} friends know` : `${world.name(who[0])} knows`}`, says = ticket.isCooking ? (mine ? "on the way" : told) : mine ? "you asked" : who.length > 1 ? `${who.length} friends want this` : `${world.name(who[0])} wants this`;

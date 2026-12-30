@@ -41,7 +41,7 @@ export function unwish(held) { world.wishes = world.wishes.filter((w) => w !== h
 
 export function plan(place, day, time, answered) {
   const held = wishFor(place), who = wantersOf(place);
-  held.plan = { day, who, time, nudged: [], lines: [], came: [], get isOn() { return this.came.length === this.who.length; } };
+  held.plan = { day, who, time, askedAt: Date.now(), nudged: [], lines: [], came: [], get isOn() { return this.came.length === this.who.length; } };
   changed({ wants: true });
   who.forEach((friend, i) => friendsDo.say(FIRST_IN + i * APART, () => { if (!held.plan || wishFor(place) !== held) return; held.plan.came.push(friend); held.plan.lines.push({ who: friend, words: YES[i % YES.length] }); changed({ wants: true }); answered?.(friend); }));
 }

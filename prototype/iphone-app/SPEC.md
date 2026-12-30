@@ -39,15 +39,19 @@ None of this is in `ios/`. On Dec 29 Kori chose the cloth over a French menu loo
 
 Kori asked for these on Dec 30. Marked (Claude) where the detail is a suggestion Kori hasn't confirmed.
 
-- **Want.** Every friend's dish has one "want" slip, also on the menu in their kitchen. If the dish came from a place, the place goes on your wish list. Anything else sends the cook a ticket.
-- **Kitchen.** Your page and every friend's page is a kitchen: their chef, the MenYou score, a rail with tickets and their menu. On a friend's rail you only see your own ticket (Claude).
-- **Tickets.** One per dish with everybody who wants it. The cook can say "I'll make it" or put it away, and putting it away tells nobody (Claude). "Order up" opens the camera with the dish named, and the post says who it was made for. No prices, no due dates (Claude).
-- **Match.** When a friend wants the same place, you both see it with a day to pick. Friends only, no mutuals yet (Claude).
-- **Tonight?** When two or more friends want the same place as you, a banner suggests eating there tonight. Tapping it opens the match. Once per wish.
+- **Want.** Every friend's dish has one "want" slip, also on the menu in their kitchen. From a place it says "want to go, save it" and the place lands on your wish list. Homemade says "want this, ask Dee" and sends the cook a ticket. The slip itself turns into "wanted, Dee knows". After the wish is done it says "ate it".
+- **Kitchen.** Your page and every friend's page is a kitchen: their chef, the MenYou score, a rail with tickets and their menu. On a friend's rail you only see your own ticket (Claude). Settings are behind a button (Claude).
+- **Tickets.** One per dish with everybody who wants it. The cook picks a day or "Soon" and says "I'll make it", which stamps the ticket, or puts it away, which tells nobody (Claude). "Order up" opens the camera with the dish named. The friend then sees "made for you" and "I'm coming", which opens a plan at the cook's place. No prices, no due dates (Claude).
+- **Wish list.** Places to go, friends' cooking, and ideas from friends' posts. A place shows who else wants it and one button: Plan it, Ask friends or See plan.
+- **Match.** When a friend wants the same place, you see it with a day, a time and when the place closes. Tonight is only offered while there is still a time left. Friends only, no mutuals yet (Claude).
+- **Plan.** After asking, the plan page shows everybody round the plate. A friend who hasn't answered is a dashed empty chef. You can change the time, remind them, send a quick reply, get directions, call it off or post the meal.
+- **Tonight?** When two or more friends want the same place as you, the pill at the top of the feed turns red. Tapping it opens the match. Once per wish.
 - **A wish is done** when the person who made it posts that meal and links it to the wish (Kori). While posting, the Wish button lights up if the name or place looks like an open wish. Posting from the wish list links it already.
-- **MenYou score.** One number. A finished wish is +1 for the meal and +1 for each friend who says they ate it with you. Those friends and the one whose dish you wished for get the same (Claude).
-- **Group posts.** No location check. You tap who was there, and each friend shows on the post only after saying yes. They can add their own plate to it, and finish their own wish with the same post (Claude).
-- **Location** is asked by the iPhone's own question, only after you tap "Show places near me" while tagging food or turn on distances in the wish list. Homemade food never has one, and saying no leaves typing the place.
+- **MenYou score.** One number: +1 for eating a wish, +1 for each friend who came along (they get +1 too), +1 when a friend eats something you posted, and +1 when you cooked what a friend asked for (Claude).
+- **Group posts.** No location check. You tap who was there, and each friend shows on the post only after saying yes (Claude). They sit on the rim of the plate as a party, can add their own plate, and can check off their own wish with the same yes. A group post has no race for the clean plate.
+- **Sharing.** Someone who isn't on MenYou can be texted a picture with an empty "you?" chef. The picture after a finished wish only shows friends who said yes.
+- **"Not for me"** moved into the conversation to make room for want (Claude).
+- **Location** is asked by the iPhone's own question, only after you tap "Show places near me" while tagging food or "Nearest first" in the wish list. Homemade food never has one, and saying no leaves typing the place.
 - Uber Eats waits.
 
 ## Ahead of the app
@@ -68,7 +72,7 @@ Changed here from critique, not in `ios/` yet:
 - The camera shows a sample dish and a sample face. A photo of your own can be picked, then cut out by hand.
 - Recording plays back a stand-in voice with stand-in words. The timer, the squeeze and the scrubbing follow the app.
 - Haptics are missing. Tilt is a slider.
-- Places, distances and the location question are made up.
+- Places, distances, closing times and the location question are made up.
 - The widget, notifications, scanning and receipt reading are acted out.
 - Friends answer within seconds, so the notification question waits until they finish eating your own dish.
 - Nothing is saved or sent. Reloading starts over.

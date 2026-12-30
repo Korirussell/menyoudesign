@@ -61,7 +61,7 @@ export class Feed {
 
   door() {
     const friends = world.friends.filter(world.isShown).slice(0, 2), waiting = world.asks.length;
-    this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${icon("add", 15)}${waiting}</i>` : "");
+    this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${icon("people", 17)}${waiting} new</i>` : "");
     this.el.querySelector(".door").setAttribute("aria-label", waiting ? `Friends, ${waiting} waiting` : "Friends");
   }
 

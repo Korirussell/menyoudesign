@@ -60,7 +60,7 @@ export class BeadChain {
         const off = ((far - long) / far) * 0.5, share = i > 1 ? 1 : 2;
         if (i > 1) { a.x += dx * off; a.y += dy * off; }
         b.x = Math.min(b.x - dx * off * share, EDGE - (i === last ? 11 : 3));
-        b.y -= dy * off * share;
+        b.y = Math.max(b.y - dy * off * share, i * 3);
       }
     }
     if (!this.drew || Math.hypot(this.end.x - before.x, this.end.y - before.y) > 0.01) this.draw();

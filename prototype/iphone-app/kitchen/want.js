@@ -15,7 +15,7 @@ function wording(dish) {
   const cook = esc(world.name(dish.who)), place = placeOf(dish);
   if (dish.finishedBy?.includes("me")) return { big: "ate it", small: "off your list", isDone: true };
   if (confirmed(dish).includes("me") && looksLike(dish)) return { big: "ate it", small: "", isHot: true };
-  if (dish.madeFor?.includes("me")) return dish.isComing ? { big: "coming", small: `${cook} knows`, isOn: true } : { big: "I'm coming", small: "", isHot: true };
+  if (dish.madeFor?.includes("me")) return dish.isComing ? { big: "coming", small: `${cook} knows`, isOn: true } : { big: "I'm coming", small: `at ${cook}'s until 11 tonight`, isHot: true };
   if (isWanted(dish)) return { big: "wanted", small: place ? "on your list" : `${cook} knows`, isOn: true };
   return place ? { big: "want to go", small: "save it" } : { big: "want this", small: `ask ${cook}` };
 }
@@ -51,14 +51,13 @@ export function want(dish, from, to) {
   }
   if (isWanted(dish)) {
     if (place) unwish(wishFor(place)); else if (ticketFor(dish)) takeBack(dish, "me"); else unwish(world.wishes.find((w) => w.dish === dish.id));
-    return app.hint(place ? "Off your wish list" : `${cook} won't see it anymore`);
+    return app.toast(place ? "Off your wish list" : `${cook} won't see it anymore`);
   }
   effect(pop());
   navigator.vibrate?.(10);
   fly(from, place ? document.querySelector(".dock > :last-child .chef") : to, wantSlip(dish));
-  if (!place) { order(dish, "me"); return to && app.hint(`${cook} got your ticket`, { name: "See it", tap: () => app.openProfile(dish.who) }); }
+  if (!place) { order(dish, "me"); return; }
   wish(place, { dish });
   if (wantersOf(place).length) return setTimeout(() => showMatch(place), SOON);
-  app.hint("It's on your wish list", { name: "See it", tap: () => app.openWishes() });
   friendWants(place, (who) => app.toast(`${world.name(who)} wants ${place} too`));
 }

@@ -25,7 +25,7 @@ export class DishPage {
   isFront() { return app.dishInFront === this.dish.id && app.tab === "feed" && !app.isWhole; }
   get about() {
     const { dish } = this;
-    if (dish.madeFor?.includes("me")) return `at ${world.name(dish.who)}'s until 11`;
+    if (dish.madeFor?.includes("me")) return "made for you";
     return dish.madeFor && !dish.madeFor.includes("me") ? `made for ${list(dish.madeFor)}` : dish.wishFrom ? `${world.name(dish.wishFrom)}'s idea` : "";
   }
   get nameUp() { return room.footUp; }

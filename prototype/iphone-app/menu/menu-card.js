@@ -22,7 +22,7 @@ function origin(dish) {
 function entry(dish, names, wants) {
   const eaters = world.eaters(dish), about = [names ? world.face(dish.who).name : "", origin(dish), world.gold?.dish === dish ? `gold, eaten in ${spoken(dish.cleanIn)}` : ""].filter(Boolean).join(", ");
   if (wants) return `<div class="entry"><button type="button" class="open" data-tap="pick" data-dish="${dish.id}"><img src="${dish.photo}" alt=""><span class="what"><b>${esc(dish.name)}</b>${about ? `<i>${esc(about)}</i>` : ""}</span></button>${wantSlip(dish)}</div>`;
-  return `<button type="button" class="entry" data-tap="pick" data-dish="${dish.id}"><img src="${dish.photo}" alt=""><span class="what"><b>${esc(dish.name)}</b>${about ? `<i>${esc(about)}</i>` : ""}</span>${eaters.length ? `<span class="ate" aria-label="${eaters.length} ate it">${eaters.slice(0, 3).map((who) => chefHead(who, 24)).join("")}${eaters.length > 3 ? `<em>+${eaters.length - 3}</em>` : ""}</span>` : ""}</button>`;
+  return `<button type="button" class="entry" data-tap="pick" data-dish="${dish.id}"><img src="${dish.photo}" alt=""><span class="what"><b>${esc(dish.name)}</b>${about ? `<i>${esc(about)}</i>` : ""}</span>${eaters.length ? `<span class="ate" aria-label="${eaters.length} ate it">${eaters.slice(0, 3).map((who) => chefHead(who, 24)).join("")}${eaters.length > 3 ? `<em>${eaters.length - 3} more</em>` : ""}</span>` : ""}</button>`;
 }
 
 export function menuCard({ title, under, dishes, names = false, wants = false, empty = "" }) {

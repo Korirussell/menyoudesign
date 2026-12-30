@@ -11,7 +11,6 @@ import { crunch } from "../voice/effects.js";
 import { wishFor, wantersOf, plan, list, sentence } from "../world/orders.js";
 import { days, times } from "../together/times.js";
 import { PLACES } from "../world/places.js";
-import { showPlan } from "../together/plan-card.js";
 
 const CHEWS = 6, BEAT = 170;
 
@@ -34,8 +33,8 @@ export function showMatch(place) {
     time: ({ name }) => { time = name; draw(); },
     ask: () => {
       dropPage(page);
-      plan(place, day, time);
-      showPlan(place);
+      plan(place, day, time, (who) => { if (!document.querySelector(".planpage")) app.toast(`${world.name(who)}'s in for ${place}`); });
+      app.openPlan(place);
     },
     off: () => { wish.keptAt = Date.now(); dropPage(page); }
   });
