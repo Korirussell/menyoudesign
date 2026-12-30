@@ -14,9 +14,9 @@ export function dock(feed) {
   });
   el.draw = () => {
     const home = el.firstElementChild, you = el.lastElementChild, isFeed = app.tab === "feed";
-    home.innerHTML = icon(isFeed && !app.isWhole ? "menu" : "feed", 24);
+    home.innerHTML = icon("menu", 25);
     home.setAttribute("aria-label", !isFeed ? "Feed" : app.isWhole ? "Back to one dish" : "See today's menu");
-    home.classList.toggle("on", isFeed && app.isWhole);
+    home.classList.toggle("on", isFeed);
     you.innerHTML = chefHead("me", 36) + (world.unseen ? `<b class="new">${world.unseen}</b>` : "");
     you.setAttribute("aria-label", world.unseen ? `Your kitchen, ${world.unseen} new` : "Your kitchen");
     you.classList.toggle("on", app.tab === "you");

@@ -3,12 +3,13 @@ import { app } from "../core/app.js";
 import { showSheet, closeSheet, isSheetOpen, title } from "../core/sheets.js";
 import { isPageOpen } from "../core/pages.js";
 import { world } from "../world/world.js";
+import { waiting } from "../world/company.js";
 import { widgetFace } from "./home.js";
 
 const STEPS = ["Hold an empty spot until the apps wiggle", "Tap Edit, then Add Widget", "Search MenYou and tap Add"], did = {};
 let nudged = false, visits = 0, run = 0;
 
-const calm = () => !(world.racingUntil > Date.now()) && !app.isHome && !isSheetOpen() && !isPageOpen() && app.tab !== "friends" && !app.chomping && !app.mouthFull && !app.isWhole && !document.querySelector("#toast.on, .tonight, .undo, .wave[data-on=true], .page.timed") && !Object.values(app.feed.pages).some((p) => p.stage?.isTalking || p.stage?.phase === "feast" || p.stage?.celebrating);
+const calm = () => !(world.racingUntil > Date.now()) && !app.isHome && !isSheetOpen() && !isPageOpen() && app.tab !== "friends" && !app.chomping && !app.mouthFull && !app.isWhole && !document.querySelector("#toast.on, .tonight, .undo, .wave[data-on=true], .page.timed") && !Object.values(app.feed.pages).some((p) => p.stage?.isTalking || p.stage?.phase === "feast" || p.stage?.celebrating || waiting(p.dish).length);
 
 async function nudge() {
   const mine = ++run;

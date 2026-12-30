@@ -10,6 +10,13 @@ export const app = {
     box.classList.add("on");
     app.toasting = setTimeout(() => box.classList.remove("on"), 3000);
   },
+  hint(text, action) {
+    document.querySelector(".hint")?.remove();
+    const el = make(`<div class="hint" role="status"><p>${esc(text)}</p>${action ? `<button type="button">${esc(action.name)}</button>` : ""}</div>`);
+    el.querySelector("button")?.addEventListener("click", () => { el.remove(); action.tap(); });
+    document.getElementById("over").append(el);
+    setTimeout(() => el.remove(), 3600);
+  },
   hush() { app.stopTalking?.(); app.stopNotes?.(); hushSound(); },
   heardSomeone() {}, tookPart() {}
 };

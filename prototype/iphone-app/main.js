@@ -21,6 +21,7 @@ import { panel } from "./shell/panel.js";
 import "./menu/profile.js";
 import "./wishes/wish-list.js";
 import "./you/settings.js";
+import "./together/plan-page.js";
 import { watchTonight } from "./together/tonight.js";
 import { fitPhone, clockIn, zoom, isPocket } from "./shell/frame.js";
 import { wake } from "./voice/speaker.js";

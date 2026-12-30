@@ -1,10 +1,11 @@
-import { make, esc, onTap, wait } from "../core/dom.js";
+import { esc, wait } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { isSheetOpen } from "../core/sheets.js";
 import { isPageOpen } from "../core/pages.js";
 import { world } from "../world/world.js";
-import { wantersOf, wishFor, list, sentence } from "../world/orders.js";
+import { wantersOf, wishFor, plan, list } from "../world/orders.js";
 import { heads } from "../kitchen/ticket.js";
+import { card, showPlan } from "./plan-card.js";
 import { showMatch } from "../wishes/match.js";
 
 const ENOUGH = 2, STAYS = 9000, LOOKS_EVERY = 1000;
@@ -15,16 +16,11 @@ export function tonight(place) {
   const wish = wishFor(place), who = wantersOf(place);
   if (!wish || wish.plan || who.length < ENOUGH) return;
   nudged.add(wish.id);
-  document.querySelector(".tonight")?.remove();
-  const el = make(`<div class="tonight" role="status"><button type="button" data-tap="open">${heads(who, 40)}<span><b>${esc(place)} tonight?</b><i>${esc(sentence(list(["me", ...who])))} all want it</i></span></button></div>`);
-  const off = () => { el.classList.remove("on"); setTimeout(() => el.remove(), 300); };
-  onTap(el, { open: () => { off(); if (wishFor(place)) showMatch(place); } });
-  let from = null;
-  el.addEventListener("pointerdown", (e) => { from = e.clientY; });
-  el.addEventListener("pointermove", (e) => { if (from !== null && e.clientY < from - 14) { from = null; off(); } });
-  document.getElementById("over").append(el);
-  el.offsetWidth;
-  el.classList.add("on");
+  const { off } = card(`<button type="button" class="open" data-tap="open">${heads(who, 46)}<span><b>${esc(place)} tonight?</b><i>${esc(list(["me", ...who]).replace(/^you/, "You"))} all want it</i></span></button><div class="answers"><button type="button" class="pill clear" data-tap="no">Not tonight</button><button type="button" class="pill main" data-tap="yes">Ask them</button></div>`, (away) => ({
+    no: away,
+    yes: () => { away(); if (!wishFor(place)) return; plan(place, "Tonight"); setTimeout(() => showPlan(place), 320); },
+    open: () => { away(); if (wishFor(place)) showMatch(place); }
+  }));
   setTimeout(off, STAYS);
 }
 

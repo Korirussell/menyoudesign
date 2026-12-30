@@ -1,4 +1,5 @@
 import { PHONE, MIDDLE, THING_SIZES, laidOut, room } from "./room.js";
+import { confirmed } from "../world/company.js";
 
 export const CHAIRS = [-46, 134, 46, -134, 178, 2, -75, 90, 112, 68], RIM = 167, LEAN = 9;
 const RADII = [167, 156, 145, 134, 123, 112], SIZES = [1, 0.9, 0.8, 0.7];
@@ -20,7 +21,9 @@ export function obstacles(dish) {
   });
   const w = HEADER.w / scale, h = HEADER.h / scale, wide = halfWide(dish), nameTop = PHONE.h - room.footUp - 100 * room.unit;
   things.push({ x: -room.middle.x / scale + w / 2, y: up + h / 2, hw: w / 2, hh: h / 2, turn: 0, round: false });
-  return { things, bounds: { left: -wide, right: wide, top: up - 6, bottom: (nameTop - room.middle.y) / scale } };
+  const crew = confirmed(dish).length;
+  if (crew) things.push({ x: 0, y: 122, hw: Math.min((crew + 1) * 34, 108), hh: 50, turn: 0, round: false });
+  return { things, bounds: { left: -wide, right: wide, top: up + 4, bottom: (nameTop - room.middle.y) / scale } };
 }
 
 function gap(x, y, thing) {

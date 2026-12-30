@@ -5,7 +5,7 @@ import { world, changed, newId, friendsDo } from "../world/world.js";
 import { PHONE } from "../feed/room.js";
 import { finder, CORNERS, shutter, plain } from "./viewfinder.js";
 import { samplePhoto, dishShot, ownPhoto, pickFile } from "./shot.js";
-import { tear, list, sentence, short, again } from "../world/orders.js";
+import { tear, list, sentence, short, again, hang } from "../world/orders.js";
 import { finish, friendFinishes } from "../world/score.js";
 import { friendsAnswer } from "../world/company.js";
 import { showGranted } from "../wishes/granted.js";
@@ -66,12 +66,12 @@ async function post(serving, pages) {
     id, who: "me", name: serving.name.trim(), photo: isPhoto ? shot.photo : shot.cut, food: isPhoto ? null : shot.food, isCut: !isPhoto, isDrink: serving.fare === "drink", homemade: serving.things.some((t) => t.name === "homemade"), plate: isPhoto ? "photo" : serving.plate, stickers: [], at: Date.now(), bites: [], passes: [], sizes: {}, ateAt: {}, reviews: [], times: {},
     story: story && { id: `story:${id}`, who: "me", at: Date.now(), eaten: 0, iAte: false, voice: null, ...story }, things: serving.things, company: crew.map((who) => ({ who, yes: false }))
   };
-  if (ticket) { dish.madeFor = [...ticket.who]; dish.homemade = true; }
+  if (ticket) { dish.madeFor = [...ticket.who]; dish.homemade = true; if (!dish.things.some((t) => t.kind === "place")) hang(dish); }
   world.dishes.unshift(dish);
   if (ticket) tear(ticket);
   const granted = link && finish(link);
   if (granted) Object.assign(dish, { wishFrom: granted.from, wishDone: true });
-  friendsAnswer(dish, (who) => app.toast(`${world.name(who)} was there${dish.wishDone ? " · +1 for everyone" : ""}`));
+  friendsAnswer(dish, (who) => app.toast(`${world.name(who)} was there${dish.wishDone ? "  · +1 for each of you" : ""}`));
   telling = null;
   app.go("feed");
   changed({ feed: true });

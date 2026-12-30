@@ -16,15 +16,27 @@ export function looksLike({ name, things }) {
   return openWishes().find((w) => (place && w.place?.toLowerCase() === place) || (w.dish && !(place && w.place) && said.some((word) => words(w.dish.name).includes(word))));
 }
 
-export const worth = (who) => 1 + who.length;
+const ATE = 0, CAME = 1, IDEAS = 2;
+const gain = (who, kind, points = 1) => { (world.tally[who] ||= [0, 0, 0])[kind] += points; };
+export const scoreOf = (who) => (world.tally[who] || []).reduce((sum, points) => sum + points, 0);
+export const ranked = () => ["me", ...world.friends].map((who) => ({ who, score: scoreOf(who) })).sort((a, b) => b.score - a.score || (a.who === "me") - (b.who === "me"));
+export function chasing(who) {
+  const table = ranked(), at = table.findIndex((row) => row.who === who), next = table[at - 1], behind = next && next.score - table[at].score;
+  return !next ? "Top of your friends" : behind ? `${behind} behind ${world.name(next.who)}` : `Tied with ${world.name(next.who)}`;
+}
+export function cameAlong(who, crew) { gain(who, CAME, crew.length); for (const id of crew) gain(id, CAME); }
+
 export function finish(key, who = []) {
-  const done = wishBy(key), points = worth(who), all = new Set(["me", ...who, ...(done.from ? [done.from] : [])]);
+  const done = wishBy(key), points = 1 + who.length;
   if (done.ticket) { done.ticket.who = done.ticket.who.filter((id) => id !== "me"); if (!done.ticket.who.length) tear(done.ticket); } else unwish(done.wish);
-  for (const id of all) world.score[id] = (world.score[id] || 0) + points;
+  gain("me", ATE);
+  if (who.length) cameAlong("me", who);
+  if (done.from) gain(done.from, IDEAS);
+  if (done.dish) done.dish.finishedBy = [...(done.dish.finishedBy || []), "me"];
   changed({ wants: true });
   return { ...done, who, points };
 }
 
 export function friendFinishes(dish, who, told) {
-  friendsDo.say(POSTS_AFTER, () => { if (!world.dishes.includes(dish) || !world.friends.includes(who)) return; for (const id of ["me", who]) world.score[id] = (world.score[id] || 0) + 1; changed({ wants: true }); told(); });
+  friendsDo.say(POSTS_AFTER, () => { if (!world.dishes.includes(dish) || !world.friends.includes(who)) return; gain("me", IDEAS); gain(who, ATE); changed({ wants: true }); told(); });
 }

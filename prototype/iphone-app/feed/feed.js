@@ -13,7 +13,7 @@ const REACH = 1;
 
 export class Feed {
   constructor() {
-    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">menyou</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top}px"></button></section>`);
+    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">menyou</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top + 7}px"></button></section>`);
     this.scroller = this.el.querySelector(".pages");
     this.whole = new DailyMenu(this);
     this.cord = new BeadChain(() => app.setDark(!app.isDark));
@@ -59,7 +59,7 @@ export class Feed {
   }
 
   door() {
-    const friends = world.friends.filter(world.isShown).slice(0, 3), waiting = world.asks.length;
+    const friends = world.friends.filter(world.isShown).slice(0, 2), waiting = world.asks.length;
     this.el.querySelector(".door").innerHTML = (friends.length ? `<span class="heads">${friends.map((who) => chefHead(who, 27)).join("")}</span>` : "<b>Add friends</b>") + (waiting ? `<i>${waiting}</i>` : "");
     this.el.querySelector(".door").setAttribute("aria-label", waiting ? `Friends, ${waiting} waiting` : "Friends");
   }

@@ -1,6 +1,7 @@
 import { make, esc, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { icon } from "../core/icons.js";
+import { choose } from "../core/sheets.js";
 import { PLATES } from "../core/plates.js";
 import { showPage, dropPage } from "../core/pages.js";
 import { world } from "../world/world.js";
@@ -11,10 +12,11 @@ import { askSheet, checkReceipt, tapePhoto } from "./ask-sheets.js";
 import { placeSheet } from "../wishes/place-sheet.js";
 import { withSheet } from "../together/with-sheet.js";
 import { linkWish } from "../wishes/link-wish.js";
-import { looksLike, openWishes } from "../world/score.js";
+import { looksLike, openWishes, wishBy } from "../world/score.js";
 import { finder, shutter, plain } from "./viewfinder.js";
 import { pickFile, ownPhoto } from "./shot.js";
 import { underDish } from "../feed/under-dish.js";
+import { heads } from "../kitchen/ticket.js";
 import { fixCut } from "./fix-cut.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] }, REACH = { left: -161, right: 161, up: -210, down: 182 }, ALONE = 1.02, WITH = 0.94;
@@ -30,12 +32,13 @@ export class SetTable {
     Object.assign(this, { serving, back, next });
     const el = this.el = showPage("setting cloth");
     el.style.setProperty("--cloth", world.cloth("me"));
-    el.innerHTML = `<div class="plates" aria-label="Your dish, swipe to change the plate"></div><div class="laid"></div><div class="naming" style="bottom:${NAME_UP}px"><div class="fare" role="group" aria-label="Food or drink"></div><div class="namebox"><span class="shown"></span><textarea rows="1" maxlength="32" placeholder="what is it?" aria-label="Dish name" spellcheck="false"></textarea></div></div><header style="top:${PHONE.top + 4}px"></header><footer><div class="adds"></div><button type="button" class="pill main" data-tap="next">Next</button></footer>`;
+    el.innerHTML = `<div class="plates" aria-label="Your dish, swipe to change the plate"></div><div class="laid"></div><div class="plate-dots"></div><div class="naming" style="bottom:${NAME_UP}px"><div class="fare" role="group" aria-label="Food or drink"></div><div class="namebox"><span class="shown"></span><textarea rows="1" maxlength="32" placeholder="what is it?" aria-label="Dish name" spellcheck="false"></textarea></div></div><header style="top:${PHONE.top + 4}px"></header><footer><div class="adds"></div><button type="button" class="pill main" data-tap="next">Say something about it</button></footer>`;
     onTap(el, {
       back: () => { dropPage(el); back(); },
       fix: () => fixCut(serving.shot, (fixed) => { if (fixed) { serving.shot = fixed; if (serving.plate === "photo") serving.plate = "porcelain"; this.drawPlates(); this.drawTop(); } }),
       next: () => next(),
       fare: ({ id }) => { serving.fare = id; this.drawFare(); this.drawPlates(); this.drawTop(); },
+      more: () => choose("Put something else on the table", [{ name: "The price", tap: () => this.price() }, { name: "A group photo", tap: () => this.photo() }]),
       price: () => this.price(), place: () => this.place(), photo: () => this.photo(),
       with: () => withSheet({ picked: serving.crew, done: (crew) => { serving.crew = crew; this.drawAdds(); } }),
       wish: () => linkWish({ linked: serving.link, guess: looksLike(serving), done: (link) => { serving.link = link; this.drawAdds(); } }),
@@ -57,7 +60,10 @@ export class SetTable {
   get styles() { return this.isOnCoaster ? [this.serving.plate] : this.serving.shot.cut ? Object.keys(PLATES) : ["photo"]; }
   drawTop() {
     const { cut } = this.serving.shot;
-    this.el.querySelector("header").innerHTML = `${plain("back", "back", "Back")}<span>${cut ? (this.isOnCoaster ? "On a coaster" : `${PLATES[this.serving.plate]} · swipe to change`) : "Couldn't cut it out, so it's the photo"}</span><button type="button" class="fix" data-tap="fix">${cut ? "Fix cut-out" : "Cut it out"}</button>`;
+    this.el.querySelector("header").innerHTML = `${plain("back", "back", "Back")}<span>${cut ? "" : "Couldn't cut it out, so it's the photo"}</span><button type="button" class="fix" data-tap="fix">${cut ? "Fix cut-out" : "Cut it out"}</button>`;
+    const dots = this.el.querySelector(".plate-dots"), at = this.styles.indexOf(this.serving.plate);
+    dots.hidden = this.styles.length < 2 || room.isShort;
+    dots.innerHTML = `<span>Swipe for other plates</span>${this.styles.map((_, i) => `<u class="${i === at ? "on" : ""}"></u>`).join("")}`;
   }
   drawPlates() {
     const box = this.el.querySelector(".plates");
@@ -68,9 +74,14 @@ export class SetTable {
   scale() { for (const s of this.el.querySelectorAll(".one .stage")) s.style.transform = `scale(${room.unit * (this.serving.things.length ? WITH : ALONE)})`; }
   drawFare() { this.el.querySelector(".fare").innerHTML = ["food", "drink"].map((id) => `<button type="button" data-tap="fare" data-id="${id}" aria-pressed="${this.serving.fare === id}">${id[0].toUpperCase() + id.slice(1)}</button>`).join(""); }
   drawAdds() {
-    const { link, crew } = this.serving, along = `<button type="button" data-tap="with" aria-pressed="${!!crew.length}">${icon("people", 25)}<b>${crew.length ? `With ${crew.length}` : "With"}</b></button>`, hints = !link && looksLike(this.serving), wishes = openWishes().length ? `<button type="button" class="${hints ? "hints" : ""}" data-tap="wish" aria-pressed="${!!link}">${icon("star", 25)}<b>${link ? "Linked" : hints ? "Your wish?" : "Wish"}</b></button>` : "";
-    this.el.querySelector(".adds").classList.toggle("five", !!wishes);
-    this.el.querySelector(".adds").innerHTML = [["price", "receipt", "Price", "bill"], ["place", "place", "Place", "pin"], ["photo", "photo", "Photo", "picture"]].map(([tap, kind, name, sign]) => `<button type="button" data-tap="${tap}" aria-pressed="${this.serving.things.some((t) => t.kind === kind)}">${icon(sign, 25)}<b>${name}</b></button>`).join("") + along + wishes;
+    const { link, crew, things } = this.serving, wish = link && wishBy(link), guess = !link && looksLike(this.serving), has = (kind) => things.some((t) => t.kind === kind);
+    const adds = [
+      ["with", crew.length ? heads(crew.slice(0, 2), 26) : icon("people", 25), crew.length ? `${world.name(crew[0])}${crew.length > 1 ? ` +${crew.length - 1}` : ""}` : "With", crew.length],
+      ...(openWishes().length ? [["wish", wish?.dish ? `<img src="${wish.dish.photo}" alt="">` : icon("star", 25), wish ? "On my list" : guess ? "Your wish?" : "Wish", wish, guess]] : []),
+      ["place", icon("pin", 25), "Place", has("place")], ["more", icon("more", 25), "More", has("receipt") || has("photo")]
+    ];
+    this.el.querySelector(".adds").classList.toggle("three", adds.length < 4);
+    this.el.querySelector(".adds").innerHTML = adds.map(([tap, sign, name, isOn, hints]) => `<button type="button" class="${hints ? "hints" : ""}" data-tap="${tap}" aria-pressed="${!!isOn}"><span class="sign">${sign}</span><b>${esc(name)}</b>${isOn ? `<i class="ticked">${icon("check", 13)}</i>` : ""}</button>`).join("");
   }
   sizeName() {
     const { words, serving } = this, isTyping = document.activeElement === words, shown = this.el.querySelector(".shown");
@@ -95,7 +106,7 @@ export class SetTable {
   take(kind) { this.picked = null; this.serving.things = this.serving.things.filter((t) => t.kind !== kind); this.drawThings(); }
 
   price() { askSheet({ words: "how much was it?", hint: "$14", longest: 12, other: "Snap the receipt instead", done: (total) => this.put("receipt", { total: clean(total) }), instead: () => this.snap("receipt", () => checkReceipt({ from: "Juniper Cafe", total: "$13.77" }, ({ total, from }) => this.put("receipt", { total: clean(total), from }))) }); }
-  place() { placeSheet({ words: "where's it from?", done: (name) => this.put("place", { name }), homemade: () => this.put("place", { name: "homemade" }) }); }
+  place() { placeSheet({ words: "where's it from?", now: this.serving.things.find((t) => t.kind === "place")?.name, done: (name) => this.put("place", { name }), homemade: () => this.put("place", { name: "homemade" }) }); }
   photo() {
     tapePhoto({
       snap: (caption) => this.snap("photo", () => this.put("photo", { caption, src: "assets/faces/sample-selfie-open.jpg" })),

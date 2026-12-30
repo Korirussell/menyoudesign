@@ -2,15 +2,16 @@ import { make, still } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { effect } from "../voice/speaker.js";
 import { click } from "../voice/effects.js";
+import { PHONE } from "./room.js";
 import { tilt } from "./tilt.js";
 
-const COUNT = 15, GAP = 7, GRAVITY = 2300, ANCHOR = 70, PULL = 13, GIVE = 24, REST = (COUNT - 1) * GAP, EDGE = 108;
+const COUNT = 9, GAP = 7, GRAVITY = 2300, ANCHOR = 70, PULL = 13, GIVE = 24, REST = (COUNT - 1) * GAP, EDGE = 108;
 const GLASS = "M-3.5 -2C-4 4 -9 8 -9 15C-9 23 9 23 9 15C9 8 4 4 3.5 -2Z", WAIST = "M-8.4 12.5Q0 15.5 8.4 12.5";
 
 export class BeadChain {
   constructor(flip) {
     this.flip = flip;
-    this.el = make(`<div class="cord"><svg viewBox="0 0 140 190" aria-hidden="true"><path class="string"/><path class="balls"/><g class="bulb"><path d="${GLASS}"/><path d="${WAIST}" fill="none"/></g></svg><button type="button" aria-label="Lights"></button></div>`);
+    this.el = make(`<div class="cord" style="top:${PHONE.top + 3}px"><svg viewBox="0 0 140 190" aria-hidden="true"><path class="cap" d="M61 0H79"/><path class="string"/><path class="balls"/><g class="bulb"><path d="${GLASS}"/><path d="${WAIST}" fill="none"/></g></svg><button type="button" aria-label="Lights"></button></div>`);
     [this.string, this.balls, this.bulb, this.knob] = [".string", ".balls", ".bulb", "button"].map((q) => this.el.querySelector(q));
     this.beads = Array.from({ length: COUNT }, (_, i) => ({ x: ANCHOR, y: i * GAP, ox: ANCHOR, oy: i * GAP }));
     this.nudge(5);

@@ -43,7 +43,7 @@ export function panel() {
     place: () => { setTable(); front("f3"); },
     wishes: () => fresh(() => { app.go("you"); app.openWishes(); }),
     match: () => { if (world.isNew || wishFor("Kizuna Ramen")) setTable(); front("f3"); const page = app.feed.front.el; want(world.dish("f3"), page.querySelector(".want"), null); },
-    eaten: () => { setTable(); const dish = world.dish("f3"); wish("Kizuna Ramen", { dish }); wishFor("Kizuna Ramen").plan = { day: "Tonight", who: ["noor"], isOn: true }; app.openCamera(wishBy(wishFor("Kizuna Ramen").id)); },
+    eaten: () => { setTable(); const dish = world.dish("f3"); wish("Kizuna Ramen", { dish }); wishFor("Kizuna Ramen").plan = { day: "Tonight", who: ["noor"], time: "7:00", nudged: [], lines: [], came: ["noor"], isOn: true }; app.openCamera(wishBy(wishFor("Kizuna Ramen").id)); },
     tagged: () => { setTable(); const dish = friendTagsYou(); front(dish.id); wereYouThere(dish); },
     tonight: () => { setTable(); wish("Juniper Cafe", { dish: world.dish("f9") }); front("f2"); setTimeout(() => tonight("Juniper Cafe"), 500); },
     ordered: () => { if (world.isNew) setTable(); app.go("you"); const dish = world.menuOf("me").find((d) => !ticketFor(d)?.who.includes("cam")); if (dish) { order(dish, "cam"); app.toast(`Cam wants your ${short(dish).toLowerCase()}`); } },

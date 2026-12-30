@@ -1,6 +1,6 @@
 import { esc } from "../core/dom.js";
 
-const BIG = 56, SMALLER = 45, TIGHT = -0.058, LEADING = 0.84, GAP = " \u2009", WEIGHT = "900", FAMILY = "Archivo", SQUEEZE = 0.9, MANY = 24;
+const BIG = 56, SMALLER = 45, TIGHT = -0.058, LEADING = 0.9, GAP = " \u2009", WEIGHT = "900", FAMILY = "Archivo", SQUEEZE = 0.9, MANY = 24;
 const pen = document.createElement("canvas").getContext("2d");
 const worked = {};
 

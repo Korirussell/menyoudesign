@@ -24,8 +24,8 @@ export class DishPage {
   }
   isFront() { return app.dishInFront === this.dish.id && app.tab === "feed" && !app.isWhole; }
   get about() {
-    const { dish } = this, crew = confirmed(dish);
-    return crew.length ? `with ${list(crew)}` : dish.madeFor ? `made for ${list(dish.madeFor)}` : dish.wishFrom ? `wish from ${world.name(dish.wishFrom)}` : "";
+    const { dish } = this;
+    return dish.madeFor && !dish.madeFor.includes("me") ? `made for ${list(dish.madeFor)}` : dish.wishFrom ? `${world.name(dish.wishFrom)}'s idea` : "";
   }
   get nameUp() { return room.footUp; }
   get nameTop() { return PHONE.h - this.nameUp - laid(this.dish.name, room.nameWide).height; }
@@ -76,11 +76,13 @@ export class DishPage {
     const mine = dish.who === "me", passed = dish.passes.includes("me"), asks = app.mouthFull === dish.id;
     const ticket = mine && ticketFor(dish);
     $(".marked").hidden = mine;
+    $(".whose .who b").textContent = [dish.who, ...confirmed(dish)].length > 1 ? list([dish.who, ...confirmed(dish)]) : world.name(dish.who);
     $(".whose .who i").innerHTML = `${clock(dish)}${this.about ? ` · <span class="madefor">${esc(this.about)}</span>` : ""}`;
     $(".wants").innerHTML = !mine ? wantSlip(dish) : ticket ? `<button type="button" class="wantedby" data-tap="kitchen" aria-label="${ticket.who.length} want this, see your kitchen">${heads(ticket.who, 26)}want it</button>` : "";
+    $(".foot").classList.toggle("invited", !mine && !!dish.madeFor?.includes("me") && !dish.isComing);
     $(".newest").classList.toggle("glow", asks);
     $(".newest").setAttribute("aria-label", lines.length ? `Open the conversation, ${lines.length} comments` : "Start the conversation");
-    $(".newest").innerHTML = asks ? `${chefHead("me", 30)}<span><b>${passed ? "What's wrong with it?" : "How was it?"}</b></span>${icon("mic", 20)}` : last ? `${chefHead(last.who, 30)}<span><b>${esc(world.name(last.who))}</b>&nbsp; ${esc(said(last))}</span><i>${icon("talk", 19)}${lines.length || 1}</i>` : `<span>${mine ? "No comments yet" : "Say something"}</span>${mine ? "" : icon("mic", 20)}`;
+    $(".newest").innerHTML = asks ? `${chefHead("me", 30)}<span><b>${passed ? "What's wrong with it?" : "How was it?"}</b></span>${icon("mic", 20)}` : last ? `${chefHead(last.who, 30)}<span>${esc(said(last))}</span><i>${icon("talk", 19)}${lines.length || 1}</i>` : `<span>${mine ? "No comments yet" : "Say something"}</span>${mine ? "" : icon("mic", 20)}`;
   }
   show() { this.update(); }
   hostOut(on) { this.el.querySelector(".cook")?.classList.toggle("out", on); }

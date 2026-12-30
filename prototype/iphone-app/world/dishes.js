@@ -4,10 +4,10 @@ export const DISHES = [
   { id: "f2", who: "dee", course: "Dessert", name: "Strawberry cake, day two", photo: "cake_strawberry", homemade: true, says: "it's better on day two. I said what I said. come get a slice before I finish it", bites: ["ben", "noor", "sam", "cam"],
     talk: [[["noor", "the strawberries are lined up like a class photo", "voice"], ["dee", "I used a RULER"]], [["sam", "how is there still any left?", "voice"], ["dee", "because I hid it from you, Sam"], ["sam", "fair. very fair"]]] },
   { id: "f3", who: "tre", name: "Garlic ramen", photo: "ramen_garlic", says: "forty minute line. forty! and I would do it again tomorrow", passes: ["sam"], bites: ["cam", "ben", "dee"],
-    things: [{ kind: "place", name: "Kizuna Ramen" }, { kind: "receipt", from: "Kizuna", total: "$18.50" }, { kind: "photo", faces: ["tre", "ben", "noor"], caption: "we ordered two" }],
+    things: [{ kind: "place", name: "Kizuna Ramen" }, { kind: "photo", faces: ["tre", "ben", "noor"], caption: "we ordered two" }],
     talk: [[["ben", "two eggs? who do you know in there", "voice"], ["tre", "you just ask nicely..."]], [["noor", "you went WITHOUT me?", "voice"], ["tre", "you said you were studying!"], ["noor", "I was studying the menu"]]] },
   { id: "f5", who: "noor", name: "Tacos in the car", photo: "tacos_paper", says: "I'm parked. the windows are fogged. nobody talk to me for ten minutes", passes: ["cam"], bites: ["tre", "ben", "sam"],
-    things: [{ kind: "place", name: "the truck on 5th" }, { kind: "receipt", total: "$9" }],
+    things: [{ kind: "place", name: "The truck on 5th" }, { kind: "receipt", total: "$9" }],
     talk: [[["tre", "the green salsa or the red one?"], ["noor", "BOTH. always both"]], [["sam", "your steering wheel is never going to be the same", "voice"]]] },
   { id: "f12", who: "cam", name: "Iced tea, extra garden", photo: "drink_iced_tea", drink: true, homemade: true, says: "the mint plant is bald now. it was worth it", passes: ["sam"], bites: ["noor", "tre", "dee"],
     talk: [[["noor", "is that a drink or a houseplant?"], ["cam", "it's a drink with a view"]], [["tre", "I just bit a glass for you", "voice"]]] },
@@ -32,13 +32,13 @@ export const TICKETS = [
   { dish: "f15", who: ["sam"] },
   { dish: "f12", who: ["me", "noor"] }
 ];
-export const SCORES = { me: 12, ben: 9, cam: 6, dee: 21, tre: 17, noor: 14, sam: 4 };
-export const WISHES = [{ place: "the truck on 5th", dish: "f5" }];
+export const TALLIES = { me: [7, 4, 1], ben: [5, 3, 1], cam: [4, 2, 0], dee: [9, 6, 6], tre: [9, 5, 3], noor: [8, 5, 1], sam: [3, 1, 0] };
+export const WISHES = [{ place: "Juniper Cafe", dish: "f9" }, { place: "The truck on 5th", dish: "f5" }];
 
 export const LATER = [
   { id: "f1", who: "ben", name: "Midnight smash burger", photo: "burger_box", homemade: true, says: "I was going to bed. then I remembered we had cheese. so here we are!", bites: [], talk: [] },
   { id: "f13", who: "noor", name: "Banana pancakes, round two", photo: "pancakes_banana", homemade: true, says: "round one is in the trash. we don't talk about round one", bites: [], talk: [] },
-  { id: "f7", who: "sam", name: "Taco salad", photo: "taco_salad", says: "I said I'd eat a salad this week. there's a taco on it. it counts!", bites: [], things: [{ kind: "place", name: "campus food court" }], talk: [] }
+  { id: "f7", who: "sam", name: "Taco salad", photo: "taco_salad", says: "I said I'd eat a salad this week. there's a taco on it. it counts!", bites: [], things: [{ kind: "place", name: "Campus food court" }], talk: [] }
 ];
 
 export const SAYINGS = {

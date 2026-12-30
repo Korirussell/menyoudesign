@@ -1,4 +1,4 @@
-import { onTap } from "../core/dom.js";
+import { onTap, still } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { showPage, dropPage } from "../core/pages.js";
 import { topBar, closeSheet } from "../core/sheets.js";
@@ -25,7 +25,7 @@ app.openProfile = (who) => {
     fresh = tickets.find((t) => !had.has(t.id))?.id || null;
     had = new Set(tickets.map((t) => t.id));
     const at = page.querySelector(".scroll")?.scrollTop || 0, { name } = world.face(who), isFriend = world.standing(who) === "friends";
-    page.innerHTML = `${topBar("")}<div class="scroll">${kitchenTop(who, isFriend ? `${handle(who)}${menu(who)}` : `${standing(who)}${menu(who)}`)}${tickets.length ? rail(tickets, { fresh }) : ""}${menuCard({ title: "MenYou", under: isFriend ? `Want something? ${name} gets a ticket` : handle(who), wants: isFriend, dishes: world.menuOf(who), empty: isFriend ? "Nothing on the menu yet." : `Be friends and ${name}'s food shows up here.` })}</div>`;
+    page.innerHTML = `${topBar("")}<div class="scroll">${kitchenTop(who, isFriend ? `${handle(who)}${menu(who)}` : `${standing(who)}${menu(who)}`)}${isFriend ? rail(tickets, { fresh, more: tickets.length ? "Ask for something" : `Ask ${name} for something` }) : ""}${menuCard({ title: "MenYou", under: "This week", wants: isFriend, dishes: world.menuOf(who), empty: isFriend ? "Nothing on the menu yet." : `Be friends and ${name}'s food shows up here.` })}</div>`;
     trim(page);
     page.querySelector(".scroll").scrollTop = at;
   };
@@ -35,6 +35,7 @@ app.openProfile = (who) => {
     back: leave,
     score: () => explainScore(who),
     want: ({ dish }, button) => want(world.dish(dish), button, null),
+    "menu-card": () => page.querySelector(".menucard").scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" }),
     ticket: ({ id }) => openTicket(id),
     pick: ({ dish }) => { leave(); app.showDish(dish); },
     poke: (_, head) => { effect(poke(who)); head.animate([{ transform: "none" }, { transform: "translateY(-12%)" }, { transform: "none" }], 160); }

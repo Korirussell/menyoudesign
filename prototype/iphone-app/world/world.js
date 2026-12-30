@@ -5,7 +5,7 @@ import { tune, USUAL } from "../voice/gibberish.js";
 import { learn } from "../voice/gibberish.js";
 import { FIRST, OWN_SOUNDS, syllable } from "../voice/syllables.js";
 import { PEOPLE, FIRST_FRIENDS } from "./people.js";
-import { DISHES, LATER, SAYINGS, TICKETS, WISHES, SCORES } from "./dishes.js";
+import { DISHES, LATER, SAYINGS, TICKETS, WISHES, TALLIES } from "./dishes.js";
 import { PLACES } from "./places.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] };
@@ -36,7 +36,7 @@ function serve(dish, at) {
 export const world = {
   people: {}, friends: [], asks: [], asked: [], blocked: [], hidden: new Set(), dishes: [], unserved: [], later: [],
   devourLeft: true, findable: true, sounds: {}, squeak: USUAL, photosTaken: 0, pushOn: false, heard: new Set(), beaten: null, tookPart: false,
-  tickets: [], wishes: [], wanters: {}, score: {}, unseen: 0, location: "off",
+  tickets: [], wishes: [], wanters: {}, tally: {}, unseen: 0, location: "off",
 
   face: (who) => world.people[who] || PEOPLE[who] || PEOPLE.zoe,
   name: (who) => (who === "me" ? "you" : world.face(who).name),
@@ -53,6 +53,7 @@ export const world = {
   },
 
   race(dish) {
+    if (dish.company?.length) return null;
     if (dish.table) { const ate = dish.table.filter((who) => dish.bites.includes(who)).length; return { table: dish.table, left: dish.table.length - ate, clean: ate === dish.table.length, cleanIn: null }; }
     const guests = world.seated.filter((who) => who !== dish.who), table = [...new Set([...dish.bites, ...guests])].slice(0, BITES), left = table.filter((who) => !dish.bites.includes(who)).length;
     if (guests.length < FEWEST) return null;
@@ -129,7 +130,7 @@ export const friendsDo = {
     if (dish.who === "me") world.racingUntil = Date.now() + (when + 5) * 1000;
   },
   afterPost(dish) {
-    friendsDo.race(dish, { eaters: eatersBesides(dish.who).filter((who) => !dish.company?.some((c) => c.who === who)) });
+    friendsDo.race(dish, { eaters: eatersBesides(dish.who).filter((who) => !dish.company?.some((c) => c.who === who)).slice(0, dish.company?.length ? 2 : 6) });
     if (!world.friends.includes("mika") && !world.asks.includes("mika")) after(40, () => { if (world.standing("mika") === "none") { world.asks.push("mika"); changed({ asks: true }); } });
     after(65, friendsDo.serveNext);
   },
@@ -174,7 +175,7 @@ export function setTable({ isNew = false, me } = {}) {
   world.wanters = Object.fromEntries(Object.entries(PLACES).map(([name, { wants }]) => [name, [...wants]]));
   world.unseen = isNew ? 0 : world.tickets.filter((t) => world.dish(t.dish).who === "me").length;
   world.location = "off";
-  world.score = isNew ? {} : { ...SCORES };
+  world.tally = isNew ? {} : structuredClone(TALLIES);
   tune("me", world.squeak);
   changed({ all: true });
 }
