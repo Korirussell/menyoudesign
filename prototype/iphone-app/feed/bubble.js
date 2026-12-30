@@ -13,7 +13,13 @@ export class Bubble {
   fill(words) {
     this.el.replaceChildren(...words.flatMap((word, i) => [i ? " " : "", Object.assign(document.createElement("span"), { textContent: word })]));
     this.words = [...this.el.querySelectorAll("span")];
+    this.el.classList.remove("printed");
     this.said = 0;
+  }
+  readFrom(line) {
+    this.words = line.textContent.trim().split(/\s+/).map((word) => Object.assign(document.createElement("span"), { textContent: word, className: "to" }));
+    line.replaceChildren(...this.words.flatMap((word, i) => [i ? " " : "", word]));
+    this.el.classList.add("printed");
   }
   show(count) { for (; this.said < count && this.said < this.words.length; this.said++) this.words[this.said].className = "said"; }
 
@@ -55,5 +61,5 @@ export class Bubble {
   }
 
   appear() { this.el.classList.add("on"); }
-  vanish() { this.el.classList.remove("on"); }
+  vanish() { if (this.el.classList.contains("printed")) this.words.forEach((word) => { word.className = "said"; }); this.el.classList.remove("on"); }
 }

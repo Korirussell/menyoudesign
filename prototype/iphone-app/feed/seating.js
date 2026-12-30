@@ -1,20 +1,21 @@
-import { PHONE, THING_SIZES, room } from "./room.js";
+import { isFrench } from "../core/look.js";
+import { PHONE, THING_SIZES, laidOut, room } from "./room.js";
 
 export const CHAIRS = [-46, 134, 46, -134, 178, 2, -75, 90, 112, 68], RIM = 167, LEAN = 9;
 const RADII = [167, 156, 145, 134, 123, 112], SIZES = [1, 0.9, 0.8, 0.7];
-const FACE = 29, HAT = 17, HAT_UP = 37, ELBOW = 60, WIDE = 36, SLIVER = 3, HEADER = { w: 236, h: 44, at: 54 }, AIR = 4;
+const FACE = 29, HAT = 17, HAT_UP = 37, ELBOW = 60, WIDE = 36, SLIVER = 3, HEADER = isFrench ? { w: 206, h: 74, at: 52 } : { w: 215, h: 44, at: 54 }, AIR = 4;
 const rad = (deg) => (deg * Math.PI) / 180;
 
 export const halfWide = (dish) => (PHONE.w / 2 - AIR) / room.scale(dish);
 
 export function obstacles(dish) {
   const scale = room.scale(dish), up = (PHONE.top + HEADER.at - room.middle.y) / scale, grown = room.unit / scale;
-  const things = dish.things.map((thing) => {
+  const things = laidOut(dish).map((thing) => {
     const spot = room.spot(thing), [w, h] = THING_SIZES[thing.kind];
     return { x: (spot.x - room.middle.x) / scale, y: (spot.y - room.middle.y) / scale, hw: (w / 2) * grown, hh: (h / 2) * grown, turn: thing.turn, round: thing.kind === "place" };
   });
   const w = HEADER.w / scale, h = HEADER.h / scale, wide = halfWide(dish), nameTop = PHONE.h - room.footUp - 100 * room.unit;
-  things.push({ x: -room.middle.x / scale + w / 2, y: up + h / 2, hw: w / 2, hh: h / 2, turn: 0, round: false });
+  things.push({ x: isFrench ? 0 : -room.middle.x / scale + w / 2, y: up + h / 2, hw: w / 2, hh: h / 2, turn: 0, round: false });
   return { things, bounds: { left: -wide, right: wide, top: up - 6, bottom: (nameTop - room.middle.y) / scale } };
 }
 

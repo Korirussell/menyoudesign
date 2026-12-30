@@ -8,7 +8,6 @@ import { setMuted } from "../voice/speaker.js";
 const JUMPS = { feed: "The feed", comments: "Comments", camera: "Post a dish", friends: "Friends", you: "You", signup: "Sign-up", sunday: "Sunday recap", last: "Take the last bite", race: "Friends race your plate", serve: "A friend posts", empty: "No friends yet", home: "Home screen", over: "Start over" };
 const CREDITS = `<details><summary>Food photo credits</summary>Photos from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and cut out: <a href="https://www.flickr.com/photos/garysoup/7179711730">Gary Stevens</a>, <a href="https://www.flickr.com/photos/dave_see/6283573098">dave.see</a>, <a href="https://www.flickr.com/photos/65186679@N07/8726601112">elizaraxi</a>, <a href="https://www.flickr.com/photos/jesseyvette/6926583321">yvetteSoler</a>, <a href="https://www.flickr.com/photos/kanegen/2904191003">kanegen</a>, <a href="https://www.flickr.com/photos/tomatoesandfriends/7206585280">tomatoes and friends</a>, <a href="https://www.flickr.com/photos/karenandbrademerson/12291746623">Karen and Brad Emerson</a>, <a href="https://www.flickr.com/photos/30638216@N07/9561849653">antiel_eldar</a>, <a href="https://www.flickr.com/photos/kaiseidler/17222170935">Kai &#x27;Oswald&#x27; Seidler</a>, <a href="https://www.flickr.com/photos/craightonmiller/8407623248">Craighton Miller</a>, <a href="https://www.flickr.com/photos/brownpau/4971161282">brownpau</a>, <a href="https://www.flickr.com/photos/maxkiesler/7817862428">Max Kiesler</a>, <a href="https://www.flickr.com/photos/bexwalton/17832733372">Bex Walton</a>. The croffle is our own.</details>`;
 const DIFFERENT = [
-  "The menu styling is only in this mockup. The iPhone app hasn't changed.",
   "Newer than the app: the meal order, drinks on a coaster, the double tap hint, comments on the dish, and voice notes first. Recording your own gibberish sounds is hidden for now.",
   "No camera or mic here. The camera shows a sample dish and selfie, and anything you record plays back as a stand-in voice with stand-in words.",
   "Your friends, their faces and what they say back are made up. Nothing you do is saved or sent.",
@@ -19,9 +18,9 @@ const DIFFERENT = [
 
 export function panel() {
   const el = document.getElementById("panel");
-  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, styled like a menu</h1><p>Your app as it is now, same cloth, with every dish laid out as a page of a menu. Swipe up for the next one. Everything in the phone works.</p>
+  el.innerHTML = `<button type="button" class="off" data-tap="off" aria-label="Back to the app">✕</button><h1>MenYou, as it is on your iPhone</h1><p>This is a copy of the newest app code, plus changes from your notes, so you can poke at it from here. Everything in the phone works. Scroll the feed, tap a friend's head, hold the heart.</p>
     <h2>Jump to</h2><div class="jumps">${Object.entries(JUMPS).map(([id, name]) => `<button type="button" data-tap="jump" data-id="${id}">${name}</button>`).join("")}</div>
-    <h2>Settings</h2><div class="jumps"><button type="button" data-tap="dark" aria-pressed="false">Lights off</button><button type="button" data-tap="letters" aria-pressed="true">Menu lettering</button><button type="button" data-tap="sound" aria-pressed="false">Mute</button></div>
+    <h2>Settings</h2><div class="jumps"><button type="button" data-tap="dark" aria-pressed="false">Lights off</button><button type="button" data-tap="sound" aria-pressed="false">Mute</button></div>
     <label class="leaning">Tilt the phone<input type="range" min="-30" max="30" value="0"></label>
     <h2>What isn't the same as the real app</h2><ul>${DIFFERENT.map((d) => `<li>${d}</li>`).join("")}</ul>${CREDITS}`;
   const tilt = el.querySelector("input"), off = () => { el.classList.remove("open"); el.inert = innerWidth <= 820; };
@@ -44,7 +43,6 @@ export function panel() {
     off,
     jump: ({ id }) => { off(); if (id === "home") return jumps.home(); app.clear(); app.hush(); if (app.isWhole) app.feed.whole.close(); jumps[id](); },
     dark: () => app.setDark(!app.isDark),
-    letters: (_, button) => { const on = button.getAttribute("aria-pressed") !== "true"; button.setAttribute("aria-pressed", on); app.clear(); app.setLetters(on); },
     sound: (_, button) => { const on = button.getAttribute("aria-pressed") !== "true"; button.setAttribute("aria-pressed", on); setMuted(on); }
   });
   app.onDark = (on) => el.querySelector("[data-tap=dark]").setAttribute("aria-pressed", on);

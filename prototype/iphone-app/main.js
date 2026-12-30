@@ -3,7 +3,7 @@ import { world, onChange, setTable } from "./world/world.js";
 import { Feed } from "./feed/feed.js";
 import { dock } from "./feed/dock.js";
 import { stepTilt } from "./feed/tilt.js";
-import { forget, letters } from "./feed/giant-name.js";
+import { forget } from "./feed/giant-name.js";
 import "./feed/chomping.js";
 import "./feed/sticker-sheet.js";
 import { isSheetOpen, closeSheet } from "./core/sheets.js";
@@ -18,6 +18,8 @@ import { tickSunday } from "./sunday/sunday.js";
 import { Home } from "./shell/home.js";
 import "./shell/nudges.js";
 import { panel } from "./shell/panel.js";
+import { isFrench, isBeside } from "./core/look.js";
+import { beside } from "./shell/beside.js";
 import { fitPhone, clockIn, zoom, isPocket } from "./shell/frame.js";
 import { wake } from "./voice/speaker.js";
 
@@ -27,10 +29,13 @@ let feed, bar, friends, you, home;
 app.zoom = () => zoom;
 app.isHome = true;
 app.isBusy = () => app.isHome || isSheetOpen() || isPageOpen() || app.tab !== "feed";
-app.redraw = (id) => { feed.update(id); feed.el.classList.toggle("wide", app.isWhole); bar.draw(); };
+if (isFrench) app.onFront = (dish) => { phone.style.setProperty("--print", world.ink(dish?.who || "me")); phone.style.setProperty("--stock", world.cloth(dish?.who || "me")); bar?.draw(); };
+app.redraw = (id) => { feed.update(id); feed.el.classList.toggle("wide", !!app.isWhole); if (isFrench) app.onFront(app.isWhole ? null : world.dish(app.dishInFront)); bar.draw(); };
 app.go = (tab) => {
   if (tab !== app.tab) app.hush();
   app.tab = tab;
+  phone.dataset.tab = tab;
+  app.onFront?.(tab === "feed" ? world.dish(app.dishInFront) : null);
   feed.el.hidden = tab !== "feed";
   friends.el.hidden = tab !== "friends";
   you.el.hidden = tab !== "you";
@@ -40,7 +45,6 @@ app.go = (tab) => {
   if (tab === "feed" && app.dishInFront) feed.jumpTo(app.dishInFront);
 };
 app.setDark = (on) => { app.isDark = on; phone.classList.toggle("dark", on); app.redraw(); app.onDark?.(on); };
-app.setLetters = (isMenu) => { letters.isMenu = isMenu; phone.classList.toggle("menu", isMenu); build(); };
 app.goHome = () => { closeSheet(true); sendOutgoing(); home.show(); };
 app.clear = () => { closeSheet(true); document.getElementById("full").replaceChildren(); paint(); if (app.isHome) home.leave(); };
 
@@ -59,7 +63,6 @@ function build() {
   app.go(app.tab);
 }
 
-phone.classList.add("menu");
 setTable();
 fitPhone();
 home = new Home();
@@ -75,7 +78,10 @@ clockIn();
 panel();
 document.getElementById("homebar").addEventListener("click", () => app.goHome());
 document.addEventListener("pointerdown", wake, true);
-Promise.all([document.fonts?.load("400 50px Caprasimo"), document.fonts?.ready]).catch(() => {}).then(() => { forget(); feed.update(); app.go(app.tab); });
+Promise.all([isFrench ? document.fonts?.load('700 40px "Old Standard TT"') : null, document.fonts?.ready]).catch(() => {}).then(() => { forget(); feed.update(); app.go(app.tab); });
+
+if (document.documentElement.dataset.embed) { home.el.hidden = true; app.isHome = false; }
+if (isBeside) beside();
 
 let size = `${innerWidth}x${innerHeight}`, resizing = 0;
 addEventListener("resize", () => {

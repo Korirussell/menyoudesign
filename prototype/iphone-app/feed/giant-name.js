@@ -1,19 +1,18 @@
+import { isFrench } from "../core/look.js";
 import { esc } from "../core/dom.js";
 
-const BIG = 56, SMALLER = 45, MANY = 24, LEADING = 0.84, WIDE = " \u2009";
+const LETTERS = isFrench ? { big: 45, smaller: 38, tight: -0.012, leading: 0.98, gap: " ", font: "700", family: "Old Standard TT", squeeze: 1 } : { big: 56, smaller: 45, tight: -0.058, leading: 0.84, gap: " \u2009", font: "900", family: "Archivo", squeeze: 0.9 };
+const { big: BIG, smaller: SMALLER, tight: TIGHT, leading: LEADING, gap: GAP, font: WEIGHT, family: FAMILY, squeeze: SQUEEZE } = LETTERS, MANY = 24;
 const pen = document.createElement("canvas").getContext("2d");
 const worked = {};
-const LOOKS = { menu: { font: "400", family: "Caprasimo", tight: -0.03, squeeze: 1, big: 0.9, leading: 0.94 }, app: { font: "900", family: "Archivo", tight: -0.058, squeeze: 0.9, big: 1, leading: LEADING } };
-export const letters = { isMenu: true };
-const look = () => LOOKS[letters.isMenu ? "menu" : "app"];
 
 function lay(name, width) {
-  const { font, family, tight, squeeze, big, leading } = look(), gap = letters.isMenu ? " " : WIDE, words = (letters.isMenu ? name : name.toLowerCase()).split(/\s+/);
-  let size = big * (name.length > MANY ? SMALLER : BIG) * Math.min(1.12, width / 360);
-  const wide = (text) => { pen.font = `${font} ${size}px ${family}`; return (pen.measureText(text).width * squeeze) + text.length * size * tight; };
+  const words = (isFrench ? name : name.toLowerCase()).split(/\s+/);
+  let size = (name.length > MANY ? SMALLER : BIG) * Math.min(1.12, width / 360);
+  const wide = (text) => { pen.font = `${WEIGHT} ${size}px ${FAMILY}`; return (pen.measureText(text).width * SQUEEZE) + text.length * size * TIGHT; };
   const filled = (space) => words.reduce((lines, word) => {
     const last = lines.at(-1);
-    if (last !== undefined && wide(last + gap + word) <= space) lines[lines.length - 1] = last + gap + word; else lines.push(word);
+    if (last !== undefined && wide(last + GAP + word) <= space) lines[lines.length - 1] = last + GAP + word; else lines.push(word);
     return lines;
   }, []);
   for (;;) {
@@ -25,7 +24,7 @@ function lay(name, width) {
       if (tighter.length !== lines.length || tighter.some((l) => wide(l) > space)) break;
       even = tighter;
     }
-    return { lines: even, size, height: even.length * size * leading };
+    return { lines: even, size, height: even.length * size * LEADING };
   }
 }
 

@@ -6,6 +6,8 @@ import { learn } from "../voice/gibberish.js";
 import { FIRST, OWN_SOUNDS, syllable } from "../voice/syllables.js";
 import { PEOPLE, FIRST_FRIENDS } from "./people.js";
 import { DISHES, LATER, SAYINGS } from "./dishes.js";
+import { print } from "./papers.js";
+import { isFrench } from "../core/look.js";
 
 const SPOTS = { receipt: [47, 470, -8], place: [338, 474, 9], photo: [58, 212, -9] };
 export const FEWEST = 3, MOST_IN_GROUP = 8;
@@ -44,7 +46,9 @@ export const world = {
   isShown: (who) => !world.hidden.has(`chef:${who}`),
   get feed() { return world.dishes.filter((d) => world.isShown(d.who) && !world.hidden.has(`dish:${d.id}`) && (d.who === "me" || world.friends.includes(d.who))); },
 
-  cloth(who) {
+  cloth: (who) => (isFrench ? print(world.dyed(who))[0] : world.dyed(who)),
+  ink: (who) => print(world.dyed(who))[1],
+  dyed(who) {
     const { hat } = world.face(who), same = world.seated.filter((id) => world.face(id).hat === hat), cloths = HATS[hat]?.cloths;
     return cloths ? cloths[Math.max(0, same.indexOf(who)) % cloths.length] : PLAIN;
   },

@@ -8,12 +8,13 @@ import { BeadChain } from "./bead-chain.js";
 import { giantName } from "./giant-name.js";
 import { PHONE } from "./room.js";
 import { swipes } from "./swipes.js";
+import { isFrench } from "../core/look.js";
 
 const REACH = 1;
 
 export class Feed {
   constructor() {
-    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">menyou</span><span class="tonight">Tonight's menu</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top}px"></button></section>`);
+    this.el = make(`<section class="screen feed"><div class="pages"></div><header class="top" style="padding-top:${PHONE.top + 5}px"><span class="wordmark" aria-label="MenYou">${isFrench ? "MenYou" : "menyou"}</span></header><button type="button" class="door" data-tap="friends" style="top:${PHONE.top}px"></button></section>`);
     this.scroller = this.el.querySelector(".pages");
     this.whole = new WholeTable(this);
     this.cord = new BeadChain(() => app.setDark(!app.isDark));
@@ -29,11 +30,13 @@ export class Feed {
   }
 
   step(by) { const list = world.feed, i = list.findIndex((d) => d.id === app.dishInFront) + by; if (list[i]) this.scroller.scrollTo({ top: i * PHONE.h, behavior: still() ? "auto" : "smooth" }); }
+  turnTo(id) { const i = world.feed.findIndex((d) => d.id === id); if (i >= 0) this.scroller.scrollTo({ top: i * PHONE.h, behavior: still() ? "auto" : "smooth" }); }
   jumpTo(id) {
     const i = world.feed.findIndex((d) => d.id === id);
     if (i < 0) return;
     this.scroller.scrollTo({ top: i * PHONE.h, behavior: "instant" });
     app.dishInFront = id;
+    app.onFront?.(world.dish(id));
     this.near();
   }
   get front() { return this.pages[app.dishInFront]; }
@@ -78,6 +81,7 @@ export class Feed {
     const place = this.scroller.scrollTop / PHONE.h, list = world.feed, at = Math.max(0, Math.min(list.length - 1, Math.round(place))), dish = list[at];
     if (dish && dish.id !== app.dishInFront) {
       app.dishInFront = dish.id;
+      app.onFront?.(dish);
       clearTimeout(this.nearing);
       this.nearing = setTimeout(() => this.near(), 120);
     }

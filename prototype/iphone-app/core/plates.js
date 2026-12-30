@@ -1,4 +1,5 @@
 import { loose } from "./dom.js";
+import { isFrench } from "./look.js";
 
 const INK = "#1A1A1A", SKY = "#86B3DE";
 export const PLATES = { porcelain: "Porcelain", paper: "Paper plate", diner: "Diner", tray: "Cafeteria tray", foil: "Tin foil", cloche: "Fancy", photo: "Just the photo" };
@@ -14,7 +15,7 @@ function scallops(count, r, depth) {
   }).join("L") + "Z";
 }
 
-const porcelain = disc(127.3, `fill="#FFF" stroke="${INK}" stroke-width="1.4"`) + ring(110, 'stroke="#D6D6D6" stroke-width="1.2"');
+const porcelain = isFrench ? disc(127.5, 'fill="#FFF" stroke="var(--ink)" stroke-width="1"') + ring(119, 'stroke="var(--ink)" stroke-width="5"') + ring(113, 'stroke="var(--ink)" stroke-width="1"') : disc(127.3, `fill="#FFF" stroke="${INK}" stroke-width="1.4"`) + ring(110, 'stroke="#D6D6D6" stroke-width="1.2"');
 const well = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFF" fill-opacity=".55" stroke="${INK}" stroke-opacity=".4" stroke-width="1.2"/>`;
 const FOIL = "M14 26L58 10L104 22L150 6L200 20L252 8L288 30L280 78L294 130L282 182L292 232L246 250L196 238L148 254L98 240L50 252L10 230L20 180L6 130L18 80Z";
 const CREASES = "M14 26L70 74L58 10M104 22L92 60M252 8L232 66L288 30M294 130L246 122M292 232L236 194L246 250M148 254L156 214M10 230L66 190L50 252M6 130L52 138M200 20L190 54M98 240L104 208";

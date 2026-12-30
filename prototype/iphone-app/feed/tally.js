@@ -27,10 +27,7 @@ export function ago(at) {
   return minutes < 1 ? "now" : minutes < 60 ? `${minutes} min` : minutes < 1440 ? `${Math.floor(minutes / 60)} hr` : minutes < 2880 ? "yesterday" : `${Math.floor(minutes / 1440)} days ago`;
 }
 export const said = (line) => line.words || "said something out loud";
-export const latest = (dish, most = 2) => {
-  const lines = [...world.lines(dish)].sort((a, b) => a.at - b.at).slice(-most);
-  return lines.length ? lines : dish.story ? [dish.story] : [];
-};
+export const latest = (dish, most = 2) => [...world.lines(dish)].sort((a, b) => a.at - b.at).slice(-most);
 export function newest(dish) {
   const lines = world.lines(dish);
   return lines.length ? lines.reduce((a, b) => (b.at >= a.at ? b : a)) : dish.story;

@@ -2,7 +2,7 @@ import { app } from "../core/app.js";
 import { still } from "../core/dom.js";
 import { PHONE } from "./room.js";
 
-const STARTS = 8, TURNS = 50;
+const STARTS = 8, TURNS = 50, QUIET = 140, REST = 520;
 
 export function swipes(feed) {
   const box = feed.scroller;
@@ -15,7 +15,15 @@ export function swipes(feed) {
     finger = null;
     if (Math.abs(by) > TURNS && Math.abs(box.scrollTop - at) > STARTS) requestAnimationFrame(() => turn(at, by));
   }, { passive: true });
-  box.addEventListener("pointerdown", (e) => { dragged = false; if (e.pointerType === "mouse" && !e.target.closest("button")) from = { y: e.clientY, at: box.scrollTop }; });
+  let rolled = { at: 0, size: 0, turned: 0 };
+  box.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = performance.now(), size = Math.abs(e.deltaY), isFresh = now - rolled.at > QUIET || size > rolled.size * 1.4 + 4;
+    const canTurn = size > 6 && isFresh && now - rolled.turned > REST;
+    rolled = { at: now, size, turned: canTurn ? now : rolled.turned };
+    if (canTurn) turn(box.scrollTop, e.deltaY > 0 ? -TURNS - 1 : TURNS + 1);
+  }, { passive: false });
+  box.addEventListener("pointerdown", (e) => { dragged = false; if (e.pointerType === "mouse" && !e.target.closest(".chomp, .thing, .seat")) from = { y: e.clientY, at: box.scrollTop }; });
   addEventListener("pointermove", (e) => {
     if (!from) return;
     const by = (e.clientY - from.y) / app.zoom();

@@ -1,3 +1,4 @@
+import { isFrench } from "../core/look.js";
 import { make, esc, wait, onTap } from "../core/dom.js";
 import { app } from "../core/app.js";
 import { icon } from "../core/icons.js";
@@ -19,7 +20,7 @@ let page = null;
 function bubbleShape(w, h, eaten) {
   const id = `b${Math.random().toString(36).slice(2, 8)}`, x = w - 1, y = 1, size = 17, teeth = [[-150, 0.62], [165, 0.66], [120, 0.62]];
   const holes = eaten ? `<circle cx="${x}" cy="${y}" r="${size * 0.8}"/>${teeth.map(([turn, r]) => `<circle cx="${x + Math.cos((turn * Math.PI) / 180) * size * 0.5}" cy="${y + Math.sin((turn * Math.PI) / 180) * size * 0.5}" r="${size * r}"/>`).join("")}` : "";
-  return `<svg class="shape${eaten ? " bitten" : ""}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><mask id="${id}"><rect width="${w}" height="${h}" fill="#FFF"/><g class="hole" fill="#000" style="transform-origin:${x}px ${y}px">${holes}</g></mask><rect width="${w}" height="${h}" rx="${Math.min(18, h / 2)}" fill="var(--paper)" mask="url(#${id})"/></svg>`;
+  return `<svg class="shape${eaten ? " bitten" : ""}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><mask id="${id}"><rect width="${w}" height="${h}" fill="#FFF"/><g class="hole" fill="#000" style="transform-origin:${x}px ${y}px">${holes}</g></mask><rect width="${w}" height="${h}" rx="${isFrench ? 3 : Math.min(18, h / 2)}" fill="var(--paper)" mask="url(#${id})"/></svg>`;
 }
 
 function saidLine(line, kind, { reply = false, changes = false } = {}) {

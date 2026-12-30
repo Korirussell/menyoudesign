@@ -160,3 +160,4 @@
 .mini .named { position: absolute; left: 18px; }
 .empty > div { position: absolute; left: 24px; right: 24px; top: 190px; display: grid; gap: 18px; justify-items: start; }
 .empty p { font-size: 17px; line-height: 1.35; }
+.leaf { position: absolute; inset: 0; overflow: clip; }

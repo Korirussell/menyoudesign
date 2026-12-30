@@ -16,6 +16,7 @@ import { Crumbs } from "./crumbs.js";
 import { Thrown } from "./thrown.js";
 import { Straws, sipAt, turnsFor } from "./straws.js";
 import { Mess } from "./mess.js";
+import { isFrench } from "../core/look.js";
 import { Bubble } from "./bubble.js";
 import { tilt } from "./tilt.js";
 
@@ -193,7 +194,8 @@ export class Stage {
     const speech = speechFor(line);
     this.bubble.fill(speech.words);
     const faces = Object.values(this.heads).filter((h) => h !== head && !h.isAway && h.who !== this.dish.who).map((h) => h.goal);
-    this.bubble.place(this.dish, this.nameTop, faces, head.goal, near);
+    const printed = isFrench && line === this.dish.story && this.page.el.querySelector(".tale span");
+    if (printed) this.bubble.readFrom(printed); else this.bubble.place(this.dish, this.nameTop, faces, head.goal, near);
     this.bubble.appear();
     this.saying = { speech, head, began: performance.now() };
     say(speech.mix, { rate: speech.rate });

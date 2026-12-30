@@ -19,18 +19,18 @@ Open it with any static server from this folder. `main.js` puts it together.
 | `world/` | Made-up people and dishes, and what they do back |
 | `voice/` | Gibberish and stand-in recordings |
 
-## Menu styling (this branch only)
+## French menu beside the cloth (this branch only)
 
-Asked for by Kori on Dec 29: today's app, same cloth, styled like a menu, swiped up and down. Not picked for the app yet.
+Asked for by Kori on Dec 29: the earlier menu styling felt "tacky", so one more try leaning into French menus, compared with the cloth design. Nothing picked yet.
 
-- Each dish is a page of a menu. The next page slides up over the last one (`feed/dish-page.js` slot and leaf, `styles/menu.css`). Older browsers scroll normally. A short flick turns one page, by finger, trackpad or mouse (`feed/swipes.js`).
-- The section on top (Breakfast, Lunch, Snacks, Dinner, Late night, Drinks) comes from the time and the Food or Drink switch (`feed/course.js`). Dessert is set by hand on the sample cake.
-- Dots lead from who ate to the heart count, which sits where a menu puts the price.
-- The last two comments are lines under a double rule, with "All 5" at the end. Small phones show one.
-- The whole table is titled "Tonight's menu", each dish with its section, cook and heart count.
-- "Everything said" gets the double rule and dots to each heart. The bubbles stay, so they can still be bitten.
-- Posting ends with "Put it on the menu".
-- "Menu lettering" in the side menu switches between Caprasimo and the app's own giant letters.
+- `compare.html` shows `french.html` and `cloth.html` side by side, turning to the same dish. `index.html` is still the plain mockup. `core/look.js` says which look is on.
+- One dark ink on coloured paper per cook (`world/papers.js`), a thin notched frame, everything centred. Lights off swaps ink and paper.
+- "Chez Dee" is in French school handwriting (Playwrite FR). Dish names are Old Standard. No textures, flourishes or French words beyond "Chez".
+- The cook's story is the description under the dish name and lights up word by word while they talk.
+- Place and price are printed as text, not stickers. The group photo stays taped on.
+- Full pages slide up over each other. A short flick, drag or wheel turns one page in both looks (`feed/swipes.js`).
+- The whole table becomes the menu itself, by section (`feed/french-carte.js`). Sections come from the time (`feed/course.js`); Dessert is set by hand on the sample cake.
+- "Say something", "Aa" and the camera sit in the bottom bar. The lamp cord is left out.
 
 ## Ahead of the app
 
@@ -41,7 +41,7 @@ Changed here from critique, not in `ios/` yet:
 - A clean plate still stays clean.
 - Drinks stand on a coaster, not a plate. Picking Drink while posting swaps the plate for the coaster.
 - Until you double tap a dish once, each dish says "Double tap to like" when it arrives and again after the meal. A double tap pops a big heart that gets bitten.
-- Under the name: the heart with its like count, the newest comments with their faces, then "Say something" (records right away) and "Aa" (types). On short screens the buttons share the heart's row and the race count moves under the cook's name.
+- Under the name: the heart with its like count, the comment count, the newest comment with its face, then "Say something" (records right away) and "Aa" (types). On short screens the buttons share the heart's row and the race count moves under the cook's name.
 - Voice notes come first in comments, replies and the story. Typing is one tap away and is read in the house gibberish.
 - Recording your own sounds is hidden, in You and in sign-up. `OWN_SOUNDS` in `voice/syllables.js` brings it back.
 
