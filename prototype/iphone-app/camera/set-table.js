@@ -28,19 +28,18 @@ export const served = (serving, plate = serving.plate) => {
 };
 
 export class SetTable {
-  constructor(serving, { back, next }) {
+  constructor(serving, { back, next, now }) {
     Object.assign(this, { serving, back, next });
     const el = this.el = showPage("setting cloth");
     el.style.setProperty("--cloth", world.cloth("me"));
-    el.innerHTML = `<div class="plates" aria-label="Your dish, swipe to change the plate"></div><div class="laid"></div><div class="plate-dots"></div><div class="naming" style="bottom:${NAME_UP}px"><div class="fare" role="group" aria-label="Food or drink"></div><div class="namebox"><span class="shown"></span><textarea rows="1" maxlength="32" placeholder="what is it?" aria-label="Dish name" spellcheck="false"></textarea></div></div><header style="top:${PHONE.top + 4}px"></header><footer><div class="adds"></div><button type="button" class="pill main" data-tap="next">Say something about it</button></footer>`;
+    el.innerHTML = `<div class="plates" aria-label="Your dish, swipe to change the plate"></div><div class="laid"></div><div class="plate-dots"></div><div class="naming" style="bottom:${NAME_UP}px"><div class="namebox"><span class="shown"></span><textarea rows="1" maxlength="32" placeholder="what is it?" aria-label="Dish name" spellcheck="false"></textarea></div></div><header style="top:${PHONE.top + 10}px"></header><footer><div class="adds"></div><div class="posting"><button type="button" class="pill main" data-tap="next">${icon("mic", 22)}Record the story</button><button type="button" class="pill clear" data-tap="now">Just post</button></div></footer>`;
     onTap(el, {
       back: () => { dropPage(el); back(); },
       fix: () => fixCut(serving.shot, (fixed) => { if (fixed) { serving.shot = fixed; if (serving.plate === "photo") serving.plate = "porcelain"; this.drawPlates(); this.drawTop(); } }),
-      next: () => next(),
-      fare: ({ id }) => { serving.fare = id; this.drawFare(); this.drawPlates(); this.drawTop(); },
-      more: () => choose("Put something else on the table", [{ name: "The price", tap: () => this.price() }, { name: "A group photo", tap: () => this.photo() }]),
+      next: () => next(), now: () => now(),
+      more: () => choose("Anything else?", [{ name: "The price", tap: () => this.price() }, { name: "A group photo", tap: () => this.photo() }, { name: serving.fare === "drink" ? "It's food, not a drink" : "It's a drink, not food", tap: () => this.pour() }]),
       price: () => this.price(), place: () => this.place(), photo: () => this.photo(),
-      with: () => withSheet({ picked: serving.crew, done: (crew) => { serving.crew = crew; this.drawAdds(); } }),
+      with: () => withSheet({ picked: serving.crew, place: serving.things.find((t) => t.kind === "place" && t.name !== "homemade")?.name, dish: { photo: serving.shot.cut || serving.shot.photo, isCut: !!serving.shot.cut }, done: (crew) => { serving.crew = crew; this.drawAdds(); } }),
       wish: () => linkWish({ linked: serving.link, guess: looksLike(serving), done: (link) => { serving.link = link; this.drawAdds(); } }),
       off: ({ kind }) => this.take(kind)
     });
@@ -53,7 +52,7 @@ export class SetTable {
     el.querySelector(".plates").addEventListener("scroll", (e) => { const plate = this.styles[Math.round(e.target.scrollLeft / 390)]; if (plate && plate !== serving.plate) { serving.plate = plate; this.drawTop(); } }, { passive: true });
     this.mouseSwipes(el.querySelector(".plates"));
     this.dragThings(el.querySelector(".laid"));
-    this.drawPlates(); this.drawTop(); this.drawFare(); this.drawThings(); this.sizeName();
+    this.drawPlates(); this.drawTop(); this.drawThings(); this.sizeName();
   }
 
   get isOnCoaster() { return this.serving.fare === "drink" && this.serving.plate !== "photo"; }
@@ -63,7 +62,8 @@ export class SetTable {
     this.el.querySelector("header").innerHTML = `${plain("back", "back", "Back")}<span>${cut ? "" : "Couldn't cut it out, so it's the photo"}</span><button type="button" class="fix" data-tap="fix">${cut ? "Fix cut-out" : "Cut it out"}</button>`;
     const dots = this.el.querySelector(".plate-dots"), at = this.styles.indexOf(this.serving.plate);
     dots.hidden = this.styles.length < 2 || room.isShort;
-    dots.innerHTML = `<span>Swipe for other plates</span>${this.styles.map((_, i) => `<u class="${i === at ? "on" : ""}"></u>`).join("")}`;
+    dots.style.top = `${room.middle.y + 128 * room.unit}px`;
+    dots.innerHTML = `${this.styles.map((_, i) => `<u class="${i === at ? "on" : ""}"></u>`).join("")}<span>Swipe for other plates</span>`;
   }
   drawPlates() {
     const box = this.el.querySelector(".plates");
@@ -72,13 +72,13 @@ export class SetTable {
     this.scale();
   }
   scale() { for (const s of this.el.querySelectorAll(".one .stage")) s.style.transform = `scale(${room.unit * (this.serving.things.length ? WITH : ALONE)})`; }
-  drawFare() { this.el.querySelector(".fare").innerHTML = ["food", "drink"].map((id) => `<button type="button" data-tap="fare" data-id="${id}" aria-pressed="${this.serving.fare === id}">${id[0].toUpperCase() + id.slice(1)}</button>`).join(""); }
+  pour() { this.serving.fare = this.serving.fare === "drink" ? "food" : "drink"; this.drawPlates(); this.drawTop(); }
   drawAdds() {
     const { link, crew, things } = this.serving, wish = link && wishBy(link), guess = !link && looksLike(this.serving), has = (kind) => things.some((t) => t.kind === kind);
     const adds = [
       ["with", crew.length ? heads(crew.slice(0, 2), 26) : icon("people", 25), crew.length ? `${world.name(crew[0])}${crew.length > 1 ? ` +${crew.length - 1}` : ""}` : "With", crew.length],
       ...(openWishes().length ? [["wish", wish?.dish ? `<img src="${wish.dish.photo}" alt="">` : icon("star", 25), wish ? "On my list" : guess ? "Your wish?" : "Wish", wish, guess]] : []),
-      ["place", icon("pin", 25), "Place", has("place")], ["more", icon("more", 25), "More", has("receipt") || has("photo")]
+      ...(has("place") ? [] : [["place", icon("pin", 25), "Place", false]]), ["more", icon("more", 25), "Add more", has("receipt") || has("photo")]
     ];
     this.el.querySelector(".adds").classList.toggle("three", adds.length < 4);
     this.el.querySelector(".adds").innerHTML = adds.map(([tap, sign, name, isOn, hints]) => `<button type="button" class="${hints ? "hints" : ""}" data-tap="${tap}" aria-pressed="${!!isOn}"><span class="sign">${sign}</span><b>${esc(name)}</b>${isOn ? `<i class="ticked">${icon("check", 13)}</i>` : ""}</button>`).join("");
@@ -86,6 +86,7 @@ export class SetTable {
   sizeName() {
     const { words, serving } = this, isTyping = document.activeElement === words, shown = this.el.querySelector(".shown");
     shown.innerHTML = !isTyping && serving.name.trim() ? giantName(serving.name, room.nameWide, "span") : "";
+    shown.querySelector(".name span:last-child")?.insertAdjacentHTML("beforeend", icon("pencil", 24));
     words.classList.toggle("clear", !isTyping && !!serving.name.trim());
     words.style.fontSize = `${serving.name.length > 24 ? 45 : 56}px`;
     words.style.height = "auto";

@@ -30,7 +30,7 @@ export class You {
     this.el.style.setProperty("--cloth", world.cloth("me"));
     box.innerHTML = `${kitchenTop("me", `@${esc(world.people.me.username)}`)}
       ${rail(ticketsOn("me"), { empty: "When a friend wants your cooking, their ticket hangs here." })}
-      <button type="button" class="wishrow" data-tap="wishes">${icon("star", 24)}<b>Wish list</b><span>${esc(wishes.slice(0, 2).join(", ") || "Places and food you want")}</span>${match ? `<i>${match}</i>` : icon("next", 18)}</button>
+      <button type="button" class="wishrow" data-tap="wishes">${icon("star", 24)}<b>Wish list</b><span>${wishes.length ? `${wishes.length} ${wishes.length > 1 ? "things" : "thing"} you want` : "Places and food you want"}</span>${match ? `<i>${match} ${match > 1 ? "matches" : "match"}</i>` : icon("next", 18)}</button>
       ${world.isSunday ? row("Golden plate of the week", "Watch", "week") : ""}
       ${menuCard({ title: "Your MenYou", under: "This week", dishes: world.menuOf("me"), empty: "Nothing on your menu yet. Post something and it lands here." })}`;
     trim(box);

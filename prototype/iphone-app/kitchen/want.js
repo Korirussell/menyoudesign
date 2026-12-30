@@ -3,7 +3,7 @@ import { app } from "../core/app.js";
 import { world, friendsDo } from "../world/world.js";
 import { effect } from "../voice/speaker.js";
 import { pop } from "../voice/effects.js";
-import { placeOf, wishFor, ticketFor, isWanted, order, takeBack, wish, unwish, wantersOf, friendWants } from "../world/orders.js";
+import { placeOf, wishFor, ticketFor, isWanted, order, takeBack, wish, unwish, wantersOf, friendWants, planAtHome } from "../world/orders.js";
 import { confirmed, finishOn } from "../world/company.js";
 import { looksLike } from "../world/score.js";
 import { showGranted } from "../wishes/granted.js";
@@ -14,15 +14,15 @@ const FLIES = 620, SOON = 700, ANSWERS = 4;
 function wording(dish) {
   const cook = esc(world.name(dish.who)), place = placeOf(dish);
   if (dish.finishedBy?.includes("me")) return { big: "ate it", small: "off your list", isDone: true };
-  if (confirmed(dish).includes("me") && looksLike(dish)) return { big: "ate it", small: "check it off", isHot: true };
-  if (dish.madeFor?.includes("me")) return dish.isComing ? { big: "coming", small: `${cook} knows`, isOn: true } : { big: "I'm coming", small: `tell ${cook}`, isHot: true };
+  if (confirmed(dish).includes("me") && looksLike(dish)) return { big: "ate it", small: "", isHot: true };
+  if (dish.madeFor?.includes("me")) return dish.isComing ? { big: "coming", small: `${cook} knows`, isOn: true } : { big: "I'm coming", small: "", isHot: true };
   if (isWanted(dish)) return { big: "wanted", small: place ? "on your list" : `${cook} knows`, isOn: true };
-  return { big: "want", small: place ? "go here" : `ask ${cook}` };
+  return place ? { big: "want to go", small: "save it" } : { big: "want this", small: `ask ${cook}` };
 }
 
 export function wantSlip(dish) {
   const { big, small, isOn, isDone, isHot } = wording(dish);
-  return `<button type="button" class="want${isOn ? " on" : ""}${isDone ? " done" : ""}${isHot ? " hot" : ""}" data-tap="want" data-dish="${dish.id}" aria-pressed="${!!isOn}" ${isDone ? "disabled" : ""} aria-label="${big}, ${small}: ${esc(dish.name)}"><span><b>${big}</b><i>${small}</i></span></button>`;
+  return `<button type="button" class="want${isOn ? " on" : ""}${isDone ? " done" : ""}${isHot ? " hot" : ""}" data-tap="want" data-dish="${dish.id}" aria-pressed="${!!isOn}" ${isDone ? "disabled" : ""} aria-label="${big}, ${small}: ${esc(dish.name)}"><span><b>${big}</b>${small ? `<i>${small}</i>` : ""}</span></button>`;
 }
 
 function fly(from, to, slip) {
@@ -42,11 +42,12 @@ export function want(dish, from, to) {
   const eaten = confirmed(dish).includes("me") && looksLike(dish);
   if (eaten) return showGranted(finishOn(dish, eaten), dish, () => app.feed.jumpTo(dish.id));
   if (dish.madeFor?.includes("me")) {
-    if (dish.isComing) return;
+    if (dish.isComing) return app.openPlan(planAtHome(dish));
     dish.isComing = true;
     effect(pop());
     app.redraw(dish.id);
-    return friendsDo.say(ANSWERS, () => world.comeback(dish, "me", { who: dish.who, words: "door's open!" }));
+    friendsDo.say(ANSWERS, () => world.comeback(dish, "me", { who: dish.who, words: "door's open!" }));
+    return app.openPlan(planAtHome(dish));
   }
   if (isWanted(dish)) {
     if (place) unwish(wishFor(place)); else if (ticketFor(dish)) takeBack(dish, "me"); else unwish(world.wishes.find((w) => w.dish === dish.id));
@@ -55,9 +56,9 @@ export function want(dish, from, to) {
   effect(pop());
   navigator.vibrate?.(10);
   fly(from, place ? document.querySelector(".dock > :last-child .chef") : to, wantSlip(dish));
-  if (!place) { order(dish, "me"); return app.hint(`${cook} knows you want it`, to && { name: "See it", tap: () => app.openProfile(dish.who) }); }
+  if (!place) { order(dish, "me"); return to && app.hint(`${cook} got your ticket`, { name: "See it", tap: () => app.openProfile(dish.who) }); }
   wish(place, { dish });
   if (wantersOf(place).length) return setTimeout(() => showMatch(place), SOON);
-  app.hint(`${place} is on your list`, { name: "See it", tap: () => app.openWishes() });
+  app.hint("It's on your wish list", { name: "See it", tap: () => app.openWishes() });
   friendWants(place, (who) => app.toast(`${world.name(who)} wants ${place} too`));
 }

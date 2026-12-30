@@ -1,4 +1,5 @@
 import { world, changed, newId, put, friendsDo } from "./world.js";
+import { times } from "../together/times.js";
 import { PLACES } from "./places.js";
 
 const COOKS_AFTER = 14, FIRST_IN = 4, APART = 6, YES = ["I'm in!", "yes, starving", "say less"], REPLIES = ["ok bet", "got you", "see you there"];
@@ -38,9 +39,9 @@ export function cooking(ticket, isCooking, day = null) { Object.assign(ticket, {
 export function wish(place, { dish = null } = {}) { if (!wishFor(place)) world.wishes.unshift({ id: newId(), place, dish: dish?.id || null, plan: null }); changed({ wants: true }); }
 export function unwish(held) { world.wishes = world.wishes.filter((w) => w !== held); changed({ wants: true }); }
 
-export function plan(place, day, answered) {
+export function plan(place, day, time, answered) {
   const held = wishFor(place), who = wantersOf(place);
-  held.plan = { day, who, time: "7:00", nudged: [], lines: [], came: [], get isOn() { return this.came.length === this.who.length; } };
+  held.plan = { day, who, time, nudged: [], lines: [], came: [], get isOn() { return this.came.length === this.who.length; } };
   changed({ wants: true });
   who.forEach((friend, i) => friendsDo.say(FIRST_IN + i * APART, () => { if (!held.plan || wishFor(place) !== held) return; held.plan.came.push(friend); held.plan.lines.push({ who: friend, words: YES[i % YES.length] }); changed({ wants: true }); answered?.(friend); }));
 }
@@ -64,7 +65,7 @@ export function serveOrder(ticket) {
   return made;
 }
 
-export function callOff(place) { const held = wishFor(place); if (held) held.plan = null; changed({ wants: true }); }
+export function callOff(held) { held.plan = null; changed({ wants: true }); }
 export function planTime(held, time) { held.plan.time = time; changed({ wants: true }); }
 export function nudge(held, who) { held.plan.nudged.push(who); changed({ wants: true }); }
 export function tellThem(held, words) {
@@ -73,4 +74,10 @@ export function tellThem(held, words) {
   changed({ wants: true });
   const from = now.came[sent % now.came.length];
   if (from) friendsDo.say(3, () => { if (held.plan !== now) return; now.lines.push({ who: from, words: REPLIES[sent % REPLIES.length] }); changed({ wants: true }); });
+}
+
+export function planAtHome(dish) {
+  const held = world.wishes.find((w) => w.dish === dish.id && !w.place) || { id: newId(), place: null, dish: dish.id };
+  held.plan ||= { day: "Tonight", who: [dish.who, ...dish.madeFor.filter((who) => who !== "me")], time: null, nudged: [], lines: [{ who: dish.who, words: "door's open!" }], came: [dish.who], isOn: true };
+  return held;
 }

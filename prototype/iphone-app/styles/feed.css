@@ -80,7 +80,7 @@
 .closer.up .note { opacity: 1; }
 
 .page .named { position: absolute; left: 16px; z-index: 3; pointer-events: none; }
-.name.giant { line-height: .9; letter-spacing: -.058em; text-align: left; }
+.name.giant { line-height: .94; letter-spacing: -.058em; text-align: left; }
 .name.giant span { display: block; white-space: nowrap; }
 .timecard { position: absolute; z-index: 5; left: 18px; right: 18px; bottom: 116px; cursor: pointer; animation: rideup .45s cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes rideup { from { transform: translateY(120px); opacity: 0; } }
@@ -111,7 +111,6 @@
 .by { position: absolute; z-index: 3; left: 0; right: 76px; display: flex; align-items: center; height: 45px; padding-left: 20px; }
 .whose { display: flex; align-items: center; gap: 12px; min-width: 0; text-align: left; }
 .whose .cook { height: 37px; transition: opacity .15s, transform .2s; }
-.whose .cook.out { filter: brightness(0); opacity: .13; }
 .whose .who { min-width: 0; line-height: 1.2; }
 .whose .who > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .whose .who b { font-size: 18px; font-weight: 800; letter-spacing: -.035em; }

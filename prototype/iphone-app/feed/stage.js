@@ -20,7 +20,7 @@ import { confirmed } from "../world/company.js";
 import { chefHead } from "../core/chef-head.js";
 import { tilt } from "./tilt.js";
 
-const CREW = 1.18, SHOULDER = 68, WIDEST = 216, ON_RIM = 116, FANS = 0.76;
+const GRIN = 0.7, CREW = 1.18, SHOULDER = 68, WIDEST = 216, ON_RIM = 128;
 const UP_FRONT = { x: 195, y: 318, r: 0, s: 1.55 }, TALKING = 1.7, SPIEL = 2.05, STANDS = 62, UNDER = 160, ASIDE = [-46, 46, -58, 58], ROOMY = 118, WINGS = 70, MUNCHING = 1.2, MOUTH_AT = 0.3;
 const ADMIRED = 2000, SAVOURS = 2500, AFTER_STORY = 700, SLOWEST = 500, TOGETHER = 1900, CHEWS = 7, SIPS = 4, UNHURRIED = 3.6;
 const LAP = 5600, STRIDE = 150, JOINING = 0.16, LINGERS = 3400, IN_TURN = 340, RETURNING = 720;
@@ -90,9 +90,10 @@ export class Stage {
     const guests = world.eaters(this.dish).map((who) => ({ who, chair: world.chair(who) })).sort((a, b) => a.chair - b.chair), plan = guests.map((g) => g.who + g.chair).join() + confirmed(this.dish);
     if (plan === this.plan) return;
     this.plan = plan;
-    const mates = confirmed(this.dish), found = { ...seat(guests.filter((g) => !mates.includes(g.who)), this.dish, this.seats), ...this.table(mates) };
+    const mates = confirmed(this.dish), found = { ...(mates.length ? {} : seat(guests, this.dish, this.seats)), ...this.table(mates) };
+    if (mates.length) for (const who in this.heads) if (who !== this.dish.who && !mates.includes(who)) { this.heads[who].el.remove(); delete this.heads[who]; }
     for (const who in found) {
-      const s = found[who], together = mates.includes(who) ? CREW : mates.length ? FANS : 1, home = { x: MIDDLE.x + s.x, y: MIDDLE.y + s.y, r: (s.x / RIM) * LEAN, s: s.size * together }, head = this.heads[who];
+      const s = found[who], together = mates.includes(who) ? CREW : 1, home = { x: MIDDLE.x + s.x, y: MIDDLE.y + s.y, r: (s.x / RIM) * LEAN, s: s.size * together }, head = this.heads[who];
       if (head) {
         const resting = head.goal.x === head.home.x && head.goal.y === head.home.y;
         head.home = home;
@@ -100,6 +101,7 @@ export class Stage {
         continue;
       }
       const one = this.bring(who, home);
+      if (mates.includes(who)) one.mouth(GRIN);
       if (isServed) { one.jump({ ...home, s: 0.3 }); one.go(home); }
     }
     this.seats = found;
@@ -108,7 +110,7 @@ export class Stage {
     this.people.querySelector(".mated")?.remove();
     if (!mates.length) return {};
     const crew = [this.dish.who, ...mates], apart = Math.min(SHOULDER, WIDEST / crew.length), x = (i) => (i - (crew.length - 1) / 2) * apart;
-    this.people.append(make(`<div class="mated"><span style="left:${MIDDLE.x + x(0)}px;top:${MIDDLE.y + ON_RIM}px">${chefHead(this.dish.who, 97)}</span><b style="left:${MIDDLE.x}px;top:${MIDDLE.y + ON_RIM + 50}px">ate together${this.dish.wishDone ? ", +1 each" : ""}</b></div>`));
+    this.people.append(make(`<div class="mated"><span style="left:${MIDDLE.x + x(0)}px;top:${MIDDLE.y + ON_RIM}px">${chefHead(this.dish.who, 97, { wide: true })}</span><b style="left:${MIDDLE.x}px;top:${MIDDLE.y + ON_RIM + 50}px">party of ${crew.length}</b></div>`));
     return Object.fromEntries(mates.map((who, i) => [who, { x: x(i + 1), y: ON_RIM, size: 1 }]));
   }
   bring(who, home) {
@@ -265,7 +267,7 @@ export class Stage {
   settle(who) {
     const head = this.heads[who];
     if (!head) return;
-    head.mouth(0);
+    head.mouth(confirmed(this.dish).includes(who) ? GRIN : 0);
     this.mess.clear(who);
     this.straws.lift(who);
     head.stack(6);

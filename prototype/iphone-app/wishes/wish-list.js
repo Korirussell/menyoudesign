@@ -12,24 +12,24 @@ import { wishBy } from "../world/score.js";
 import { askLocation, forgetLocation, knowsWhere } from "./location.js";
 import { placeSheet } from "./place-sheet.js";
 import { heads } from "../kitchen/ticket.js";
-import { want, wantSlip } from "../kitchen/want.js";
+import { want } from "../kitchen/want.js";
 import { showMatch } from "./match.js";
 import { seats } from "../together/seats.js";
 
-const picture = (dish, who = "") => `<span class="pic">${dish ? `<img src="${dish.photo}" alt="">` : `<span class="noshot">${icon("pin", 26)}</span>`}${who}</span>`;
+const picture = (dish) => (dish ? `<img src="${dish.photo}" alt="">` : `<span class="noshot">${icon("pin", 26)}</span>`);
 
 const postIt = (key) => `<button type="button" class="tab-pill hot" data-tap="post" data-key="${key}">Post it</button>`;
 
 function place(held) {
   const dish = world.dish(held.dish), who = wantersOf(held.place), far = knowsWhere() && PLACES[held.place]?.far, { plan } = held;
-  const about = plan ? `${plan.day} at ${plan.time}` : who.length ? `${list(who)} too` : dish ? `${world.name(dish.who)}'s post` : "you added it";
+  const about = plan ? `${plan.day} ${plan.time}` : who.length ? `want${who.length > 1 ? "" : "s"} it too` : dish ? `${world.name(dish.who)}'s post` : "you added it";
   const button = !plan && who.length ? `<button type="button" class="tab-pill hot" data-tap="plan" data-place="${esc(held.place)}">Plan it</button>` : plan ? `<button type="button" class="tab-pill" data-tap="planned" data-place="${esc(held.place)}">See plan</button>` : `<button type="button" class="tab-pill" data-tap="around" data-place="${esc(held.place)}">Ask friends</button>`;
-  return `<div class="wish">${picture(dish, plan ? seats(plan, 30) : who.length ? heads(who, 30) : "")}<p><b>${esc(held.place)}</b><span>${esc([far, about].filter(Boolean).join(" · "))}</span></p>${button}<button type="button" class="dotted" data-tap="more" data-key="${held.id}" aria-label="Change ${esc(held.place)}">${icon("more")}</button></div>`;
+  return `<div class="wish"><button type="button" class="open" data-tap="more" data-key="${held.id}" aria-label="Change ${esc(held.place)}">${picture(dish)}<p><b>${esc(held.place)}</b><span class="too">${plan ? seats(plan, 26) : who.length ? heads(who, 26) : ""}${esc([far, about].filter(Boolean).join(" · "))}</span></p></button>${button}</div>`;
 }
 const ready = (held) => { const dish = world.dish(held.dish); return `<div class="wish">${picture(dish)}<p><b>${esc(dish.name)}</b><span>${esc(world.name(dish.who))} made it. Post yours to check it off</span></p>${postIt(held.id)}</div>`; };
 const ideas = () => world.feed.filter((dish) => dish.who !== "me" && placeOf(dish) && !wishFor(placeOf(dish)) && !dish.finishedBy?.includes("me")).slice(0, 3);
-const idea = (dish) => `<div class="wish">${picture(dish)}<p><b>${esc(placeOf(dish))}</b><span>${esc(dish.name)}, ${esc(world.name(dish.who))}</span></p>${wantSlip(dish)}</div>`;
-const meal = (ticket) => { const dish = world.dish(ticket.dish), cook = world.name(dish.who); return `<button type="button" class="wish" data-tap="ticket" data-id="${ticket.id}">${picture(dish)}<p><b>${esc(dish.name)}</b><span>${ticket.isCooking ? `${cook} is cooking it` : `${cook} knows you want it`}</span></p><u class="tab-pill see">See it</u></button>`; };
+const idea = (dish) => `<div class="wish">${picture(dish)}<p><b>${esc(placeOf(dish))}</b><span>${esc(dish.name)}, ${esc(world.name(dish.who))}</span></p><button type="button" class="round" data-tap="want" data-dish="${dish.id}" aria-label="Want ${esc(placeOf(dish))}">${icon("add", 22)}</button></div>`;
+const meal = (ticket) => { const dish = world.dish(ticket.dish), cook = world.name(dish.who); return `<button type="button" class="wish" data-tap="ticket" data-id="${ticket.id}">${picture(dish)}<p><b>${esc(dish.name)}</b><span>${ticket.isCooking ? `${cook} is cooking it` : `${cook} knows you want it`}</span></p><u class="see">${icon("next", 22)}</u></button>`; };
 
 app.openWishes = () => {
   app.hush();
@@ -37,7 +37,7 @@ app.openWishes = () => {
   page.style.setProperty("--cloth", "#F4D888");
   const draw = () => {
     const at = page.querySelector(".scroll")?.scrollTop || 0, orders = myOrders(), on = knowsWhere();
-    page.innerHTML = `${topBar("")}<div class="scroll"><button type="button" class="round adder" data-tap="add" aria-label="Add a place">${icon("add", 24)}</button>${giantName("wish list", 300)}<h3 class="withmore">Places to go<button type="button" data-tap="where" aria-pressed="${on}">${icon("pin", 17)}${on ? "Distance on" : "Show distance"}</button></h3>${world.wishes.filter((w) => w.place).map(place).join("") || '<p class="line">Tap want on a friend\'s post from a place and it lands here.</p>'}<h3>Friends' cooking</h3>${world.wishes.filter((w) => !w.place && world.dish(w.dish)).map(ready).join("") + orders.map(meal).join("") || '<p class="line">Tap want on something homemade and your friend finds out.</p>'}${ideas().length ? `<h3>Friends went here</h3>${ideas().map(idea).join("")}` : ""}</div>`;
+    page.innerHTML = `${topBar("")}<button type="button" class="round adder" data-tap="add" aria-label="Add a place">${icon("add", 24)}</button><div class="scroll">${giantName("wish list", 300)}<h3 class="withmore">Places to go<button type="button" data-tap="where" aria-pressed="${on}" aria-label="${on ? "Hide how far they are" : "Show how far they are"}">${icon("pin", 19)}Nearest</button></h3>${world.wishes.filter((w) => w.place).map(place).join("") || '<p class="line">Tap want on a friend\'s post from a place and it lands here.</p>'}<h3>Friends' cooking</h3>${world.wishes.filter((w) => !w.place && world.dish(w.dish)).map(ready).join("") + orders.map(meal).join("") || '<p class="line">Tap want on something homemade and your friend finds out.</p>'}${ideas().length ? `<h3 class="ideas">Ideas from friends</h3>${ideas().map(idea).join("")}` : ""}</div>`;
     page.querySelector(".scroll").scrollTop = at;
   };
   const stop = onChange(draw), post = (key) => { stop(); dropPage(page); app.openCamera(wishBy(key)); };

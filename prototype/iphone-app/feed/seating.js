@@ -22,7 +22,7 @@ export function obstacles(dish) {
   const w = HEADER.w / scale, h = HEADER.h / scale, wide = halfWide(dish), nameTop = PHONE.h - room.footUp - 100 * room.unit;
   things.push({ x: -room.middle.x / scale + w / 2, y: up + h / 2, hw: w / 2, hh: h / 2, turn: 0, round: false });
   const crew = confirmed(dish).length;
-  if (crew) things.push({ x: 0, y: 122, hw: Math.min((crew + 1) * 34, 108), hh: 50, turn: 0, round: false });
+  if (crew) things.push({ x: 0, y: 130, hw: PHONE.w / 2, hh: 90, turn: 0, round: false });
   return { things, bounds: { left: -wide, right: wide, top: up + 4, bottom: (nameTop - room.middle.y) / scale } };
 }
 

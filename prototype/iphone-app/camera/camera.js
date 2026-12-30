@@ -6,7 +6,7 @@ import { PHONE } from "../feed/room.js";
 import { finder, CORNERS, shutter, plain } from "./viewfinder.js";
 import { samplePhoto, dishShot, ownPhoto, pickFile } from "./shot.js";
 import { tear, list, sentence, short, again, hang } from "../world/orders.js";
-import { finish, friendFinishes } from "../world/score.js";
+import { scoreOf, finish, friendFinishes } from "../world/score.js";
 import { friendsAnswer } from "../world/company.js";
 import { showGranted } from "../wishes/granted.js";
 import { SetTable } from "./set-table.js";
@@ -53,6 +53,7 @@ async function cutting(page, job, take, seen) {
 function table(serving) {
   const set = new SetTable(serving, {
     back: () => snapping(serving.job),
+    now: () => post(serving, [set.el]),
     next: () => { document.activeElement?.blur(); telling = new TellStory(serving, { back: () => { telling = null; }, post: () => post(serving, [set.el, telling.el]) }); }
   });
 }
@@ -71,7 +72,7 @@ async function post(serving, pages) {
   if (ticket) tear(ticket);
   const granted = link && finish(link);
   if (granted) Object.assign(dish, { wishFrom: granted.from, wishDone: true });
-  friendsAnswer(dish, (who) => app.toast(`${world.name(who)} was there${dish.wishDone ? "  · +1 for each of you" : ""}`));
+  friendsAnswer(dish, (who) => app.toast(`${world.name(who)} was there${dish.wishDone ? ` · you're at ${scoreOf("me")}` : ""}`));
   telling = null;
   app.go("feed");
   changed({ feed: true });

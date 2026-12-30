@@ -2,7 +2,7 @@ import { world, changed, friendsDo, put, newId } from "./world.js";
 import { finish, cameAlong } from "./score.js";
 
 const PLATES = { noor: "ramen_kimchi", ben: "dumplings_fried", dee: "pasta_butter", cam: "taco_salad", tre: "burger_fries", sam: "pancakes_banana" };
-const CORNERS = [[52, 474, -6], [58, 212, 5], [336, 474, 8]], NEAR = 90;
+const CORNERS = [[56, 218, 5], [334, 218, -6], [52, 474, -6], [336, 474, 8]], NEAR = 90;
 const FIRST_YES = 5, APART = 5, SNAPS_AFTER = 3;
 
 export const confirmed = (dish) => (dish.company || []).filter((c) => c.yes && (c.who === "me" || world.isShown(c.who))).map((c) => c.who);

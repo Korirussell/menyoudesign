@@ -25,6 +25,7 @@ export class DishPage {
   isFront() { return app.dishInFront === this.dish.id && app.tab === "feed" && !app.isWhole; }
   get about() {
     const { dish } = this;
+    if (dish.madeFor?.includes("me")) return `at ${world.name(dish.who)}'s until 11`;
     return dish.madeFor && !dish.madeFor.includes("me") ? `made for ${list(dish.madeFor)}` : dish.wishFrom ? `${world.name(dish.wishFrom)}'s idea` : "";
   }
   get nameUp() { return room.footUp; }
@@ -40,7 +41,7 @@ export class DishPage {
       make(`<header class="by" style="top:${PHONE.top + 54}px"><button type="button" class="whose" data-tap="profile" aria-label="See ${esc(owned(dish.who))} kitchen"><span class="cook">${chefHead(dish.who, 38)}</span><span class="who"><b>${esc(world.name(dish.who))}</b><i></i></span></button></header>`),
       make(`<div class="named" style="bottom:${this.nameUp}px">${giantName(dish.name, room.nameWide)}</div>`),
       this.stage.people, make('<div class="timecard" hidden data-tap="away"></div>'),
-      make('<footer class="foot"><button type="button" class="newest" data-tap="words"></button><span class="wants"></span><span class="marked"></span></footer>')
+      make('<footer class="foot"><button type="button" class="newest" data-tap="words"></button><span class="fans"></span><span class="wants"></span><span class="marked"></span></footer>')
     );
     this.mark = new ChompMark(dish);
     this.el.querySelector(".marked").append(this.mark.el);
@@ -79,6 +80,9 @@ export class DishPage {
     $(".whose .who b").textContent = [dish.who, ...confirmed(dish)].length > 1 ? list([dish.who, ...confirmed(dish)]) : world.name(dish.who);
     $(".whose .who i").innerHTML = `${clock(dish)}${this.about ? ` · <span class="madefor">${esc(this.about)}</span>` : ""}`;
     $(".wants").innerHTML = !mine ? wantSlip(dish) : ticket ? `<button type="button" class="wantedby" data-tap="kitchen" aria-label="${ticket.who.length} want this, see your kitchen">${heads(ticket.who, 26)}want it</button>` : "";
+    const crew = confirmed(dish), fans = crew.length ? dish.bites.filter((who) => !crew.includes(who) && who !== dish.who && world.isShown(who)) : [];
+    $(".fans").innerHTML = fans.length ? `${heads(fans, 27)}<i>liked it</i>` : "";
+    $(".fans").setAttribute("aria-label", fans.length ? `${list(fans)} liked it` : "");
     $(".foot").classList.toggle("invited", !mine && !!dish.madeFor?.includes("me") && !dish.isComing);
     $(".newest").classList.toggle("glow", asks);
     $(".newest").setAttribute("aria-label", lines.length ? `Open the conversation, ${lines.length} comments` : "Start the conversation");

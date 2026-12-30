@@ -4,7 +4,7 @@ import { showSheet, closeSheet, title } from "../core/sheets.js";
 import { world } from "../world/world.js";
 import { list, short, sentence, cooking, tear, takeBack } from "../world/orders.js";
 import { wishBy } from "../world/score.js";
-import { days } from "../wishes/match.js";
+import { days } from "../together/times.js";
 import { heads } from "./ticket.js";
 
 const SOON = "Soon";

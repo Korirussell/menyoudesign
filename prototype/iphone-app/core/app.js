@@ -12,7 +12,7 @@ export const app = {
   },
   hint(text, action) {
     document.querySelector(".hint")?.remove();
-    const el = make(`<div class="hint" role="status"><p>${esc(text)}</p>${action ? `<button type="button">${esc(action.name)}</button>` : ""}</div>`);
+    const el = make(`<div class="hint${text ? "" : " just"}" role="status">${text ? `<p>${esc(text)}</p>` : ""}${action ? `<button type="button">${esc(action.name)}</button>` : ""}</div>`);
     el.querySelector("button")?.addEventListener("click", () => { el.remove(); action.tap(); });
     document.getElementById("over").append(el);
     setTimeout(() => el.remove(), 3600);
